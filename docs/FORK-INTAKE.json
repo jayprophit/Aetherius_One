@@ -5,26 +5,31 @@
   "layers": {
     "REFERENCE_AND_LEARNING": 1
   },
-  "status_note": "Fork intake/routing assignment only. Upstream code has NOT been imported, copied or adopted. Licence/security/upstream-purpose review and tests are required before any code adoption. No bundled secret or credential is implied.",
-  "source": "Aetherius-OS docs/FORK-ABSORPTION-MAP.json (353 live GitHub forks rechecked 2026-12-23; all assigned once)",
+  "provenance_source": "docs/FORK-PROVENANCE-INDEX.json (GitHub API live 2026-12-23T03:21:36Z)",
+  "status_note": "Live upstream provenance ingested. Routing/intake only: upstream code has NOT been vendored, copied or adopted. Licence, security, purpose and tests require review before any code reuse.",
   "forks": [
     {
       "name": "hello-world-1",
       "repo": "jayprophit/hello-world-1",
       "fork_url": "https://github.com/jayprophit/hello-world-1",
-      "upstream": "hello-world-1",
-      "upstream_url": "https://github.com/jayprophit/hello-world-1",
+      "fork_default_branch": "master",
+      "fork_head_sha": "4ef8da6f810b44d23a126e8e9288ca82fe614d24",
+      "upstream": "G1ne/hello-world",
+      "upstream_url": "https://github.com/G1ne/hello-world",
+      "upstream_owner": "G1ne",
+      "upstream_default_branch": "master",
+      "upstream_archived": false,
+      "licence": "null",
+      "fork_license": null,
+      "language": null,
+      "desc": "Love it!",
       "layer": "REFERENCE_AND_LEARNING",
       "domain": "VERIFY_UPSTREAM",
       "use": "purpose not safe to infer from repository name; upstream verification required",
       "how": "Identify upstream owner, exact purpose, license, default branch and unique capability first; then map to a canonical Aetherius/Genesis destination.",
       "mode": "VERIFY_BEFORE_USE",
-      "licence": "null",
-      "language": "null",
-      "desc": "Love it!",
       "pushed": "2018-03-15",
-      "default_branch": "master",
-      "archived": true
+      "provenance_status": "PROVENANCE_INGESTED_NOT_VENDORED"
     }
   ]
 }
