@@ -10,3 +10,4 @@
 - [ ] Wire shared communication bridge (ATSM/MCP/A2A/FIPA/KQML/AgentSpeak/Gobble spec-gated).
 - [ ] Complete 620 canonical requirement evidence mapping/independent acceptance (currently unverified).
 - [ ] Build shared platform services/app verticals consuming Aetherius One; leave high-risk actions gated.
+- [ ] Apply estate Decentralised Data Policy (`DECENTRALISED_DATA_POLICY.md`): all persistent app/project data on-chain or Nostr; private data encrypted; no central app DB.
