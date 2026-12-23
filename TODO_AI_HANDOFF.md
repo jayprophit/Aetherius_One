@@ -1,0 +1,12 @@
+# Aetherius One — AI handoff TODO list (2026-12-23)
+
+## Built
+- Role declared: umbrella agent/OS on Pi-Agent foundation; links to estate structure/audit.
+
+## Next
+- [ ] Migrate Pi-Agent whole repo content (harness, skills, extensions, docs, tests, CI) into Aetherius_One with provenance.
+- [ ] Integrate IDE-Workspace UI/workspace and Aetherius-OS shell adapters.
+- [ ] Implement first-party AI runtime/provider gateway replacing Pi dependency.
+- [ ] Wire shared communication bridge (ATSM/MCP/A2A/FIPA/KQML/AgentSpeak/Gobble spec-gated).
+- [ ] Complete 620 canonical requirement evidence mapping/independent acceptance (currently unverified).
+- [ ] Build shared platform services/app verticals consuming Aetherius One; leave high-risk actions gated.
