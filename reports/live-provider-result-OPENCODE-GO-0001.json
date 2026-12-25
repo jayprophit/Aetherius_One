@@ -1,0 +1,97 @@
+{
+  "activation_package": "proposed-APR-OPENCODE-GO-0001",
+  "allowance": 1.548e-05,
+  "at": "2026-12-21T15:57:50Z",
+  "billing_source": "go",
+  "conservative_internal_settlement": {
+    "charged": 76,
+    "conservative": false,
+    "overrun": true,
+    "remaining_global": 49924,
+    "reservation": "res-c634712d03874155",
+    "suspended": true
+  },
+  "credential_handoff": "Pi extension pi.secrets.get('OPENCODE_GO_API_KEY') -> child Python env only; never logged/printed",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1/chat/completions",
+  "fix_applied_locally": "ProviderGate estimate now input_est + max_output",
+  "historical_accounting_defect": "authorise pre-fix estimate omitted max_output; 76 actual > estimate ~13 caused overrun=true and emergency_stop suspension",
+  "http_status": 200,
+  "model": "deepseek-v4.1-flash",
+  "note": "Authenticated OpenCode Go provider request succeeded HTTP 200 with billed entitlement go and zero added cost; no text output due reasoning budget; historical suspension preserved in opencode-live-state; fixed estimate staged.",
+  "paid_fallback": false,
+  "provider": "opencode-go",
+  "provider_request_id": "req-3d331884f4747e66b88e9777",
+  "provider_status": "settled",
+  "provider_usage": {
+    "completion_tokens": 32,
+    "completion_tokens_details": {
+      "reasoning_tokens": 32
+    },
+    "cost": 0,
+    "opencode": {
+      "allowance": 1.548e-05,
+      "billing_source": "go",
+      "list_cost": 2.58e-05,
+      "tokens": {
+        "cache_read": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "input": 44,
+        "output": 32,
+        "reasoning": 32
+      }
+    },
+    "prompt_tokens": 44,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 76
+  },
+  "reported_cost": 0,
+  "result": {
+    "at": "2026-12-21T15:57:16Z",
+    "http_status": 200,
+    "model": "deepseek-v4.1-flash",
+    "ok": true,
+    "provider": "opencode-go",
+    "reconciliation": {
+      "charged": 76,
+      "conservative": false,
+      "overrun": true,
+      "remaining_global": 49924,
+      "reservation": "res-c634712d03874155",
+      "suspended": true
+    },
+    "request_id": "req-3d331884f4747e66b88e9777",
+    "stage": "complete",
+    "text": "",
+    "usage": {
+      "completion_tokens": 32,
+      "completion_tokens_details": {
+        "reasoning_tokens": 32
+      },
+      "cost": 0,
+      "opencode": {
+        "allowance": 1.548e-05,
+        "billing_source": "go",
+        "list_cost": 2.58e-05,
+        "tokens": {
+          "cache_read": 0,
+          "cache_write_1h": 0,
+          "cache_write_5m": 0,
+          "input": 44,
+          "output": 32,
+          "reasoning": 32
+        }
+      },
+      "prompt_tokens": 44,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 76
+    }
+  },
+  "retry_performed": false,
+  "schema": "live-provider-result/v1",
+  "text_empty_reason": "32 max_tokens all consumed by reasoning_tokens=32; expected AETHERIUS_OK not produced"
+}

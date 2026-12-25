@@ -1,0 +1,24 @@
+{
+  "container_image": "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+  "container_image_digest": "sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+  "expected_changed_files": [
+    ".github/workflows/isolated-worker.yml",
+    ".github/worker-roundtrip-requests/ROUNDTRIP-0001.json"
+  ],
+  "job_id": "JOB-0001",
+  "job_spec_b64": "eyJhY2NlcHRhbmNlIjogWyJmaXhlZCBzeW50aGV0aWMgaW52ZW50b3J5IHRlc3RzIHBhc3MiXSwgImNvbW1hbmRzIjogWyJmaXhlZC1zeW50aGV0aWM6ZGVtby1pbnZlbnRvcnkiXSwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0yMVQxMToxNTozN1oiLCAiZXZpZGVuY2VfZXhwZWN0ZWQiOiBbIndvcmtlci1vdXRwdXQvZXZpZGVuY2UuanNvbiJdLCAiaXNvbGF0aW9uIjogeyJjb25uZWN0ZWRfd29ya2Vyc19lbmFibGVkIjogZmFsc2UsICJvc19zYW5kYm94X2F2YWlsYWJsZV9oZXJlIjogZmFsc2UsICJyZXF1aXJlZCI6ICJjb250YWluZXItb3Itdm0ifSwgImxpbWl0cyI6IHsiY3JlZGVudGlhbHMiOiAibm9uZSIsICJtYXhfb3V0cHV0X2J5dGVzIjogMjAwMDAwLCAibWF4X3NlY29uZHMiOiAxMjAsICJuZXR3b3JrIjogZmFsc2V9LCAicHJvamVjdF9pZCI6ICJQUk9KLVJPVU5EVFJJUCIsICJyZXBvIjogImpheXByb3BoaXQvUGktQWdlbnQiLCAicmV2aXNpb24iOiAiNmM0NTQ4N2Q2NTZkNmJjMzI5Yzc5ZWRlOTRhZmQxYjIyYzhiMzI1ZCIsICJzY2hlbWEiOiAid29ya2VyLWpvYi92MSIsICJ0YXNrX2lkIjogIlRBU0stMDAwMSIsICJ3b3JrZmxvd19pZCI6ICJXRi0wMDAxIiwgIndvcmtzcGFjZV9yb290IjogIi9wcml2YXRlL3Zhci9tb2JpbGUvQ29udGFpbmVycy9EYXRhL0FwcGxpY2F0aW9uLzJGMkYzMUY4LUQxNDItNDI0Ny1CN0RELTQ3OEVDMUExM0IyNS9Eb2N1bWVudHMvc2Vzc2lvbnMvMTE3MzIvcXVhbC1zdGF0ZS93b3Jrc3BhY2VzL1BST0otUk9VTkRUUklQIn0=",
+  "one_shot": true,
+  "operational_workflow": ".github/workflows/isolated-worker.yml",
+  "operational_workflow_blob_sha": "00ec3ee8467328ed2f2f4ea7f5e8de1b684b664f",
+  "owner_operational_approval_id": "APR-6427385a",
+  "project_id": "PROJ-ROUNDTRIP",
+  "qualification_id": "QUAL-0002",
+  "request_id": "ROUNDTRIP-0001",
+  "revision": "6c45487d656d6bc329c79ede94afd1b22c8b325d",
+  "runtime_config_digest": "sha256:c74ce9867e6041843627a06c80344ac329833dba8a508293087e50cd91245440",
+  "schema": "worker-roundtrip-request/v1",
+  "source_revision": "6c45487d656d6bc329c79ede94afd1b22c8b325d",
+  "spec_digest": "sha256:e9278d99556eacf09ad98dd2f77d02327862a8d25eb47466fd5a8b37a7326ab0",
+  "task_id": "TASK-0001",
+  "workflow_id": "WF-0001"
+}

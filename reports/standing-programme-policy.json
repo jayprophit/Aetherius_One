@@ -1,0 +1,67 @@
+{
+  "defaults": {
+    "max_tool_calls_per_requirement": 20,
+    "token_budget_per_requirement": 1000
+  },
+  "governance": {
+    "emergency_stop": true,
+    "expiry_hours": 24,
+    "main_protected": true,
+    "publication_approval_required": true,
+    "remote_execution_requires_separate_approval": true,
+    "revocable": true
+  },
+  "limits": {
+    "max_additional_cost_usd": 0.0,
+    "max_aggregate_provider_requests": 30,
+    "max_aggregate_tokens": 200000,
+    "max_attempts_per_requirement": 3,
+    "max_concurrent_workers": 2,
+    "max_cumulative_minutes": 90,
+    "max_implementation_attempts": 3,
+    "max_input_tokens_per_request": 16384,
+    "max_output_tokens_per_request": 2048,
+    "max_provider_requests_per_session": 10,
+    "max_retry_limit": 3,
+    "max_session_minutes": 30,
+    "policy_validity_hours": 24
+  },
+  "note": "Proposed configuration; not owner approval. Owner must explicitly approve a manifest/approval phrase before execution.",
+  "policy_digest": "sha256:cab406ac322373313a75fcae16ecee6afba6da491fcd99a50e485b5d37d3c21f",
+  "policy_id": "POL-RCE-0001",
+  "providers": {
+    "allowed": [
+      "openrouter-free"
+    ],
+    "models": [
+      "google/gemma-4-26b-a4b-it:free"
+    ],
+    "paid_fallback": false
+  },
+  "schema": "standing-programme-policy/v1",
+  "scope": {
+    "repositories": [
+      "Pi-Agent"
+    ],
+    "requirements": "all 620 permanent IDs",
+    "workspaces": "authorised isolated local workspaces only"
+  },
+  "status": "proposed-not-approved",
+  "tools": {
+    "allowed": [
+      "list_dir",
+      "read_file",
+      "search_text",
+      "write_file",
+      "apply_patch",
+      "diff",
+      "run_tests"
+    ],
+    "network": false,
+    "shell": false
+  },
+  "verification": {
+    "independent_acceptance_required": true,
+    "self_certification_allowed": false
+  }
+}

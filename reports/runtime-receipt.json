@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-20T11:40:04Z",
+  "interface": "harness-iface/1.0",
+  "ok": true,
+  "op": "runtime.receipt",
+  "result": {
+    "budget_gate": {
+      "python_path": "authoritative (harness/budgets.py)",
+      "typescript_gateway": "refuses live transport without an authoritative reservation; no live calls enabled"
+    },
+    "capabilities": {
+      "android_client": false,
+      "in_process_synthetic": true,
+      "isolated_remote_worker": false,
+      "live_providers": false,
+      "native_ipad_client": false,
+      "python": "3.14.7",
+      "subprocess": false
+    },
+    "engine": "pce-0.2",
+    "execution_policy": "deny-by-default; in-process allowed only for approved synthetic fixtures (demo, demo-inventory, expenses)",
+    "extensions": {
+      "repo_batch.ts": {
+        "committed_digest": "608d148203ba0b558095f244f6b5204469847c326f313c8f194fb50f22124688",
+        "installed_digest": "608d148203ba0b558095f244f6b5204469847c326f313c8f194fb50f22124688",
+        "reload_required": false
+      },
+      "repo_sync.ts": {
+        "committed_digest": "351172091ada56a25746daa3bfda1fed66f5a5cb9e5c9d3e08791a248e051f4a",
+        "installed_digest": "351172091ada56a25746daa3bfda1fed66f5a5cb9e5c9d3e08791a248e051f4a",
+        "reload_required": false
+      },
+      "subagents.ts": {
+        "committed_digest": "4220ead6a8e4579b2e880bb59269bb9b20477ac403b807539511e49d29a20939",
+        "installed_digest": "4220ead6a8e4579b2e880bb59269bb9b20477ac403b807539511e49d29a20939",
+        "reload_required": false
+      }
+    },
+    "harness_interface": "harness-iface/1.0",
+    "installation_note": "loaded instance cannot be introspected from Python; if installed_digest differs from committed_digest a reload is REQUIRED before claiming the new policy is active",
+    "interface": "harness-iface/1.0",
+    "live_providers": "DISABLED until budget service enforced end-to-end in every runtime (TS gateway path disabled)",
+    "owner_key_configured": false
+  }
+}

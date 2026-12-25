@@ -1,0 +1,345 @@
+{
+  "generated_at": "2026-12-20T11:39:08Z",
+  "mission_control": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/4713/.round8-demo-state/mission.html",
+  "plan": {
+    "blocked": [],
+    "blocked_tasks": [],
+    "cycles": [],
+    "missing": [],
+    "ordered": [
+      "fix-load"
+    ],
+    "ready": [
+      "fix-load"
+    ]
+  },
+  "project_id": "PROJ-PI-AGENT",
+  "records": {
+    "budget": {
+      "active_reservations": 0,
+      "emergency_stop": false,
+      "limits": {
+        "agent": 10000,
+        "cooldown_seconds": 0,
+        "global": 50000,
+        "max_concurrent": 2,
+        "max_retries": 3,
+        "project": 30000,
+        "task": 10000
+      },
+      "pending_projects": [],
+      "remaining_global": 49820,
+      "reserved": {
+        "agent": {
+          "engineer": 0
+        },
+        "global": 0,
+        "project": {
+          "PROJ-PI-AGENT": 0
+        },
+        "task": {
+          "TASK-0001": 0
+        }
+      },
+      "usage": {
+        "agent": {
+          "engineer": 180
+        },
+        "global": 180,
+        "project": {
+          "PROJ-PI-AGENT": 180
+        },
+        "task": {
+          "TASK-0001": 180
+        }
+      }
+    },
+    "evidence": [
+      {
+        "file": "tests-before.txt",
+        "path": "wf-run-demo-inventory/state/evidence/tests-before.txt",
+        "sha256": "38ec00044c5cd9ecf259244684ae321a42f0fa0bb5bb4201af880c0963dedfa6",
+        "size": 209
+      },
+      {
+        "file": "tests-after.txt",
+        "path": "wf-run-demo-inventory/state/evidence/tests-after.txt",
+        "sha256": "f9a370d408d875af26472ff3aedda0eac7cba9d29fd9d0d5d822b87c88afebad",
+        "size": 47
+      }
+    ],
+    "project": {
+      "access_mode": "read-only-local-snapshot",
+      "aliases": [
+        "Pi-Agent",
+        "Aetherius ONE"
+      ],
+      "budget": {},
+      "capability_refs": [
+        "CAP-GOV-0008",
+        "CAP-GOV-0009"
+      ],
+      "created_at": "2026-12-20T11:39:08Z",
+      "current_revision": "snapshot:sha256:018ee345b54ea915dac6b08d2b2396fedda69556d9209183896ee85a76a6966f",
+      "dependencies": [],
+      "description": "Mobile-first multi-agent environment: harness, gateway, PCE, registries (this repository).",
+      "evidence": [],
+      "history": [
+        {
+          "at": "2026-12-20T11:39:08Z",
+          "by": "bootstrap",
+          "event": "registered"
+        },
+        {
+          "at": "2026-12-20T11:39:08Z",
+          "by": "workflow",
+          "event": "updated",
+          "fields": [
+            "capability_refs",
+            "current_revision",
+            "next_action",
+            "requirements",
+            "status"
+          ]
+        },
+        {
+          "at": "2026-12-20T11:39:08Z",
+          "by": "workflow",
+          "event": "updated",
+          "fields": [
+            "last_checkpoint",
+            "next_action",
+            "status",
+            "tasks",
+            "tests",
+            "verification_level"
+          ]
+        }
+      ],
+      "id": "PROJ-PI-AGENT",
+      "issues": [],
+      "last_checkpoint": {
+        "at": "2026-12-20T11:39:08Z",
+        "patch_digest": "sha256:390a5d4a5709abceb9e0ed146e0504289d17ca5ec9940a92a832ea4221475390",
+        "task_id": "TASK-0001"
+      },
+      "milestones": [],
+      "name": "Pi-Agent / Aetherius ONE",
+      "next_action": "owner review \u2192 first authorised real-project task",
+      "pending_verification": false,
+      "repo": "jayprophit/Pi-Agent",
+      "requirements": [
+        "WF-TEST-BASELINE"
+      ],
+      "status": "synthetic-task-verified",
+      "tasks": {
+        "TASK-0001": {
+          "project": "PROJ-PI-AGENT",
+          "status": "verified"
+        }
+      },
+      "tech": [],
+      "tests": {
+        "executed_after": 2,
+        "skipped": 0
+      },
+      "updated_at": "2026-12-20T11:39:08Z",
+      "verification_level": "L2"
+    },
+    "task": {
+      "acceptance": [
+        "baseline tests fail before the change",
+        "acceptance tests preserved and non-zero executed",
+        "tests pass after the change",
+        "original project unchanged",
+        "amended staging revision reviewed",
+        "reviewer verdict PASS"
+      ],
+      "assignee": "genesis",
+      "budget_tokens": null,
+      "client_key": "pce:demo-inventory:sha256:018ee345b",
+      "created_at": "2026-12-20T11:39:08Z",
+      "created_by": "genesis",
+      "events": 4,
+      "evidence": [
+        {
+          "file": "tests-before.txt",
+          "path": "wf-run-demo-inventory/state/evidence/tests-before.txt",
+          "sha256": "38ec00044c5cd9ecf259244684ae321a42f0fa0bb5bb4201af880c0963dedfa6",
+          "size": 209
+        },
+        {
+          "file": "tests-after.txt",
+          "path": "wf-run-demo-inventory/state/evidence/tests-after.txt",
+          "sha256": "f9a370d408d875af26472ff3aedda0eac7cba9d29fd9d0d5d822b87c88afebad",
+          "size": 47
+        }
+      ],
+      "id": "TASK-0001",
+      "source_revision": "staging:sha256:5b219412565c39662a56b99e707f0061b72e41ef179a33f9d36469d5d89eefe2",
+      "status": "verified",
+      "title": "Complete demo-inventory requirements",
+      "updated_at": "2026-12-20T11:39:08Z",
+      "verification": {
+        "acceptance_snapshot": [
+          "baseline tests fail before the change",
+          "acceptance tests preserved and non-zero executed",
+          "tests pass after the change",
+          "original project unchanged",
+          "amended staging revision reviewed",
+          "reviewer verdict PASS"
+        ],
+        "at": "2026-12-20T11:39:08Z",
+        "by": "reviewer",
+        "evidence_hashes": [
+          "38ec00044c5cd9ecf259244684ae321a42f0fa0bb5bb4201af880c0963dedfa6",
+          "f9a370d408d875af26472ff3aedda0eac7cba9d29fd9d0d5d822b87c88afebad"
+        ],
+        "evidence_manifest": [
+          [
+            "wf-run-demo-inventory/state/evidence/tests-after.txt",
+            "f9a370d408d875af26472ff3aedda0eac7cba9d29fd9d0d5d822b87c88afebad"
+          ],
+          [
+            "wf-run-demo-inventory/state/evidence/tests-before.txt",
+            "38ec00044c5cd9ecf259244684ae321a42f0fa0bb5bb4201af880c0963dedfa6"
+          ]
+        ],
+        "rechecked": [
+          {
+            "path": "wf-run-demo-inventory/state/evidence/tests-before.txt",
+            "sha256": "38ec00044c5cd9ecf259244684ae321a42f0fa0bb5bb4201af880c0963dedfa6"
+          },
+          {
+            "path": "wf-run-demo-inventory/state/evidence/tests-after.txt",
+            "sha256": "f9a370d408d875af26472ff3aedda0eac7cba9d29fd9d0d5d822b87c88afebad"
+          }
+        ],
+        "source_revision": "staging:sha256:5b219412565c39662a56b99e707f0061b72e41ef179a33f9d36469d5d89eefe2"
+      },
+      "verified_by": "reviewer"
+    }
+  },
+  "run_id": "wf-run-demo-inventory",
+  "schema": "workflow/v1",
+  "source_digest": "sha256:018ee345b54ea915dac6b08d2b2396fedda69556d9209183896ee85a76a6966f",
+  "source_unchanged": true,
+  "steps": [
+    {
+      "action": "project registered",
+      "project_id": "PROJ-PI-AGENT",
+      "step": 1
+    },
+    {
+      "action": "snapshot imported",
+      "digest": "sha256:018ee345b54ea915dac6b08d2b2396fedda69556d9209183896ee85a76a6966f",
+      "path": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/4713/.round8-demo-state/imports/demo-inventory",
+      "step": 2
+    },
+    {
+      "action": "assessed",
+      "backlog": 0,
+      "digest": "sha256:018ee345b54ea915dac6b08d2b2396fedda69556d9209183896ee85a76a6966f",
+      "report_json": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/4713/.round8-demo-state/assessments/wf-demo-inventory.json",
+      "step": 3
+    },
+    {
+      "action": "findings linked to requirements",
+      "project_rev": 8,
+      "requirements": [
+        "WF-TEST-BASELINE"
+      ],
+      "step": 4
+    },
+    {
+      "action": "backlog planned",
+      "blocked": [],
+      "ordered": [
+        "fix-load"
+      ],
+      "step": 5
+    },
+    {
+      "action": "task on shared board",
+      "created_before": false,
+      "step": 6,
+      "task_id": "TASK-0001"
+    },
+    {
+      "action": "budget reserved/reconciled",
+      "reservation": {
+        "charged": 180,
+        "conservative": false,
+        "reservation": "res-f09dd9cfd274488d"
+      },
+      "step": 7
+    },
+    {
+      "action": "executed, evidence recorded, independently reviewed",
+      "step": 8,
+      "task_status": "verified",
+      "verdict": true
+    },
+    {
+      "action": "retrieved through general task interface",
+      "in_list": true,
+      "step": 9,
+      "task": {
+        "source_revision": "staging:sha256:5b219412565c39662a56b99e707f0061b72e41ef179a33f9d36469d5d89eefe2",
+        "status": "verified",
+        "task": null
+      }
+    },
+    {
+      "action": "validated patch generated",
+      "bytes": 260,
+      "patch_digest": "sha256:390a5d4a5709abceb9e0ed146e0504289d17ca5ec9940a92a832ea4221475390",
+      "patch_path": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/4713/.round8-demo-state/wf-run-demo-inventory/change.patch",
+      "step": 10
+    },
+    {
+      "action": "handover generated",
+      "bytes": 1333,
+      "handover_path": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/4713/.round8-demo-state/wf-run-demo-inventory/HANDOVER.md",
+      "mission_control": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/4713/.round8-demo-state/mission.html",
+      "step": 11
+    },
+    {
+      "action": "rendered in Mission Control",
+      "has_project": true,
+      "has_task": true,
+      "path": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/4713/.round8-demo-state/mission.html",
+      "step": 12
+    },
+    {
+      "action": "idempotent resume verified",
+      "charges_unchanged": true,
+      "evidence_unchanged": true,
+      "resumed": true,
+      "step": 13,
+      "tasks_unchanged": true
+    }
+  ],
+  "task_id": "TASK-0001",
+  "validation_gate": {
+    "checks": {
+      "after_passed": true,
+      "before_failed": true,
+      "no_blocked_tasks": true,
+      "no_skipped_tests": true,
+      "original_unchanged": true,
+      "staging_changed": true,
+      "tests_executed_nonzero": true,
+      "tests_preserved": true
+    },
+    "handover_path": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/4713/.round8-demo-state/wf-run-demo-inventory/HANDOVER.md",
+    "patch_digest": "sha256:390a5d4a5709abceb9e0ed146e0504289d17ca5ec9940a92a832ea4221475390",
+    "patch_path": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/4713/.round8-demo-state/wf-run-demo-inventory/change.patch",
+    "ready": true,
+    "reasons": [],
+    "reviewed_revision": "staging:sha256:5b219412565c39662a56b99e707f0061b72e41ef179a33f9d36469d5d89eefe2",
+    "task_id": "TASK-0001",
+    "task_status": "verified",
+    "verdict_pass": true
+  }
+}

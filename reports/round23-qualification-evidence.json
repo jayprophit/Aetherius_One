@@ -1,0 +1,156 @@
+{
+  "approved_baseline_source_revision": "4c3c5632fa0592c8caca3186f5c35150fef6ddbd",
+  "artifact": {
+    "api_digest": "sha256:51c365d0de238c7faa4264ac84830215cdca20b064f4c15e3187275a2946123c",
+    "created_at": "2026-12-21T09:22:10Z",
+    "downloaded_zip_sha256": "51c365d0de238c7faa4264ac84830215cdca20b064f4c15e3187275a2946123c",
+    "expires_at": "2026-12-28T09:22:10Z",
+    "extracted_proof_file_sha256": "55accf12860f839efd6ed8ba8391f9f6e7dc17316c2f52f9768fb521c0adaf60",
+    "id": 17423891958,
+    "logs_zip_sha256": "43fa42cebaaf5edc29f98cecad4ed58de9290bd1537beebdc7882498f93144b1",
+    "name": "qualification-proof-QUAL-0001",
+    "size_in_bytes": 1053
+  },
+  "baseline_publication_manifest": "f3c412c763a1018bf7171cce96aa6f3a8a437e6deb83112dca7c00b687bcd138",
+  "branch": "foundation-hardening",
+  "collected_at": "2026-12-21T09:25:00Z",
+  "collection_method": "GitHub REST API read + session-token artifact/logs download; self-assessed, pending independent review",
+  "cost": {
+    "basis": "standard GitHub-hosted public repository runner per official docs; billing API returned 404; no charge evidence retrieved; owner should confirm billing state",
+    "observed": null
+  },
+  "independent_review": {
+    "blocking_findings": {
+      "ISO-017": {
+        "severity": "P0",
+        "status": "corrected-in-code-v3",
+        "summary": "distinguish source revision, trigger commit, workflow commit, workflow blob and provider run head"
+      },
+      "ISO-018": {
+        "severity": "P0",
+        "status": "corrected-in-code-v3",
+        "summary": "recompute proof content digest; bind exact artifact ZIP and proof bytes to provider metadata"
+      },
+      "ISO-019": {
+        "severity": "P0",
+        "status": "corrected-in-code-v3",
+        "summary": "AgentBridge dispatch requires authoritative OPERATIONALLY_APPROVED qualification record"
+      },
+      "ISO-020": {
+        "severity": "P1",
+        "status": "contract-reconciled-pending-fresh-qualification",
+        "summary": "GitHubActionsAdapter inputs match isolated-worker.yml; general worker route remains disabled"
+      }
+    },
+    "qual0001_status": "immutable historical evidence; not operationally approved; do not rerun or extend validity",
+    "reviewer": "Kai / ChatGPT (separate from Pi implementation session)",
+    "verdict_operational_acceptance": "FAIL (blocking source defects ISO-017..ISO-020)",
+    "verdict_synthetic_isolation": "PASS",
+    "verified": {
+      "artifact_id": 17423891958,
+      "artifact_zip_sha256": "51c365d0de238c7faa4264ac84830215cdca20b064f4c15e3187275a2946123c",
+      "internal_evidence_digest": "d19ed3d5bbbcc92fa250229e4703ad8819bdb7790cb582578766fbe3d5faa252",
+      "job_id": 156666696922,
+      "proof_file_sha256": "55accf12860f839efd6ed8ba8391f9f6e7dc17316c2f52f9768fb521c0adaf60",
+      "run_id": 50768991023,
+      "validate_run_id": 50768990842
+    }
+  },
+  "operational_status": "PENDING_INDEPENDENT_REVIEW_NOT_APPROVED",
+  "proof": {
+    "challenge_nonce": "qual-yFwjiuQQjHHJa2sO_8IcpTb4",
+    "claims": [
+      "filesystem write confinement",
+      "no cross-project mount",
+      "no secret env vars",
+      "network namespace has no egress",
+      "cgroup memory/pid limits present",
+      "child process termination works",
+      "temporary cleanup works"
+    ],
+    "container_image": "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+    "container_image_digest": "sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+    "evidence_digest": "sha256:d19ed3d5bbbcc92fa250229e4703ad8819bdb7790cb582578766fbe3d5faa252",
+    "flags": {
+      "cleanup_verified": true,
+      "credential_absence": true,
+      "cross_project_isolation": true,
+      "filesystem_confinement": true,
+      "network_restricted": true,
+      "process_termination": true,
+      "resource_limits": true
+    },
+    "isolation_verified": true,
+    "limitations": [
+      "finite synthetic probe; does not prove absence of all kernel/container escapes",
+      "does not establish safety of arbitrary untrusted code",
+      "provider execution evidence and independent review still required"
+    ],
+    "mechanism": "github-actions-container",
+    "network_policy": "none",
+    "policy_version": "isolation-policy-1",
+    "probe_version": "iso-probe-1",
+    "qualification_id": "QUAL-0001",
+    "runtime_config_digest": "sha256:c74ce9867e6041843627a06c80344ac329833dba8a508293087e50cd91245440",
+    "schema": "worker-isolation-proof/v2",
+    "source_revision": "4c3c5632fa0592c8caca3186f5c35150fef6ddbd",
+    "valid_from": "2026-12-21T09:22:09Z",
+    "valid_until": "2026-12-22T09:22:09Z",
+    "workflow_ref": ".github/workflows/isolated-worker-qualification-push.yml",
+    "workflow_revision": "4c3c5632fa0592c8caca3186f5c35150fef6ddbd",
+    "workflow_run_attempt": 1,
+    "workflow_run_id": "50768991023"
+  },
+  "published_commit": "ccd1debdc034d5806a5cc3fa1389c68fd2f4fde4",
+  "published_commit_parent": "4c3c5632fa0592c8caca3186f5c35150fef6ddbd",
+  "published_manifest": "77a43b5d772237b66dfdff173380eeb5ba3ffc29ae16746d2837f3d00e0ae8e4",
+  "qual0002_preparation": {
+    "planned_nonce": "qual-GM1lMQP3u4P3x-gFgAHy_r2I",
+    "requirements": "source_revision=correction commit; workflow_file_blob_sha; new publication scope/blob shas; one-shot push trigger; fresh owner approval",
+    "status": "prepared-not-created-until-correction-commit-published"
+  },
+  "qualification_id": "QUAL-0001",
+  "related_runs": [
+    {
+      "conclusion": "success",
+      "event": "push",
+      "run_attempt": 1,
+      "run_id": 50768990842,
+      "workflow": "validate"
+    }
+  ],
+  "repository": "jayprophit/Pi-Agent",
+  "retirement_batch_plan": {
+    "files_to_delete": [
+      ".github/qualification-requests/QUAL-0001.json",
+      ".github/workflows/isolated-worker-qualification-push.yml"
+    ],
+    "requires": "fresh repo_batch dry-run after independent review with allow_deletions=true and exact delete_paths; owner approval required",
+    "status": "prepared-not-published"
+  },
+  "schema": "round23-qualification-evidence/v1",
+  "self_assessed_verification": {
+    "internal_digest_match": true,
+    "note": "Mechanical validation only; independent reviewer must verify source, logs, artifact provenance and configuration.",
+    "provider_evidence_matches_artifact": true,
+    "provider_evidence_matches_run": true,
+    "validate_isolation_proof_v2_ok": true
+  },
+  "workflow": {
+    "conclusion": "success",
+    "event": "push",
+    "job_completed_at": "2026-12-21T09:22:12Z",
+    "job_id": 156666696922,
+    "job_started_at": "2026-12-21T09:22:02Z",
+    "job_url": "https://github.com/jayprophit/Pi-Agent/actions/runs/50768991023/job/156666696922",
+    "name": "isolated-worker-qualification-push",
+    "path": ".github/workflows/isolated-worker-qualification-push.yml",
+    "probe_step_completed_at": "2026-12-21T09:22:09Z",
+    "probe_step_started_at": "2026-12-21T09:22:05Z",
+    "run_attempt": 1,
+    "run_id": 50768991023,
+    "run_started_at": "2026-12-21T09:21:55Z",
+    "run_updated_at": "2026-12-21T09:22:12Z",
+    "run_url": "https://github.com/jayprophit/Pi-Agent/actions/runs/50768991023"
+  }
+}

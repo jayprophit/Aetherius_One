@@ -1,0 +1,192 @@
+{
+  "authority": "owner-delegated-routine-engineering",
+  "elaborations": [
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS required before any complete claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation of existing implementation for INF-018"
+      ],
+      "implementation_work_packages": [
+        "Deterministic non-executable file/symbol/test-digest checks via bounded_delivery"
+      ],
+      "intended_capability": "Bounded REA workbench validation: read-only inspect capability and deterministic evidence.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-018"
+      ],
+      "nonfunctional_requirements": [
+        "No live network/credentials; no sandbox claims"
+      ],
+      "original_title": "Reverse Engineer Anything",
+      "original_wording_preserved": "Reverse Engineer Anything",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest registered"
+      ],
+      "requirement_id": "INF-018",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/tool controls retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; full requirement spec/acceptance not owner-authored"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification in authorised workspace"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS required before any complete claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation of existing implementation for INF-019"
+      ],
+      "implementation_work_packages": [
+        "Deterministic non-executable file/symbol/test-digest checks via bounded_delivery"
+      ],
+      "intended_capability": "Bounded Craft planner validation: plan_from_spec creates scoped tasks.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-019"
+      ],
+      "nonfunctional_requirements": [
+        "No live network/credentials; no sandbox claims"
+      ],
+      "original_title": "Craft Anything",
+      "original_wording_preserved": "Craft Anything",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest registered"
+      ],
+      "requirement_id": "INF-019",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/tool controls retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; full requirement spec/acceptance not owner-authored"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification in authorised workspace"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS required before any complete claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation of existing implementation for INF-067"
+      ],
+      "implementation_work_packages": [
+        "Deterministic non-executable file/symbol/test-digest checks via bounded_delivery"
+      ],
+      "intended_capability": "Canonical emergency stop in BudgetService prevents further reservations/execution.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-067"
+      ],
+      "nonfunctional_requirements": [
+        "No live network/credentials; no sandbox claims"
+      ],
+      "original_title": "Emergency stop mechanism",
+      "original_wording_preserved": "Emergency stop mechanism",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest registered"
+      ],
+      "requirement_id": "INF-067",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/tool controls retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; full requirement spec/acceptance not owner-authored"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification in authorised workspace"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS required before any complete claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation of existing implementation for INF-071"
+      ],
+      "implementation_work_packages": [
+        "Deterministic non-executable file/symbol/test-digest checks via bounded_delivery"
+      ],
+      "intended_capability": "Validated plugin-manifest/v1 registry with strict permissions and MCP transport declarations.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-071"
+      ],
+      "nonfunctional_requirements": [
+        "No live network/credentials; no sandbox claims"
+      ],
+      "original_title": "Universal Plugin Format",
+      "original_wording_preserved": "Universal Plugin Format",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest registered"
+      ],
+      "requirement_id": "INF-071",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/tool controls retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; full requirement spec/acceptance not owner-authored"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification in authorised workspace"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS required before any complete claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation of existing implementation for INF-081"
+      ],
+      "implementation_work_packages": [
+        "Deterministic non-executable file/symbol/test-digest checks via bounded_delivery"
+      ],
+      "intended_capability": "MCP JSON-RPC contracts + SSRF-guarded client with injected transport; no live execution.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-081"
+      ],
+      "nonfunctional_requirements": [
+        "No live network/credentials; no sandbox claims"
+      ],
+      "original_title": "MCP integration",
+      "original_wording_preserved": "MCP integration",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest registered"
+      ],
+      "requirement_id": "INF-081",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/tool controls retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; full requirement spec/acceptance not owner-authored"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification in authorised workspace"
+      ]
+    }
+  ],
+  "schema": "delegated-elaborations-batch2/v1",
+  "status": "delegated-routine-engineering-not-original-owner-spec"
+}

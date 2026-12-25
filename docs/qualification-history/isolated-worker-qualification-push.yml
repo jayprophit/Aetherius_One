@@ -1,0 +1,169 @@
+name: isolated-worker-qualification-push
+
+# Option B one-shot qualification trigger on foundation-hardening. main is not modified.
+# Triggers ONLY when the exact one-shot request file is added in the approved publication commit.
+# Preflight validates exact approved publication scope, parent/source revision, workflow blob
+# binding, run_attempt=1 (re-runs rejected) and one-shot request absence at parent.
+on:
+  push:
+    branches: [foundation-hardening]
+    paths:
+      - '.github/qualification-requests/QUAL-0002.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: isolation-qualification-QUAL-0002
+  cancel-in-progress: false
+
+jobs:
+  qualification-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate one-shot qualification request and approved publication scope
+        id: validate
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          FORCED: ${{ github.event.forced }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          REQUEST_PATH: .github/qualification-requests/QUAL-0002.json
+          WORKFLOW_PATH: .github/workflows/isolated-worker-qualification-push.yml
+          APPROVED_HEAD: 6c45487d656d6bc329c79ede94afd1b22c8b325d
+          EXPECTED_NONCE: qual-GM1lMQP3u4P3x-gFgAHy_r2I
+          BASELINE_MANIFEST: 43662791f1180a968a2a8c8e65a83e2dd45163e8de8cd18ea2231d7201638311
+          QUAL_MANIFEST_BINDING: external-repo-batch-manifest-approval
+        run: |
+          set -eu
+          if [ ! -f "$REQUEST_PATH" ]; then
+            echo "active=false" >> "$GITHUB_OUTPUT"
+            echo "No active one-shot qualification request; skipping."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          sys.path.insert(0, os.getcwd())
+          from harness.worker_qualification import validate_publication_preflight
+          request = json.load(open(os.environ["REQUEST_PATH"], encoding="utf-8"))
+          scope = [
+              ".github/qualification-requests/QUAL-0002.json",
+              ".github/workflows/isolated-worker-qualification-push.yml",
+              "docs/HANDOVER_ROUND24.md",
+              "docs/QUAL-0002_PREPARATION.md",
+              "docs/ROUND23_ACCEPTANCE_MATRIX.md",
+              "docs/ROUND23_REPORT.md",
+              "harness/tests/test_round23_contracts.py",
+              "harness/tests/test_round23_qualification.py",
+              "harness/worker_qualification.py",
+              "harness/workers.py",
+          ]
+          expected = {
+              "schema": "worker-qualification-request/v1",
+              "qualification_id": "QUAL-0002",
+              "repository": "jayprophit/Pi-Agent",
+              "ref": "foundation-hardening",
+              "workflow": os.environ["WORKFLOW_PATH"],
+              "request_path": os.environ["REQUEST_PATH"],
+              "approved_head": os.environ["APPROVED_HEAD"],
+              "expected_parent": os.environ["APPROVED_HEAD"],
+              "source_revision": os.environ["APPROVED_HEAD"],
+              "baseline_publication_manifest": os.environ["BASELINE_MANIFEST"],
+              "qualification_publication_manifest_binding": os.environ["QUAL_MANIFEST_BINDING"],
+              "container_image": "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+              "container_image_digest": "sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+              "runtime_config_digest": "sha256:c74ce9867e6041843627a06c80344ac329833dba8a508293087e50cd91245440",
+              "probe_version": "iso-probe-1",
+              "policy_version": "isolation-policy-1",
+              "network_policy": "none",
+              "challenge_nonce": os.environ["EXPECTED_NONCE"],
+              "one_shot": True,
+              "publication_changed_files": scope,
+          }
+          before, after = os.environ["BEFORE"], os.environ["AFTER"]
+          changed = sorted(subprocess.check_output(["git", "diff", "--name-only", before, after], text=True).splitlines())
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          existed = subprocess.call(["git", "cat-file", "-e", before + ":" + os.environ["REQUEST_PATH"]]) == 0
+          actual_blobs = {}
+          for p in sorted(set(scope) - {os.environ["REQUEST_PATH"]}):
+              actual_blobs[p] = subprocess.check_output(["git", "rev-parse", after + ":" + p], text=True).strip()
+          res = validate_publication_preflight(
+              request, expected, changed, before, after,
+              forced=str(os.environ.get("FORCED", "")).lower() == "true",
+              run_attempt=os.environ.get("RUN_ATTEMPT", "1"),
+              request_existed_before=existed, head=head, actual_blob_shas=actual_blobs)
+          if not res["ok"]:
+              print("qualification preflight rejected: " + "; ".join(res["reasons"]), file=sys.stderr)
+              sys.exit(2)
+          blob = subprocess.check_output(["git", "rev-parse", after + ":" + os.environ["WORKFLOW_PATH"]], text=True).strip()
+          if blob != request.get("workflow_revision"):
+              print("workflow blob binding mismatch", file=sys.stderr); sys.exit(2)
+          print("one-shot qualification request and approved publication scope validated")
+          PY
+          echo "workflow_blob_sha=$(git rev-parse "${AFTER}:${WORKFLOW_PATH}")" >> "$GITHUB_OUTPUT"
+          echo "active=true" >> "$GITHUB_OUTPUT"
+      - name: Checkout exact approved baseline for probe
+        if: steps.validate.outputs.active == 'true'
+        run: |
+          set -eu
+          git checkout --detach "6c45487d656d6bc329c79ede94afd1b22c8b325d"
+          test "$(git rev-parse HEAD)" = "6c45487d656d6bc329c79ede94afd1b22c8b325d"
+      - name: Run fixed qualification probe in restricted container
+        if: steps.validate.outputs.active == 'true'
+        env:
+          QUAL_ID: QUAL-0002
+          CHALLENGE_NONCE: qual-GM1lMQP3u4P3x-gFgAHy_r2I
+          APPROVED_HEAD: 6c45487d656d6bc329c79ede94afd1b22c8b325d
+          TRIGGER_COMMIT: ${{ github.sha }}
+          WORKFLOW_BLOB_SHA: ${{ steps.validate.outputs.workflow_blob_sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -eu
+          docker run --rm \
+            --name "qualification-probe-${QUAL_ID}" \
+            --network none \
+            --read-only \
+            --user 65534:65534 \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
+            --memory 256m \
+            --memory-swap 256m \
+            --cpus 1 \
+            --pids-limit 64 \
+            --ulimit nofile=256:256 \
+            --ulimit nproc=64:64 \
+            --ipc none \
+            --mount type=bind,source="$PWD",target=/workspace,readonly \
+            -w /workspace \
+            python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 \
+            python3 harness/worker_isolation_probe.py \
+              --qualification-id "$QUAL_ID" \
+              --challenge-nonce "$CHALLENGE_NONCE" \
+              --repository "jayprophit/Pi-Agent" \
+              --source-revision "$APPROVED_HEAD" \
+              --trigger-commit "$TRIGGER_COMMIT" \
+              --workflow-commit "$TRIGGER_COMMIT" \
+              --workflow-file-blob-sha "$WORKFLOW_BLOB_SHA" \
+              --workflow-run-head-sha "$TRIGGER_COMMIT" \
+              --workflow-ref ".github/workflows/isolated-worker-qualification-push.yml" \
+              --run-id "$RUN_ID" \
+              --run-attempt "$RUN_ATTEMPT" \
+              --container-image "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14" \
+              --container-image-digest "sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14" \
+              --runtime-config-digest "sha256:c74ce9867e6041843627a06c80344ac329833dba8a508293087e50cd91245440" \
+              --probe-version "iso-probe-1" \
+              --policy-version "isolation-policy-1" > proof.json
+      - name: Upload qualification proof artifact
+        if: steps.validate.outputs.active == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualification-proof-QUAL-0002
+          path: proof.json
+          retention-days: 7
