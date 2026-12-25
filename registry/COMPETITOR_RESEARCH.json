@@ -1,0 +1,117 @@
+{
+  "counts": {
+    "benchmarks_executed": 0,
+    "capabilities_mapped": 3,
+    "competitors": 3,
+    "independent_verification": 0
+  },
+  "generated_at": "2026-12-25T10:10:06Z",
+  "method_note": "Only official landing/about pages were fetched. Marketing statements are recorded as product self-description, not independent measurement. No competitor feature claimed beyond the fetched excerpt.",
+  "records": [
+    {
+      "aetherius_component": "jayprophit/Aetherius-OS AUDF (tools/audf_protocols.py, tools/audf_fabric.py)",
+      "category": "embedded_database",
+      "crosswalk": [
+        {
+          "aetherius_requirement": "AUDF durable local event store / registries (F011,F013,F014,F028,F031-F034)",
+          "aetherius_status": "equivalent local primitive partially implemented: JSON file persistence with lock/atomic replace",
+          "competitor_capability": "mature transactional embedded database",
+          "gap": "No SQL relational engine, transactions across tables, or SQL query support",
+          "proposed_action": "Evaluate SQLite (or stdlib sqlite3 where available) backend for AUDF durable stores behind adapter interface"
+        }
+      ],
+      "features_observed": [
+        "self-described embedded relational database (about page)",
+        "public-domain licence noted on site navigation"
+      ],
+      "id": "COMP-001",
+      "limitations": [
+        "Only landing/about page fetched; pricing, platform matrix and deep feature docs not analysed in this turn",
+        "No benchmark or independent review performed"
+      ],
+      "organisation": "SQLite (public domain project)",
+      "product": "SQLite",
+      "public_availability": "public website reachable",
+      "release_date": "not stated on fetched page",
+      "source": {
+        "excerpt": "About SQLite Small. Fast. Reliable. Choose any three. Home Menu About Documentation Download License Support Purchase Search About Documentation Download Support Purchase Search Documentation Search Changelog About SQLite Executive Summary Full-featured SQL Billions and billions of deployments Singl",
+        "retrieved_at": "2026-12-25T10:10:06Z",
+        "type": "official_product_documentation",
+        "url": "https://www.sqlite.org/about.html",
+        "verification": "page fetched and title/excerpt captured; full feature manual not reviewed"
+      },
+      "supported_platforms": "not determined from fetched excerpt",
+      "version": "not stated on fetched page"
+    },
+    {
+      "aetherius_component": "jayprophit/Aetherius-OS AUDF (tools/audf_protocols.py, tools/audf_fabric.py)",
+      "category": "software_update_security",
+      "crosswalk": [
+        {
+          "aetherius_requirement": "AUDF-F001,F007,F008,F009,F010,F039 update trust policy, rollback, expiry, digest integrity",
+          "aetherius_status": "equivalent primitive locally implemented: trusted UpdatePolicy, rollback floor, finite expiry, artifact digest; no TUF metadata delegation/expiry chain implementation",
+          "competitor_capability": "established update-security framework/specification",
+          "gap": "No TUF metadata roles/delegation, consistent snapshots, or interoperable TUF client",
+          "proposed_action": "Evaluate conforming to TUF specification metadata format for update manifests rather than custom manifest"
+        }
+      ],
+      "features_observed": [
+        "official site describes TUF as 'A framework for securing software update systems'"
+      ],
+      "id": "COMP-002",
+      "limitations": [
+        "Only landing/about page fetched; pricing, platform matrix and deep feature docs not analysed in this turn",
+        "No benchmark or independent review performed"
+      ],
+      "organisation": "TUF project (CNCF graduated)",
+      "product": "The Update Framework (TUF)",
+      "public_availability": "public website reachable",
+      "release_date": "not stated on fetched page",
+      "source": {
+        "excerpt": "TUF TUF About Docs Spec Community Resources Light Dark Auto The Update Framework A framework for securing software update systems Learn More Get started New to TUF? Start here The Update Framework (TUF) maintains the security of software update systems, providing protection even against attackers th",
+        "retrieved_at": "2026-12-25T10:10:06Z",
+        "type": "official_product_documentation",
+        "url": "https://theupdateframework.io/",
+        "verification": "page fetched and title/excerpt captured; full feature manual not reviewed"
+      },
+      "supported_platforms": "not determined from fetched excerpt",
+      "version": "not stated on fetched page"
+    },
+    {
+      "aetherius_component": "jayprophit/Aetherius-OS AUDF (tools/audf_protocols.py, tools/audf_fabric.py)",
+      "category": "local_first_crdt",
+      "crosswalk": [
+        {
+          "aetherius_requirement": "AUDF-F018,F025 LWW CRDT clock bounds/tombstones and offline event sync",
+          "aetherius_status": "local LWW map with tombstones/clock bounds implemented; no rich text/text CRDT, no wire protocol",
+          "competitor_capability": "mature local-first CRDT sync library",
+          "gap": "No JS/Python CRDT sync protocol or binary document format compatible with Automerge",
+          "proposed_action": "Evaluate Automerge as an optional CRDT adapter behind AUDF adapter contract; keep local LWW primitive"
+        }
+      ],
+      "features_observed": [
+        "official site describes Automerge as 'a local-first sync engine for multiplayer apps that works offline, prevents conflicts, and runs fast'"
+      ],
+      "id": "COMP-003",
+      "limitations": [
+        "Only landing/about page fetched; pricing, platform matrix and deep feature docs not analysed in this turn",
+        "No benchmark or independent review performed"
+      ],
+      "organisation": "Automerge project",
+      "product": "Automerge",
+      "public_availability": "public website reachable",
+      "release_date": "not stated on fetched page",
+      "source": {
+        "excerpt": "Automerge Automerge Docs Community Blog Get Started Version control for your data. Automerge is a local-first sync engine for multiplayer apps that works offline, prevents conflicts, and runs fast. Online Alex Brooke Offline Orion Pre-Flight Sync Pre-Flight Sync Distributed systems done properly. Mu",
+        "retrieved_at": "2026-12-25T10:10:06Z",
+        "type": "official_product_documentation",
+        "url": "https://automerge.org/",
+        "verification": "page fetched and title/excerpt captured; full feature manual not reviewed"
+      },
+      "supported_platforms": "not determined from fetched excerpt",
+      "version": "not stated on fetched page"
+    }
+  ],
+  "schema": "aetherius.competitor-research/v1",
+  "stage": "Stage 22 Track D seed"
+}

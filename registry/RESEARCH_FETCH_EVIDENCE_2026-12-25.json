@@ -1,0 +1,27 @@
+{
+  "results": {
+    "Automerge": {
+      "bytes": 75692,
+      "excerpt": "Automerge Automerge Docs Community Blog Get Started Version control for your data. Automerge is a local-first sync engine for multiplayer apps that works offline, prevents conflicts, and runs fast. Online Alex Brooke Offline Orion Pre-Flight Sync Pre-Flight Sync Distributed systems done properly. Mu",
+      "status": "fetched",
+      "title": "Automerge",
+      "url": "https://automerge.org/"
+    },
+    "SQLite": {
+      "bytes": 9204,
+      "excerpt": "About SQLite Small. Fast. Reliable. Choose any three. Home Menu About Documentation Download License Support Purchase Search About Documentation Download Support Purchase Search Documentation Search Changelog About SQLite Executive Summary Full-featured SQL Billions and billions of deployments Singl",
+      "status": "fetched",
+      "title": "About SQLite",
+      "url": "https://www.sqlite.org/about.html"
+    },
+    "The Update Framework (TUF)": {
+      "bytes": 14641,
+      "excerpt": "TUF TUF About Docs Spec Community Resources Light Dark Auto The Update Framework A framework for securing software update systems Learn More Get started New to TUF? Start here The Update Framework (TUF) maintains the security of software update systems, providing protection even against attackers th",
+      "status": "fetched",
+      "title": "TUF",
+      "url": "https://theupdateframework.io/"
+    }
+  },
+  "retrieved_at": "2026-12-25T10:10:06Z",
+  "schema": "aetherius.research-fetch-evidence/v1"
+}
