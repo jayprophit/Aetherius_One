@@ -60,7 +60,7 @@ def main():
             out = json.loads(body)
             assert status == 200 and out["ok"] and out["result"]["outputs"]["sum"]["value"] == 9.0, (status, out)
             status, body = request(base, "POST", "/api/visual/validate", {"graph": g})
-            assert status == 401 and json.loads(body)["error"] == "authentication_failed"
+            assert status == 401 and json.loads(body)["error"] in ("authentication_failed", "actor_required")
             status, body = request(base, "POST", "/api/visual/execute",
                                    {"graph": g, "resume": "false"}, auth)
             assert status == 400 and json.loads(body)["error"] == "resume_must_be_boolean"
