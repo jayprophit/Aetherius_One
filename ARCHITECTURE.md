@@ -1,27 +1,32 @@
 # Aetherius ONE architecture
 
-## Authoritative six-repository architecture
-1. **Aetherius-OS** — Parent, Child and Grandchild OS builds, applications, shared OS services.
-2. **Aetherius_One** — Unified AI platform, orchestration, Pi-Agent execution harness, AI teams, Polsia-style autonomous business layer.
-3. **Genesis** — One unified standalone intelligence architecture: Genesis Model, Organism, Human, World, cognition, learning and native inference.
-4. **Agent-Bridge** — Permission-controlled external execution, connectivity and interoperability.
-5. **IDE-Workspace** — Universal development, engineering, debugging and deployment environment.
-6. **Materials-Atlas-Table-Codex---MAT** — Materials, scientific knowledge, research and industrial engineering.
+## Five authoritative owner-original repositories
+1. **Aetherius-OS** — Parent, Child and Grandchild operating systems, applications and network infrastructure.
+2. **Aetherius_One** — Unified AI platform, Pi-Agent harness, IDE Workspace, autonomous engineering, AI teams and business management.
+3. **Genesis** — Native intelligence, Genesis Model, Organism, Human, World, learning and cognition; default intelligent orchestrator when active.
+4. **Agent-Bridge** — External connectivity, protocols, devices, tools and distributed execution.
+5. **Materials-Atlas-Table-Codex---MAT** — Materials science, scientific research, industrial engineering and knowledge systems.
 
-Genesis is not divided into Parent/Child/Grandchild models. Aetherius OS owns the three OS tiers; each tier hosts an appropriately authorised Genesis instance with separate identity, permissions, state and security boundaries.
+## Aetherius OS three-part build architecture
+- **Parent OS**: protected development, simulation, qualification, governance and root release authority.
+- **Child OS**: persistent internet, cloud, blockchain, distributed network and service infrastructure.
+- **Grandchild OS**: downloadable personalised local-first OS for individuals and businesses.
+Genesis remains one unified intelligence architecture; each OS tier hosts an appropriately authorised Genesis instance with strict identity, memory, permission and authority boundaries.
+
+## Dual Hive Mind architecture
+- **Genesis Hive Mind** (authoritative owner: Genesis) — native cognitive Singular Mind, Hive Mind, Smart Mesh, meta-orchestration, learning, reasoning and memory.
+- **Aetherius ONE Hive Mind** (authoritative owner: Aetherius_One) — provider-independent multi-agent coordination across native/local/external providers, workflows, IDE, execution harness, budgets and independent qualification.
+- **Hybrid operation** — Genesis is default primary orchestrator when active unless the user explicitly selects another orchestrator; Aetherius ONE remains fully independent when Genesis is absent or not selected. Orchestration handover must preserve task state, permissions, memory boundaries and audit history.
 
 ## Aetherius ONE logical structure
-The migration establishes the following logical destinations while preserving migrated functional paths:
+Preserved functional paths:
+- `harness/` — execution harness, requirements/programme/evidence/orchestration primitives.
+- `ide/` — migrated IDE-Workspace source application and tests.
+- `registry/` — authoritative machine-readable registries.
+- `migrations/` — consolidation records, archive chunks and verified manifests.
+- `docs/` — architecture, licensing and recovery notes.
 
-- `harness/` — migrated Pi-Agent authoritative execution harness, requirements engine, programme runner, tools, security boundaries, budgets, workers, tests and schemas.
-- `registry/` — authoritative requirements, research candidates, capability/patent candidates, cross-repo programme and provenance registries.
-- `agents/`, `skills/`, `extensions/`, `web/` — agent/skill integrations and control interfaces.
-- `migrations/consolidated/pi-agent/` — full preserved Pi-Agent source archive at exact revision `9e64c8e852bbbad729dc4a1a194813883d29c5cd`, SHA-256 manifests and metadata snapshots.
-- `migrations/consolidation-2026-12-25/` — migration records.
-- `core/`, `providers/`, `protocols/`, `workflows/`, `evaluation/`, `workers/`, `security/`, `integrations/`, `interfaces/`, `business/`, `hive-mind/`, `singular-mind/`, `smart-mesh/`, `engineering-knowledge/` — target logical areas to be populated incrementally through the engineering programme; not all are implemented yet.
+Target logical areas `core/`, `providers/`, `protocols/`, `workflows/`, `evaluation/`, `workers/`, `security/`, `integrations/`, `interfaces/`, `business/`, `engineering-knowledge/` are incremental build areas, not completed functionality.
 
-## Three-part Aetherius OS release architecture
-Parent development → sandbox/simulation → qualification → signed immutable release with SBOM/provenance → Child distribution → Grandchild canary rollout (2 → 5 → 10 users) → general release, with rollback and propagation stop controls. Parent source and signing authority are not exposed to Child/Grandchild environments.
-
-## Current status
-The Pi-Agent snapshot and harness paths are on the consolidation branch. Complete Git history object backup, authoritative branch merge, functional qualification of migrated mechanisms, retirement acceptance and population of unbuilt logical directories remain outstanding. Nothing in this file claims production readiness.
+## Release chain
+Parent development → sandbox/simulation → qualification → signed immutable release with SBOM/provenance → Child distribution → Grandchild canary rollout (2→5→10 users) → general release with rollback and propagation stop controls. Child/Grandchild consume authorised artifacts rather than unrestricted Parent source or signing authority.

@@ -1,24 +1,22 @@
 # Aetherius ONE
 
-Aetherius ONE is the unified AI platform, orchestration layer and authoritative execution harness repository for the six-project Aetherius ecosystem.
+Aetherius ONE is the unified AI, software development, engineering, automation and autonomous business platform of the five-project Aetherius ecosystem.
 
-## Current purpose
-- Own the unified AI orchestration architecture and the migrated **Pi-Agent authoritative execution harness**.
-- Provide the governed foundation for AI teams, multi-model routing, AUEH evaluation, autonomous engineering workflows and Polsia-style business orchestration.
-- Integrate with **Genesis** (native intelligence), **Agent-Bridge** (permission-controlled external execution), **IDE-Workspace** (development environment), **Aetherius-OS** (Parent/Child/Grandchild OS tiers) and **MAT/Codex** (scientific/industrial).
+## Authoritative architecture
+Aetherius ONE incorporates the migrated **Pi-Agent execution harness** and **IDE Workspace** while preserving their functional implementations, tests, registries and provenance.
 
-## What is actually present now
-- `harness/` — migrated Pi-Agent execution harness, requirements engine, programme runner, security/tool boundaries, budgets, workers, tests and validators (source revision `9e64c8e852bbbad729dc4a1a194813883d29c5cd`).
-- `registry/` — migrated authoritative requirements, research candidates, capability/patent candidates, cross-repository programme and provenance registries.
-- `agents/`, `skills/`, `extensions/`, `web/` — migrated Pi-Agent support paths.
-- `migrations/consolidated/pi-agent/` — full preserved source archive, SHA-256 manifest and metadata snapshots.
-- `LICENSE` (AGPL-3.0), `LICENSING.md`, `THIRD_PARTY_NOTICES.md`, `ARCHITECTURE.md`, `STATUS.md`, `MIGRATION.md`.
+## Current implemented and migrated content
+- `harness/` — Pi-Agent execution harness, requirements engine, programme runner, tool/security boundaries, budgets, workers, tests and validators.
+- `harness/hive_mind_orchestrator.py` — provider-independent universal Hive Mind/orchestration primitives: Genesis-default selection when active, explicit user orchestrator selection, fallback to Aetherius ONE, permission and budget enforcement, delegation depth/circularity guards, consensus, failure recovery, safe handover audit, cross-Hive loop prevention.
+- `ide/` — IDE-Workspace source tree (editor/app, Bridge integration, docs, tests, configurations) at source revision `f6ae5725defb0c50590ad6078839296505b7183f`.
+- `registry/` — authoritative requirements, research candidates, cross-repository programme and provenance registries.
+- `migrations/consolidated/ide-workspace/` — full source archive in verified chunks, manifest, metadata and verifier.
+- `migrations/consolidated/pi-agent/` — full Pi-Agent archive, manifest, metadata, hardened verifiers, tests and native Git verification workflow.
+- `LICENSE` AGPL-3.0, `LICENSING.md`, `THIRD_PARTY_NOTICES.md`, `ARCHITECTURE.md`, `STATUS.md`, `MIGRATION.md`, `docs/HIVE_MIND_ARCHITECTURE.md`.
 
-## What is not complete
-- Complete Git object history backup and independent retirement acceptance for the source Pi-Agent repository remain outstanding.
-- The logical directories `core/`, `providers/`, `protocols/`, `workflows/`, `evaluation/`, `workers/`, `business/`, `hive-mind/`, `singular-mind/`, `smart-mesh/`, `engineering-knowledge/` are target architecture, not all implemented.
-- Full historical requirements recovery, licensing audit and protected-branch integration are outstanding.
-- No production-readiness or guaranteed-profit claims are made.
-
-## Source provenance
-Pi-Agent repository `jayprophit/Pi-Agent` at `9e64c8e852bbbad729dc4a1a194813883d29c5cd`; migration record in `MIGRATION.md` and `migrations/consolidated/pi-agent/SOURCE_MANIFEST.json`.
+## Not yet complete
+- Genesis native Hive Mind implementation and cross-Hive interoperability tests remain to be implemented/qualified.
+- Full npm/build/test qualification for the integrated IDE in Aetherius ONE CI is being run; not claimed complete until CI confirms.
+- Complete destination branch merge, owner/independent review, licensing audit and six conditional retirements are outstanding.
+- Logical areas such as Polsia business workflows, commerce/education/financial applications and Provider adapters remain target architecture unless implemented and tested.
+- No production-readiness or guaranteed-return claims are made.

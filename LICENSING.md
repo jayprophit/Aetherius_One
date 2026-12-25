@@ -6,3 +6,8 @@
 - Third-party dependencies, imported historical artefacts and any future adopted frameworks retain their upstream licences and notices. A complete transitive dependency licence inventory remains outstanding.
 - LedgerLands remains governed by its separate proprietary notice in Aetherius-OS; no relicensing decision has been made.
 - Any material relicensing or dual-licensing decision requires explicit owner approval and a documented notice.
+
+## IDE-Workspace licensing
+- IDE-Workspace root LICENSE is AGPL-3.0; `workspace/app/package.json` declares AGPL-3.0-or-later.
+- Third-party frontend/Bridge dependencies retain their own licences and notices; transitive SBOM/licence inventory remains outstanding.
+- No relicensing performed by consolidation.
