@@ -506,5 +506,37 @@ class TestExecutionHardening(Base):
         self.assertEqual(out["result"]["outputs"]["sum"]["value"], 9.0)
 
 
+    def test_service_rejects_non_boolean_resume(self):
+        svc = SVC.VisualExecutionService(
+            lambda: V.VisualExecutionEngine(self.root, agent="genesis", identity_verifier=VERIFIER),
+            VERIFIER)
+        for value in ("false", "true", 0, 1, None, [], {}):
+            with self.subTest(value=value):
+                out = svc.dispatch("POST", "/api/visual/execute",
+                                   {"graph": {}, "resume": value}, "genesis", "proof:genesis")
+                self.assertEqual(out, {"ok": False, "error": "resume_must_be_boolean"})
+
+    def test_service_verifier_exception_fails_closed(self):
+        def broken_verifier(actor, proof):
+            raise RuntimeError("private verifier detail")
+        def forbidden_factory():
+            self.fail("unauthenticated request reached engine factory")
+        svc = SVC.VisualExecutionService(forbidden_factory, broken_verifier)
+        self.assertEqual(svc.dispatch("POST", "/api/visual/execute", {}, "genesis", "proof"),
+                         {"ok": False, "error": "authentication_failed"})
+        self.assertEqual(svc.dispatch(None, "/api/visual/execute", {}, "genesis", "proof"),
+                         {"ok": False, "error": "method_not_allowed"})
+
+    def test_service_errors_do_not_disclose_internal_details(self):
+        for exc, expected in ((V.VisualStudioError("private path"), "visual_request_rejected"),
+                              (RuntimeError("private detail"), "internal_error")):
+            def broken_factory():
+                raise exc
+            svc = SVC.VisualExecutionService(broken_factory, VERIFIER)
+            out = svc.dispatch("POST", "/api/visual/execute", {"graph": {}},
+                               "genesis", "proof:genesis")
+            self.assertEqual(out, {"ok": False, "error": expected})
+
+
 if __name__ == "__main__":
     unittest.main()
