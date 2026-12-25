@@ -2,18 +2,18 @@
   "counts": {
     "by_priority": {
       "P0": 14,
-      "P1": 110,
+      "P1": 111,
       "P2": 34
     },
     "by_project": {
-      "Aetherius-OS": 50,
+      "Aetherius-OS": 51,
       "Aetherius_One": 90,
       "Agent-Bridge": 5,
       "Genesis": 5,
       "MAT": 8
     },
-    "completed": 7,
-    "total": 158
+    "completed": 8,
+    "total": 159
   },
   "generated_at": "2026-12-25T10:36:23Z",
   "note": "Tasks are queued obligations generated from authoritative records; none are marked complete. Tasks can be registered into harness/programme_control.ProgrammeControlStore for leasing and evidence. Research candidates are not auto-converted into mandatory requirements.",
@@ -4249,6 +4249,41 @@
       ],
       "task_id": "TASK-MAT-008",
       "title": "Complete provenance and acceptance review before assigning fully advanced status"
+    },
+    {
+      "acceptance_criteria": [
+        "Typed task/backend/result model with deterministic policy enforcement",
+        "Advisory recommendations cannot override security/domain policy",
+        "Budget/validation failures fail closed with provenance digests",
+        "Tests pass on Linux x64 and ARM64 kernel CI",
+        "No physical ternary/QPU hardware claimed without evidence"
+      ],
+      "completion_evidence": {
+        "completed_at": "2026-12-25T13:55:30Z",
+        "evidence_digest": "sha256:63a09271b6acc24ba25a0875c8b911238c9298912039a51e4d4ecb2258f21d64",
+        "independent_verification": false
+      },
+      "dependencies": [],
+      "evidence_required": [
+        "source commit SHA",
+        "CI run IDs",
+        "test results"
+      ],
+      "execution_environment": "github-actions-ubuntu-latest-x64",
+      "priority": "P1",
+      "project": "Aetherius-OS",
+      "source_refs": [
+        "Stage33",
+        "kernel/compute/aetherius_kernel/bridge.py",
+        "kernel/compute/tests/test_bridge.py"
+      ],
+      "status": "completed",
+      "tags": [
+        "kernel",
+        "hybrid-computing"
+      ],
+      "task_id": "TASK-OS-BRIDGE-001",
+      "title": "Implement Tri-Compute Middle Bridge foundation (binary/ternary/quantum typed routing)"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "executed_at": "2026-12-25T13:55:30Z",
+  "executed_by": "session-32772-local-worker",
+  "independent_verification": false,
+  "proof": {
+    "ci_runs": {
+      "Aetherius OS run 51795484816": "success",
+      "Aetherius native kernel boot qualification run 51795484819": "success"
+    },
+    "feature_merge_commit": "f1b9d4705ca4147d5f0171a3a8a2478e78f544d5",
+    "files": [
+      "kernel/compute/aetherius_kernel/bridge.py",
+      "kernel/compute/tests/test_bridge.py"
+    ],
+    "hardware_claims": "none (ternary bitmask and local statevector labelled simulated)",
+    "master_merge_commit": "fdfbe4dbcb8796f0576ad63088b2fc5dda3fa78d",
+    "repository": "jayprophit/Aetherius-OS",
+    "verification": "Tri-Compute Middle Bridge implemented in kernel/compute/aetherius_kernel/bridge.py with typed IR, backend discovery/routing, policy/security enforcement, advisory non-override, budget/validation fail-closed, provenance SHA-256, default backends wrapping existing binary/ternary/quantum kernels (scope labels, no hardware claim). 5 unit/integration tests added; Linux x64 and ARM64 kernel CI and native kernel boot CI pass at master merge commit."
+  },
+  "schema": "aetherius.task-evidence/v1",
+  "task_id": "TASK-OS-BRIDGE-001"
+}

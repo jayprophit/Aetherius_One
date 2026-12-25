@@ -432,6 +432,27 @@
     },
     "tasks_completed": 7
   },
+  "stage33": {
+    "independent_acceptance": 0,
+    "scoop_rec_001": "still blocked_missing_attachment_bytes (digest a1ac243c...; 107480 bytes; absent in workspace)",
+    "tasks_completed": 8,
+    "tasks_total": 159,
+    "tri_compute_bridge": {
+      "ci_success_runs": [
+        "51795484816",
+        "51795484819"
+      ],
+      "fix_commits": [
+        "2aa2384471555ce7a439932616c1f5ce5258219a",
+        "72154b7f21c1206a830b7ce80241ca56123410ec"
+      ],
+      "master_commit": "fdfbe4dbcb8796f0576ad63088b2fc5dda3fa78d",
+      "repository": "jayprophit/Aetherius-OS",
+      "scope": "simulated/native_host only; no physical ternary/QPU claim",
+      "source_commit": "57d5e8bf571a1510406f4db29adb5009e59f866f",
+      "tests": 5
+    }
+  },
   "sync_findings": {
     "SYNC-F001": {
       "detail": "Both copies have 620 records and identical content SHA-256 50ca97b7...; different blob identifiers arise because Aetherius_One uses SHA-256 git object format while Pi-Agent uses SHA-1; semantic equality verified.",
