@@ -19,6 +19,11 @@
   "schema": "aetherius.policy/v1",
   "scope_items_ref": "registry/SCOPE_REGISTER.json",
   "source": "Stage 31 owner directive 2026-12-25",
-  "status": "registered_pending_owner_confirmation",
-  "title": "Permanent Scope Preservation"
+  "status": "owner_authorised",
+  "title": "Permanent Scope Preservation",
+  "owner_authorisation": {
+    "date": "2026-12-25",
+    "scope": "Removal of remaining blockers; permanent scope preservation policy confirmed",
+    "qualification_required": true
+  }
 }
