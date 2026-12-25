@@ -2,18 +2,18 @@
   "counts": {
     "by_priority": {
       "P0": 14,
-      "P1": 111,
+      "P1": 112,
       "P2": 34
     },
     "by_project": {
-      "Aetherius-OS": 51,
+      "Aetherius-OS": 52,
       "Aetherius_One": 90,
       "Agent-Bridge": 5,
       "Genesis": 5,
       "MAT": 8
     },
-    "completed": 8,
-    "total": 159
+    "completed": 9,
+    "total": 160
   },
   "generated_at": "2026-12-25T10:36:23Z",
   "note": "Tasks are queued obligations generated from authoritative records; none are marked complete. Tasks can be registered into harness/programme_control.ProgrammeControlStore for leasing and evidence. Research candidates are not auto-converted into mandatory requirements.",
@@ -4284,6 +4284,42 @@
       ],
       "task_id": "TASK-OS-BRIDGE-001",
       "title": "Implement Tri-Compute Middle Bridge foundation (binary/ternary/quantum typed routing)"
+    },
+    {
+      "acceptance_criteria": [
+        "All 25 findings remediated in code with regression tests",
+        "Kernel compute tests pass on Linux x64 and ARM64 CI",
+        "Independent review pending"
+      ],
+      "completion_evidence": {
+        "completed_at": "2026-12-25T14:13:03Z",
+        "evidence_digest": "sha256:a9f9a040fd4d3f792aaa2fcb888bda10fc7048137e5d2a5f5678db970df2783b",
+        "independent_verification": false
+      },
+      "dependencies": [
+        "TASK-OS-BRIDGE-001"
+      ],
+      "evidence_required": [
+        "commit SHA",
+        "CI runs",
+        "test results"
+      ],
+      "execution_environment": "github-actions-ubuntu-latest-x64",
+      "priority": "P1",
+      "project": "Aetherius-OS",
+      "source_refs": [
+        "docs/security/tcb-findings.v1.json",
+        "kernel/compute/aetherius_kernel/bridge.py",
+        "kernel/compute/tests/test_bridge.py"
+      ],
+      "status": "completed",
+      "tags": [
+        "kernel",
+        "security",
+        "hybrid-computing"
+      ],
+      "task_id": "TASK-OS-BRIDGE-002",
+      "title": "Harden Tri-Compute Middle Bridge per TCB-F001..F025"
     }
   ]
 }
