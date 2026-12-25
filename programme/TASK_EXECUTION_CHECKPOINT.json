@@ -62,12 +62,19 @@
       "revision_heartbeat": 35,
       "revision_lease": 34,
       "task_id": "TASK-OS-BRIDGE-002"
+    },
+    {
+      "evidence_digest": "sha256:9a5d8fe04086f773829cb37d56810ad5ceaaa2be8d6c25bd9643d6355aa09449",
+      "revision_complete": 40,
+      "revision_heartbeat": 39,
+      "revision_lease": 38,
+      "task_id": "TASK-OS-BRIDGE-003"
     }
   ],
-  "completed_count": 9,
-  "generated_at": "2026-12-25T14:13:03Z",
+  "completed_count": 10,
+  "generated_at": "2026-12-25T14:23:59Z",
   "journal_all_digests_verified": true,
-  "journal_events": 36,
+  "journal_events": 40,
   "lifecycle": [
     "register_task",
     "acquire_lease",
@@ -79,6 +86,6 @@
   "mechanism": "harness/programme_control.py (ProgrammeControlStore)",
   "note": "Tasks executed on the iPad local worker; independent acceptance is a separate gate and remains 0.",
   "schema": "aetherius.task-execution-checkpoint/v1",
-  "state_revision": 36,
+  "state_revision": 40,
   "worker": "session-32772-local-worker (iPad Pi shell/Python)"
 }
