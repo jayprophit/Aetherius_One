@@ -607,7 +607,14 @@
       "owner_source_policy_status": "published_remote_verified",
       "owner_source_policy_branch": "programme/owner-source-policy-0001",
       "owner_source_policy_revision": "d951a2e23b8ef644b56c24fc462fe2687ac3875685a2496489c9dd26022214f9",
-      "owner_source_policy_readback_verified": true
+      "owner_source_policy_readback_verified": true,
+      "consolidated_sources": [
+        "jayprophit/Pi-Agent"
+      ],
+      "consolidation_manifest": "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json",
+      "consolidation_commit": "b58f0a50dcae66b18bc0e7fe2acc8840fa18bb3355c282cfecb2f8ce96183f44",
+      "consolidation_branch": "consolidation/pi-agent-into-aetherius-one-2026-12-25",
+      "pull_request": 1
     },
     {
       "slug": "jayprophit/Agent-Bridge",
@@ -9483,13 +9490,26 @@
         "pushed_at": "2026-12-25T02:11:28Z",
         "metadata_observed_at": "2026-12-25"
       },
-      "classification": "OWNER_ORIGINAL_SOURCE",
-      "development_priority": "primary",
-      "primary_development_target": true,
+      "classification": "CONSOLIDATED_PENDING_RETIREMENT",
+      "development_priority": "retired_pending_independent_review",
+      "primary_development_target": false,
       "classification_basis": "Non-fork owner repository with owner-designated primary ecosystem responsibility; original authorship based on project provenance, not account ownership alone",
       "owner_source_policy_status": "authoritative_hub_published",
       "owner_source_policy_revision": "7198f6726d80b9416b44902fec06229f0eb7e23b",
-      "owner_source_policy_readback_verified": true
+      "owner_source_policy_readback_verified": true,
+      "historical_classification": "OWNER_ORIGINAL_SOURCE",
+      "consolidation": {
+        "status": "snapshot_and_harness_migrated_original_preserved_pending_independent_review",
+        "consolidated_into": "jayprophit/Aetherius_One",
+        "destination_commit": "b58f0a50dcae66b18bc0e7fe2acc8840fa18bb3355c282cfecb2f8ce96183f44",
+        "destination_branch": "consolidation/pi-agent-into-aetherius-one-2026-12-25",
+        "pull_request": 1,
+        "snapshot_path": "migrations/consolidated/pi-agent",
+        "source_file_count": 568,
+        "original_repository_preserved": true,
+        "history_backup_status": "archive_and_metadata_captured_complete_git_object_backup_pending",
+        "deletion_authorised_only_after": "complete history backup, functional migration qualification, authoritative branch integration and independent retirement acceptance"
+      }
     },
     {
       "slug": "jayprophit/Piet",
@@ -31203,15 +31223,15 @@
     "github_nonfork_repositories": 250,
     "github_fork_repositories": 351,
     "additional_nonfork_unassessed": 237,
-    "owner_original_primary": 8,
+    "owner_original_primary": 6,
     "owner_original_predecessors": 5,
     "third_party_forks_registered": 351,
     "existing_repositories": 601,
-    "active_primary_owner_original_destinations": 7,
-    "consolidated_pending_retirement": 4,
+    "active_primary_owner_original_destinations": 6,
+    "consolidated_pending_retirement": 5,
     "historical_repository_identities": 601,
-    "expected_repositories_if_retired": 597,
-    "retired_repository_identities_after_deletion": 4
+    "expected_repositories_if_retired": 596,
+    "retired_repository_identities_after_deletion": 5
   },
   "future_information_policy": "Future owner-provided engineering information is queued for discovery, registration, deduplication, mapping, implementation where authorised, qualification and publication; no agent can publish future conversations while not executing.",
   "updated_at": "2026-12-25",
@@ -31329,8 +31349,7 @@
     "jayprophit/Genesis",
     "jayprophit/Genesis-Model",
     "jayprophit/IDE-Workspace",
-    "jayprophit/Materials-Atlas-Table-Codex---MAT",
-    "jayprophit/Pi-Agent"
+    "jayprophit/Materials-Atlas-Table-Codex---MAT"
   ],
   "owner_original_predecessor_repositories": [
     "jayprophit/CryptoMonopoly",
@@ -31457,11 +31476,29 @@
         "hardened_verifier_commit": "45f0c3df0ffcd796e05b20e54dd239b66f67d009",
         "destination_ci_run": 51714685824,
         "pull_request": 10
+      },
+      {
+        "source": "jayprophit/Pi-Agent",
+        "destination": "jayprophit/Aetherius_One",
+        "destination_branch": "consolidation/pi-agent-into-aetherius-one-2026-12-25",
+        "destination_commit": "b58f0a50dcae66b18bc0e7fe2acc8840fa18bb3355c282cfecb2f8ce96183f44",
+        "pull_request": 1,
+        "snapshot_files": 568,
+        "migration_archive_sha256": "d4d7fbabfe09c7d4f2fd72a6515a9928d88c41b4df7674f6d0091d3339c665a4",
+        "remote_readback_verified": true,
+        "restoration_test": {
+          "archive_files_verified": 568,
+          "integrated_files_verified": 231,
+          "ok": true
+        },
+        "backup_original_preserved": true,
+        "history_backup_status": "archive_and_metadata_captured_complete_git_object_backup_pending",
+        "retirement_status": "pending_independent_review"
       }
     ],
     "restoration_test_evidence": "verification/migrations/2026-12-25/restoration-results.json",
     "backup_evidence": "verification/migrations/2026-12-25/backups/",
-    "retirement_policy": "Do not delete source repositories until independent review accepts all gates; 0/4 retired.",
+    "retirement_policy": "Do not delete source repositories until independent review accepts all gates; 0/5 retired.",
     "evidence_reconciliation": "verification/migrations/2026-12-25-reconciliation/EVIDENCE_RECONCILIATION.json",
     "licensing_assessment": "verification/migrations/2026-12-25/LICENSING_ASSESSMENT.md",
     "history_backup_evidence": "verification/migrations/2026-12-25/history-backups/",
@@ -31472,12 +31509,18 @@
       "MIG-008: CryptoMonopoly functionality outstanding development",
       "MIG-009: LedgerLands proprietary boundary retained; owner licensing decision required",
       "MIG-011: wiki absent; metadata captured",
-      "MIG-012: PRs #4 and #10 open pending owner/independent approval; Aetherius consolidation-validation run 51719341137 success; root pre-existing CI failure remains baseline"
+      "MIG-012: PRs #4 and #10 open pending owner/independent approval; Aetherius consolidation-validation run 51719341137 success; root pre-existing CI failure remains baseline",
+      "PI-AGENT-MIGRATION: complete Git object history backup and isolated restoration still pending",
+      "PI-AGENT-RETIREMENT: PR #1 pending owner/independent review; original Pi-Agent repository preserved and not deleted",
+      "AETHERIUS-ONE-SHA256: hosted actions/checkout@v4 fails on SHA-256 repository; archive-based CI workaround works for migration validation; other copied workflows still need adaptation or replacement",
+      "AETHERIUS-ONE-ARCH: core/providers/protocols/hive-mind/singular-mind/smart-mesh/business/evaluation/workers/security/integrations/interfaces logical areas are target structure, not all implemented",
+      "HISTORICAL-AUDIT: comprehensive historical requirements recovery and dedupe against 620 requirements and 280 research candidates outstanding"
     ],
     "destination_ci_evidence": "Pi-Agent/verification/migrations/2026-12-25/remediation/destination-ci-results.json",
     "pull_requests": {
       "jayprophit/Genesis": 4,
-      "jayprophit/Aetherius-OS": 10
+      "jayprophit/Aetherius-OS": 10,
+      "jayprophit/Aetherius_One": 1
     }
   }
 }
