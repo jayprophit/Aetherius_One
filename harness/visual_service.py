@@ -6,7 +6,6 @@ It delegates validation and execution to the authoritative VisualExecutionEngine
 """
 from __future__ import annotations
 
-import copy
 from typing import Any, Callable
 
 try:
@@ -29,11 +28,15 @@ class VisualExecutionService:
 
     def dispatch(self, method: str, path: str, body: dict | None, actor: str,
                  actor_proof: Any) -> dict:
-        if method.upper() != "POST":
+        if not isinstance(method, str) or method.upper() != "POST":
             return {"ok": False, "error": "method_not_allowed"}
         if not isinstance(actor, str) or not actor:
             return {"ok": False, "error": "actor_required"}
-        if self.identity_verifier(actor, actor_proof) is not True:
+        try:
+            authenticated = self.identity_verifier(actor, actor_proof) is True
+        except Exception:
+            authenticated = False
+        if not authenticated:
             return {"ok": False, "error": "authentication_failed"}
         if not isinstance(body, dict):
             return {"ok": False, "error": "body_must_be_object"}
@@ -52,15 +55,18 @@ class VisualExecutionService:
             if path == "/api/visual/execute":
                 if actor != engine.agent:
                     return {"ok": False, "error": "actor_mismatch"}
+                resume = body.get("resume", False)
+                if type(resume) is not bool:
+                    return {"ok": False, "error": "resume_must_be_boolean"}
                 result = engine.execute(
                     graph, actor_proof=actor_proof,
                     variables=body.get("variables"),
                     approval_ids=body.get("approval_ids"),
                     execution_id=body.get("execution_id"),
-                    resume=bool(body.get("resume", False)))
+                    resume=resume)
                 return {"ok": True, "result": result}
             return {"ok": False, "error": "not_found"}
         except vs.VisualStudioError as e:
-            return {"ok": False, "error": type(e).__name__, "message": str(e)[:400]}
+            return {"ok": False, "error": "visual_request_rejected"}
         except Exception as e:  # fail closed without leaking internals
-            return {"ok": False, "error": "internal_error", "message": type(e).__name__}
+            return {"ok": False, "error": "internal_error"}
