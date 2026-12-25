@@ -136,5 +136,40 @@ class TestProgrammeControl(unittest.TestCase):
             self.assertTrue(all(e["verified"] for e in events))
 
 
+class TestBlockerResolution(unittest.TestCase):
+    def blocker(self, bid="BLK-TEST-001", **kw):
+        b = {"blocker_id": bid, "title": "Missing handoff", "category": "missing_information",
+             "affected_projects": ["Aetherius_One"], "severity": "HIGH", "root_cause": "attachment absent",
+             "resolution_strategies": ["recover_historical_source"], "selected_strategy": "recover_historical_source",
+             "resource_requirements": "original attachment", "authorisation_status": "authorised",
+             "closure_criteria": ["digest verified", "published"]}
+        b.update(kw); return b
+
+    def test_blocker_registration_classification_and_guarded_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = PC.ProgrammeControlStore(td)
+            r = store.register_blocker(self.blocker(), session="session-a", now=10)
+            self.assertTrue(r["created"])
+            self.assertFalse(store.register_blocker(self.blocker(), session="session-b", now=11)["created"])
+            self.assertEqual(store.list_blockers()["blockers"][0]["category"], "missing_information")
+            with self.assertRaises(PC.ProgrammeControlError):
+                store.update_blocker("BLK-TEST-001", session="session-a", changes={"status": "closed"}, now=12)
+            closed = store.update_blocker("BLK-TEST-001", session="session-a",
+                                          changes={"status": "closed", "implementation_evidence": "sha256:" + "a" * 64,
+                                                   "verification_evidence": "sha256:" + "b" * 64}, now=13)
+            self.assertEqual(closed["blocker"]["body"]["status"], "closed")
+            with self.assertRaises(PC.ProgrammeControlError):
+                store.register_blocker(self.blocker(category="not_a_category"), session="s", now=14)
+
+    def test_blocker_revision_conflict_and_invalid_strategy(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = PC.ProgrammeControlStore(td)
+            store.register_blocker(self.blocker("BLK-TEST-002"), session="s", now=1)
+            with self.assertRaises(PC.RevisionConflict):
+                store.update_blocker("BLK-TEST-002", session="s", changes={"status": "in_progress"}, expected_revision=99, now=2)
+            with self.assertRaises(PC.ProgrammeControlError):
+                store.update_blocker("BLK-TEST-002", session="s", changes={"selected_strategy": "magic"}, now=3)
+
+
 if __name__ == "__main__":
     unittest.main()

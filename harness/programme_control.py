@@ -171,7 +171,7 @@ class ProgrammeControlStore:
                 "leases": True, "heartbeats": True}
 
     def _initial(self):
-        return {"schema": STATE_SCHEMA, "revision": 0, "tasks": {}, "leases": {}, "updated_at": _now()}
+        return {"schema": STATE_SCHEMA, "revision": 0, "tasks": {}, "leases": {}, "blockers": {}, "updated_at": _now()}
 
     def _validate_state(self, data):
         if not isinstance(data, dict) or data.get("schema") != STATE_SCHEMA:
@@ -180,6 +180,9 @@ class ProgrammeControlStore:
             raise ProgrammeControlError("invalid state revision")
         if not isinstance(data.get("tasks"), dict) or not isinstance(data.get("leases"), dict):
             raise ProgrammeControlError("invalid task/lease store")
+        if not isinstance(data.get("blockers", {}), dict):
+            raise ProgrammeControlError("invalid blocker store")
+        data.setdefault("blockers", {})
         return data
 
     def _read(self):
@@ -464,3 +467,114 @@ class ProgrammeControlStore:
         priority_order = {p: i for i, p in enumerate(PRIORITIES)}
         ready.sort(key=lambda t: (priority_order[t["priority"]], t["task_id"]))
         return ready
+
+# ----- blocker-resolution registry (Stage 32) -----
+
+    BLOCKER_CATEGORIES = {
+        "administrative": "apply existing owner authority",
+        "missing_information": "recover from historical sources",
+        "missing_dependency": "install, integrate or implement alternative",
+        "broken_implementation": "diagnose, repair and regression-test",
+        "architectural_conflict": "reconcile against canonical architecture",
+        "platform_restriction": "select another qualified execution environment",
+        "provider_limitation": "route to alternative provider",
+        "free_tier_exhaustion": "schedule, optimise or use another free resource",
+        "missing_hardware": "simulate where appropriate; retain physical qualification obligations",
+        "security_defect": "remediate and retest",
+        "missing_verification": "collect evidence and execute independent review",
+        "licensing_conflict": "resolve within delegated authority and third-party rights",
+        "obsolete_component": "replace or retire after preservation checks",
+        "unavailable_capability": "research and develop alternative",
+        "failed_ci": "diagnose, fix and rerun",
+        "missing_acceptance_criteria": "elaborate measurable criteria",
+    }
+    BLOCKER_STATUSES = ("open", "in_progress", "resolved", "blocked_external", "closed")
+    BLOCKER_STRATEGIES = ("apply_owner_authority", "recover_historical_source", "implement_alternative", "repair_and_retest",
+                          "reconcile_architecture", "route_execution_environment", "route_provider", "schedule_free_resource",
+                          "simulate_and_retain_physical_gate", "remediate_security", "collect_verification_evidence",
+                          "resolve_licensing", "preserve_then_retire", "research_alternative", "fix_ci", "elaborate_criteria")
+
+    def register_blocker(self, blocker, *, session, now=None):
+        """Register/preserve a blocker record with mandatory classification and resolution fields."""
+        if not isinstance(blocker, dict):
+            raise ProgrammeControlError("blocker must be object")
+        required = ("blocker_id", "title", "category", "affected_projects", "severity", "root_cause",
+                    "resolution_strategies", "selected_strategy", "resource_requirements",
+                    "authorisation_status", "closure_criteria")
+        for key in required:
+            if key not in blocker:
+                raise ProgrammeControlError("blocker missing %s" % key)
+        bid = blocker["blocker_id"]
+        if not isinstance(bid, str) or not bid.startswith(("BLK-", "SCOPE-", "RET-", "GAP-")):
+            raise ProgrammeControlError("blocker_id must start with BLK-/SCOPE-/RET-/GAP-")
+        if blocker["category"] not in self.BLOCKER_CATEGORIES:
+            raise ProgrammeControlError("unknown blocker category")
+        if blocker["selected_strategy"] not in self.BLOCKER_STRATEGIES:
+            raise ProgrammeControlError("unknown resolution strategy")
+        body = copy.deepcopy(blocker)
+        body.setdefault("status", "open")
+        body.setdefault("dependencies", [])
+        body.setdefault("affected_requirements", [])
+        body.setdefault("affected_tasks", [])
+        if body["status"] not in self.BLOCKER_STATUSES:
+            raise ProgrammeControlError("invalid blocker status")
+        at = _now(now)
+        with self._lock, _FileLock(self.state_path):
+            state = self._read()
+            existing = state["blockers"].get(bid)
+            if existing is not None:
+                if _digest(existing["body"]) == _digest(body):
+                    return {"created": False, "blocker": copy.deepcopy(existing), "revision": state["revision"]}
+                raise TaskExists("blocker already registered with different content: " + bid)
+            revision = state["revision"] + 1
+            rec = {"body": body, "revision": revision, "registered_by": session, "registered_at": at, "updated_at": at,
+                   "history": [{"event": "registered", "at": at, "session": session}]}
+            candidate = copy.deepcopy(state); candidate["revision"] = revision; candidate["updated_at"] = at
+            candidate["blockers"][bid] = rec
+            self._write(candidate)
+            self._append_journal("blocker_registered", "blocker:" + bid, session, at, {"category": body["category"], "revision": revision})
+            return {"created": True, "blocker": copy.deepcopy(rec), "revision": revision}
+
+    def list_blockers(self, *, status=None):
+        with self._lock:
+            state = self._read()
+            out = []
+            for bid in sorted(state["blockers"]):
+                rec = state["blockers"][bid]
+                if status is not None and rec["body"].get("status") != status:
+                    continue
+                out.append({"blocker_id": bid, "title": rec["body"]["title"], "category": rec["body"]["category"],
+                            "status": rec["body"].get("status"), "severity": rec["body"].get("severity"),
+                            "selected_strategy": rec["body"]["selected_strategy"], "revision": rec["revision"]})
+            return {"blockers": out, "revision": state["revision"]}
+
+    def update_blocker(self, blocker_id, *, session, changes, expected_revision=None, now=None):
+        if not isinstance(changes, dict) or not changes:
+            raise ProgrammeControlError("changes required")
+        at = _now(now)
+        with self._lock, _FileLock(self.state_path):
+            state = self._read()
+            if expected_revision is not None and expected_revision != state["revision"]:
+                raise RevisionConflict("expected revision %s, current %s" % (expected_revision, state["revision"]))
+            rec = state["blockers"].get(blocker_id)
+            if rec is None:
+                raise ProgrammeControlError("unknown blocker: " + str(blocker_id))
+            if "status" in changes and changes["status"] not in self.BLOCKER_STATUSES:
+                raise ProgrammeControlError("invalid blocker status")
+            if "selected_strategy" in changes and changes["selected_strategy"] not in self.BLOCKER_STRATEGIES:
+                raise ProgrammeControlError("unknown resolution strategy")
+            if changes.get("status") == "closed":
+                body = rec["body"]
+                if not body.get("implementation_evidence") and not changes.get("implementation_evidence"):
+                    raise ProgrammeControlError("cannot close blocker without implementation evidence")
+                if not body.get("verification_evidence") and not changes.get("verification_evidence"):
+                    raise ProgrammeControlError("cannot close blocker without verification evidence")
+            candidate = copy.deepcopy(state); candidate["revision"] += 1; candidate["updated_at"] = at
+            cre = candidate["blockers"][blocker_id]
+            cre["body"].update(copy.deepcopy(changes))
+            cre["revision"] = candidate["revision"]; cre["updated_at"] = at
+            cre["history"].append({"event": "updated", "at": at, "session": session, "changes": sorted(changes)})
+            self._write(candidate)
+            self._append_journal("blocker_updated", "blocker:" + blocker_id, session, at,
+                                 {"status": cre["body"].get("status"), "revision": candidate["revision"]})
+            return {"blocker": copy.deepcopy(cre), "revision": candidate["revision"]}

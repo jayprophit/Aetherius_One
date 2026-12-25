@@ -85,7 +85,7 @@
       "resolution": "20 AOS capabilities reporting VERIFIED while verification_status=UNVERIFIED (GAP-000016) are treated as UNVERIFIED pending per-record evidence; correction recorded in tracking pack."
     }
   ],
-  "generated_at": "2026-12-25T12:45:37Z",
+  "generated_at": "2026-12-25T13:17:45Z",
   "knowledge_reconciliation": {
     "archived_prior_notes": 42,
     "graph_edges": 140,
@@ -378,6 +378,59 @@
     },
     "tasks_completed": 7,
     "tasks_total": 158
+  },
+  "stage32": {
+    "blocker_resolution_engine": {
+      "features": [
+        "category classifier mapping 16 blocker types to automatic resolution strategies",
+        "selected strategy validation",
+        "guarded closure requiring implementation and verification evidence",
+        "optimistic revision check",
+        "journal events"
+      ],
+      "module": "harness/programme_control.py",
+      "new_methods": [
+        "register_blocker",
+        "list_blockers",
+        "update_blocker"
+      ],
+      "tests": "7 programme-control tests pass locally (1 iPad fork skip)"
+    },
+    "ci_pending": [
+      "Aetherius_One validate on stage32 branch",
+      "Genesis no workflow observed"
+    ],
+    "deletions_verified": 4,
+    "limitations": [
+      "Verbatim handoff attachment not present in workspace; SCOPE-REC-001 remains open",
+      "Functional integrations Genesis runtime/IDE/UB/Poietek not completed this turn",
+      "Independent acceptance decisions still 0"
+    ],
+    "policy_pol_scope_0001": "owner_authorised; Kai commits merged Genesis ac7a77c0 and Aetherius_One ddc45002; propagation to Aetherius-OS/Agent-Bridge/MAT pending",
+    "scope_rec_001": {
+      "attachment_found_in_this_session": false,
+      "blocker_id": "SCOPE-REC-001",
+      "closure_criteria": [
+        "obtain original bytes with matching sha256",
+        "publish verbatim in Genesis docs/historical",
+        "map 102 sections to projects/requirements"
+      ],
+      "generated_at": "2026-12-25T13:17:45Z",
+      "item": "Genesis Master Project Knowledge and Engineering Handoff (Pasted text(20261225-124852).txt)",
+      "known_sha256": "a1ac243c60587d50099ec14b4b936e1f7f3bb397545f639bf36f31d1cbccc6e4",
+      "known_size": 107480,
+      "note": "Digest and metadata supplied by owner/Kai; no reconstruction attempted; blocker deliberately remains open until bytes are ingested.",
+      "schema": "aetherius.recovery-blocker-status/v1",
+      "search_performed": [
+        "workspace root",
+        "sibling session directories",
+        "application Documents container",
+        "file size 107480 scan"
+      ],
+      "sections": 102,
+      "status": "blocked_missing_attachment_bytes"
+    },
+    "tasks_completed": 7
   },
   "sync_findings": {
     "SYNC-F001": {

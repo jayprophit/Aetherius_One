@@ -1,0 +1,23 @@
+{
+  "attachment_found_in_this_session": false,
+  "blocker_id": "SCOPE-REC-001",
+  "closure_criteria": [
+    "obtain original bytes with matching sha256",
+    "publish verbatim in Genesis docs/historical",
+    "map 102 sections to projects/requirements"
+  ],
+  "generated_at": "2026-12-25T13:17:45Z",
+  "item": "Genesis Master Project Knowledge and Engineering Handoff (Pasted text(20261225-124852).txt)",
+  "known_sha256": "a1ac243c60587d50099ec14b4b936e1f7f3bb397545f639bf36f31d1cbccc6e4",
+  "known_size": 107480,
+  "note": "Digest and metadata supplied by owner/Kai; no reconstruction attempted; blocker deliberately remains open until bytes are ingested.",
+  "schema": "aetherius.recovery-blocker-status/v1",
+  "search_performed": [
+    "workspace root",
+    "sibling session directories",
+    "application Documents container",
+    "file size 107480 scan"
+  ],
+  "sections": 102,
+  "status": "blocked_missing_attachment_bytes"
+}
