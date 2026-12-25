@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      §2/§31 MERGE: supervisor-m2.html is SUPERSEDED. The canonical Supervisor
+      UI is the React application at supervisor-ui.html (tested live client +
+      SourceFact honesty + worker controls + bounds tests). The M2 shell's
+      visual strengths — Aetherius top bar, icon rail, mission-control tiles,
+      navy/cyan palette, density — have been PORTED INTO that React unit
+      (MissionControl component). This file now redirects there so there is
+      exactly ONE evolving UI. Git history is preserved; nothing is deleted.
+    -->
+    <meta http-equiv="refresh" content="0; url=/supervisor-ui.html" />
+    <link rel="canonical" href="/supervisor-ui.html" />
+    <title>Aetherius — Supervisor (redirecting)</title>
+    <style>
+      body {
+        margin: 0; height: 100vh; display: grid; place-items: center;
+        background: #0a0e1a; color: #94a3b8;
+        font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; font-size: 14px;
+      }
+      a { color: #60a5fa; }
+    </style>
+  </head>
+  <body>
+    <div>
+      Supervisor UI has moved to the canonical React application.
+      <a href="/supervisor-ui.html">Continue to supervisor-ui.html</a>
+    </div>
+    <script>
+      window.location.replace('/supervisor-ui.html');
+    </script>
+  </body>
+</html>
