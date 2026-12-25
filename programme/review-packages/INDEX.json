@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "audf_findings": 46,
+    "completion_gates": 21,
+    "requirements": 35,
+    "retirements": 8,
+    "total": 110
+  },
+  "decisions_recorded": 0,
+  "generated_at": "2026-12-25T12:33:28Z",
+  "note": "Review packages prepared for Kai; no VERIFIED/PARTIALLY_VERIFIED/REJECTED/INSUFFICIENT_EVIDENCE/BLOCKED decisions recorded yet. Owner-delegated acceptance to be distinguished from independent verification where Kai contributed to implementation.",
+  "packages_file": "packages.jsonl",
+  "packages_sha256": "sha256:5539c7c9e26ddddfed163a65baefb12c8d676b340daa9294813f63f2b36a9ffe",
+  "schema": "aetherius.review-package-index/v1",
+  "verifier": "Kai (owner representative)"
+}

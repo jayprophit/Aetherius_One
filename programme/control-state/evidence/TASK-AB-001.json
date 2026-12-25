@@ -4,14 +4,16 @@
   "independent_verification": false,
   "proof": {
     "branch": "stage27/registry-json-repair-2026-12-25",
+    "ci_confirmed_note": "Kai independently confirmed Agent-Bridge run 51783761112 success and Aetherius_One run 51784029487 success",
     "commits": [
       "958b502ff0215bb7b96424b1b01094a9d3659e57",
       "68cc89afcb3098069d6e51a4d6a96cab17e10f60"
     ],
     "new_ci_run": {
+      "conclusion": "success",
       "head": "68cc89afcb3098069d6e51a4d6a96cab17e10f60",
       "id": 51783761112,
-      "status_at_checkpoint": "in_progress"
+      "status": "completed"
     },
     "prior_ci_run": {
       "conclusion": "success",

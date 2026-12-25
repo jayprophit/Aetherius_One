@@ -1,0 +1,75 @@
+{
+  "additional_expenditure_limit_gbp": 0,
+  "approval_required_fields": [
+    "required service",
+    "blocker resolved",
+    "free alternatives investigated",
+    "proof-of-concept results",
+    "reason paid necessary",
+    "minimum subscription/usage cost",
+    "one-time and recurring cost",
+    "expected benefit",
+    "cancellation and migration options"
+  ],
+  "authorised_by": "owner Jonathan Powell via Stage 29 instruction",
+  "authorised_resources": [
+    "free and open-source tools",
+    "existing local hardware/infrastructure (Pi iPad etc.)",
+    "freemium platforms within free allowances",
+    "free API credits",
+    "free cloud computing allowances",
+    "free AI model inference",
+    "existing paid subscriptions within existing allowances"
+  ],
+  "date": "2026-12-25",
+  "monitoring": {
+    "compliance": "respect provider terms; never circumvent quotas",
+    "providers": [
+      "GitHub Actions",
+      "Codespaces",
+      "Hugging Face",
+      "Kaggle",
+      "Google Colab",
+      "OpenRouter",
+      "others subject to terms"
+    ],
+    "requirements": [
+      "quota tracking",
+      "budget enforcement",
+      "provider failover",
+      "local execution preference",
+      "cost reporting"
+    ]
+  },
+  "not_authorised": [
+    "automatic paid upgrades",
+    "charges beyond free allowances",
+    "additional subscriptions",
+    "additional paid services without approval"
+  ],
+  "policy_id": "POL-RESOURCE-0001",
+  "principles": [
+    "Prioritise free, open-source, local, self-hosted and freemium solutions within free allowances",
+    "Demonstrate actual functionality using free resources before considering paid upgrades",
+    "Exhaust reasonable technically suitable free alternatives before requesting expenditure",
+    "No unnecessary paid dependencies",
+    "Do not compromise security, reliability, legality or engineering quality to avoid expenditure",
+    "Paid services only as final practical option with owner approval"
+  ],
+  "qualification_before_expenditure": [
+    "identify requirement",
+    "research free alternatives",
+    "free proof of concept",
+    "functional tests",
+    "measure performance/reliability/consumption",
+    "identify free-tier limits",
+    "investigate alternatives/self-hosted",
+    "establish why expenditure necessary",
+    "calculate minimum expenditure",
+    "expected measurable benefit"
+  ],
+  "review": "reconcile existing resource policies before superseding; proposed policy ID reconciled with existing programme records by this registration",
+  "schema": "aetherius.policy/v1",
+  "status": "standing_owner_directed",
+  "title": "Free-First Resource and Expenditure Policy"
+}

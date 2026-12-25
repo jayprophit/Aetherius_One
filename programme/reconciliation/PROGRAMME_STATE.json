@@ -286,6 +286,42 @@
     "retirement_deleted": 0,
     "tasks_completed": 7
   },
+  "stage29": {
+    "canonical_merge_authorization": "not recorded; still required",
+    "ci_confirmed": {
+      "Aetherius_One 51784029487": "success at 9ece243",
+      "Agent-Bridge 51783761112": "success at 68cc89a"
+    },
+    "licensing": {
+      "LedgerLands": {
+        "branch": "stage29/licensing-2026-12-25",
+        "commit": "fb18d2b5b8135f845e1e81c45989559d95a25f0a",
+        "decision": "AGPL-3.0-or-later for owner code; historical proprietary notice preserved; 31 direct dependency licence inventory"
+      },
+      "Universal-Bridge": {
+        "branch": "stage29/ub-licensing-2026-12-25",
+        "commit": "4a3101415bea0b7507b7d8413108ee1e50609b14",
+        "decision": "AGPL-3.0-or-later for owner code; CC0 legacy rights and third-party notices preserved; no EULA/SDK grant created"
+      }
+    },
+    "owner_authorisations_applied": [
+      "AUTH-013 licensing",
+      "AUTH-014 conditional deletion all 8",
+      "AUTH-015 Kai verification representative",
+      "AUTH-017 POL-RESOURCE-0001 \u00a30 free-first"
+    ],
+    "review_packages": {
+      "counts": {
+        "audf_findings": 46,
+        "completion_gates": 21,
+        "requirements": 35,
+        "retirements": 8,
+        "total": 110
+      },
+      "decisions_recorded": 0,
+      "index": "programme/review-packages/INDEX.json"
+    }
+  },
   "sync_findings": {
     "SYNC-F001": {
       "detail": "Both copies have 620 records and identical content SHA-256 50ca97b7...; different blob identifiers arise because Aetherius_One uses SHA-256 git object format while Pi-Agent uses SHA-1; semantic equality verified.",

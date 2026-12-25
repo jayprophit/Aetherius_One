@@ -29,80 +29,68 @@
       "status": "conditional"
     },
     {
-      "conditions": "all applicable retirement gates pass; deletion only via authorised GitHub API; verify deletion",
-      "id": "AUTH-005",
+      "conditions": "owner approval required",
+      "id": "AUTH-012",
+      "scope": "deployment",
+      "source": "no deployment authorisation for protected releases recorded",
+      "status": "not_recorded"
+    },
+    {
+      "authority": "Kai acting for owner Jonathan Powell",
+      "conditions": "Owner-owned code may be AGPL-compatible; preserve third-party licences, SDK restrictions, copyright notices; historical proprietary/legacy notices preserved; no third-party relicensing.",
+      "id": "AUTH-013",
+      "scope": "licensing_decisions",
+      "source": "Stage 29 owner authority instruction (2026-12-25)",
+      "status": "authorised_conditional_implementation"
+    },
+    {
+      "conditions": "Only after complete preservation, durable backup, restoration, functional transfer and applicable retirement gates pass; deletion verified through GitHub. Permission granted; not deletion evidence.",
+      "id": "AUTH-014",
       "repositories": [
         "Pi-Agent",
-        "LedgerLands",
-        "CryptoMonopoly"
-      ],
-      "scope": "repository_deletion",
-      "source": "prior owner directive (recovered summary): execute authorised retirements only after preservation/integration/acceptance gates pass",
-      "status": "conditional_authorised"
-    },
-    {
-      "conditions": "successful absorption verified; applicable preservation/restoration/integration gates pass; approval recorded",
-      "id": "AUTH-006",
-      "repositories": [
         "Genesis-Model",
-        "Football Card Game"
+        "LedgerLands",
+        "CryptoMonopoly",
+        "Poietek",
+        "Universal-Bridge",
+        "football-card-game",
+        "IDE-Workspace"
       ],
       "scope": "repository_deletion",
-      "source": "Kai Stage 26 statement: earlier instructions included conditional deletion authorisation following successful absorption",
+      "source": "Stage 29 owner authority (2026-12-25): conditional deletion of all eight predecessor repositories authorised",
       "status": "conditional_authorised"
     },
     {
-      "conditions": "owner explicit authorisation required",
-      "id": "AUTH-007",
-      "repositories": [
-        "IDE-Workspace",
-        "Poietek",
-        "Universal-Bridge"
-      ],
-      "scope": "repository_deletion",
-      "source": "no explicit deletion authorisation recovered",
-      "status": "not_recorded"
-    },
-    {
-      "conditions": "requires explicit owner approval selection",
-      "id": "AUTH-008",
-      "scope": "canonical_branch_integration",
-      "source": "Stage 24/26 owner decision options; no explicit selection recorded in supplied messages",
-      "status": "not_recorded"
+      "authority": "Kai as owner's technical verification and acceptance representative",
+      "conditions": "Separate decisions VERIFIED/PARTIALLY_VERIFIED/REJECTED/INSUFFICIENT_EVIDENCE/BLOCKED; where Kai contributed to implementation, separate verifier required for genuine independence; evidence-based; does not auto-verify 620 requirements.",
+      "id": "AUTH-015",
+      "scope": "independent_verification",
+      "source": "Stage 29 owner authority (2026-12-25)",
+      "status": "authorised"
     },
     {
       "components": [
         "LedgerLands",
         "Universal-Bridge"
       ],
-      "conditions": "owner/licence-holder decision required; no relicensing performed",
-      "id": "AUTH-009",
+      "conditions": "Applied on development branches preserving third-party terms; canonical merge still subject to recorded merge authorisation.",
+      "id": "AUTH-016",
       "scope": "licensing_decisions",
-      "source": "Stage 24/26 options; no explicit selection recorded",
-      "status": "not_recorded"
+      "source": "Stage 29 owner authority",
+      "status": "resolved_owner_authorised"
     },
     {
-      "conditions": "no paid services/charges",
-      "id": "AUTH-010",
+      "conditions": "Free/open-source/local/freemium within free allowances; \u00a30 additional paid expenditure; any charge beyond free allowance requires approval.",
+      "id": "AUTH-017",
       "scope": "financial_expenditure",
-      "source": "standing zero additional paid expenditure policy",
-      "status": "prohibited"
-    },
-    {
-      "conditions": "public docs/APIs; free public GitHub Actions standard runners; no paid provisioning",
-      "id": "AUTH-011",
-      "scope": "external_service_access",
-      "source": "owner directives",
-      "status": "standing_authorised_public"
-    },
-    {
-      "conditions": "owner approval required",
-      "id": "AUTH-012",
-      "scope": "deployment",
-      "source": "no deployment authorisation for protected releases recorded",
-      "status": "not_recorded"
+      "source": "Stage 29 POL-RESOURCE-0001",
+      "status": "policy_free_first_cap_zero"
     }
   ],
+  "canonical_merge_authorization": {
+    "note": "Stage 29 message states protected canonical branch integration remains subject to separately recorded authorisation; the confirmation sentence was not included in the supplied instruction.",
+    "status": "not_recorded"
+  },
   "categories": [
     "source_inspection",
     "source_modification",
@@ -115,8 +103,8 @@
     "financial_expenditure",
     "external_service_access"
   ],
-  "generated_at": "2026-12-25T12:02:13Z",
-  "note": "Recovered from supplied owner directives and Kai's Stage 26 statement that conditional deletion authorisation for Genesis-Model and Football Card Game (in addition to Pi-Agent, LedgerLands, CryptoMonopoly) was already given following successful absorption. Authorisations are conditional; no unconditional deletion or licensing permission is inferred.",
+  "generated_at": "2026-12-25T12:33:28Z",
+  "note": "Recovered from supplied owner directives and Kai's Stage 26 statement that conditional deletion authorisation for Genesis-Model and Football Card Game (in addition to Pi-Agent, LedgerLands, CryptoMonopoly) was already given following successful absorption. Authorisations are conditional; no unconditional deletion or licensing permission is inferred. Stage 29 owner instruction (2026-12-25) adds explicit licensing authority, deletion authorisation for all eight predecessors, Kai appointment as technical verification and acceptance representative for all 620 requirements, and POL-RESOURCE-0001 free-first resource policy. These authorisations permit work; they are not evidence that work/acceptance is complete. Canonical branch merging is still not explicitly authorised in the supplied instruction.",
   "owner_actions_pending": [
     {
       "action": "canonical branch integration approval",
@@ -157,5 +145,11 @@
       "id": "OA-004"
     }
   ],
+  "resource_policy": {
+    "additional_spend_limit_gbp": 0,
+    "id": "POL-RESOURCE-0001",
+    "name": "Free-First Resource and Expenditure Policy",
+    "status": "standing_owner_policy"
+  },
   "schema": "aetherius.owner-authorisations/v1"
 }
