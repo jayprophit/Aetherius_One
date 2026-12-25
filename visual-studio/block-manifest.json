@@ -1,0 +1,885 @@
+{
+  "blocks": [
+    {
+      "action": "propose_plan",
+      "block_id": "core.ai.invoke",
+      "category": "ai",
+      "cost_tokens": 0,
+      "description": "Call a registered optional local/authorised AI adapter.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "prompt",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Invoke AI adapter",
+      "outputs": [
+        {
+          "name": "response",
+          "type": "json"
+        }
+      ],
+      "parameters": {
+        "adapter": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": false,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "write_file",
+      "block_id": "core.code.custom",
+      "category": "programming",
+      "cost_tokens": 0,
+      "description": "Preserves unsupported source code verbatim. Not executed by the visual engine; execution must go through an authorised code execution harness.",
+      "documentation": "",
+      "executable": false,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Custom code (preserved)",
+      "outputs": [],
+      "parameters": {
+        "language": {
+          "default": "unknown",
+          "type": "text"
+        },
+        "source": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": false,
+      "status": "preserved_custom_code",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.control.gate",
+      "category": "control",
+      "cost_tokens": 0,
+      "description": "Pass value only when allow is true.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "allow",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "has_default": false,
+          "name": "value",
+          "required": true,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Gate",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.data.constant",
+      "category": "data",
+      "cost_tokens": 0,
+      "description": "Emit a configured constant value.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Constant",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {
+        "value": {
+          "default": null,
+          "type": "any"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.files.read_text",
+      "category": "files",
+      "cost_tokens": 0,
+      "description": "Read a UTF-8 text file inside the authorised workspace.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Read text file",
+      "outputs": [
+        {
+          "name": "text",
+          "type": "text"
+        }
+      ],
+      "parameters": {
+        "path": {
+          "required": true,
+          "type": "path"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "write_file",
+      "block_id": "core.files.write_text",
+      "category": "files",
+      "cost_tokens": 0,
+      "description": "Write a UTF-8 text file inside the authorised workspace.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "text",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Write text file",
+      "outputs": [
+        {
+          "name": "path",
+          "type": "path"
+        }
+      ],
+      "parameters": {
+        "path": {
+          "required": true,
+          "type": "path"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": false,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.and",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Boolean conjunction.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "AND",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.equals",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Compare two values for equality.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "any"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Equals",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.if",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Select true_value or false_value from a condition.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "condition",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "has_default": true,
+          "name": "true_value",
+          "required": false,
+          "type": "any"
+        },
+        {
+          "has_default": true,
+          "name": "false_value",
+          "required": false,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "If",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.not",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Boolean negation.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "NOT",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.or",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Boolean disjunction.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "OR",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.add",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Add two finite numbers.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Add",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.compare",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Compare two numbers.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Compare",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {
+        "operator": {
+          "default": ">",
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.divide",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Divide a by non-zero b.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Divide",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.multiply",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Multiply two finite numbers.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Multiply",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.subtract",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Subtract b from a.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Subtract",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.sum",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Sum a list of finite numbers.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "items",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Sum",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.quantum.circuit",
+      "category": "quantum",
+      "cost_tokens": 0,
+      "description": "Planned quantum circuit block; no executable backend is attached.",
+      "documentation": "",
+      "executable": false,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Quantum circuit (specified, not implemented)",
+      "outputs": [],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": false,
+      "status": "specified_not_implemented",
+      "tests": [],
+      "version": "0.1.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.test.assert_equal",
+      "category": "testing",
+      "cost_tokens": 0,
+      "description": "Fail execution unless actual equals expected.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "actual",
+          "required": true,
+          "type": "any"
+        },
+        {
+          "has_default": false,
+          "name": "expected",
+          "required": true,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Assert equal",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.test.assert_true",
+      "category": "testing",
+      "cost_tokens": 0,
+      "description": "Fail execution unless condition is true.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "condition",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Assert true",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.ui.button",
+      "category": "interfaces",
+      "cost_tokens": 0,
+      "description": "Emit a declarative button component.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Button",
+      "outputs": [
+        {
+          "name": "component",
+          "type": "json"
+        }
+      ],
+      "parameters": {
+        "action": {
+          "default": "",
+          "type": "text"
+        },
+        "label": {
+          "default": "Button",
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.ui.panel",
+      "category": "interfaces",
+      "cost_tokens": 0,
+      "description": "Emit a declarative panel containing child components.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": true,
+          "name": "children",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Panel",
+      "outputs": [
+        {
+          "name": "component",
+          "type": "json"
+        }
+      ],
+      "parameters": {
+        "title": {
+          "default": "",
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.ui.text",
+      "category": "interfaces",
+      "cost_tokens": 0,
+      "description": "Emit a declarative text component.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Text",
+      "outputs": [
+        {
+          "name": "component",
+          "type": "json"
+        }
+      ],
+      "parameters": {
+        "text": {
+          "default": "",
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.variables.delete",
+      "category": "variables",
+      "cost_tokens": 0,
+      "description": "Delete a runtime variable.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Delete variable",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {
+        "name": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.variables.get",
+      "category": "variables",
+      "cost_tokens": 0,
+      "description": "Read a runtime variable.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Get variable",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {
+        "name": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.variables.set",
+      "category": "variables",
+      "cost_tokens": 0,
+      "description": "Persist a value in runtime variables.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "value",
+          "required": true,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Set variable",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {
+        "name": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "pure": true,
+      "status": "implemented",
+      "tests": [],
+      "version": "1.0.0"
+    }
+  ],
+  "schema": "aetherius-block-registry/v1"
+}
