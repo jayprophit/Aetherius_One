@@ -34,8 +34,15 @@ def main():
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
+            candidates = [os.environ.get("CHROMIUM_PATH"), "/usr/bin/google-chrome",
+                          "/usr/bin/google-chrome-stable", "/usr/bin/chromium",
+                          "/usr/bin/chromium-browser"]
+            exe = next((x for x in candidates if x and os.path.isfile(x) and os.access(x, os.X_OK)), None)
+            if not exe:
+                print("no system Chromium/Chrome executable found")
+                return 2
             with sync_playwright() as p:
-                browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+                browser = p.chromium.launch(executable_path=exe, headless=True, args=["--no-sandbox"])
                 page = browser.new_page()
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
