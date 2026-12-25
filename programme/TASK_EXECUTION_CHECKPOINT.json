@@ -41,12 +41,19 @@
       "revision_heartbeat": 23,
       "revision_lease": 22,
       "task_id": "TASK-ENV-QEMU"
+    },
+    {
+      "evidence_digest": "sha256:e6d2224b8011637f4eba0e2def21390062bb39808b449b5dceb3cc4f5c54ef23",
+      "revision_complete": 28,
+      "revision_heartbeat": 27,
+      "revision_lease": 26,
+      "task_id": "TASK-AB-001"
     }
   ],
-  "completed_count": 6,
-  "generated_at": "2026-12-25T12:11:08Z",
+  "completed_count": 7,
+  "generated_at": "2026-12-25T12:19:30Z",
   "journal_all_digests_verified": true,
-  "journal_events": 24,
+  "journal_events": 28,
   "lifecycle": [
     "register_task",
     "acquire_lease",
@@ -58,6 +65,6 @@
   "mechanism": "harness/programme_control.py (ProgrammeControlStore)",
   "note": "Tasks executed on the iPad local worker; independent acceptance is a separate gate and remains 0.",
   "schema": "aetherius.task-execution-checkpoint/v1",
-  "state_revision": 24,
+  "state_revision": 28,
   "worker": "session-32772-local-worker (iPad Pi shell/Python)"
 }

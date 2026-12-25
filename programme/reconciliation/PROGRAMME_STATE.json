@@ -267,6 +267,25 @@
     "retirement_deleted": 0,
     "tasks_completed": 6
   },
+  "stage28": {
+    "agent_bridge_json_repair": {
+      "ci_runs": {
+        "68cc89a": 51783761112,
+        "958b502": 51782827045
+      },
+      "commits": [
+        "958b502ff0215bb7b96424b1b01094a9d3659e57",
+        "68cc89afcb3098069d6e51a4d6a96cab17e10f60"
+      ],
+      "invalid_after": 0,
+      "invalid_before": 15,
+      "status": "completed_via_programme_control",
+      "task": "TASK-AB-001"
+    },
+    "notes": "No deletion or protected merge authorised/performed; Genesis/IDE/Poietek/UB functional integration remains open.",
+    "retirement_deleted": 0,
+    "tasks_completed": 7
+  },
   "sync_findings": {
     "SYNC-F001": {
       "detail": "Both copies have 620 records and identical content SHA-256 50ca97b7...; different blob identifiers arise because Aetherius_One uses SHA-256 git object format while Pi-Agent uses SHA-1; semantic equality verified.",
