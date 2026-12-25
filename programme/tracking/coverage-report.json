@@ -1,0 +1,104 @@
+{
+ "schema": "tracking/coverage-report/v1",
+ "generated_at": "2026-12-25T10:15:33Z",
+ "discovery_coverage": {
+  "repos_named_in_estate": 10,
+  "repos_inventoried": 6,
+  "repos_observed_remote": 8,
+  "note": "GAP-000007: 6 of 10 named projects inventoried; Pi-Agent and Genesis-Model heads observed but not tree-inventoried in 32772"
+ },
+ "requirements_coverage": {
+  "total": 620,
+  "with_any_evidence": 35,
+  "pct": 5.65
+ },
+ "architecture_coverage": {
+  "gmr_sections": 87,
+  "gmr_entries": 3433,
+  "aos_capabilities": 197,
+  "aos_categories": 8
+ },
+ "test_coverage": {
+  "requirements_with_cited_tests": 33,
+  "pct": 5.32,
+  "tests_cited": 63
+ },
+ "integration_coverage": {
+  "requirements_with_integration_status": 35,
+  "pct": 5.65
+ },
+ "verification_coverage": {
+  "independently_verified": 0,
+  "pct": 0.0
+ },
+ "extended_repo_inventory_2026_12_25": {
+  "Pi-Agent": {
+   "default_branch": "main",
+   "ref": "9a20f9410cb9e9a03fb03cd8521525f29d537b5d",
+   "truncated": false,
+   "files": 349,
+   "dirs": 24,
+   "bytes": 3507629,
+   "test_files": 67,
+   "doc_files": 138
+  },
+  "Genesis-Model": {
+   "default_branch": "main",
+   "ref": "b5a66df265826c27ba45424827699f6139ff47bd",
+   "truncated": false,
+   "files": 139,
+   "dirs": 15,
+   "bytes": 1045726,
+   "test_files": 22,
+   "doc_files": 57
+  },
+  "Universal-Bridge": {
+   "default_branch": "main",
+   "ref": "c7be53bfbd03206daaac39194fe0c44e24032519",
+   "truncated": false,
+   "files": 157,
+   "dirs": 39,
+   "bytes": 18010530,
+   "test_files": 2,
+   "doc_files": 46
+  },
+  "IDE-Workspace": {
+   "default_branch": "master",
+   "ref": "f6ae5725defb0c50590ad6078839296505b7183f",
+   "truncated": false,
+   "files": 289,
+   "dirs": 38,
+   "bytes": 37052687,
+   "test_files": 13,
+   "doc_files": 57
+  },
+  "LedgerLands": {
+   "default_branch": "main",
+   "ref": "039961d431fec6e1b0fcb319331f72b7f7e5aaab",
+   "truncated": false,
+   "files": 184,
+   "dirs": 60,
+   "bytes": 1170916,
+   "test_files": 39,
+   "doc_files": 41
+  },
+  "CryptoMonopoly": {
+   "default_branch": "main",
+   "ref": "ed93a1c15a25076f98ee715a591cb84a63c7965d",
+   "truncated": false,
+   "files": 2,
+   "dirs": 0,
+   "bytes": 1117,
+   "test_files": 0,
+   "doc_files": 1
+  }
+ },
+ "named_projects_inventoried": 12,
+ "limitations": [
+  "Requirement-level numbers cover the 620 INF population only; secondary universes (450 Agent-Bridge problems, 110 AOS REQs, 3433 GMR, 197 AOS capacit\u00e9s) are registered as architecture/candidates, not as accepted requirements",
+  "GMR entries are documentation-derived claims; none are evidence-verified",
+  "6-repo file inventory is at 04:58Z; three branches moved afterwards (see changes)",
+  "Extended inventory (Pi-Agent, Genesis-Model, Universal-Bridge, IDE-Workspace, LedgerLands, CryptoMonopoly) is tree-metadata only (file counts, extensions, test/doc file counts, commit ref) via the public API at 2026-12-25T10:17Z; content not hashed and not semantically inspected",
+  "Candidate duplication not yet verified: LedgerLands standalone (184 files) vs Aetherius-OS/apps/LedgerLands; IDE-Workspace (289 files) vs Aetherius_One/ide/workspace; CryptoMonopoly holds only 2 files (1,117 bytes)"
+ ]
+}

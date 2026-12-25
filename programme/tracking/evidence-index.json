@@ -1,0 +1,46 @@
+{
+ "schema": "tracking/evidence-index/v1",
+ "generated_at": "2026-12-25T10:15:33Z",
+ "items": [
+  {
+   "id": "EVD-WPK-0005",
+   "type": "test-run",
+   "artifact": "29745/engineering-knowledge/verification/test-run-CP-0004.json",
+   "scope": "197 tests in 22 modules cited by the 35 elaborated requirements",
+   "result": "197/197 pass",
+   "independence": "implementer-run on device; NOT independent"
+  },
+  {
+   "id": "EVD-CP-0018",
+   "type": "environment",
+   "artifact": "29745/engineering-knowledge/checkpoints/CP-0020..CP-0018",
+   "scope": "Codespace created 2026-12-23 for Pi-Agent; browser terminal automation failed",
+   "result": "created; unusable for automation",
+   "independence": "n/a"
+  },
+  {
+   "id": "EVD-CI-32772",
+   "type": "ci-evidence",
+   "artifact": "32772/evidence/stage22/os-ci-run-51767529238-jobs.json",
+   "scope": "CI run on consolidation branch",
+   "result": "see artifact",
+   "independence": "GitHub Actions (external runner)"
+  },
+  {
+   "id": "EVD-INV-2026-12-25",
+   "type": "inventory",
+   "artifact": "32772/audit/reports/repository_inventory.json",
+   "scope": "6 repos / 20390 files / content-hashed",
+   "result": "complete for 6 repos",
+   "independence": "automated"
+  },
+  {
+   "id": "EVD-REFS-2026-12-25T1011Z",
+   "type": "remote-state",
+   "artifact": "38848/audit/reports/remote_refs_2026-12-25T1011Z.json",
+   "scope": "8 repos branch heads",
+   "result": "captured",
+   "independence": "automated (public API)"
+  }
+ ]
+}

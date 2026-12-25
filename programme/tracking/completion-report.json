@@ -1,0 +1,330 @@
+{
+ "schema": "tracking/completion-report/v1",
+ "generated_at": "2026-12-25T10:15:33Z",
+ "scope": {
+  "requirements_population": 620,
+  "requirement_source": "Pi-Agent/registry/REQUIREMENT_CROSSWALK.json via 29745/crosswalk.json (mapping_round Continuous evidence reconciliation (partial; unmapped preserved), source_revision round9-staging-manifest; starting Git revision d8da3f9d4fe69ff4663d59a3982ec7d962cfdf3b)",
+  "building_blocks": {
+   "aetherius_os_capabilities": 197,
+   "gmr_master_entries": 3433,
+   "total": 3630
+  },
+  "repositories_inventoried": 6,
+  "files_inventoried": 20390
+ },
+ "primary_status_counts": {
+  "FULLY_FINISHED": 0,
+  "PARTIAL": 34,
+  "NOT_STARTED": 1,
+  "UNKNOWN": 585
+ },
+ "primary_status_pct": {
+  "FULLY_FINISHED": 0.0,
+  "PARTIAL": 5.48,
+  "NOT_STARTED": 0.16,
+  "UNKNOWN": 94.35
+ },
+ "completion_pct": {
+  "fully_finished_item_pct": 0.0,
+  "evidence_backed_criterion_completion_pct": 0.0,
+  "note": "zero acceptance criteria are independently verified, so verified completion = 0.0% by definition of the directive"
+ },
+ "dimension_measurements": {
+  "discovery_pct": 100.0,
+  "requirements_elaborated_pct": 5.65,
+  "capability_mapping_pct": 5.0,
+  "implementation_evidence_pct": 5.65,
+  "test_evidence_pct": 5.32,
+  "integration_recorded_pct": 5.65,
+  "independent_verification_pct": 0.0,
+  "acceptance_met_pct": 0.0,
+  "real_world_operation_pct": 0.0,
+  "deployment_qualified_pct": 0.0
+ },
+ "evidence": {
+  "tests_cited": 63,
+  "implementation_evidence_refs": 89,
+  "on_device_unittest_rerun": {
+   "date": "2026-12-23",
+   "modules": 22,
+   "tests": 197,
+   "pass": 197,
+   "fail": 0,
+   "runner": "implementer (not independent)",
+   "artifact": "29745/engineering-knowledge/verification/test-run-CP-0004.json"
+  },
+  "codespace_attempt": {
+   "date": "2026-12-23T18:19Z",
+   "tests_executed": 1,
+   "error": 1,
+   "pass": 0
+  },
+  "wpkb_runner": {
+   "schema_rc": 0,
+   "strict_integration_rc": 1,
+   "targeted": {
+    "errors": 0,
+    "expected": "OK with 1 skipped integration class; strict mode must be nonzero",
+    "failures": 0,
+    "rc": 0,
+    "skipped": 1,
+    "testsRun": 65
+   }
+  }
+ },
+ "gates": [
+  {
+   "gate": "G01",
+   "name": "Discovery",
+   "measured": 620,
+   "population": 620,
+   "pct": 100.0,
+   "note": "620/620 requirements enumerated in authoritative crosswalk; 6-repo tree inventory of 20,390 files at 2026-12-25T04:58Z"
+  },
+  {
+   "gate": "G02",
+   "name": "Specification",
+   "measured": 35,
+   "population": 620,
+   "pct": 5.65,
+   "note": "35 requirements have elaboration + owner-delegated acceptance criteria (batch 1, 2026-12-23); 585 title-only. criteria_met_now = NO for all 35"
+  },
+  {
+   "gate": "G03",
+   "name": "Mapping",
+   "measured": 31,
+   "population": 620,
+   "pct": 5.0,
+   "note": "31 requirements carry >=1 capability_ref; 585 unmapped; 14 distinct capability refs used"
+  },
+  {
+   "gate": "G04",
+   "name": "Dependencies",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED per requirement: no dependency register mapped to the 620 requirement population"
+  },
+  {
+   "gate": "G05",
+   "name": "Implementation",
+   "measured": 35,
+   "population": 620,
+   "pct": 5.65,
+   "note": "35 requirements cite implementation evidence (89 refs); 33 partial, 1 experimental, 1 not_implemented; 0 complete"
+  },
+  {
+   "gate": "G06",
+   "name": "Configuration",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED per requirement"
+  },
+  {
+   "gate": "G07",
+   "name": "Connectivity",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED per requirement"
+  },
+  {
+   "gate": "G08",
+   "name": "Integration",
+   "measured": 35,
+   "population": 620,
+   "pct": 5.65,
+   "note": "integration_status recorded: 33 self-tested, 1 restricted/manual, 1 design_only; 585 unmapped; self-tested is not independent"
+  },
+  {
+   "gate": "G09",
+   "name": "Simulation",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED per requirement"
+  },
+  {
+   "gate": "G10",
+   "name": "Real-world operation",
+   "measured": 0,
+   "population": 620,
+   "pct": 0.0,
+   "note": "No real-world operational evidence recorded"
+  },
+  {
+   "gate": "G11",
+   "name": "Testing",
+   "measured": 33,
+   "population": 620,
+   "pct": 5.32,
+   "note": "63 tests cited across 33 requirements; on-device unittest re-execution 2026-12-23: 197/197 pass in 22 modules (implementer-run, not independent); Codespace attempt 2026-12-23T18:19Z errored (1 error)"
+  },
+  {
+   "gate": "G12",
+   "name": "Security",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED per requirement (secret-scanner tooling exists in Aetherius_One branch, not mapped to requirements)"
+  },
+  {
+   "gate": "G13",
+   "name": "Performance",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED"
+  },
+  {
+   "gate": "G14",
+   "name": "Optimisation",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED"
+  },
+  {
+   "gate": "G15",
+   "name": "AI/ML evaluation",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED"
+  },
+  {
+   "gate": "G16",
+   "name": "Compatibility",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED"
+  },
+  {
+   "gate": "G17",
+   "name": "Recovery",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "NOT_MEASURED per requirement"
+  },
+  {
+   "gate": "G18",
+   "name": "Documentation",
+   "measured": null,
+   "population": 620,
+   "pct": null,
+   "note": "Estate documentation exists (Aetherius-OS: 3506 doc files) but not mapped per requirement"
+  },
+  {
+   "gate": "G19",
+   "name": "Independent verification",
+   "measured": 0,
+   "population": 620,
+   "pct": 0.0,
+   "note": "0/620: independent_verification=false for every requirement"
+  },
+  {
+   "gate": "G20",
+   "name": "Deployment",
+   "measured": 0,
+   "population": 620,
+   "pct": 0.0,
+   "note": "No deployment-qualified requirement; GitHub Codespace created 2026-12-23 (not evidence); CI runs exist on consolidation branches"
+  },
+  {
+   "gate": "G21",
+   "name": "Acceptance",
+   "measured": 0,
+   "population": 620,
+   "pct": 0.0,
+   "note": "0/620: criteria_met_now = NO for all 35 approved-criteria requirements; none for the other 585"
+  }
+ ],
+ "building_block_reported_status": {
+  "aos_capabilities": {
+   "PARTIAL": 15,
+   "IMPLEMENTED": 8,
+   "RESEARCH": 140,
+   "NOT_STARTED": 12,
+   "VERIFIED": 20,
+   "BLOCKED": 2
+  },
+  "aos_verification_status": {
+   "UNVERIFIED": 197
+  },
+  "gmr_master_entries": {
+   "Implemented": 64,
+   "Partial": 132,
+   "Missing": 28,
+   "Unverified": 2031,
+   "Research": 116,
+   "New candidate": 925,
+   "Proposed": 112,
+   "null": 25
+  },
+  "note": "reported_status is the source document's own claim; AOS verification_status is UNVERIFIED for all 197; no building block is counted complete"
+ },
+ "changes_since_2026-12-25T0458Z": [
+  {
+   "repo": "Genesis",
+   "branch": "consolidation/authorized-2026-12-25",
+   "baseline_ref": "5dfa029e3cb54a0e2b6021f905309083a489b8fa",
+   "remote_ref_at_2026-12-25T1011Z": "80ad4bd8273f738464626d927eadae415a483faa",
+   "moved": true
+  },
+  {
+   "repo": "Aetherius_One",
+   "branch": "consolidation/pi-agent-into-aetherius-one-2026-12-25",
+   "baseline_ref": "f0538ab50b7d5d748d119e914a5e2928424fd464a8ef21d0aa98f380454f00d6",
+   "remote_ref_at_2026-12-25T1011Z": "3b878de0561a9acf57a5528b826484166794044cf23791c57b0282bd4b273b75",
+   "moved": true
+  },
+  {
+   "repo": "Aetherius-OS",
+   "branch": "consolidation/master-integration-2026-12-25",
+   "baseline_ref": "537bfd1e93a24241ecba119f36f74d0c486aaf56",
+   "remote_ref_at_2026-12-25T1011Z": "3038d9baf62d60059985f8d17a2a8a155ea386f5",
+   "moved": true
+  },
+  {
+   "repo": "Agent-Bridge",
+   "branch": "main",
+   "baseline_ref": "70f2c227aa8d827f29166b0df10affc5b059c1c3",
+   "remote_ref_at_2026-12-25T1011Z": "70f2c227aa8d827f29166b0df10affc5b059c1c3",
+   "moved": false
+  },
+  {
+   "repo": "Materials-Atlas-Table-Codex---MAT",
+   "branch": "main",
+   "baseline_ref": "14b01e55fc72d99179de3fd0fb17c56b2d2c891d",
+   "remote_ref_at_2026-12-25T1011Z": "14b01e55fc72d99179de3fd0fb17c56b2d2c891d",
+   "moved": false
+  },
+  {
+   "repo": "hive-mind-rea-template",
+   "branch": "main",
+   "baseline_ref": "151e7ef36bcfd7e68533ca43019669e829b4805e",
+   "remote_ref_at_2026-12-25T1011Z": "151e7ef36bcfd7e68533ca43019669e829b4805e",
+   "moved": false
+  },
+  {
+   "repo": "Pi-Agent",
+   "branch": "main",
+   "baseline_ref": null,
+   "remote_ref_at_2026-12-25T1011Z": "9a20f9410cb9e9a03fb03cd8521525f29d537b5d",
+   "moved": null,
+   "note": "not part of the 6-repo inventory; observed head recorded"
+  },
+  {
+   "repo": "Genesis-Model",
+   "branch": "main",
+   "baseline_ref": null,
+   "remote_ref_at_2026-12-25T1011Z": "b5a66df265826c27ba45424827699f6139ff47bd",
+   "moved": null,
+   "note": "not part of the 6-repo inventory; observed head recorded"
+  }
+ ],
+ "checkpoint": "tracking/checkpoints/CP-0019.md"
+}

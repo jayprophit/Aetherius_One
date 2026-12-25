@@ -1,0 +1,1220 @@
+{
+ "schema": "tracking/architecture-tree/v1",
+ "generated_at": "2026-12-25T10:15:33Z",
+ "gmr": {
+  "source": "Aetherius-OS/docs/audit/MASTER-REGISTRY-v1.4.json",
+  "declared_total_entries": 5264,
+  "explicit_entries": 3433,
+  "sections": [
+   {
+    "section": "no-section",
+    "title": "(entries without section block)",
+    "count": 299,
+    "status": {
+     "New candidate": 274,
+     "null": 25
+    }
+   },
+   {
+    "section": "033",
+    "title": "E-learning and education",
+    "count": 86,
+    "status": {
+     "Unverified": 86
+    }
+   },
+   {
+    "section": "032",
+    "title": "E-commerce and online marketplaces",
+    "count": 82,
+    "status": {
+     "Unverified": 82
+    }
+   },
+   {
+    "section": "034",
+    "title": "Social media and community networks",
+    "count": 75,
+    "status": {
+     "Unverified": 75
+    }
+   },
+   {
+    "section": "037",
+    "title": "Gaming and interactive entertainment",
+    "count": 67,
+    "status": {
+     "Unverified": 67
+    }
+   },
+   {
+    "section": "035",
+    "title": "Employment, recruitment and professional networking",
+    "count": 63,
+    "status": {
+     "Unverified": 63
+    }
+   },
+   {
+    "section": "065",
+    "title": "First-party operating-system applications",
+    "count": 63,
+    "status": {
+     "Unverified": 63
+    }
+   },
+   {
+    "section": "044",
+    "title": "Business management and Polsia",
+    "count": 58,
+    "status": {
+     "Unverified": 58
+    }
+   },
+   {
+    "section": "016",
+    "title": "Security, privacy and governance",
+    "count": 57,
+    "status": {
+     "Partial": 7,
+     "Implemented": 11,
+     "Unverified": 6,
+     "New candidate": 33
+    }
+   },
+   {
+    "section": "017",
+    "title": "Quantum OS, TriOS and native operating system",
+    "count": 55,
+    "status": {
+     "Partial": 2,
+     "Research": 3,
+     "Unverified": 20,
+     "Missing": 2,
+     "New candidate": 28
+    }
+   },
+   {
+    "section": "003",
+    "title": "Cognitive cores and reasoning",
+    "count": 53,
+    "status": {
+     "Partial": 8,
+     "Implemented": 2,
+     "Unverified": 10,
+     "Research": 10,
+     "New candidate": 23
+    }
+   },
+   {
+    "section": "036",
+    "title": "Events, ticketing and reservations",
+    "count": 53,
+    "status": {
+     "Unverified": 53
+    }
+   },
+   {
+    "section": "047",
+    "title": "Aetherius Store and developer marketplace",
+    "count": 53,
+    "status": {
+     "Unverified": 53
+    }
+   },
+   {
+    "section": "004",
+    "title": "Native neural model architecture",
+    "count": 52,
+    "status": {
+     "Implemented": 16,
+     "Partial": 5,
+     "Missing": 6,
+     "Unverified": 1,
+     "Research": 3,
+     "New candidate": 21
+    }
+   },
+   {
+    "section": "039",
+    "title": "Blogging, journalism and publishing",
+    "count": 52,
+    "status": {
+     "Unverified": 52
+    }
+   },
+   {
+    "section": "048",
+    "title": "Craft Anything, application creation and development",
+    "count": 51,
+    "status": {
+     "Unverified": 51
+    }
+   },
+   {
+    "section": "042",
+    "title": "Finance, investing and automated trading",
+    "count": 50,
+    "status": {
+     "Unverified": 50
+    }
+   },
+   {
+    "section": "045",
+    "title": "Office productivity and document ecosystem",
+    "count": 50,
+    "status": {
+     "Unverified": 50
+    }
+   },
+   {
+    "section": "041",
+    "title": "Creative production and Poietek",
+    "count": 49,
+    "status": {
+     "Unverified": 49
+    }
+   },
+   {
+    "section": "008",
+    "title": "Memory and permanent knowledge",
+    "count": 48,
+    "status": {
+     "Partial": 13,
+     "Unverified": 7,
+     "Implemented": 2,
+     "Missing": 1,
+     "New candidate": 25
+    }
+   },
+   {
+    "section": "055",
+    "title": "Scientific research and Material Atlas",
+    "count": 47,
+    "status": {
+     "Unverified": 47
+    }
+   },
+   {
+    "section": "020",
+    "title": "IDE Workspace and developer environment",
+    "count": 46,
+    "status": {
+     "Partial": 13,
+     "Implemented": 3,
+     "Unverified": 5,
+     "Missing": 1,
+     "New candidate": 24
+    }
+   },
+   {
+    "section": "043",
+    "title": "Payments, digital wallets and decentralised finance",
+    "count": 46,
+    "status": {
+     "Unverified": 46
+    }
+   },
+   {
+    "section": "013",
+    "title": "Autonomous engineering and recursive improvement",
+    "count": 45,
+    "status": {
+     "Implemented": 6,
+     "Partial": 13,
+     "Missing": 3,
+     "Unverified": 1,
+     "Research": 1,
+     "New candidate": 21
+    }
+   },
+   {
+    "section": "015",
+    "title": "Aetherius ONE and first-party AI harness",
+    "count": 45,
+    "status": {
+     "Partial": 19,
+     "Unverified": 7,
+     "Implemented": 4,
+     "Missing": 2,
+     "New candidate": 13
+    }
+   },
+   {
+    "section": "040",
+    "title": "Music, video and entertainment media",
+    "count": 45,
+    "status": {
+     "Unverified": 45
+    }
+   },
+   {
+    "section": "005",
+    "title": "BitNet, mathematical halving and compression",
+    "count": 43,
+    "status": {
+     "Unverified": 2,
+     "Research": 17,
+     "Partial": 1,
+     "New candidate": 23
+    }
+   },
+   {
+    "section": "014",
+    "title": "Agent Bridge and interoperability",
+    "count": 43,
+    "status": {
+     "Implemented": 13,
+     "Partial": 4,
+     "Unverified": 7,
+     "Missing": 1,
+     "New candidate": 18
+    }
+   },
+   {
+    "section": "021",
+    "title": "Research, discovery and scientific intelligence",
+    "count": 43,
+    "status": {
+     "Partial": 4,
+     "Unverified": 12,
+     "New candidate": 27
+    }
+   },
+   {
+    "section": "025",
+    "title": "Cloud, distributed and sovereign infrastructure",
+    "count": 43,
+    "status": {
+     "Partial": 9,
+     "Implemented": 3,
+     "Unverified": 3,
+     "Missing": 3,
+     "New candidate": 25
+    }
+   },
+   {
+    "section": "046",
+    "title": "Communication and collaboration",
+    "count": 43,
+    "status": {
+     "Unverified": 43
+    }
+   },
+   {
+    "section": "054",
+    "title": "Engineering, manufacturing and invention",
+    "count": 43,
+    "status": {
+     "Unverified": 43
+    }
+   },
+   {
+    "section": "066",
+    "title": "Shared identity, account and data services",
+    "count": 43,
+    "status": {
+     "Unverified": 43
+    }
+   },
+   {
+    "section": "028",
+    "title": "First-party operating-system applications",
+    "count": 41,
+    "status": {
+     "Partial": 2,
+     "Unverified": 35,
+     "New candidate": 4
+    }
+   },
+   {
+    "section": "061",
+    "title": "Personal life management and Genesis assistant",
+    "count": 41,
+    "status": {
+     "Unverified": 41
+    }
+   },
+   {
+    "section": "007",
+    "title": "Learning, training and alignment",
+    "count": 40,
+    "status": {
+     "Partial": 1,
+     "Unverified": 1,
+     "New candidate": 38
+    }
+   },
+   {
+    "section": "070",
+    "title": "Trust, safety and regulatory infrastructure",
+    "count": 40,
+    "status": {
+     "Unverified": 40
+    }
+   },
+   {
+    "section": "018",
+    "title": "Unified Compute Fabric and emerging hardware",
+    "count": 39,
+    "status": {
+     "Research": 14,
+     "New candidate": 25
+    }
+   },
+   {
+    "section": "049",
+    "title": "Health, wellbeing and healthcare research",
+    "count": 39,
+    "status": {
+     "Unverified": 39
+    }
+   },
+   {
+    "section": "012",
+    "title": "Hive Mind, Singular Mind and agent intelligence",
+    "count": 38,
+    "status": {
+     "Partial": 9,
+     "Unverified": 8,
+     "Missing": 1,
+     "New candidate": 20
+    }
+   },
+   {
+    "section": "064",
+    "title": "Decentralised internet and immersive web",
+    "count": 38,
+    "status": {
+     "Unverified": 38
+    }
+   },
+   {
+    "section": "071",
+    "title": "Cross-device experience and ambient computing",
+    "count": 38,
+    "status": {
+     "Unverified": 38
+    }
+   },
+   {
+    "section": "011",
+    "title": "Genesis World and simulation",
+    "count": 37,
+    "status": {
+     "Unverified": 10,
+     "Missing": 1,
+     "Research": 4,
+     "New candidate": 22
+    }
+   },
+   {
+    "section": "053",
+    "title": "Housing, property and construction",
+    "count": 37,
+    "status": {
+     "Unverified": 37
+    }
+   },
+   {
+    "section": "067",
+    "title": "Search, discovery and recommendation infrastructure",
+    "count": 37,
+    "status": {
+     "Unverified": 37
+    }
+   },
+   {
+    "section": "002",
+    "title": "Digital organism and biological mechanisms",
+    "count": 36,
+    "status": {
+     "Unverified": 6,
+     "Partial": 3,
+     "Research": 18,
+     "New candidate": 9
+    }
+   },
+   {
+    "section": "029",
+    "title": "Platform services and business applications",
+    "count": 36,
+    "status": {
+     "Unverified": 10,
+     "New candidate": 26
+    }
+   },
+   {
+    "section": "031",
+    "title": "Permanent registries, evidence and project continuity",
+    "count": 36,
+    "status": {
+     "Partial": 8,
+     "Missing": 4,
+     "New candidate": 24
+    }
+   },
+   {
+    "section": "051",
+    "title": "Travel, transport and mobility",
+    "count": 36,
+    "status": {
+     "Unverified": 36
+    }
+   },
+   {
+    "section": "068",
+    "title": "Advertising, marketing and creator economy",
+    "count": 36,
+    "status": {
+     "Unverified": 36
+    }
+   },
+   {
+    "section": "022",
+    "title": "Material Atlas and scientific applications",
+    "count": 35,
+    "status": {
+     "Unverified": 6,
+     "Research": 6,
+     "New candidate": 23
+    }
+   },
+   {
+    "section": "058",
+    "title": "Smart homes, IoT and connected devices",
+    "count": 35,
+    "status": {
+     "Unverified": 35
+    }
+   },
+   {
+    "section": "072",
+    "title": "Additional emerging platform technologies",
+    "count": 35,
+    "status": {
+     "Unverified": 35
+    }
+   },
+   {
+    "section": "056",
+    "title": "Agriculture, food and environmental systems",
+    "count": 33,
+    "status": {
+     "Unverified": 33
+    }
+   },
+   {
+    "section": "069",
+    "title": "Logistics, delivery and service marketplaces",
+    "count": 33,
+    "status": {
+     "Unverified": 33
+    }
+   },
+   {
+    "section": "027",
+    "title": "Plugins, skills and application distribution",
+    "count": 32,
+    "status": {
+     "Implemented": 3,
+     "Partial": 1,
+     "Unverified": 4,
+     "New candidate": 24
+    }
+   },
+   {
+    "section": "038",
+    "title": "Gamification and rewards",
+    "count": 32,
+    "status": {
+     "Unverified": 32
+    }
+   },
+   {
+    "section": "057",
+    "title": "Energy, sustainability and utilities",
+    "count": 32,
+    "status": {
+     "Unverified": 32
+    }
+   },
+   {
+    "section": "062",
+    "title": "Family, children and safeguarding",
+    "count": 32,
+    "status": {
+     "Unverified": 32
+    }
+   },
+   {
+    "section": "063",
+    "title": "Accessibility and inclusive technology",
+    "count": 31,
+    "status": {
+     "Unverified": 31
+    }
+   },
+   {
+    "section": "001",
+    "title": "Genesis identity and digital existence",
+    "count": 30,
+    "status": {
+     "Implemented": 1,
+     "Partial": 1,
+     "Missing": 3,
+     "Unverified": 17,
+     "Research": 5,
+     "New candidate": 3
+    }
+   },
+   {
+    "section": "009",
+    "title": "Multimodal perception and communication",
+    "count": 30,
+    "status": {
+     "Partial": 4,
+     "Unverified": 1,
+     "New candidate": 25
+    }
+   },
+   {
+    "section": "010",
+    "title": "Genesis Human and embodiment",
+    "count": 29,
+    "status": {
+     "Partial": 4,
+     "Unverified": 12,
+     "Research": 1,
+     "New candidate": 12
+    }
+   },
+   {
+    "section": "019",
+    "title": "Quantum and photonic research",
+    "count": 29,
+    "status": {
+     "Research": 12,
+     "New candidate": 17
+    }
+   },
+   {
+    "section": "024",
+    "title": "Robotics, IoT and physical systems",
+    "count": 29,
+    "status": {
+     "Unverified": 2,
+     "New candidate": 26,
+     "Research": 1
+    }
+   },
+   {
+    "section": "050",
+    "title": "Fitness, sports and outdoor activities",
+    "count": 29,
+    "status": {
+     "Unverified": 29
+    }
+   },
+   {
+    "section": "052",
+    "title": "Maps, geography and spatial services",
+    "count": 28,
+    "status": {
+     "Unverified": 28
+    }
+   },
+   {
+    "section": "060",
+    "title": "Legal, compliance and professional services",
+    "count": 28,
+    "status": {
+     "Unverified": 28
+    }
+   },
+   {
+    "section": "026",
+    "title": "Decentralised internet and digital economy",
+    "count": 27,
+    "status": {
+     "Partial": 1,
+     "Unverified": 3,
+     "Research": 2,
+     "New candidate": 21
+    }
+   },
+   {
+    "section": "006",
+    "title": "Inference and execution optimisation",
+    "count": 26,
+    "status": {
+     "New candidate": 26
+    }
+   },
+   {
+    "section": "059",
+    "title": "Government, public services and civic technology",
+    "count": 26,
+    "status": {
+     "Unverified": 26
+    }
+   },
+   {
+    "section": "030",
+    "title": "Sustainability, reliability and energy",
+    "count": 24,
+    "status": {
+     "New candidate": 24
+    }
+   },
+   {
+    "section": "023",
+    "title": "Biological and unconventional computing",
+    "count": 20,
+    "status": {
+     "Research": 19,
+     "New candidate": 1
+    }
+   },
+   {
+    "section": "113",
+    "title": "Persistent personal intelligence",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "114",
+    "title": "Intelligent system configuration",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "115",
+    "title": "Universal settings portability",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "116",
+    "title": "Unified computational intelligence",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "117",
+    "title": "AI-governed self-healing system",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "118",
+    "title": "Unified personal data ownership",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "119",
+    "title": "Intelligent cross-application workflows",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "120",
+    "title": "Adaptive operating-system interfaces",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "121",
+    "title": "Integrated research operating environment",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "122",
+    "title": "Integrated economic and application ecosystem",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "123",
+    "title": "Sustainable operating system",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "124",
+    "title": "Continuous technology evolution",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "125",
+    "title": "Universal device and tool bridge",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   },
+   {
+    "section": "126",
+    "title": "System-wide evidence and transparency",
+    "count": 8,
+    "status": {
+     "Proposed": 8
+    }
+   }
+  ]
+ },
+ "aos_capabilities": {
+  "source": "Aetherius-OS/docs/SYSTEM-CAPABILITY-REGISTRY.yaml",
+  "count": 197,
+  "categories": [
+   {
+    "category": "capability",
+    "count": 107,
+    "status": {
+     "RESEARCH": 81,
+     "VERIFIED": 11,
+     "BLOCKED": 2,
+     "IMPLEMENTED": 5,
+     "PARTIAL": 2,
+     "NOT_STARTED": 6
+    },
+    "sample": [
+     {
+      "id": "CAP-capability-graph",
+      "name": "Capability Graph",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-universal-intent",
+      "name": "Universal Intent and Action Framework",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-identity",
+      "name": "Genesis Identity",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-escalation",
+      "name": "Selective Escalation",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-world-model",
+      "name": "World Model Evaluation",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-project-orchestrator",
+      "name": "Project Orchestrator State",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-memory-governance",
+      "name": "Memory Promotion Boundary",
+      "reported_status": "BLOCKED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-action-proposal",
+      "name": "Action Proposal Seam",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-actuation",
+      "name": "Plan and Action Actuators",
+      "reported_status": "BLOCKED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-tools",
+      "name": "Tool Adapters",
+      "reported_status": "IMPLEMENTED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-runtime-clock",
+      "name": "Deterministic Runtime Clock",
+      "reported_status": "IMPLEMENTED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis-capability-selfmodel",
+      "name": "Capability Self-Model",
+      "reported_status": "IMPLEMENTED",
+      "verification_status": "UNVERIFIED"
+     }
+    ]
+   },
+   {
+    "category": "subsystem",
+    "count": 41,
+    "status": {
+     "PARTIAL": 9,
+     "IMPLEMENTED": 3,
+     "RESEARCH": 22,
+     "NOT_STARTED": 5,
+     "VERIFIED": 2
+    },
+    "sample": [
+     {
+      "id": "CAP-aetherius-os-platform",
+      "name": "Aetherius OS Platform",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-genesis",
+      "name": "Genesis",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-agent-bridge",
+      "name": "Agent Bridge",
+      "reported_status": "IMPLEMENTED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-ide-workspace",
+      "name": "IDE Workspace",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-knowledge-data",
+      "name": "Knowledge and Data",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-applications",
+      "name": "Applications",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-virtual-compute",
+      "name": "Virtual Compute and Execution Targets",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-networking",
+      "name": "Networking",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-ledger-systems",
+      "name": "Ledger and Blockchain Systems",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-iot-robotics-shell",
+      "name": "IoT, Robotics and Shell",
+      "reported_status": "NOT_STARTED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-hardware",
+      "name": "Hardware",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-research-catalogue",
+      "name": "Research Catalogue",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     }
+    ]
+   },
+   {
+    "category": "research-concept",
+    "count": 29,
+    "status": {
+     "RESEARCH": 29
+    },
+    "sample": [
+     {
+      "id": "CAP-priorart-autonomic",
+      "name": "Prior Art - Autonomic Computing",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-priorart-organic",
+      "name": "Prior Art - Organic Computing",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-priorart-agent-os",
+      "name": "Prior Art - LLM Agent Operating Systems",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-priorart-cogarch",
+      "name": "Prior Art - Cognitive Architectures",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-priorart-developmental",
+      "name": "Prior Art - Developmental Robotics",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-priorart-digital-evolution",
+      "name": "Prior Art - Digital Evolution and Artificial Life",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-priorart-homeostatic-ai",
+      "name": "Prior Art - Homeostatic and Interoceptive Machines",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-priorart-self-model",
+      "name": "Prior Art - Robot Self-Modelling",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-priorart-embodied-cognition",
+      "name": "Prior Art - Embodied and Bio-Inspired Cognition",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-collision-digital-organism",
+      "name": "Terminology Collision - Digital Organism",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-collision-living-os",
+      "name": "Terminology Collision - Living Operating System",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-research-strata",
+      "name": "Research - Hierarchical Model Residency",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     }
+    ]
+   },
+   {
+    "category": "service",
+    "count": 9,
+    "status": {
+     "VERIFIED": 4,
+     "PARTIAL": 1,
+     "RESEARCH": 4
+    },
+    "sample": [
+     {
+      "id": "CAP-programme-registry",
+      "name": "Programme and Requirements Registry",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-evidence-traceability",
+      "name": "Evidence Traceability Auditor",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-deployment-packaging",
+      "name": "Deployment and Packaging",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-bridge-policy-engine",
+      "name": "Policy Engine and Action Matrix",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-bridge-executor",
+      "name": "Canonical Executor",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-notification-fabric",
+      "name": "Notification and Attention Fabric",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-shared-services-candidates",
+      "name": "Shared Service Candidates",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-event-fabric",
+      "name": "Global Event Fabric",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-repository-registry",
+      "name": "Repository and Ecosystem Registry",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     }
+    ]
+   },
+   {
+    "category": "interface",
+    "count": 6,
+    "status": {
+     "VERIFIED": 3,
+     "RESEARCH": 3
+    },
+    "sample": [
+     {
+      "id": "CAP-bridge-typed-intake",
+      "name": "Typed Action Intake",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-ide-proposal-adapter",
+      "name": "Proposal to Request Adapter",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-ide-bridge-client",
+      "name": "IDE Bridge Client Facade",
+      "reported_status": "VERIFIED",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-app-as-organ",
+      "name": "App-as-Organ Contract",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-organism-contract",
+      "name": "Organism Contract",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-kernel-interface",
+      "name": "Genesis Kernel Interface",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     }
+    ]
+   },
+   {
+    "category": "application",
+    "count": 3,
+    "status": {
+     "PARTIAL": 2,
+     "NOT_STARTED": 1
+    },
+    "sample": [
+     {
+      "id": "CAP-mat",
+      "name": "Materials Atlas Table Codex",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-poietek",
+      "name": "Poietek",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     },
+     {
+      "id": "CAP-app-suites-future",
+      "name": "Future Application Suites",
+      "reported_status": "NOT_STARTED",
+      "verification_status": "UNVERIFIED"
+     }
+    ]
+   },
+   {
+    "category": "system",
+    "count": 1,
+    "status": {
+     "PARTIAL": 1
+    },
+    "sample": [
+     {
+      "id": "CAP-aetherius-ecosystem",
+      "name": "Aetherius Ecosystem",
+      "reported_status": "PARTIAL",
+      "verification_status": "UNVERIFIED"
+     }
+    ]
+   },
+   {
+    "category": "protocol",
+    "count": 1,
+    "status": {
+     "RESEARCH": 1
+    },
+    "sample": [
+     {
+      "id": "CAP-bridge-envelope",
+      "name": "Low-Bandwidth Bridge Envelope",
+      "reported_status": "RESEARCH",
+      "verification_status": "UNVERIFIED"
+     }
+    ]
+   }
+  ]
+ }
+}

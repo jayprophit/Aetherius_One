@@ -1,0 +1,58 @@
+{
+ "schema": "tracking/execution-queue/v1",
+ "generated_at": "2026-12-25T10:15:33Z",
+ "queue": [
+  {
+   "prio": "P1",
+   "id": "WPK-000013",
+   "title": "Elaborate requirements batch 2 (INF-005..INF-016 etc.) with delegated-approval criteria",
+   "why": "585/620 title-only blocks G02/G03/G05/G11",
+   "depends_on": [],
+   "executable_now": true,
+   "evidence_required": "acceptance criteria per INF + implementation refs + cited tests"
+  },
+  {
+   "prio": "P1",
+   "id": "WPK-000014",
+   "title": "Reconcile requirement universes: decide canonical ID space (INF vs AOS REQ vs Agent-Bridge problems)",
+   "why": "BLK-003; duplicate authority risk across agents",
+   "depends_on": [],
+   "executable_now": true
+  },
+  {
+   "prio": "P2",
+   "id": "WPK-000015",
+   "title": "Hand off G19-IR-001 independent review package to a genuinely independent reviewer",
+   "why": "BLK-001: 0/620 independently verified; 35 elaborated items ready for review",
+   "depends_on": [],
+   "executable_now": true,
+   "note": "requires a reviewer that is not the implementing agent"
+  },
+  {
+   "prio": "P2",
+   "id": "WPK-000016",
+   "title": "Map the 35 elaborated requirements' tests into CI on the consolidation branches",
+   "why": "CI evidence is external-runner evidence; device-only re-execution cannot cover TS/Rust components",
+   "depends_on": [
+    "BLK-004"
+   ],
+   "executable_now": false
+  },
+  {
+   "prio": "P3",
+   "id": "WPK-000017",
+   "title": "Snapshot-pin the moving branches before further reconciliation",
+   "why": "BLK-006: 3 branches moved between 04:58Z and 10:11Z",
+   "depends_on": [],
+   "executable_now": true
+  },
+  {
+   "prio": "P3",
+   "id": "WPK-000018",
+   "title": "Inventory the remaining named projects (Pi-Agent, Universal-Bridge, IDE-Workspace, LedgerLands, CryptoMonopoly)",
+   "why": "discovery coverage 6/10",
+   "depends_on": [],
+   "executable_now": true
+  }
+ ]
+}

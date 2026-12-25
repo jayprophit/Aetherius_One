@@ -1,0 +1,280 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1215873,
+      "canonical_path": "programme/registries/GMR_MASTER_ITEMS.json",
+      "sha256": "3e139988d9e00fbbf709ad97c83d1bd6b8c85f200ef79ee52147c95813061fd4",
+      "source_path": "engineering-knowledge/registries/building-blocks/GMR_MASTER_ITEMS.json",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1496316,
+      "canonical_path": "programme/registries/GMR_AUDIT_FAMILY.json",
+      "sha256": "ceaa9eab6b2a1b6d5b205d5ddc2e2f0e6de8c1d98635a8e8733e5f15974a9982",
+      "source_path": "engineering-knowledge/registries/building-blocks/GMR_AUDIT_FAMILY.json",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 5708,
+      "canonical_path": "programme/registries/GAP_REGISTER.29745.json",
+      "sha256": "fff998f4e309b4c4b8071e60d5ac2c2bbbc1717c15d628940f799a3a4f078c66",
+      "source_path": "engineering-knowledge/gaps/GAP_REGISTER.json",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 6767,
+      "canonical_path": "programme/registries/COMPLETION_GATES.29745.json",
+      "sha256": "060ccba30079778a42c1e0708ad54869cbb2adc4767a7c8af5ad7ac5ff6c3a40",
+      "source_path": "engineering-knowledge/registry/COMPLETION_GATES.json",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 9677,
+      "canonical_path": "programme/registries/NAME_CROSSWALK_CAP_GMR_INF.json",
+      "sha256": "b2e566f8b64b2fa5e2d3ce28b136c86e75a7b5f6e981798dbce72fbd1feaac49",
+      "source_path": "engineering-knowledge/mappings/NAME_CROSSWALK_CAP_GMR_INF.json",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 786447,
+      "canonical_path": "programme/registries/GMR_MASTER_REGISTRY_v1.4.38848.json",
+      "sha256": "1fc75f9d027c40abde8f6ceea7b49b66e6ec8125f99966c3d68c31955c5c86b7",
+      "source_path": "audit/inputs/GMR_MASTER_REGISTRY_v1.4.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 223773,
+      "canonical_path": "programme/registries/AOS_CAPABILITIES.38848.json",
+      "sha256": "266af084a543f50b69304646e2d983485c6018370c89200090777f62abf9f694",
+      "source_path": "audit/inputs/ek/AOS_CAPABILITIES.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 259843,
+      "canonical_path": "programme/recovered/REQUIREMENT_CROSSWALK.recovered-fd11f78.json",
+      "sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+      "source_path": "audit/inputs/crosswalk.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 26221,
+      "canonical_path": "programme/tracking/architecture-tree.json",
+      "sha256": "1693ef7dd01852d7de9567f4afedf355e30a4caf9f6f0dd744990c906324b1d8",
+      "source_path": "audit/tracking/architecture-tree.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 2339,
+      "canonical_path": "programme/tracking/blockers-register.json",
+      "sha256": "42b28cbd58ee7b4adc36a9b0c8975b6f2a4d224feedd24ca62185923fbe5e8bc",
+      "source_path": "audit/tracking/blockers-register.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 9037,
+      "canonical_path": "programme/tracking/completion-report.json",
+      "sha256": "624a92eb5dace3b1923172c7c0879e9a531c976d69feb509e5404a7fd4969bca",
+      "source_path": "audit/tracking/completion-report.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 3164,
+      "canonical_path": "programme/tracking/coverage-report.json",
+      "sha256": "4d7fcac38ae897458adc2bee335d04c125a759c10fb38d3735e7536f44f68157",
+      "source_path": "audit/tracking/coverage-report.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 1473,
+      "canonical_path": "programme/tracking/evidence-index.json",
+      "sha256": "f7160fdac2ff4c6bd856ab84582a743c9c4ce5b95e238f45d17c99a1b1c3346f",
+      "source_path": "audit/tracking/evidence-index.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 1890,
+      "canonical_path": "programme/tracking/execution-queue.json",
+      "sha256": "9124d53f76eea3ef7aacd1198090092d95b2594bdb533f1cfcb58335677553ba",
+      "source_path": "audit/tracking/execution-queue.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 8645,
+      "canonical_path": "programme/tracking/gap-register.json",
+      "sha256": "3f0226939bff9ef006c23f104486b552d3dd9228673edde9d0c04455688cef8e",
+      "source_path": "audit/tracking/gap-register.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 6400,
+      "canonical_path": "programme/tracking/master-registry.yaml",
+      "sha256": "bcc0f3f50be597836d226785e9339fada7ea84df5c03c9535336fff9467589d6",
+      "source_path": "audit/tracking/master-registry.yaml",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 624,
+      "canonical_path": "programme/tracking/progress-history.jsonl",
+      "sha256": "0cb2551060e108c8a6c20818607982f16a7801197acf6de22db46e49091b8245",
+      "source_path": "audit/tracking/progress-history.jsonl",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 2104,
+      "canonical_path": "programme/tracking/repository-delta.json",
+      "sha256": "48f6806832286200eea8c76f6d9c64424f04a05cc3787ae8cccfaf486ca61771",
+      "source_path": "audit/tracking/repository-delta.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 483810,
+      "canonical_path": "programme/tracking/requirements-register.json",
+      "sha256": "6e2b3591de179d6fe88edc438da93ca0467442b105cbe809f7a214bfddc912e4",
+      "source_path": "audit/tracking/requirements-register.json",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 3047,
+      "canonical_path": "programme/tracking/CP-0019.md",
+      "sha256": "dc641580c6b2c8cd9dcd8e507122f5fa82fc226dc44b2365ab20d6e4aa15fb3e",
+      "source_path": "audit/tracking/checkpoints/CP-0019.md",
+      "source_session": "38848"
+    },
+    {
+      "bytes": 6011,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0001-baseline.md",
+      "sha256": "53fb59faf906e8fc7b467cd5312435e336d6a78fd3892200fc44c2acce383073",
+      "source_path": "engineering-knowledge/checkpoints/CP-0001-baseline.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 2745,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0002.md",
+      "sha256": "5207f52063f128c69e1732878a5ce9f706c8ea1d4e9577c09aaeb2a70b2789f8",
+      "source_path": "engineering-knowledge/checkpoints/CP-0002.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 2185,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0003.md",
+      "sha256": "88f3c6a32d4160d54e2a72e7cf177c796c3df257f924d81e6ec284959fe3f49d",
+      "source_path": "engineering-knowledge/checkpoints/CP-0003.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1778,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0004.md",
+      "sha256": "9e9d26f33a5a657c30ed60fb1ec684d1cce9ffb9a842f9a5ab4fd02a18df228a",
+      "source_path": "engineering-knowledge/checkpoints/CP-0004.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 2540,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0005.md",
+      "sha256": "df6e60748de1a5d9c8e46adf7fd1cff7f50c5709acf75b6bc95ea67ca8eaef9a",
+      "source_path": "engineering-knowledge/checkpoints/CP-0005.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 2224,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0006.md",
+      "sha256": "4b0dd0d655db59fce233f1e087a7c82b9de7744d29dcf7778d549b3228a1f02f",
+      "source_path": "engineering-knowledge/checkpoints/CP-0006.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 2047,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0007.md",
+      "sha256": "6144d461e7076a94a723f1e619bd3177dd39000e2e1646119b7bd28066afade6",
+      "source_path": "engineering-knowledge/checkpoints/CP-0007.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1291,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0008.md",
+      "sha256": "4dae1b5a30bce83d8bceb05e35d3ed91502df20587be7de663ee27effdc150a1",
+      "source_path": "engineering-knowledge/checkpoints/CP-0008.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 2174,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0009.md",
+      "sha256": "336b48c5d6e7370d98a0d1e33a08cdc99fda2dd57fc47993ea1d2fed20fb3f13",
+      "source_path": "engineering-knowledge/checkpoints/CP-0009.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1256,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0010.md",
+      "sha256": "374ecadd7891ebc05aecfe55d2ff233d7429292f3531f1c9a6462dc8fbdc71ca",
+      "source_path": "engineering-knowledge/checkpoints/CP-0010.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1540,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0011.md",
+      "sha256": "d02b42abf1df8756801458521b8ea23102396931f0443a72897a3afafce2003e",
+      "source_path": "engineering-knowledge/checkpoints/CP-0011.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 2095,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0012.md",
+      "sha256": "5a04b47583df1b52cbda1384c46daf78cf1608fd15552db34d540c1d2e7e5797",
+      "source_path": "engineering-knowledge/checkpoints/CP-0012.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1715,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0013.md",
+      "sha256": "eeeaf42dc2ebf6d571a0a6ee344321866fd80d2811a85325c6aa9e9d8d177922",
+      "source_path": "engineering-knowledge/checkpoints/CP-0013.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1990,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0014.md",
+      "sha256": "30a02ed3de1f4efe434730dc2a3bc7c082cacaf2553e8f52c804442922952ba0",
+      "source_path": "engineering-knowledge/checkpoints/CP-0014.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1984,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0015.md",
+      "sha256": "48160d67b56a6590b623d82c6c0fb3bea954d10925e2b7f726396fcddacfba84",
+      "source_path": "engineering-knowledge/checkpoints/CP-0015.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1907,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0016.md",
+      "sha256": "d4fd84a5d5ba36e154c6492c68e8064cb1e28d44a24d2f61e8f9fbad97459adf",
+      "source_path": "engineering-knowledge/checkpoints/CP-0016.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 2077,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0017.md",
+      "sha256": "c231973146637b6be7dddef88c8adfbe0222caa34e072f18ce115c767fbf8e5d",
+      "source_path": "engineering-knowledge/checkpoints/CP-0017.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 1470,
+      "canonical_path": "programme/knowledge/checkpoints/CP-0018.md",
+      "sha256": "47874501dd41f9dffdbc16fbde18b022b380c9291ddbcbf1d274697dd7b72ca2",
+      "source_path": "engineering-knowledge/checkpoints/CP-0018.md",
+      "source_session": "29745"
+    },
+    {
+      "bytes": 88148,
+      "canonical_path": "programme/recovered/ABSORBED_CHATS_REGISTRY.27053.json",
+      "sha256": "a7c4fa9a6a8d73230e0a126c0ddc1c2dd9a011f6f0a4a0a3e5fbc8bd90be694f",
+      "source_path": "ABSORBED_CHATS_REGISTRY.json",
+      "source_session": "27053"
+    }
+  ],
+  "generated_at": "2026-12-25T10:29:51Z",
+  "note": "Copies of cross-session engineering records centralised into Aetherius_One for recovery; originals remain untouched in their session workspaces. Verification status of each record is unchanged.",
+  "schema": "aetherius.session-knowledge-manifest/v1"
+}

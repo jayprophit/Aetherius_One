@@ -1,0 +1,479 @@
+{
+ "schema": "mappings/name-crosswalk/v1",
+ "date": "2026-12-23",
+ "method": "exact equality of normalised names (lowercase, ascii, punctuation stripped). Candidate links only - no semantic/fuzzy matching, no ID renumbering.",
+ "counts": {
+  "INF_total": 620,
+  "CAP_total": 197,
+  "GMR_union_total": 3433,
+  "INF_CAP_exact": null,
+  "INF_GMR_exact": null,
+  "CAP_GMR_exact": null,
+  "INF___CAP_exact": 2,
+  "INF___GMR_exact": 87,
+  "CAP___GMR_exact": 2
+ },
+ "links": {
+  "INF_to_CAP": [
+   {
+    "a": "INF-003",
+    "b": "CAP-agent-bridge",
+    "normalised_name": "agent bridge"
+   },
+   {
+    "a": "INF-187",
+    "b": "CAP-causal-reasoning",
+    "normalised_name": "causal reasoning"
+   }
+  ],
+  "INF_to_GMR": [
+   {
+    "a": "INF-082",
+    "b": "GMR-014-015",
+    "normalised_name": "a2a interoperability"
+   },
+   {
+    "a": "INF-541",
+    "b": "GMR-007-011",
+    "normalised_name": "active learning"
+   },
+   {
+    "a": "INF-541",
+    "b": "GMR-183",
+    "normalised_name": "active learning"
+   },
+   {
+    "a": "INF-146",
+    "b": "GMR-012-016",
+    "normalised_name": "agent lifecycle management"
+   },
+   {
+    "a": "INF-198",
+    "b": "GMR-003-029",
+    "normalised_name": "analogical reasoning"
+   },
+   {
+    "a": "INF-465",
+    "b": "GMR-150",
+    "normalised_name": "approximate computing"
+   },
+   {
+    "a": "INF-582",
+    "b": "GMR-157",
+    "normalised_name": "biological computing research"
+   },
+   {
+    "a": "INF-285",
+    "b": "GMR-030-002",
+    "normalised_name": "carbon aware scheduling"
+   },
+   {
+    "a": "INF-187",
+    "b": "GMR-003-024",
+    "normalised_name": "causal reasoning"
+   },
+   {
+    "a": "INF-187",
+    "b": "GMR-179",
+    "normalised_name": "causal reasoning"
+   },
+   {
+    "a": "INF-556",
+    "b": "GMR-046-021",
+    "normalised_name": "collaborative whiteboards"
+   },
+   {
+    "a": "INF-200",
+    "b": "GMR-416",
+    "normalised_name": "collective intelligence"
+   },
+   {
+    "a": "INF-539",
+    "b": "GMR-416",
+    "normalised_name": "collective intelligence"
+   },
+   {
+    "a": "INF-402",
+    "b": "GMR-161",
+    "normalised_name": "computational architecture discovery"
+   },
+   {
+    "a": "INF-256",
+    "b": "GMR-016-044",
+    "normalised_name": "confidential computing"
+   },
+   {
+    "a": "INF-256",
+    "b": "GMR-224",
+    "normalised_name": "confidential computing"
+   },
+   {
+    "a": "INF-135",
+    "b": "GMR-006-024",
+    "normalised_name": "context compression"
+   },
+   {
+    "a": "INF-542",
+    "b": "GMR-184",
+    "normalised_name": "continual learning"
+   },
+   {
+    "a": "INF-194",
+    "b": "GMR-003-025",
+    "normalised_name": "counterfactual reasoning"
+   },
+   {
+    "a": "INF-194",
+    "b": "GMR-180",
+    "normalised_name": "counterfactual reasoning"
+   },
+   {
+    "a": "INF-533",
+    "b": "GMR-003-025",
+    "normalised_name": "counterfactual reasoning"
+   },
+   {
+    "a": "INF-533",
+    "b": "GMR-180",
+    "normalised_name": "counterfactual reasoning"
+   },
+   {
+    "a": "INF-569",
+    "b": "GMR-021-016",
+    "normalised_name": "cross disciplinary discovery"
+   },
+   {
+    "a": "INF-265",
+    "b": "GMR-231",
+    "normalised_name": "cryptographic agility"
+   },
+   {
+    "a": "INF-184",
+    "b": "GMR-066-024",
+    "normalised_name": "data portability"
+   },
+   {
+    "a": "INF-261",
+    "b": "GMR-016-043",
+    "normalised_name": "differential privacy"
+   },
+   {
+    "a": "INF-261",
+    "b": "GMR-229",
+    "normalised_name": "differential privacy"
+   },
+   {
+    "a": "INF-041",
+    "b": "GMR-011-008",
+    "normalised_name": "digital twins"
+   },
+   {
+    "a": "INF-270",
+    "b": "GMR-410",
+    "normalised_name": "environmental intelligence"
+   },
+   {
+    "a": "INF-231",
+    "b": "GMR-008-004",
+    "normalised_name": "episodic memory"
+   },
+   {
+    "a": "INF-236",
+    "b": "GMR-008-017",
+    "normalised_name": "failure memory"
+   },
+   {
+    "a": "INF-260",
+    "b": "GMR-025-019",
+    "normalised_name": "federated learning"
+   },
+   {
+    "a": "INF-260",
+    "b": "GMR-194",
+    "normalised_name": "federated learning"
+   },
+   {
+    "a": "INF-543",
+    "b": "GMR-025-019",
+    "normalised_name": "federated learning"
+   },
+   {
+    "a": "INF-543",
+    "b": "GMR-194",
+    "normalised_name": "federated learning"
+   },
+   {
+    "a": "INF-592",
+    "b": "GMR-054-028",
+    "normalised_name": "generative design"
+   },
+   {
+    "a": "INF-063",
+    "b": "GMR-010-009",
+    "normalised_name": "gesture recognition"
+   },
+   {
+    "a": "INF-173",
+    "b": "GMR-030-023",
+    "normalised_name": "graceful degradation"
+   },
+   {
+    "a": "INF-173",
+    "b": "GMR-258",
+    "normalised_name": "graceful degradation"
+   },
+   {
+    "a": "INF-599",
+    "b": "GMR-024-026",
+    "normalised_name": "hardware in the loop testing"
+   },
+   {
+    "a": "INF-599",
+    "b": "GMR-054-041",
+    "normalised_name": "hardware in the loop testing"
+   },
+   {
+    "a": "INF-268",
+    "b": "GMR-024-019",
+    "normalised_name": "industrial automation"
+   },
+   {
+    "a": "INF-264",
+    "b": "GMR-016-026",
+    "normalised_name": "information flow control"
+   },
+   {
+    "a": "INF-462",
+    "b": "GMR-023-008",
+    "normalised_name": "magnonic computing"
+   },
+   {
+    "a": "INF-081",
+    "b": "GMR-014-014",
+    "normalised_name": "mcp integration"
+   },
+   {
+    "a": "INF-458",
+    "b": "GMR-154",
+    "normalised_name": "memristive computing"
+   },
+   {
+    "a": "INF-193",
+    "b": "GMR-003-014",
+    "normalised_name": "metacognition"
+   },
+   {
+    "a": "INF-193",
+    "b": "GMR-181",
+    "normalised_name": "metacognition"
+   },
+   {
+    "a": "INF-460",
+    "b": "GMR-023-004",
+    "normalised_name": "molecular computing"
+   },
+   {
+    "a": "INF-186",
+    "b": "GMR-003-035",
+    "normalised_name": "neuro symbolic reasoning"
+   },
+   {
+    "a": "INF-186",
+    "b": "GMR-178",
+    "normalised_name": "neuro symbolic reasoning"
+   },
+   {
+    "a": "INF-531",
+    "b": "GMR-003-035",
+    "normalised_name": "neuro symbolic reasoning"
+   },
+   {
+    "a": "INF-531",
+    "b": "GMR-178",
+    "normalised_name": "neuro symbolic reasoning"
+   },
+   {
+    "a": "INF-009",
+    "b": "GMR-361",
+    "normalised_name": "nostr"
+   },
+   {
+    "a": "INF-110",
+    "b": "GMR-029-026",
+    "normalised_name": "payment processing"
+   },
+   {
+    "a": "INF-232",
+    "b": "GMR-008-006",
+    "normalised_name": "procedural memory"
+   },
+   {
+    "a": "INF-277",
+    "b": "GMR-054-031",
+    "normalised_name": "product lifecycle management"
+   },
+   {
+    "a": "INF-157",
+    "b": "GMR-071-013",
+    "normalised_name": "progressive web application"
+   },
+   {
+    "a": "INF-237",
+    "b": "GMR-003-053",
+    "normalised_name": "prospective memory"
+   },
+   {
+    "a": "INF-237",
+    "b": "GMR-008-033",
+    "normalised_name": "prospective memory"
+   },
+   {
+    "a": "INF-432",
+    "b": "GMR-019-020",
+    "normalised_name": "quantum annealing"
+   },
+   {
+    "a": "INF-436",
+    "b": "GMR-019-018",
+    "normalised_name": "quantum resource estimation"
+   },
+   {
+    "a": "INF-428",
+    "b": "GMR-055-031",
+    "normalised_name": "quantum simulation"
+   },
+   {
+    "a": "INF-553",
+    "b": "GMR-009-026",
+    "normalised_name": "real time translation"
+   },
+   {
+    "a": "INF-553",
+    "b": "GMR-046-016",
+    "normalised_name": "real time translation"
+   },
+   {
+    "a": "INF-279",
+    "b": "GMR-043-043",
+    "normalised_name": "regulatory compliance"
+   },
+   {
+    "a": "INF-257",
+    "b": "GMR-016-045",
+    "normalised_name": "remote attestation"
+   },
+   {
+    "a": "INF-257",
+    "b": "GMR-226",
+    "normalised_name": "remote attestation"
+   },
+   {
+    "a": "INF-463",
+    "b": "GMR-018-015",
+    "normalised_name": "reservoir computing"
+   },
+   {
+    "a": "INF-463",
+    "b": "GMR-153",
+    "normalised_name": "reservoir computing"
+   },
+   {
+    "a": "INF-455",
+    "b": "GMR-018-017",
+    "normalised_name": "reversible computing"
+   },
+   {
+    "a": "INF-197",
+    "b": "GMR-003-022",
+    "normalised_name": "scientific reasoning"
+   },
+   {
+    "a": "INF-262",
+    "b": "GMR-228",
+    "normalised_name": "secure multiparty computation"
+   },
+   {
+    "a": "INF-396",
+    "b": "GMR-236",
+    "normalised_name": "software supply chain attestation"
+   },
+   {
+    "a": "INF-233",
+    "b": "GMR-008-034",
+    "normalised_name": "spatial memory"
+   },
+   {
+    "a": "INF-220",
+    "b": "GMR-009-022",
+    "normalised_name": "speaker diarisation"
+   },
+   {
+    "a": "INF-461",
+    "b": "GMR-155",
+    "normalised_name": "spintronic computing"
+   },
+   {
+    "a": "INF-456",
+    "b": "GMR-151",
+    "normalised_name": "stochastic computing"
+   },
+   {
+    "a": "INF-192",
+    "b": "GMR-023-013",
+    "normalised_name": "swarm intelligence"
+   },
+   {
+    "a": "INF-540",
+    "b": "GMR-023-013",
+    "normalised_name": "swarm intelligence"
+   },
+   {
+    "a": "INF-143",
+    "b": "GMR-013-008",
+    "normalised_name": "task scheduling"
+   },
+   {
+    "a": "INF-420",
+    "b": "GMR-005-003",
+    "normalised_name": "ternary neural networks"
+   },
+   {
+    "a": "INF-593",
+    "b": "GMR-054-029",
+    "normalised_name": "topology optimisation"
+   },
+   {
+    "a": "INF-069",
+    "b": "GMR-377",
+    "normalised_name": "universal capability engine"
+   },
+   {
+    "a": "INF-259",
+    "b": "GMR-230",
+    "normalised_name": "zero knowledge proofs"
+   },
+   {
+    "a": "INF-179",
+    "b": "GMR-016-036",
+    "normalised_name": "zero trust architecture"
+   },
+   {
+    "a": "INF-179",
+    "b": "GMR-223",
+    "normalised_name": "zero trust architecture"
+   }
+  ],
+  "CAP_to_GMR": [
+   {
+    "a": "CAP-causal-reasoning",
+    "b": "GMR-003-024",
+    "normalised_name": "causal reasoning"
+   },
+   {
+    "a": "CAP-causal-reasoning",
+    "b": "GMR-179",
+    "normalised_name": "causal reasoning"
+   }
+  ]
+ }
+}
