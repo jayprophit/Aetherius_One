@@ -39,6 +39,9 @@ jobs:
       - name: Native Git preservation hardening regression tests
         working-directory: src
         run: python -m unittest migrations.consolidated.pi-agent.test_native_git_backup_verify
+      - name: Aetherius ONE Hive Mind REA foundation tests
+        working-directory: src
+        run: python -m unittest harness.tests.test_hive_mind_rea
       - name: Schema validation
         working-directory: src
         run: python -m harness.schema .
