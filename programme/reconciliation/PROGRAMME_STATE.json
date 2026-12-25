@@ -1,5 +1,5 @@
 {
-  "auud_round3": {
+  "audf_round3": {
     "branch": "stage22/audf-review-round3-2026-12-25",
     "commit": "bbcb4f4069f5a1f901f7999183077bd5a7c9efc8",
     "findings": 46,
@@ -129,6 +129,13 @@
     "Qualify additional execution environments (Windows/macOS Actions, Codespaces, Crabbox, QEMU, WASM)",
     "Independent verification by a non-implementing reviewer"
   ],
+  "programme_control": {
+    "cross_session_test": "harness/tests/test_programme_control.py",
+    "gate_spec": "programme/GATE_MEASUREMENT_SPEC.json",
+    "module": "harness/programme_control.py",
+    "task_count": 141,
+    "task_registry": "programme/TASKS.json"
+  },
   "requirement_recovery": {
     "authoritative_registry": {
       "commit": "fd11f78440f42cb9cada05e0b3a483f9aec09e01",
@@ -207,5 +214,35 @@
     }
   ],
   "schema": "aetherius.programme-state/v1",
-  "stage": "Stage 23 programme synchronisation checkpoint (single-session execution; roles sequential)"
+  "stage": "Stage 23 programme synchronisation checkpoint (single-session execution; roles sequential)",
+  "sync_findings": {
+    "SYNC-F001": {
+      "detail": "Both copies have 620 records and identical content SHA-256 50ca97b7...; different blob identifiers arise because Aetherius_One uses SHA-256 git object format while Pi-Agent uses SHA-1; semantic equality verified.",
+      "status": "resolved_with_note"
+    },
+    "SYNC-F002": {
+      "detail": "harness/programme_control.py implements file-backed tasks, leases, heartbeats, revisions and journal; CI tests exercise thread and process contention.",
+      "status": "addressed_by_implementation"
+    },
+    "SYNC-F003": {
+      "detail": "PROGRAMME_STATE key renamed auud_round3 -> audf_round3.",
+      "status": "fixed"
+    },
+    "SYNC-F004": {
+      "detail": "programme/TASKS.json generated with 141 individually identified dependency-aware tasks.",
+      "status": "fixed"
+    },
+    "SYNC-F005": {
+      "detail": "programme/GATE_MEASUREMENT_SPEC.json defines proposed measurable evidence for 11 unmeasured gates; no values measured yet.",
+      "status": "partially_addressed"
+    },
+    "SYNC-F006": {
+      "detail": "Branch integration into canonical baselines requires owner approval/protected merge; not performed.",
+      "status": "open_blocked"
+    },
+    "SYNC-F007": {
+      "detail": "Universe classification recorded; full deduplicated crosswalk not yet produced.",
+      "status": "open_partial"
+    }
+  }
 }
