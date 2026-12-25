@@ -2,10 +2,10 @@
   "counts": {
     "discovered_not_probed": 6,
     "not_configured_or_available": 4,
-    "operational": 5,
+    "operational": 6,
     "paid_resources_activated": 0,
     "pending": 0,
-    "total": 16
+    "total": 17
   },
   "environments": [
     {
@@ -733,9 +733,66 @@
         "cross_platform_regression"
       ],
       "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "GitHub Actions job",
+      "availability": "available",
+      "communication": [
+        "GitHub Actions workflow native-kernel-boot.yml"
+      ],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "GitHub-hosted standard runner",
+      "data_residency_privacy": "GitHub-hosted",
+      "dependencies_and_blockers": [],
+      "environment_type": "emulator_qemu",
+      "execution_time_limits": "runner default",
+      "free_allowance": "public repo standard runners",
+      "installed_tools": [
+        "QEMU",
+        "OVMF",
+        "dtolnay/rust-toolchain",
+        "make",
+        "gcc"
+      ],
+      "integration_status": "operational_qualified_for_workflows_run",
+      "isolation": "GitHub-hosted ephemeral VM",
+      "known_limitations": [
+        "QEMU serial smoke is emulator qualification, not physical hardware qualification"
+      ],
+      "languages": [
+        "c",
+        "rust"
+      ],
+      "last_successful_execution": {
+        "commit": "81e636611df28ca7bff3a422172198ea4b5a32a3",
+        "conclusion": "success",
+        "repository": "jayprophit/Aetherius-OS",
+        "run_id": 51782758491
+      },
+      "licence_usage_restrictions": "GitHub Terms; public repository standard runners",
+      "memory_storage": "GitHub-hosted standard runner",
+      "network_permissions": "internet in job",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "none incurred",
+      "provider": "GitHub Actions",
+      "provider_id": "github-actions-qemu-ovmf",
+      "qualification_evidence": [
+        "native-kernel-boot workflow run 51782758491 at 81e6366: jobs C kernel host tests and Rust UEFI boot build + QEMU serial smoke both success"
+      ],
+      "workloads": [
+        "kernel_host_tests",
+        "uefi_boot_build",
+        "qemu_serial_smoke"
+      ],
+      "zero_additional_spend_required": true
     }
   ],
-  "generated_at": "2026-12-25T11:14:51Z",
+  "generated_at": "2026-12-25T12:11:08Z",
   "lifecycle": [
     "DISCOVER",
     "REGISTER",

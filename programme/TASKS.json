@@ -12,7 +12,7 @@
       "Genesis": 5,
       "MAT": 8
     },
-    "completed": 5,
+    "completed": 6,
     "total": 158
   },
   "generated_at": "2026-12-25T10:36:23Z",
@@ -3668,6 +3668,11 @@
       "acceptance_criteria": [
         "real probe execution recorded with environment version, commands, exit codes and log digest"
       ],
+      "completion_evidence": {
+        "completed_at": "2026-12-25T12:11:08Z",
+        "evidence_digest": "sha256:3493278e23ce41dba582c2a1e209fb21f42adc8704b220369c7604d020937dd3",
+        "independent_verification": false
+      },
       "dependencies": [],
       "evidence_required": [
         "probe log",
@@ -3679,7 +3684,7 @@
       "source_refs": [
         "EXECUTION_ENVIRONMENTS.json"
       ],
-      "status": "queued",
+      "status": "completed",
       "tags": [
         "execution-fabric"
       ],

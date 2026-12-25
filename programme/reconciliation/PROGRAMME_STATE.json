@@ -239,6 +239,34 @@
     "tasks_completed": 5,
     "tasks_total": 158
   },
+  "stage27": {
+    "agent_bridge_repair": {
+      "branch": "stage27/registry-json-repair-2026-12-25",
+      "commit": "958b502ff0215bb7b96424b1b01094a9d3659e57",
+      "files_fixed": 6,
+      "remaining_invalid": 9,
+      "task": "TASK-AB-001 partial"
+    },
+    "auud_integration": {
+      "branch": "stage27/audf-integrated-2026-12-25",
+      "ci_run": 51781339405,
+      "commit": "6e63386959010902a75ddae08021658f1652e619",
+      "jobs": "ubuntu/windows/macos success incl round-3 tests"
+    },
+    "durable_backups": {
+      "IDE-Workspace": "published in 14 chunks at OS 57d4319; 14/14 blob SHAs verified; assembly sha256 4f83e099 matched",
+      "Poietek": "published in 8 chunks at OS 57d4319; 8/8 blob SHAs verified; assembly sha256 ad503192 matched"
+    },
+    "owner_authorizations_registry": "programme/reconciliation/OWNER_AUTHORIZATIONS.json",
+    "qemu_qualification": {
+      "commit": "81e636611df28ca7bff3a422172198ea4b5a32a3",
+      "conclusion": "success",
+      "run_id": 51782758491,
+      "workflow": "native-kernel-boot.yml"
+    },
+    "retirement_deleted": 0,
+    "tasks_completed": 6
+  },
   "sync_findings": {
     "SYNC-F001": {
       "detail": "Both copies have 620 records and identical content SHA-256 50ca97b7...; different blob identifiers arise because Aetherius_One uses SHA-256 git object format while Pi-Agent uses SHA-1; semantic equality verified.",
