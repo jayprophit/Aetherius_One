@@ -7,6 +7,7 @@ It delegates validation and execution to the authoritative VisualExecutionEngine
 from __future__ import annotations
 
 from typing import Any, Callable
+import inspect
 
 try:
     from . import visual_studio as vs
@@ -26,6 +27,23 @@ class VisualExecutionService:
         self.engine_factory = engine_factory
         self.identity_verifier = identity_verifier
 
+    def _engine_for(self, actor: str):
+        """Create an engine bound to the authenticated actor (VS-F028)."""
+        try:
+            sig = inspect.signature(self.engine_factory)
+            accepts_actor = len([p for p in sig.parameters.values()
+                                 if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD,
+                                               p.KEYWORD_ONLY)]) > 0
+        except (TypeError, ValueError):
+            accepts_actor = False
+        if accepts_actor:
+            engine = self.engine_factory(actor)
+        else:
+            engine = self.engine_factory()
+        if getattr(engine, "agent", None) != actor:
+            raise vs.VisualPermissionDenied("engine identity does not match authenticated actor")
+        return engine
+
     def dispatch(self, method: str, path: str, body: dict | None, actor: str,
                  actor_proof: Any) -> dict:
         if not isinstance(method, str) or method.upper() != "POST":
@@ -44,7 +62,7 @@ class VisualExecutionService:
         if not isinstance(graph, dict):
             return {"ok": False, "error": "graph_required"}
         try:
-            engine = self.engine_factory()
+            engine = self._engine_for(actor)
             if path == "/api/visual/validate":
                 plan = vs.validate_graph(graph, engine.registry,
                                          max_feedback_iterations=engine.max_feedback_iterations,
@@ -53,8 +71,6 @@ class VisualExecutionService:
                 return {"ok": True, "order": plan["order"],
                         "feedback_edges": [e["id"] for e in plan["feedback_edges"]]}
             if path == "/api/visual/execute":
-                if actor != engine.agent:
-                    return {"ok": False, "error": "actor_mismatch"}
                 resume = body.get("resume", False)
                 if type(resume) is not bool:
                     return {"ok": False, "error": "resume_must_be_boolean"}
