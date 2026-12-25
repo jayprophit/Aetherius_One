@@ -2,9 +2,10 @@
   "counts": {
     "discovered_not_probed": 6,
     "not_configured_or_available": 4,
-    "operational": 3,
+    "operational": 4,
     "paid_resources_activated": 0,
-    "total": 14
+    "pending": 1,
+    "total": 16
   },
   "environments": [
     {
@@ -42,10 +43,11 @@
         "typescript"
       ],
       "last_successful_execution": {
-        "commit": "f92b8083d60a6569309efb894a798baa834f98ae",
+        "commit": "81e636611df28ca7bff3a422172198ea4b5a32a3",
         "conclusion": "success",
+        "platform": "ubuntu-latest",
         "repository": "jayprophit/Aetherius-OS",
-        "run_id": 51767529238
+        "run_id": 51771958931
       },
       "licence_usage_restrictions": "GitHub Terms; public repository standard runners",
       "memory_storage": "",
@@ -58,7 +60,8 @@
       "provider_id": "github-actions-ubuntu-latest-x64",
       "qualification_evidence": [
         "Aetherius-OS CI run 51756104815 (43e4b377): 7/7 jobs success",
-        "Aetherius-OS CI run 51767529238 (f92b808): 7/7 jobs success incl round-2 tests and fork multiprocess test"
+        "Aetherius-OS CI run 51767529238 (f92b808): 7/7 jobs success incl round-2 tests and fork multiprocess test",
+        "Stage 24 cross-platform run 51771958931 (81e6366): ubuntu-latest python 3.12 all AUDF suites success"
       ],
       "workloads": [
         "unit_tests",
@@ -73,21 +76,19 @@
         "arm64"
       ],
       "authentication_requirements": "GitHub Actions job",
-      "availability": "unknown",
+      "availability": "available",
       "communication": [
-        "GitHub Actions"
+        "GitHub Actions workflow"
       ],
       "cost_incurred": false,
-      "cpu_gpu_tpu_npu": "",
-      "data_residency_privacy": "unknown",
+      "cpu_gpu_tpu_npu": "GitHub-hosted standard runner (public repo)",
+      "data_residency_privacy": "GitHub-hosted",
       "dependencies_and_blockers": [],
       "environment_type": "ci_runner",
-      "execution_time_limits": "unknown",
-      "free_allowance": "not verified",
+      "execution_time_limits": "runner default",
+      "free_allowance": "public repo standard runners",
       "installed_tools": [
-        "python3",
-        "pytest",
-        "numpy"
+        "python3"
       ],
       "integration_status": "operational_qualified_for_workflows_run",
       "isolation": "GitHub-hosted ephemeral VM",
@@ -101,22 +102,21 @@
         "repository": "jayprophit/Aetherius-OS",
         "run_id": 51767529238
       },
-      "licence_usage_restrictions": "",
-      "memory_storage": "",
-      "network_permissions": "unknown",
+      "licence_usage_restrictions": "GitHub Terms; public repository standard runners",
+      "memory_storage": "GitHub-hosted standard runner",
+      "network_permissions": "internet in job",
       "operating_systems": [
         "linux"
       ],
-      "potential_charges": "unknown",
+      "potential_charges": "none incurred in this stage",
       "provider": "GitHub Actions",
       "provider_id": "github-actions-ubuntu-24.04-arm",
       "qualification_evidence": [
-        "Aetherius-OS CI run 51756104815: kernel tests (arm64) success",
-        "run 51767529238: kernel tests (arm64) success"
+        "Aetherius-OS CI runs 51756104815 and 51767529238: kernel tests (arm64) success"
       ],
       "workloads": [
-        "kernel_compute_tests",
-        "arm64_regression"
+        "stdlib_tests",
+        "cross_platform_regression"
       ],
       "zero_additional_spend_required": true
     },
@@ -628,9 +628,109 @@
       "qualification_evidence": [],
       "workloads": [],
       "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "GitHub Actions job",
+      "availability": "available",
+      "communication": [
+        "GitHub Actions workflow"
+      ],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "GitHub-hosted standard runner (public repo)",
+      "data_residency_privacy": "GitHub-hosted",
+      "dependencies_and_blockers": [],
+      "environment_type": "ci_runner",
+      "execution_time_limits": "runner default",
+      "free_allowance": "public repo standard runners",
+      "installed_tools": [
+        "python3"
+      ],
+      "integration_status": "operational_qualified_for_workflows_run",
+      "isolation": "GitHub-hosted ephemeral VM",
+      "known_limitations": [],
+      "languages": [
+        "python"
+      ],
+      "last_successful_execution": {
+        "commit": "81e636611df28ca7bff3a422172198ea4b5a32a3",
+        "conclusion": "success",
+        "job_id": 160051201332,
+        "repository": "jayprophit/Aetherius-OS",
+        "run_id": 51771958931
+      },
+      "licence_usage_restrictions": "GitHub Terms; public repository standard runners",
+      "memory_storage": "GitHub-hosted standard runner",
+      "network_permissions": "internet in job",
+      "operating_systems": [
+        "windows"
+      ],
+      "potential_charges": "none incurred in this stage",
+      "provider": "GitHub Actions",
+      "provider_id": "github-actions-windows-x64",
+      "qualification_evidence": [
+        "cross-platform run 51771630854 first attempt: Windows failed concurrent-writer test (os.replace PermissionError)",
+        "fix: per-path thread lock + msvcrt lock + retry replace (commit 81e6366)",
+        "cross-platform run 51771958931 job 160051201332: windows-latest python 3.12 all AUDF suites success"
+      ],
+      "workloads": [
+        "stdlib_tests",
+        "cross_platform_regression"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "arm64"
+      ],
+      "authentication_requirements": "GitHub Actions job",
+      "availability": "available",
+      "communication": [
+        "GitHub Actions workflow"
+      ],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "GitHub-hosted standard runner (public repo)",
+      "data_residency_privacy": "GitHub-hosted",
+      "dependencies_and_blockers": [],
+      "environment_type": "ci_runner",
+      "execution_time_limits": "runner default",
+      "free_allowance": "public repo standard runners",
+      "installed_tools": [
+        "python3"
+      ],
+      "integration_status": "probe_submitted_queued",
+      "isolation": "GitHub-hosted ephemeral VM",
+      "known_limitations": [
+        "macOS qualification run was still queued when this checkpoint was written"
+      ],
+      "languages": [
+        "python"
+      ],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "GitHub Terms; public repository standard runners",
+      "memory_storage": "GitHub-hosted standard runner",
+      "network_permissions": "internet in job",
+      "operating_systems": [
+        "macos"
+      ],
+      "potential_charges": "none incurred in this stage",
+      "provider": "GitHub Actions",
+      "provider_id": "github-actions-macos",
+      "qualification_evidence": [
+        "cross-platform run 51771630854: macos-latest failed fork multiprocess test (event store TOCTOU)",
+        "fix: pre-read stat signature in event store + per-path lock (commit 81e6366)",
+        "cross-platform run 51771958931: macos-latest job queued at checkpoint; result not yet verified"
+      ],
+      "workloads": [
+        "stdlib_tests",
+        "cross_platform_regression"
+      ],
+      "zero_additional_spend_required": true
     }
   ],
-  "generated_at": "2026-12-25T10:07:32Z",
+  "generated_at": "2026-12-25T10:44:29Z",
   "lifecycle": [
     "DISCOVER",
     "REGISTER",
