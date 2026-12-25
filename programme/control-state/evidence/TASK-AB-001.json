@@ -1,0 +1,41 @@
+{
+  "executed_at": "2026-12-25T12:19:30Z",
+  "executed_by": "session-32772-local-worker",
+  "independent_verification": false,
+  "proof": {
+    "branch": "stage27/registry-json-repair-2026-12-25",
+    "ci_confirmed_note": "Kai independently confirmed Agent-Bridge run 51783761112 success and Aetherius_One run 51784029487 success",
+    "commits": [
+      "958b502ff0215bb7b96424b1b01094a9d3659e57",
+      "68cc89afcb3098069d6e51a4d6a96cab17e10f60"
+    ],
+    "new_ci_run": {
+      "conclusion": "success",
+      "head": "68cc89afcb3098069d6e51a4d6a96cab17e10f60",
+      "id": 51783761112,
+      "status": "completed"
+    },
+    "prior_ci_run": {
+      "conclusion": "success",
+      "head": "958b502ff0215bb7b96424b1b01094a9d3659e57",
+      "id": 51782827045
+    },
+    "repository": "jayprophit/Agent-Bridge",
+    "validation": {
+      "invalid_after": 0,
+      "invalid_before": 15,
+      "registry_counts": {
+        "AETHERIUS_REPOSITORY_REGISTRY": 245,
+        "SHARED_COMPONENTS": 24,
+        "candidate_repository_map": 352,
+        "deduplicated_candidate_registry": 290,
+        "normalized_candidate_registry": 352,
+        "repository_classification": 200
+      },
+      "tests_passed_local": 2
+    },
+    "verification": "All 15 previously invalid Agent-Bridge JSON files repaired: 6 UTF-8 BOM stripped (commit 958b502) and 9 converted/fixed to strict JSON preserving declarations/data (commit 68cc89a). Repository-wide validation test passes locally 2/2; consumers pass2_context_enrichment.py and pass2_domain_enrichment.py updated to json.load; no invalid .json remains in extracted tree."
+  },
+  "schema": "aetherius.task-evidence/v1",
+  "task_id": "TASK-AB-001"
+}

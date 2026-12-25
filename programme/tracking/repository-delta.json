@@ -1,0 +1,64 @@
+{
+ "schema": "tracking/repository-delta/v1",
+ "generated_at": "2026-12-25T10:15:33Z",
+ "repos": [
+  {
+   "repo": "Genesis",
+   "branch": "consolidation/authorized-2026-12-25",
+   "baseline_ref": "5dfa029e3cb54a0e2b6021f905309083a489b8fa",
+   "remote_ref_at_2026-12-25T1011Z": "80ad4bd8273f738464626d927eadae415a483faa",
+   "moved": true
+  },
+  {
+   "repo": "Aetherius_One",
+   "branch": "consolidation/pi-agent-into-aetherius-one-2026-12-25",
+   "baseline_ref": "f0538ab50b7d5d748d119e914a5e2928424fd464a8ef21d0aa98f380454f00d6",
+   "remote_ref_at_2026-12-25T1011Z": "3b878de0561a9acf57a5528b826484166794044cf23791c57b0282bd4b273b75",
+   "moved": true
+  },
+  {
+   "repo": "Aetherius-OS",
+   "branch": "consolidation/master-integration-2026-12-25",
+   "baseline_ref": "537bfd1e93a24241ecba119f36f74d0c486aaf56",
+   "remote_ref_at_2026-12-25T1011Z": "3038d9baf62d60059985f8d17a2a8a155ea386f5",
+   "moved": true
+  },
+  {
+   "repo": "Agent-Bridge",
+   "branch": "main",
+   "baseline_ref": "70f2c227aa8d827f29166b0df10affc5b059c1c3",
+   "remote_ref_at_2026-12-25T1011Z": "70f2c227aa8d827f29166b0df10affc5b059c1c3",
+   "moved": false
+  },
+  {
+   "repo": "Materials-Atlas-Table-Codex---MAT",
+   "branch": "main",
+   "baseline_ref": "14b01e55fc72d99179de3fd0fb17c56b2d2c891d",
+   "remote_ref_at_2026-12-25T1011Z": "14b01e55fc72d99179de3fd0fb17c56b2d2c891d",
+   "moved": false
+  },
+  {
+   "repo": "hive-mind-rea-template",
+   "branch": "main",
+   "baseline_ref": "151e7ef36bcfd7e68533ca43019669e829b4805e",
+   "remote_ref_at_2026-12-25T1011Z": "151e7ef36bcfd7e68533ca43019669e829b4805e",
+   "moved": false
+  },
+  {
+   "repo": "Pi-Agent",
+   "branch": "main",
+   "baseline_ref": null,
+   "remote_ref_at_2026-12-25T1011Z": "9a20f9410cb9e9a03fb03cd8521525f29d537b5d",
+   "moved": null,
+   "note": "not part of the 6-repo inventory; observed head recorded"
+  },
+  {
+   "repo": "Genesis-Model",
+   "branch": "main",
+   "baseline_ref": null,
+   "remote_ref_at_2026-12-25T1011Z": "b5a66df265826c27ba45424827699f6139ff47bd",
+   "moved": null,
+   "note": "not part of the 6-repo inventory; observed head recorded"
+  }
+ ]
+}

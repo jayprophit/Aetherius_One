@@ -1,0 +1,26 @@
+{
+  "files": {
+    "INVENTORY_SUMMARY.md": {
+      "bytes": 7089,
+      "sha256": "3b749209bf4f240d17ab221846d4262e7db4b81e80f8858e36b173675a0beb3b"
+    },
+    "README.md": {
+      "bytes": 3064,
+      "sha256": "b27ccac2d18c73dc4fa66f926f2624419251efe15e4473bda492ce887bcce145"
+    },
+    "file_inventory.jsonl.gz": {
+      "bytes": 1649274,
+      "sha256": "e7689fbd22991bc12d15a71af5af0073035771b509284a18155003dc3474aba8"
+    },
+    "repository_inventory.json": {
+      "bytes": 47556,
+      "sha256": "454c1601402b461d7ad535373160b6897a499956d3aa9b1bcfe972ca3baa215a"
+    },
+    "requirements_baseline.json": {
+      "bytes": 196819,
+      "sha256": "efd3b9c9f17a18896847b835a2318fec04dab80313416495b50af07e9d708431"
+    }
+  },
+  "generated_at": "2026-12-25",
+  "schema": "aetherius-audit-manifest/v1"
+}

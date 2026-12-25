@@ -1,0 +1,179 @@
+name: pi-agent-migration-validation
+on:
+  push:
+    branches: [consolidation/pi-agent-into-aetherius-one-2026-12-25]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migration-and-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download SHA-256 repository archive via API
+        run: |
+          mkdir src
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          ARCHIVE_SHA=$(sha256sum repo.tar.gz | awk '{print $1}')
+          tar -xzf repo.tar.gz -C src --strip-components=1
+          rm -f repo.tar.gz
+          cd src
+          git init -q
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git add -A
+          git commit -qm "materialized migration snapshot for harness qualification"
+          python3 - "$ARCHIVE_SHA" <<'PY'
+          import json, os, subprocess, sys, time
+          binding = {
+            "schema": "aetherius-ci-source-binding/v1",
+            "repository": os.environ.get("GITHUB_REPOSITORY"),
+            "event": os.environ.get("GITHUB_EVENT_NAME"),
+            "ref": os.environ.get("GITHUB_REF_NAME"),
+            "authoritative_remote_revision": os.environ.get("GITHUB_SHA"),
+            "archive_sha256": sys.argv[1],
+            "archive_source": "GitHub API tarball of authoritative revision",
+            "materialized_snapshot_commit": subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip(),
+            "snapshot_note": "materialized local Git snapshot is synthetic and is not an authoritative remote commit identity",
+            "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+            "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+            "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+          }
+          os.makedirs("ci", exist_ok=True)
+          with open("ci/source-binding.json", "w", encoding="utf-8") as f:
+              json.dump(binding, f, indent=2, sort_keys=True)
+          PY
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Verify source archive, manifest and integrated harness parity
+        working-directory: src
+        run: python migrations/consolidated/pi-agent/verify_migration.py .
+      - name: History restoration verifier v2 regression tests
+        working-directory: src
+        run: python migrations/consolidated/pi-agent/test_history_restore_verify_v2.py
+      - name: Verify IDE-Workspace archive chunks and integrated source parity
+        working-directory: src
+        run: python migrations/consolidated/ide-workspace/verify_migration.py .
+      - name: Universal Hive Mind orchestration regression tests
+        working-directory: src
+        run: python -m unittest harness.tests.test_hive_mind_orchestrator
+      - name: Native Git preservation hardening regression tests
+        working-directory: src
+        run: python -m unittest migrations.consolidated.pi-agent.test_native_git_backup_verify
+      - name: Schema validation
+        working-directory: src
+        run: python -m harness.schema .
+      - name: Run migrated Pi-Agent harness tests
+        working-directory: src
+        run: python -m unittest discover -s harness/tests
+      - name: Upload machine-readable source binding
+        uses: actions/upload-artifact@v4
+        with:
+          name: migration-source-binding
+          path: src/ci/source-binding.json
+
+  native-git-preservation:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: Pi-Agent, rev: 9e64c8e852bbbad729dc4a1a194813883d29c5cd, default_ref: refs/heads/main }
+          - { repo: IDE-Workspace, rev: f6ae5725defb0c50590ad6078839296505b7183f, default_ref: refs/heads/master }
+          - { repo: Genesis-Model, rev: b5a66df265826c27ba45424827699f6139ff47bd, default_ref: refs/heads/main }
+          - { repo: CryptoMonopoly, rev: ed93a1c15a25076f98ee715a591cb84a63c7965d, default_ref: refs/heads/main }
+          - { repo: LedgerLands, rev: 039961d431fec6e1b0fcb319331f72b7f7e5aaab, default_ref: refs/heads/main }
+          - { repo: football-card-game, rev: 07b965b97c2c9bf219f42729e55469669d77f377, default_ref: refs/heads/main }
+    steps:
+      - name: Download verifier scripts archive via API
+        run: |
+          mkdir src
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          tar -xzf repo.tar.gz -C src --strip-components=1
+      - name: Native Git mirror, durable bundle and exact restoration verification
+        run: |
+          python src/migrations/consolidated/pi-agent/native_git_backup_verify.py \
+            --repo "jayprophit/${{ matrix.repo }}" \
+            --out "native-${{ matrix.repo }}.json" \
+            --bundle-out "native-${{ matrix.repo }}.bundle" \
+            --expected-revision "${{ matrix.rev }}" \
+            --expected-default-ref "${{ matrix.default_ref }}"
+      - name: Upload retained native bundle and verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-bundle-${{ matrix.repo }}
+          retention-days: 90
+          path: |
+            native-${{ matrix.repo }}.bundle
+            native-${{ matrix.repo }}.json
+
+  native-restore-from-retained:
+    needs: native-git-preservation
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: Pi-Agent }
+          - { repo: IDE-Workspace }
+          - { repo: Genesis-Model }
+          - { repo: CryptoMonopoly }
+          - { repo: LedgerLands }
+          - { repo: football-card-game }
+    steps:
+      - name: Download verifier scripts archive via API
+        run: |
+          mkdir src
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          tar -xzf repo.tar.gz -C src --strip-components=1
+      - name: Download retained native bundle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: native-bundle-${{ matrix.repo }}
+          path: retained-input
+      - name: Restore and verify from retained bundle without source repository access
+        run: |
+          python src/migrations/consolidated/pi-agent/native_git_restore_only.py \
+            --bundle "retained-input/native-${{ matrix.repo }}.bundle" \
+            --report "retained-input/native-${{ matrix.repo }}.json" \
+            --out "restore-${{ matrix.repo }}.json"
+      - name: Upload independent restore verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-restore-${{ matrix.repo }}
+          retention-days: 90
+          path: restore-${{ matrix.repo }}.json
+
+  visual-http-browser:
+    name: Visual Studio HTTP endpoint and Chromium browser-to-harness E2E
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download SHA-256 repository archive via API
+        run: |
+          mkdir src
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          tar -xzf repo.tar.gz -C src --strip-components=1
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install Playwright Python client and locate system browser
+        run: |
+          python -m pip install --quiet playwright==1.51.0
+          for p in /usr/bin/google-chrome /usr/bin/google-chrome-stable /usr/bin/chromium /usr/bin/chromium-browser; do
+            if [ -x "$p" ]; then echo "CHROMIUM_PATH=$p" >> "$GITHUB_ENV"; echo "using $p"; break; fi
+          done
+          if ! grep -q '^CHROMIUM_PATH=' "$GITHUB_ENV"; then
+            sudo apt-get update
+            sudo apt-get install -y chromium || sudo apt-get install -y chromium-browser
+            for p in /usr/bin/chromium /usr/bin/chromium-browser /usr/bin/google-chrome; do
+              if [ -x "$p" ]; then echo "CHROMIUM_PATH=$p" >> "$GITHUB_ENV"; echo "using $p"; break; fi
+            done
+          fi
+      - name: HTTP endpoint end-to-end qualification
+        working-directory: src
+        run: python harness/tests/visual_http_e2e.py
+      - name: Real Chromium browser-to-harness execution
+        working-directory: src
+        env:
+          REQUIRE_PLAYWRIGHT: '1'
+        run: python harness/tests/visual_browser_e2e.py

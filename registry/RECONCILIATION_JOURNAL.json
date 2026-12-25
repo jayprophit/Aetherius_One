@@ -1,0 +1,638 @@
+{
+  "batch_results": [
+    {
+      "evidence": [
+        "harness/workers.py:AgentBridge",
+        "harness/worker_qualification.py",
+        "harness/worker_adapters.py"
+      ],
+      "name": "Agent Bridge",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "remote failure/timeout/cancel acceptance pending approval",
+      "requirement_id": "INF-003",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Decentralised infrastructure",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "decentralised infra not implemented",
+      "requirement_id": "INF-006",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Missing"
+    },
+    {
+      "evidence": [
+        "harness/queue.py",
+        "harness/workflow.py"
+      ],
+      "name": "Distributed computing",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "single-device durable queue only; no distributed runtime",
+      "requirement_id": "INF-007",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Nostr",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "Nostr protocol not implemented",
+      "requirement_id": "INF-009",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Blockchain and Web3",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "blockchain/Web3 not implemented",
+      "requirement_id": "INF-010",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Universal chat application",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "universal chat not implemented",
+      "requirement_id": "INF-011",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "VoIP and telephony",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "VoIP/telephony not implemented",
+      "requirement_id": "INF-012",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Offline mesh networking",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "offline mesh not implemented",
+      "requirement_id": "INF-013",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Digital humans",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "digital humans not implemented",
+      "requirement_id": "INF-014",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [
+        "harness/streaming.py",
+        "harness/providers.py"
+      ],
+      "name": "Multimodal generation",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "streaming/provider contracts only; no live multimodal generation",
+      "requirement_id": "INF-015",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [
+        "harness/pagination.py",
+        "harness/web.py",
+        "harness/sandbox.py"
+      ],
+      "name": "Computer-use automation",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "pagination/web/sandbox contracts; no browser/computer-use runtime",
+      "requirement_id": "INF-016",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [
+        "harness/rea.py",
+        "harness/tests/test_p1_modules.py"
+      ],
+      "name": "Reverse Engineer Anything",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "MVP read-only REA workbench; no independent review",
+      "requirement_id": "INF-018",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Implemented but unverified"
+    },
+    {
+      "evidence": [
+        "harness/craft.py",
+        "harness/tests/test_p1_modules.py"
+      ],
+      "name": "Craft Anything",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "MVP Craft planner; no independent review",
+      "requirement_id": "INF-019",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Implemented but unverified"
+    },
+    {
+      "evidence": [],
+      "name": "Polsia-inspired business mechanisms",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "Polsia business mechanisms not implemented",
+      "requirement_id": "INF-020",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Autonomous AI organisations",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "autonomous AI organisations not implemented",
+      "requirement_id": "INF-021",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [
+        "harness/live.py",
+        "harness/dashboard.py"
+      ],
+      "name": "God's Eye unified intelligence",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "MVP public-source/usage snapshot; no full unified intelligence",
+      "requirement_id": "INF-029",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [
+        "harness/live.py"
+      ],
+      "name": "Global public intelligence",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "public source collection only",
+      "requirement_id": "INF-030",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Geospatial intelligence",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "geospatial intelligence not implemented",
+      "requirement_id": "INF-031",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [
+        "harness/observability.py",
+        "harness/dashboard.py"
+      ],
+      "name": "System observability",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "local spans/metrics/alerts + static dashboard; no distributed backend",
+      "requirement_id": "INF-032",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [
+        "harness/observability.py",
+        "harness/worker_qualification.py"
+      ],
+      "name": "Agent performance monitoring",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "local metrics/qualification; no production monitoring",
+      "requirement_id": "INF-033",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Device and sensor intelligence",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "requires authorised device/sensor access",
+      "requirement_id": "INF-034",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Blocked"
+    },
+    {
+      "evidence": [],
+      "name": "Authorised computer vision",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "requires authorised camera/permissions",
+      "requirement_id": "INF-035",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Blocked"
+    },
+    {
+      "evidence": [
+        "harness/policy.py",
+        "harness/web.py",
+        "harness/skills.py"
+      ],
+      "name": "Security intelligence",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "local security controls; no security intelligence platform",
+      "requirement_id": "INF-036",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Blockchain intelligence",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "blockchain intelligence not implemented",
+      "requirement_id": "INF-037",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Nostr intelligence",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "Nostr intelligence not implemented",
+      "requirement_id": "INF-038",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [
+        "harness/memory.py",
+        "harness/kbindex.py"
+      ],
+      "name": "Knowledge graphs",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "local graph edges/FTS5; no production knowledge graph",
+      "requirement_id": "INF-039",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Predictive analytics",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "predictive analytics not implemented",
+      "requirement_id": "INF-040",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Digital twins",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "digital twins not implemented",
+      "requirement_id": "INF-041",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [
+        "harness/observability.py"
+      ],
+      "name": "Anomaly detection",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "alert rules only; no anomaly detection engine",
+      "requirement_id": "INF-042",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Early warning system",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "early warning system not implemented",
+      "requirement_id": "INF-043",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Opportunity detection",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "opportunity detection not implemented",
+      "requirement_id": "INF-044",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Automated incident management",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "automated incident management not implemented",
+      "requirement_id": "INF-045",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Controlled self-repair",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "controlled self-repair not implemented",
+      "requirement_id": "INF-046",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [
+        "harness/evidence.py",
+        "harness/changes.py",
+        "harness/identity.py"
+      ],
+      "name": "Evidence and provenance tracking",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "hash-bound evidence/change proposals/P-256 challenge-response; independent review per tranche pending",
+      "requirement_id": "INF-047",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Implemented but unverified"
+    },
+    {
+      "evidence": [
+        "web/app.py",
+        "harness/dashboard.py"
+      ],
+      "name": "Unified command centre",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "local read-only control plane; no deployed command centre",
+      "requirement_id": "INF-048",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [
+        "harness/budgets.py",
+        "harness/storage.py"
+      ],
+      "name": "Resource and budget monitoring",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "unified budget/reservation/settlement; live provider path disabled",
+      "requirement_id": "INF-049",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Implemented but unverified"
+    },
+    {
+      "evidence": [
+        "harness/vault.py",
+        "harness/policy.py",
+        "SECURITY.md"
+      ],
+      "name": "Privacy and data governance",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "vault/policy controls; no full privacy/data governance programme",
+      "requirement_id": "INF-050",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [
+        "harness/jarvis.py",
+        "harness/decision.py"
+      ],
+      "name": "JARVIS universal personal assistant",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "text intent router MVP; no voice/avatar",
+      "requirement_id": "INF-051",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [
+        "harness/agent_runtime.py",
+        "harness/llm.py"
+      ],
+      "name": "Natural conversational intelligence",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "conversation/tool-loop contracts; live provider disabled",
+      "requirement_id": "INF-052",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Wake-word activation",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "wake-word activation not implemented",
+      "requirement_id": "INF-053",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Voice recognition",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "voice recognition not implemented",
+      "requirement_id": "INF-054",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Real-time speech synthesis",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "real-time speech synthesis not implemented",
+      "requirement_id": "INF-055",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [
+        "harness/agent_runtime.py",
+        "harness/memory.py"
+      ],
+      "name": "Contextual awareness",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "context/message bus/memory local only",
+      "requirement_id": "INF-056",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Screen awareness",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "screen awareness requires authorised platform access",
+      "requirement_id": "INF-057",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Blocked"
+    },
+    {
+      "evidence": [],
+      "name": "Proactive personal assistance",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "proactive personal assistance not implemented",
+      "requirement_id": "INF-058",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [
+        "harness/iface.py",
+        "harness/cli.py"
+      ],
+      "name": "Executive command processing",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "CLI/JSON command interface only",
+      "requirement_id": "INF-059",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [
+        "harness/sdk.py",
+        "docs/ANDROID_COMPANION_ASSESSMENT.md"
+      ],
+      "name": "Cross-device task continuity",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "state/checkpoint contracts; Android device verification pending",
+      "requirement_id": "INF-060",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [
+        "harness/policy.py"
+      ],
+      "name": "Configurable operating modes",
+      "next_action": "verify evidence and reconcile in next batch",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "policy levels/modes; no full operating-mode UI",
+      "requirement_id": "INF-061",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Partial implementation"
+    },
+    {
+      "evidence": [],
+      "name": "Smart home and IoT integration",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "smart home/IoT integration not implemented",
+      "requirement_id": "INF-062",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Planned"
+    },
+    {
+      "evidence": [],
+      "name": "Gesture recognition",
+      "next_action": "implement or link canonical repo implementation",
+      "owning_repo": "Pi-Agent",
+      "remaining_gap": "gesture recognition requires authorised device access",
+      "requirement_id": "INF-063",
+      "reviewed_at": "2026-12-21T12:26:56Z",
+      "security_implications": "follow least privilege/owner approval; no live execution without authorisation",
+      "status": "Blocked"
+    }
+  ],
+  "cursor": {
+    "batch": 1,
+    "last_requirement_id": "INF-063",
+    "next_index": 50,
+    "processed_unmapped": 50,
+    "remaining_unmapped": 557
+  },
+  "mapped_count": 13,
+  "note": "Conservative evidence-based reconciliation; documentation/contracts/mocks are not counted as operational completion. Permanent IDs preserved.",
+  "schema": "requirements-reconciliation-journal/v1",
+  "total_requirements": 620,
+  "unmapped_count": 607,
+  "updated_at": "2026-12-21T12:26:56Z"
+}

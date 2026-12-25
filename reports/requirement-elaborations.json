@@ -1,0 +1,191 @@
+{
+  "elaborations": [
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS before any completion claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Implement/verify bounded slice: Bind evidence/change proposals to project/task/workflow/revision with SHA-256; hash-bound records; independent review pending."
+      ],
+      "implementation_work_packages": [
+        "local deterministic validation via existing tests; no unapproved live/remote execution"
+      ],
+      "intended_capability": "Bind evidence/change proposals to project/task/workflow/revision with SHA-256; hash-bound records; independent review pending.",
+      "mandatory_dependencies": [
+        "existing implementation evidence under INF-047"
+      ],
+      "nonfunctional_requirements": [
+        "No live credentials; no unrestricted shell; zero additional cost"
+      ],
+      "original_title": "Evidence and provenance tracking",
+      "original_wording_preserved": "Evidence and provenance tracking",
+      "proposed_acceptance_criteria": [
+        "Bounded implementation/validation slice for INF-047 passes deterministic checks and records evidence"
+      ],
+      "requirement_id": "INF-047",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Verified files: INF-047"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing repo implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Full requirement acceptance criteria not present in original registry; owner should approve elaboration before marking requirement complete"
+      ],
+      "verification_methods": [
+        "unittest/schema/crosswalk checks in authorized workspace"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS before any completion claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Implement/verify bounded slice: Canonical JsonExecutionStore budgets, reservations, settlement, aggregate standing-policy limits; no double charge; uncertain conservative settlement."
+      ],
+      "implementation_work_packages": [
+        "local deterministic validation via existing tests; no unapproved live/remote execution"
+      ],
+      "intended_capability": "Canonical JsonExecutionStore budgets, reservations, settlement, aggregate standing-policy limits; no double charge; uncertain conservative settlement.",
+      "mandatory_dependencies": [
+        "existing implementation evidence under INF-049"
+      ],
+      "nonfunctional_requirements": [
+        "No live credentials; no unrestricted shell; zero additional cost"
+      ],
+      "original_title": "Resource and budget monitoring",
+      "original_wording_preserved": "Resource and budget monitoring",
+      "proposed_acceptance_criteria": [
+        "Bounded implementation/validation slice for INF-049 passes deterministic checks and records evidence"
+      ],
+      "requirement_id": "INF-049",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Verified files: INF-049"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing repo implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Full requirement acceptance criteria not present in original registry; owner should approve elaboration before marking requirement complete"
+      ],
+      "verification_methods": [
+        "unittest/schema/crosswalk checks in authorized workspace"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS before any completion claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Implement/verify bounded slice: Durable WorkflowStore/WorkflowEngine transitions, checkpoints, idempotent resume and recovery for synthetic/requirement workflows."
+      ],
+      "implementation_work_packages": [
+        "local deterministic validation via existing tests; no unapproved live/remote execution"
+      ],
+      "intended_capability": "Durable WorkflowStore/WorkflowEngine transitions, checkpoints, idempotent resume and recovery for synthetic/requirement workflows.",
+      "mandatory_dependencies": [
+        "existing implementation evidence under INF-140"
+      ],
+      "nonfunctional_requirements": [
+        "No live credentials; no unrestricted shell; zero additional cost"
+      ],
+      "original_title": "Durable workflow execution",
+      "original_wording_preserved": "Durable workflow execution",
+      "proposed_acceptance_criteria": [
+        "Bounded implementation/validation slice for INF-140 passes deterministic checks and records evidence"
+      ],
+      "requirement_id": "INF-140",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Verified files: INF-140"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing repo implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Full requirement acceptance criteria not present in original registry; owner should approve elaboration before marking requirement complete"
+      ],
+      "verification_methods": [
+        "unittest/schema/crosswalk checks in authorized workspace"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS before any completion claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Implement/verify bounded slice: Owner-mediated approval requests with scoped bindings, expiry, single-use consume, audit; independent identity integration pending."
+      ],
+      "implementation_work_packages": [
+        "local deterministic validation via existing tests; no unapproved live/remote execution"
+      ],
+      "intended_capability": "Owner-mediated approval requests with scoped bindings, expiry, single-use consume, audit; independent identity integration pending.",
+      "mandatory_dependencies": [
+        "existing implementation evidence under INF-296"
+      ],
+      "nonfunctional_requirements": [
+        "No live credentials; no unrestricted shell; zero additional cost"
+      ],
+      "original_title": "Approval inbox",
+      "original_wording_preserved": "Approval inbox",
+      "proposed_acceptance_criteria": [
+        "Bounded implementation/validation slice for INF-296 passes deterministic checks and records evidence"
+      ],
+      "requirement_id": "INF-296",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Verified files: INF-296"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing repo implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Full requirement acceptance criteria not present in original registry; owner should approve elaboration before marking requirement complete"
+      ],
+      "verification_methods": [
+        "unittest/schema/crosswalk checks in authorized workspace"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review PASS before any completion claim"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Implement/verify bounded slice: Confined workspace tools through ToolSandbox/AgentBridge boundary; trusted local-only tests; untrusted code requires qualified isolated worker."
+      ],
+      "implementation_work_packages": [
+        "local deterministic validation via existing tests; no unapproved live/remote execution"
+      ],
+      "intended_capability": "Confined workspace tools through ToolSandbox/AgentBridge boundary; trusted local-only tests; untrusted code requires qualified isolated worker.",
+      "mandatory_dependencies": [
+        "existing implementation evidence under INF-357"
+      ],
+      "nonfunctional_requirements": [
+        "No live credentials; no unrestricted shell; zero additional cost"
+      ],
+      "original_title": "Tool execution security",
+      "original_wording_preserved": "Tool execution security",
+      "proposed_acceptance_criteria": [
+        "Bounded implementation/validation slice for INF-357 passes deterministic checks and records evidence"
+      ],
+      "requirement_id": "INF-357",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Verified files: INF-357"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing repo implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Full requirement acceptance criteria not present in original registry; owner should approve elaboration before marking requirement complete"
+      ],
+      "verification_methods": [
+        "unittest/schema/crosswalk checks in authorized workspace"
+      ]
+    }
+  ],
+  "schema": "requirement-elaborations/v1",
+  "status": "proposed-not-owner-approved"
+}

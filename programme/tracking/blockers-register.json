@@ -1,0 +1,60 @@
+{
+ "schema": "tracking/blockers-register/v1",
+ "generated_at": "2026-12-25T10:15:33Z",
+ "blockers": [
+  {
+   "id": "BLK-001",
+   "title": "No independent verifier available",
+   "affects": "G19, G21 for all 620 requirements",
+   "severity": "HIGH",
+   "status": "OPEN",
+   "evidence": "crosswalk independent_verification=false for 620/620; all test re-execution was implementer-run",
+   "required_action": "independent reviewer/agent + evidence manifest hand-off (G19-IR-001 package exists in Pi-Agent)"
+  },
+  {
+   "id": "BLK-002",
+   "title": "585/620 requirements title-only",
+   "affects": "G02, G03, G05, G11",
+   "severity": "HIGH",
+   "status": "OPEN",
+   "evidence": "GAP-000001",
+   "required_action": "elaborate in reviewed batches; only delegated-approval criteria allowed"
+  },
+  {
+   "id": "BLK-003",
+   "title": "Requirement universes unreconciled (12 universes)",
+   "affects": "single source of truth",
+   "severity": "HIGH",
+   "status": "PARTIAL",
+   "evidence": "GAP-000003; 6,162-claim has 0 records in registry v3",
+   "required_action": "decide canonical ID space; semantic dedupe without renumbering"
+  },
+  {
+   "id": "BLK-004",
+   "title": "No cloud/CI execution environment authorised for automated verification",
+   "affects": "G20, CI-side G11",
+   "severity": "MEDIUM",
+   "status": "OPEN",
+   "evidence": "Codespace created 2026-12-23 but browser terminal automation failed (CP-0018)",
+   "required_action": "Codespaces-scoped PAT or owner-run command batch; or run CI on consolidation branches"
+  },
+  {
+   "id": "BLK-005",
+   "title": "Device-only runtime: no node/npm/compiler; pure-Python stdlib only",
+   "affects": "G05/G11 for TS/Rust/Node components (Aetherius-OS 5460 source files mostly TS)",
+   "severity": "MEDIUM",
+   "status": "OPEN",
+   "evidence": "environment: no node/npm/compiler on iPad runtime; 32772 already recorded",
+   "required_action": "evidence from CI runs on pushed branches instead of local execution"
+  },
+  {
+   "id": "BLK-006",
+   "title": "Remote branches moving during audit (concurrent agents)",
+   "affects": "G20 evidence freshness",
+   "severity": "LOW",
+   "status": "OPEN",
+   "evidence": "Aetherius-OS master-integration 537bfd1->3038d9b (08:05Z); Aetherius_One 3b878de; Genesis 80ad4bd",
+   "required_action": "pin a snapshot commit per verification entry"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "executed_at": "2026-12-25T11:14:51Z",
+  "executed_by": "session-32772-local-worker",
+  "independent_verification": false,
+  "proof": {
+    "tasks_file_sha256": "sha256:1ffd24cd4e33e3e2dc5f4da80eafdaaa8dad47eb967d252680e8c951b09cfb93",
+    "total": 141,
+    "verification": "programme/TASKS.json generated with 141 dependency-aware task records; IDs unique; dependencies validated."
+  },
+  "schema": "aetherius.task-evidence/v1",
+  "task_id": "TASK-SYNC-004"
+}

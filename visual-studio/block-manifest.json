@@ -1,0 +1,1024 @@
+{
+  "blocks": [
+    {
+      "action": "propose_plan",
+      "block_id": "core.ai.invoke",
+      "category": "ai",
+      "cost_tokens": 0,
+      "description": "Call a registered optional local/authorised AI adapter.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "prompt",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Invoke AI adapter",
+      "outputs": [
+        {
+          "name": "response",
+          "type": "json"
+        }
+      ],
+      "parameters": {
+        "adapter": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:df4ae930acf80efe09c960836c9a0f7c22690fb1cdc0a60196e46ea5582fa270",
+      "pure": false,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "write_file",
+      "block_id": "core.code.custom",
+      "category": "programming",
+      "cost_tokens": 0,
+      "description": "Preserves unsupported source code verbatim. Not executed by the visual engine; execution must go through an authorised code execution harness.",
+      "documentation": "",
+      "executable": false,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Custom code (preserved)",
+      "outputs": [],
+      "parameters": {
+        "language": {
+          "default": "unknown",
+          "type": "text"
+        },
+        "source": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:8514a919f9eb96bc11a92b79d173d94e2143a96d8f55abce5e6217534ed0803b",
+      "pure": false,
+      "side_effect": "read_only",
+      "status": "preserved_custom_code",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.control.end",
+      "category": "control",
+      "cost_tokens": 0,
+      "description": "Consume an execution trigger.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": true,
+          "name": "trigger",
+          "required": false,
+          "type": "execution"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "End",
+      "outputs": [
+        {
+          "name": "done",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:63b77e394cd5e5e8f04c3939ce09efdc41104930510ad504f73219c042f3449d",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.control.gate",
+      "category": "control",
+      "cost_tokens": 0,
+      "description": "Pass value only when allow is true.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "allow",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "has_default": false,
+          "name": "value",
+          "required": true,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Gate",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:a030a3a779cf4341f8f7e03fc95f548692b02668829fa68e4b81ddfd74cc3ab2",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.control.start",
+      "category": "control",
+      "cost_tokens": 0,
+      "description": "Emit an execution trigger.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Start",
+      "outputs": [
+        {
+          "name": "trigger",
+          "type": "execution"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:31642ee8d204be5683247ab2d2f1b5875e6170b938dba68aa1d9f5cf5c4431dd",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.data.constant",
+      "category": "data",
+      "cost_tokens": 0,
+      "description": "Emit a configured constant value.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Constant",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {
+        "value": {
+          "default": null,
+          "type": "any"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:d9133449110750587c6c9005459752e7fdf312a2d2881bf00015dabb234f9b2e",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.files.read_text",
+      "category": "files",
+      "cost_tokens": 0,
+      "description": "Read a UTF-8 text file inside the authorised workspace.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Read text file",
+      "outputs": [
+        {
+          "name": "text",
+          "type": "text"
+        }
+      ],
+      "parameters": {
+        "path": {
+          "required": true,
+          "type": "path"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:11c50ea3243430777c16cd45937103bab5d85bf9df1b24b9ad07320cebf717e7",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "write_file",
+      "block_id": "core.files.write_text",
+      "category": "files",
+      "cost_tokens": 0,
+      "description": "Write a UTF-8 text file atomically inside the authorised workspace.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "text",
+          "required": true,
+          "type": "text"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Write text file",
+      "outputs": [
+        {
+          "name": "path",
+          "type": "path"
+        }
+      ],
+      "parameters": {
+        "path": {
+          "required": true,
+          "type": "path"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:6d9854fecd2a1cd543038c30f62e7abdbbeba28d21417507cbf213daa530f7b0",
+      "pure": false,
+      "side_effect": "local_write",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.and",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Boolean conjunction.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "AND",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:9e49b8902953f31a4f27ef17542acd179b945885359a7bb24d1eaead9553b434",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.equals",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Compare two values for equality.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "any"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Equals",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:f55215d7de6df28ec4742846eb94584115b1f9d3c869fe6b838fefe06061c60b",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.if",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Select true_value or false_value from a condition.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "condition",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "has_default": true,
+          "name": "true_value",
+          "required": false,
+          "type": "any"
+        },
+        {
+          "has_default": true,
+          "name": "false_value",
+          "required": false,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "If",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:9a76c4bc96dfb10cb36fa54be32de6a25ba674fd5fe1b60eaaff15b0ee26b5c2",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.not",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Boolean negation.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "NOT",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:71ce3fce01c63d1f43cc2b99dad9532fa8393f9c21067ef24cb42e26dd1e0095",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.logic.or",
+      "category": "logic",
+      "cost_tokens": 0,
+      "description": "Boolean disjunction.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "OR",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:735eafdac813717191b3a55cdde097ca362347bae470de7a73ac6e242296c75d",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.add",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Add two finite numbers.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Add",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:b896b92104c328deddf7e73fdabb86f5649f5cc4bd748fd0cae9ac7669406c4a",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.compare",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Compare two numbers.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Compare",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {
+        "operator": {
+          "default": ">",
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:64d8994ea762e0539909ba47c55ff134c04e61e346ab8dd724adf9c56b927e6a",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.divide",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Divide a by non-zero b.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Divide",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:8cdc0f28e03d27b40e645f9b76f8633238f9d03032775cb4270ace810731bf14",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.multiply",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Multiply two finite numbers.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Multiply",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:ab802d7f3e4d7a401d9d31444a7dd7d78f59e4edd169efd77bf8cc8a00845a70",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.subtract",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Subtract b from a.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "a",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "has_default": false,
+          "name": "b",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Subtract",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:5fb8c3b141998c73d8131ad52106b2ff32416bc6751d4708a0120aba951fb2cd",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.math.sum",
+      "category": "mathematics",
+      "cost_tokens": 0,
+      "description": "Sum a list of finite numbers.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "items",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Sum",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:6d6a8f69ef8b0627a48721ae8e35a71c96802aa33aa65ed6c4b671c0a17741e9",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.quantum.circuit",
+      "category": "quantum",
+      "cost_tokens": 0,
+      "description": "Planned quantum circuit block; no executable backend is attached.",
+      "documentation": "",
+      "executable": false,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Quantum circuit (specified, not implemented)",
+      "outputs": [],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:f08a5bf8bf5c88ba19239ad4470ee0b685c45e0917cdafb172981063d116802e",
+      "pure": false,
+      "side_effect": "read_only",
+      "status": "specified_not_implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "0.1.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.test.assert_equal",
+      "category": "testing",
+      "cost_tokens": 0,
+      "description": "Fail execution unless actual equals expected.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "actual",
+          "required": true,
+          "type": "any"
+        },
+        {
+          "has_default": false,
+          "name": "expected",
+          "required": true,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Assert equal",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:b5234515b2d5a899d2e237b05e84c7cf4213f1ad9b8fcd9297c0d02d6c7b1eb2",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.test.assert_true",
+      "category": "testing",
+      "cost_tokens": 0,
+      "description": "Fail execution unless condition is true.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "condition",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Assert true",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {},
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:a0de7f9093c2dd86ee4dc67e6e6248b09e875076958fd5225b8d8e455a1d667e",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.ui.button",
+      "category": "interfaces",
+      "cost_tokens": 0,
+      "description": "Emit a declarative button component.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Button",
+      "outputs": [
+        {
+          "name": "component",
+          "type": "json"
+        }
+      ],
+      "parameters": {
+        "action": {
+          "default": "",
+          "type": "text"
+        },
+        "label": {
+          "default": "Button",
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:c49ad750ae416459a25e8e034bf29bc61a1dfdd9862dc8631b6bb8b6866fc70f",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.ui.panel",
+      "category": "interfaces",
+      "cost_tokens": 0,
+      "description": "Emit a declarative panel containing child components.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": true,
+          "name": "children",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Panel",
+      "outputs": [
+        {
+          "name": "component",
+          "type": "json"
+        }
+      ],
+      "parameters": {
+        "title": {
+          "default": "",
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:4895197e9c0c5085e2a3efe3b4903ea788f47aab96ba5bf54f1a9604ca6ee9c3",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.ui.text",
+      "category": "interfaces",
+      "cost_tokens": 0,
+      "description": "Emit a declarative text component.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Text",
+      "outputs": [
+        {
+          "name": "component",
+          "type": "json"
+        }
+      ],
+      "parameters": {
+        "text": {
+          "default": "",
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:a062ca50cac64faf78da1ae056ddbb0e38a42fcf806d0a02e2faea2ea2fb407a",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.variables.delete",
+      "category": "variables",
+      "cost_tokens": 0,
+      "description": "Delete a runtime variable.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Delete variable",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "parameters": {
+        "name": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:871be4e12657fbf94b197996f36ad70f224a5d2a75e94011b972d01b93727848",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.variables.get",
+      "category": "variables",
+      "cost_tokens": 0,
+      "description": "Read a runtime variable.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Get variable",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {
+        "name": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:df1becf7933679c28ea96fac48772b6c14d9c10155cf89f1fb88f0744bb4b99f",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    },
+    {
+      "action": "read_file",
+      "block_id": "core.variables.set",
+      "category": "variables",
+      "cost_tokens": 0,
+      "description": "Persist a value in runtime variables.",
+      "documentation": "",
+      "executable": true,
+      "inputs": [
+        {
+          "has_default": false,
+          "name": "value",
+          "required": true,
+          "type": "any"
+        }
+      ],
+      "licence": "AGPL-3.0-or-later",
+      "name": "Set variable",
+      "outputs": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "parameters": {
+        "name": {
+          "required": true,
+          "type": "text"
+        }
+      },
+      "provenance": "owner-original",
+      "provenance_digest": "sha256:3cd2d0fca2b5cf094c72a131fb3ab085b1154e8e25f0eaa1595d4c9f9593a1c9",
+      "pure": true,
+      "side_effect": "read_only",
+      "status": "implemented",
+      "tests": [],
+      "trust": "builtin",
+      "version": "1.0.0"
+    }
+  ],
+  "schema": "aetherius-block-registry/v1"
+}

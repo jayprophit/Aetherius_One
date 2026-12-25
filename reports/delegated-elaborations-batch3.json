@@ -1,0 +1,192 @@
+{
+  "authority": "owner-delegated-routine-engineering",
+  "elaborations": [
+    {
+      "completion_conditions": [
+        "Evidence registered; independent verification required; parent requirement incomplete"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation for INF-101"
+      ],
+      "implementation_work_packages": [
+        "Deterministic file/symbol/test digest validation"
+      ],
+      "intended_capability": "Bounded validation of deterministic Policy levels/actions/guard_write controls.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-101"
+      ],
+      "nonfunctional_requirements": [
+        "No live secrets/network/execution; logical controls only"
+      ],
+      "original_title": "Universal Access and Permission Engine",
+      "original_wording_preserved": "Universal Access and Permission Engine",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest recorded"
+      ],
+      "requirement_id": "INF-101",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/control boundaries retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; no full owner specification"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent verification required; parent requirement incomplete"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation for INF-118"
+      ],
+      "implementation_work_packages": [
+        "Deterministic file/symbol/test digest validation"
+      ],
+      "intended_capability": "Bounded validation of ChaCha20-Poly1305/scrypt backup create/verify/restore code and tests.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-118"
+      ],
+      "nonfunctional_requirements": [
+        "No live secrets/network/execution; logical controls only"
+      ],
+      "original_title": "Secure credential vault",
+      "original_wording_preserved": "Secure credential vault",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest recorded"
+      ],
+      "requirement_id": "INF-118",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/control boundaries retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; no full owner specification"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent verification required; parent requirement incomplete"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation for INF-130"
+      ],
+      "implementation_work_packages": [
+        "Deterministic file/symbol/test digest validation"
+      ],
+      "intended_capability": "Bounded validation of Approvals single-use bindings and Policy controls.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-130"
+      ],
+      "nonfunctional_requirements": [
+        "No live secrets/network/execution; logical controls only"
+      ],
+      "original_title": "Unified permission management interface",
+      "original_wording_preserved": "Unified permission management interface",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest recorded"
+      ],
+      "requirement_id": "INF-130",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/control boundaries retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; no full owner specification"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent verification required; parent requirement incomplete"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation for INF-185"
+      ],
+      "implementation_work_packages": [
+        "Deterministic file/symbol/test digest validation"
+      ],
+      "intended_capability": "Bounded validation of backup verify/restore tamper detection code/tests.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-185"
+      ],
+      "nonfunctional_requirements": [
+        "No live secrets/network/execution; logical controls only"
+      ],
+      "original_title": "Disaster recovery verification",
+      "original_wording_preserved": "Disaster recovery verification",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest recorded"
+      ],
+      "requirement_id": "INF-185",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/control boundaries retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; no full owner specification"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent verification required; parent requirement incomplete"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Bounded deterministic validation for INF-299"
+      ],
+      "implementation_work_packages": [
+        "Deterministic file/symbol/test digest validation"
+      ],
+      "intended_capability": "Bounded validation of Mission Control dashboard generation from authoritative state.",
+      "mandatory_dependencies": [
+        "Existing code/tests for INF-299"
+      ],
+      "nonfunctional_requirements": [
+        "No live secrets/network/execution; logical controls only"
+      ],
+      "original_title": "Universal evidence viewer",
+      "original_wording_preserved": "Universal evidence viewer",
+      "proposed_acceptance_criteria": [
+        "Bounded validation checks pass and evidence digest recorded"
+      ],
+      "requirement_id": "INF-299",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/control boundaries retained"
+      ],
+      "source_provenance": "registry/INFRASTRUCTURE.yaml (title/status only) + existing implementation/tests",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title-only; no full owner specification"
+      ],
+      "verification_methods": [
+        "file/symbol/test digest verification"
+      ]
+    }
+  ],
+  "schema": "delegated-elaborations-batch3/v1",
+  "status": "delegated-routine-engineering-not-original-owner-spec"
+}

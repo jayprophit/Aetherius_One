@@ -1,0 +1,47 @@
+{
+  "allowed_network_destination": "openrouter.ai:443 (HTTPS only)",
+  "approval_required": true,
+  "cleanup": "no artifacts/secrets persisted; ephemeral request/response only",
+  "credential_reference": "OPENROUTER_API_KEY (Keychain secret; never printed/pasted)",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "expected_output_contains": "AETHERIUS_OK",
+  "failure_behaviour": "no retry/no paid fallback; conservative uncertain settlement; report error",
+  "manifest_binding": "bind to publication batch manifest digest at approval time",
+  "max_financial_cost_usd": 0.0,
+  "max_input_tokens_estimate": 30,
+  "max_output_tokens": 32,
+  "max_requests": 1,
+  "model_verification": {
+    "context_length": 262144,
+    "pricing": {
+      "completion": "0",
+      "prompt": "0"
+    },
+    "source": "https://openrouter.ai/api/v1/models",
+    "verified_at": "2026-12-21"
+  },
+  "owner_approval_phrase": "APPROVE <publication-batch-manifest-digest> (not generated/self-approved)",
+  "paid_fallback": "forbidden",
+  "permanent_approval_id": "APR-OPENROUTER-FREE-0001",
+  "provider": "openrouter-free",
+  "request": {
+    "max_tokens": 32,
+    "messages": [
+      {
+        "content": "You are a deterministic acceptance test.",
+        "role": "system"
+      },
+      {
+        "content": "Reply exactly AETHERIUS_OK",
+        "role": "user"
+      }
+    ],
+    "model": "google/gemma-4-26b-a4b-it:free"
+  },
+  "request_digest": "sha256:a56f7399ddcd74f61f76c2641fd5e172c08221f12e4aa31ab1c176665012263d",
+  "schema": "live-provider-approval/v1",
+  "settlement": "ProviderGate reserve/consume/dispatch/stream/settle exactly once; usage tokens recorded; zero-cost model",
+  "synthetic_input": "Reply exactly AETHERIUS_OK",
+  "timeout_seconds": 30,
+  "verified_model_id": "google/gemma-4-26b-a4b-it:free"
+}

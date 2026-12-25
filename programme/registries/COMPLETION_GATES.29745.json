@@ -1,0 +1,218 @@
+{
+ "schema": "engineering-knowledge/completion-gates/v1",
+ "date": "2026-12-23",
+ "source": "owner-supplied Master Autonomous Engineering & Full-System Implementation Directive v1.0 (G01-G21)",
+ "note": "Counts are of the 620 INF requirement records only; OTHER registries (AOS CAP 197, GMR 3433) have not been gate-assessed.",
+ "gates": [
+  {
+   "gate": "G01",
+   "name": "Discovery \u2014 capability identified and inventoried",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": 620,
+   "denominator": 620,
+   "pct": 100.0,
+   "status": "MET",
+   "basis": "counted"
+  },
+  {
+   "gate": "G02",
+   "name": "Specification \u2014 complete measurable requirements",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": 34,
+   "denominator": 620,
+   "pct": 5.48,
+   "status": "PARTIAL",
+   "basis": "counted"
+  },
+  {
+   "gate": "G03",
+   "name": "Mapping \u2014 architecture and implementation traceability",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": 35,
+   "denominator": 620,
+   "pct": 5.65,
+   "status": "PARTIAL",
+   "basis": "counted"
+  },
+  {
+   "gate": "G04",
+   "name": "Dependencies \u2014 identified and satisfied",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G05",
+   "name": "Implementation \u2014 operational source code",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": 35,
+   "denominator": 620,
+   "pct": 5.65,
+   "status": "PARTIAL",
+   "basis": "counted"
+  },
+  {
+   "gate": "G06",
+   "name": "Configuration \u2014 working persistent configuration",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G07",
+   "name": "Connectivity \u2014 verified interfaces and connections",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": 33,
+   "denominator": 620,
+   "pct": 5.32,
+   "status": "PARTIAL",
+   "basis": "counted"
+  },
+  {
+   "gate": "G08",
+   "name": "Integration \u2014 working interconnected components",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": 33,
+   "denominator": 620,
+   "pct": 5.32,
+   "status": "PARTIAL",
+   "basis": "counted"
+  },
+  {
+   "gate": "G09",
+   "name": "Simulation \u2014 validated simulation results where applicable",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G10",
+   "name": "Real-world operation \u2014 actual operational evidence",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G11",
+   "name": "Testing \u2014 relevant test suites and results",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": 33,
+   "denominator": 620,
+   "pct": 5.32,
+   "status": "PARTIAL",
+   "basis": "counted"
+  },
+  {
+   "gate": "G12",
+   "name": "Security \u2014 verified security controls",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G13",
+   "name": "Performance \u2014 measurable performance qualification",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G14",
+   "name": "Optimisation \u2014 recorded improvements or justified baseline",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G15",
+   "name": "AI/ML evaluation",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G16",
+   "name": "Compatibility \u2014 verified device and platform support",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G17",
+   "name": "Recovery \u2014 tested backup, rollback and recovery",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G18",
+   "name": "Documentation \u2014 accurate technical documentation",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G19",
+   "name": "Independent verification \u2014 separate verification evidence",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": 0,
+   "denominator": 620,
+   "pct": 0.0,
+   "status": "NOT_MET",
+   "basis": "counted"
+  },
+  {
+   "gate": "G20",
+   "name": "Deployment \u2014 qualified build and deployment evidence",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  },
+  {
+   "gate": "G21",
+   "name": "Acceptance \u2014 all applicable acceptance criteria satisfied",
+   "scope": "620 INF requirements (Pi-Agent REQUIREMENT_CROSSWALK)",
+   "numerator": null,
+   "denominator": null,
+   "pct": null,
+   "status": "UNKNOWN \u2014 not measured in available data",
+   "basis": "no field/evidence available"
+  }
+ ]
+}

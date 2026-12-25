@@ -1,0 +1,40 @@
+{
+  "approval_gate": "repo_batch exact manifest digest + expected_head remains enforced",
+  "ci": {
+    "correct_failures_bounded": 3,
+    "monitor": true
+  },
+  "owner_authority": "owner message: mandatory continuous GitHub publication policy (2026-12-21)",
+  "policy_digest": "sha256:d3526222e8840011a42263d98c508a7b5b6251afb052e014769eee2807debf6a",
+  "policy_id": "POL-PUB-0001",
+  "prohibited": [
+    "force_push",
+    "history_rewrite",
+    "branch_delete",
+    "protected_branch_write",
+    "credential_commit",
+    "private_state_commit"
+  ],
+  "protected_branches": [
+    "main"
+  ],
+  "repos": {
+    "jayprophit/Pi-Agent": [
+      "foundation-hardening"
+    ]
+  },
+  "required_gates": [
+    "full_test_suite",
+    "schema",
+    "crosswalk",
+    "security_secret_scan",
+    "checkpoint",
+    "diff_review"
+  ],
+  "routine_operations": [
+    "commit",
+    "push"
+  ],
+  "schema": "standing-publication-policy/v1",
+  "status": "owner-authorized-standing"
+}

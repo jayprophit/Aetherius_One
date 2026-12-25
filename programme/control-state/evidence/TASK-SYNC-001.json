@@ -1,0 +1,13 @@
+{
+  "executed_at": "2026-12-25T11:14:31Z",
+  "executed_by": "session-32772-local-worker",
+  "independent_verification": false,
+  "proof": {
+    "aetherius_one_commit": "4ac81a56adabbf642d991b107ad1323cae1b39727bd1b189861b90ccd171b0cf",
+    "records": 620,
+    "recovered_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+    "verification": "Recovered Pi-Agent crosswalk and Aetherius_One registry copy both have 620 records and identical SHA-256 50ca97b7...; blob ids differ by repo object format (SHA-1 vs SHA-256)."
+  },
+  "schema": "aetherius.task-evidence/v1",
+  "task_id": "TASK-SYNC-001"
+}

@@ -1,0 +1,4004 @@
+{
+  "schema": "research-candidates/v1",
+  "updated_at": "2026-12-24",
+  "subsystem": {
+    "name": "Aetherius Universal Computer Use Engine (AU-CUE)",
+    "status": "proposed_research_architecture",
+    "source_review_status": "Hermes/Cua documentation supplied by owner; not installed, audited or functionally tested in this repository",
+    "authoritative_requirement_added": false,
+    "execution_hierarchy": [
+      "native APIs",
+      "MCP tools",
+      "command-line interfaces",
+      "browser DOM interaction",
+      "accessibility-based interaction",
+      "background graphical interaction",
+      "vision-based graphical interaction",
+      "human-assisted execution"
+    ],
+    "interchangeable_providers": [
+      "hermes-cua-driver",
+      "native-os-adapters",
+      "browser-dom",
+      "mcp-tools",
+      "vision-fallback",
+      "human-assisted"
+    ]
+  },
+  "deduplication_note": "Candidate identifiers are not added to the authoritative 620 INF registry. Related existing requirements are recorded for owner/reviewer deduplication; implementation must extend existing Pi-Agent/Agent-Bridge/Genesis-Model mechanisms rather than create duplicate execution or model engines.",
+  "candidates": [
+    {
+      "id": "CUA-001",
+      "name": "Background computer interaction",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-132"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-002",
+      "name": "Independent virtual cursor",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-155",
+        "INF-156"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-003",
+      "name": "Targeted keyboard event dispatch",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-064",
+        "INF-158"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-004",
+      "name": "Accessibility tree extraction",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-132"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-005",
+      "name": "Semantic UI understanding",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-163"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-006",
+      "name": "Screenshot capture",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-035"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-007",
+      "name": "Visual recognition and OCR",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-035"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-008",
+      "name": "Application discovery",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-146"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-009",
+      "name": "Window discovery and targeting",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-132"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-010",
+      "name": "Application lifecycle management",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-146"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-011",
+      "name": "Virtual desktop management",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-132"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-012",
+      "name": "Parallel agent workspaces",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-002",
+        "INF-016"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-013",
+      "name": "Multi-agent computer interaction",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-002",
+        "INF-016"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-014",
+      "name": "Cross-device remote control",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-001",
+        "INF-016",
+        "INF-123"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-015",
+      "name": "Browser automation",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-017"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-016",
+      "name": "Native application automation",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-132"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-017",
+      "name": "MCP computer-use adapter",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-003",
+        "INF-357",
+        "INF-358"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-018",
+      "name": "Local AI model compatibility",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-133"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-019",
+      "name": "Cloud AI model compatibility",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-138"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-020",
+      "name": "Text-only interaction fallback",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-064"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-021",
+      "name": "Multimodal interaction",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-035"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-022",
+      "name": "Capability-based permissions",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-101",
+        "INF-120"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-023",
+      "name": "Human approval gates",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-296",
+        "INF-101"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-024",
+      "name": "Credential protection",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-118",
+        "INF-119"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-025",
+      "name": "Sensitive information redaction",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-118",
+        "INF-389"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-026",
+      "name": "Prompt injection protection",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-357",
+        "INF-358",
+        "INF-026"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-027",
+      "name": "Application allowlists and blocklists",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-101",
+        "INF-357"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-028",
+      "name": "Emergency stop",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-356",
+        "INF-122"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-029",
+      "name": "Action recording and replay",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-295",
+        "INF-047"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-030",
+      "name": "Evidence collection",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-047",
+        "INF-375"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-031",
+      "name": "Post-action state verification",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-047",
+        "INF-395"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-032",
+      "name": "Error recovery",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-365",
+        "INF-146"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-033",
+      "name": "Isolated desktop environments",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-256",
+        "INF-016"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-034",
+      "name": "VM-based computer interaction",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-256",
+        "INF-016"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-035",
+      "name": "Remote cloud desktop workers",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-001",
+        "INF-139"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-036",
+      "name": "Human and agent conflict prevention",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-120"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-037",
+      "name": "Computer-use diagnostics",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-033"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-038",
+      "name": "Platform capability detection",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-132",
+        "INF-123"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-039",
+      "name": "Workflow learning and reuse",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-239"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "CUA-040",
+      "name": "Independent functional verification",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-101",
+        "INF-047",
+        "INF-395"
+      ],
+      "deduplication_status": "mapped_for_review",
+      "subsystem": "AU-CUE"
+    },
+    {
+      "id": "JEPA-001",
+      "name": "Joint embedding architecture",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-534"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-002",
+      "name": "Context encoder",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-202"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-003",
+      "name": "Target encoder",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-288"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-004",
+      "name": "Latent-space predictor",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-040"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-005",
+      "name": "Self-supervised learning",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-541",
+        "INF-542"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-006",
+      "name": "Masked representation prediction",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-534"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-007",
+      "name": "Image representation learning",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-104",
+        "INF-294"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-008",
+      "name": "Video representation learning",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-104",
+        "INF-489"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-009",
+      "name": "Audio representation learning",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-105",
+        "INF-104"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-010",
+      "name": "Language representation learning",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-547",
+        "INF-199"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-011",
+      "name": "Multimodal embedding alignment",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-015",
+        "INF-104"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-012",
+      "name": "Representation collapse prevention",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-534",
+        "INF-288"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-013",
+      "name": "Latent-space regularisation",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-534"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-014",
+      "name": "Hierarchical world modelling",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-534"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-015",
+      "name": "Temporal prediction",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-234",
+        "INF-489",
+        "INF-547"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-016",
+      "name": "Spatial prediction",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-233",
+        "INF-199"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-017",
+      "name": "Object permanence modelling",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-534"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-018",
+      "name": "Physical dynamics modelling",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-534",
+        "INF-595"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-019",
+      "name": "Action-conditioned prediction",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-534",
+        "INF-608"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-020",
+      "name": "Future-state estimation",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-534",
+        "INF-608"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-021",
+      "name": "Counterfactual prediction",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-238",
+        "INF-534"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-022",
+      "name": "Causal model integration",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-187",
+        "INF-532"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-023",
+      "name": "Predictive uncertainty",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-040",
+        "INF-187"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-024",
+      "name": "Goal-conditioned planning",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-608",
+        "INF-199"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-025",
+      "name": "Model predictive control",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-608",
+        "INF-534"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-026",
+      "name": "Inverse dynamics modelling",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-534",
+        "INF-595"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-027",
+      "name": "Forward dynamics modelling",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-534",
+        "INF-595"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-028",
+      "name": "Robotics integration",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-266",
+        "INF-598"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-029",
+      "name": "Computer-use prediction",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-608"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-030",
+      "name": "Sensor fusion",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-034",
+        "INF-602"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-031",
+      "name": "Digital twin integration",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-041",
+        "INF-318",
+        "INF-519"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-032",
+      "name": "Simulation-to-reality transfer",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-608",
+        "INF-606"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-033",
+      "name": "Episodic experience memory",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-231"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-034",
+      "name": "Continual learning",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-542"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-035",
+      "name": "Active learning",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-541"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-036",
+      "name": "Curiosity-driven exploration",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-541"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-037",
+      "name": "Energy-efficient inference",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-066",
+        "INF-283"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-038",
+      "name": "Edge-device deployment",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-034",
+        "INF-066"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-039",
+      "name": "Distributed model training",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-007",
+        "INF-145",
+        "INF-260"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-040",
+      "name": "Quantisation compatibility",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-288",
+        "INF-419",
+        "INF-420"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-041",
+      "name": "BitNet interoperability",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-420",
+        "INF-288"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-042",
+      "name": "LLM interoperability",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-072",
+        "INF-137"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-043",
+      "name": "Neuro-symbolic interoperability",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-187",
+        "INF-039"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-044",
+      "name": "Predictive error monitoring",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-040",
+        "INF-201"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-045",
+      "name": "Out-of-distribution detection",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-040",
+        "INF-359"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-046",
+      "name": "Catastrophic forgetting prevention",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-542",
+        "INF-202"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-047",
+      "name": "Adversarial robustness",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-359",
+        "INF-352"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-048",
+      "name": "Safety-constrained planning",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-608",
+        "INF-170"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-049",
+      "name": "Reproducible benchmarking",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-169",
+        "INF-330",
+        "INF-397"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "JEPA-050",
+      "name": "Independent scientific verification",
+      "subsystem": "G-PWME",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-024",
+        "INF-170",
+        "INF-190",
+        "INF-410"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-001",
+      "name": "Automatic file identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-402"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-002",
+      "name": "File format classification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-402"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-003",
+      "name": "CPU architecture detection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-402"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-004",
+      "name": "Compiler identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-401"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-005",
+      "name": "Executable metadata extraction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-047"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-006",
+      "name": "Binary structure analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-007",
+      "name": "Hexadecimal inspection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-008",
+      "name": "String extraction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-009",
+      "name": "Symbol extraction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-312"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-010",
+      "name": "Disassembly",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-011",
+      "name": "Decompilation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-012",
+      "name": "Intermediate representation generation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-401"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-013",
+      "name": "Static analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-392"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-014",
+      "name": "Dynamic analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-357"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-015",
+      "name": "Symbolic execution",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-190"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-016",
+      "name": "Control-flow graph generation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-039"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-017",
+      "name": "Data-flow analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-018",
+      "name": "Function dependency mapping",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-090"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-019",
+      "name": "Software architecture reconstruction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-401"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-020",
+      "name": "API identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-083"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-021",
+      "name": "ABI compatibility analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-333",
+        "INF-408"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-022",
+      "name": "Library dependency identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-090",
+        "INF-332"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-023",
+      "name": "Source-code indexing",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-312",
+        "INF-300"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-024",
+      "name": "Abstract syntax tree analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-312"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-025",
+      "name": "Software knowledge graph generation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-039",
+        "INF-373",
+        "INF-178"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-026",
+      "name": "Automated technical documentation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-022"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-027",
+      "name": "Legacy software modernisation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-616"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-028",
+      "name": "Binary version comparison",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-090"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-029",
+      "name": "Software regression analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-393"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-030",
+      "name": "Runtime instrumentation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-357"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-031",
+      "name": "Memory analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-374"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-032",
+      "name": "CPU register inspection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-033",
+      "name": "System call tracing",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-348"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-034",
+      "name": "Kernel debugging",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-348"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-035",
+      "name": "Performance profiling",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-033",
+        "INF-099"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-036",
+      "name": "Resource utilisation analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-066",
+        "INF-099"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-037",
+      "name": "Firmware identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-477"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-038",
+      "name": "Firmware structure analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-477"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-039",
+      "name": "Bootloader analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-599"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-040",
+      "name": "UEFI analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-404"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-041",
+      "name": "Embedded system emulation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-606"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-042",
+      "name": "Hardware architecture modelling",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-401",
+        "INF-404",
+        "INF-477"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-043",
+      "name": "Hardware interface identification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-182",
+        "INF-477"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-044",
+      "name": "Electronic signal analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-477"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-045",
+      "name": "Protocol documentation",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-039"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-046",
+      "name": "Network traffic analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-347",
+        "INF-374"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-047",
+      "name": "Android application analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-350",
+        "INF-398"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-048",
+      "name": ".NET assembly analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-049",
+      "name": "WebAssembly analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-050",
+      "name": "Cross-platform compatibility analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-333",
+        "INF-408"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-051",
+      "name": "Binary vulnerability detection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-369",
+        "INF-372"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-052",
+      "name": "Memory safety assessment",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-341",
+        "INF-348"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-053",
+      "name": "Defensive malware classification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-378",
+        "INF-341"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-054",
+      "name": "Software supply-chain assessment",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-183",
+        "INF-396"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-055",
+      "name": "Dependency vulnerability detection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-369",
+        "INF-372",
+        "INF-325"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-056",
+      "name": "Software bill of materials",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-183",
+        "INF-396"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-057",
+      "name": "Licence compatibility analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-321",
+        "INF-335"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-058",
+      "name": "Intellectual property compliance",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-248",
+        "INF-321",
+        "INF-244"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-059",
+      "name": "Automated fuzz testing",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-392"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-060",
+      "name": "Formal verification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-190",
+        "INF-410"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-061",
+      "name": "Isolated analysis environments",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-136",
+        "INF-096",
+        "INF-392"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-062",
+      "name": "Analysis permission enforcement",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-101",
+        "INF-120",
+        "INF-357"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-063",
+      "name": "Artifact provenance tracking",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-047",
+        "INF-323",
+        "INF-337"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-064",
+      "name": "Evidence integrity verification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-047",
+        "INF-375",
+        "INF-395"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-065",
+      "name": "Reproducible analysis",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-169",
+        "INF-330"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-066",
+      "name": "AI-assisted code understanding",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-312",
+        "INF-401"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-067",
+      "name": "AI-assisted architecture reconstruction",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-401"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-068",
+      "name": "Predictive execution modelling",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-608"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-069",
+      "name": "Automated tool selection",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-137",
+        "INF-178"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "RE-070",
+      "name": "Independent functional verification",
+      "subsystem": "ASHIE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-024",
+        "INF-170",
+        "INF-410",
+        "INF-395"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-001",
+      "name": "Ternary architecture identification",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-275",
+        "INF-402"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-002",
+      "name": "Balanced ternary analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-411",
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-003",
+      "name": "Unbalanced ternary analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-412",
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-004",
+      "name": "Trit encoding and decoding",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-414",
+        "INF-411"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-005",
+      "name": "Tryte and ternary word analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-419",
+        "INF-415"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-006",
+      "name": "Ternary instruction set discovery",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-416"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-007",
+      "name": "Ternary disassembly",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-416"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-008",
+      "name": "Ternary decompilation",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-418"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-009",
+      "name": "Ternary assembler",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-417"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-010",
+      "name": "Ternary processor emulation",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-415",
+        "INF-424"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-011",
+      "name": "Ternary register inspection",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-415",
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-012",
+      "name": "Ternary memory analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-419"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-013",
+      "name": "Ternary arithmetic reconstruction",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-411",
+        "INF-412"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-014",
+      "name": "Multivalued logic analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-413"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-015",
+      "name": "Ternary truth-table reconstruction",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-413"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-016",
+      "name": "Ternary circuit analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-423",
+        "INF-424"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-017",
+      "name": "Ternary firmware analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-425"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-018",
+      "name": "Ternary operating system analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-425",
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-019",
+      "name": "Ternary compiler analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-418"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-020",
+      "name": "Ternary intermediate representation",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-418",
+        "INF-401"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-021",
+      "name": "Binary-to-ternary translation",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-414"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-022",
+      "name": "Ternary-to-binary translation",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-414"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-023",
+      "name": "Hybrid binary–ternary debugging",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-441",
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-024",
+      "name": "Ternary symbolic execution",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-415",
+        "INF-190"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-025",
+      "name": "Ternary formal verification",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-410",
+        "INF-190"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-026",
+      "name": "Ternary hardware simulation",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-423",
+        "INF-424"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-027",
+      "name": "Multilevel voltage analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-310"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-028",
+      "name": "Ternary neural network analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-420",
+        "INF-421"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-029",
+      "name": "BitNet weight and kernel analysis",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-420",
+        "INF-288"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "TRE-030",
+      "name": "Ternary computational benchmarking",
+      "subsystem": "ASHIE-TRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-473",
+        "INF-330"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-001",
+      "name": "Quantum architecture identification",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-402",
+        "INF-426"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-002",
+      "name": "Qubit architecture analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-404"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-003",
+      "name": "Qutrit architecture analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-443"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-004",
+      "name": "Higher-dimensional qudit analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-443"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-005",
+      "name": "Quantum circuit parsing",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-427",
+        "INF-435"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-006",
+      "name": "Quantum gate identification",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-427"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-007",
+      "name": "Quantum algorithm reconstruction",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-427",
+        "INF-428"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-008",
+      "name": "OpenQASM analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-427",
+        "INF-435"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-009",
+      "name": "Quantum intermediate representation analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-435",
+        "INF-401"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-010",
+      "name": "Quantum compiler analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-435"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-011",
+      "name": "Quantum transpilation analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-435"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-012",
+      "name": "Quantum circuit equivalence checking",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-427",
+        "INF-410"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-013",
+      "name": "Quantum state tomography",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428",
+        "INF-440"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-014",
+      "name": "Quantum process tomography",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428",
+        "INF-440"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-015",
+      "name": "Quantum gate-set tomography",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428",
+        "INF-440"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-016",
+      "name": "Quantum Hamiltonian learning",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-430",
+        "INF-431"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-017",
+      "name": "Quantum measurement analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428",
+        "INF-439"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-018",
+      "name": "Entanglement characterisation",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428",
+        "INF-443"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-019",
+      "name": "Quantum coherence analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-020",
+      "name": "Decoherence modelling",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428",
+        "INF-434"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-021",
+      "name": "Quantum noise characterisation",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428",
+        "INF-434"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-022",
+      "name": "Quantum error detection",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-433"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-023",
+      "name": "Quantum error correction analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-433",
+        "INF-434"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-024",
+      "name": "Quantum stabiliser analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-025",
+      "name": "Quantum pulse analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-439",
+        "INF-426"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-026",
+      "name": "Quantum control system analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-439"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-027",
+      "name": "Quantum hardware topology mapping",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-437"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-028",
+      "name": "Quantum connectivity analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-438"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-029",
+      "name": "Quantum calibration analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-440"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-030",
+      "name": "Quantum firmware and controller analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-426"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-031",
+      "name": "Quantum runtime analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-472"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-032",
+      "name": "Quantum resource estimation",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-436"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-033",
+      "name": "Quantum circuit optimisation",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-429",
+        "INF-446"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-034",
+      "name": "Quantum simulation",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-035",
+      "name": "Tensor network simulation",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-428"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-036",
+      "name": "Quantum annealing analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-432"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-037",
+      "name": "Adiabatic computing analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-432"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-038",
+      "name": "Photonic quantum computing analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-453",
+        "INF-428"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-039",
+      "name": "Topological quantum computing analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-428"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-040",
+      "name": "Superconducting quantum hardware analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-437"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-041",
+      "name": "Trapped-ion hardware analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-437"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-042",
+      "name": "Neutral-atom hardware analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-437"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-043",
+      "name": "Spin-qubit hardware analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-437"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-044",
+      "name": "Hybrid classical–quantum debugging",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-442",
+        "INF-018"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-045",
+      "name": "Quantum machine learning analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-430"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-046",
+      "name": "Quantum communication analysis",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-438"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-047",
+      "name": "Quantum protocol verification",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-438",
+        "INF-472"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-048",
+      "name": "Quantum cryptographic protocol assessment",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-263",
+        "INF-466"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-049",
+      "name": "Quantum formal verification",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-410",
+        "INF-190"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "QRE-050",
+      "name": "Independent quantum experimental validation",
+      "subsystem": "ASHIE-QRE",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-024",
+        "INF-170",
+        "INF-472",
+        "INF-478"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-001",
+      "name": "Agent harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-001",
+        "INF-002",
+        "INF-003"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-002",
+      "name": "LLM harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-133",
+        "INF-137",
+        "INF-138"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-003",
+      "name": "JEPA harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-199",
+        "INF-534"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-004",
+      "name": "Training harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-541",
+        "INF-542",
+        "INF-260"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-005",
+      "name": "Inference harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-133",
+        "INF-283"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-006",
+      "name": "Software harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-312"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-007",
+      "name": "Kernel harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-348",
+        "INF-404"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-008",
+      "name": "Driver harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-182",
+        "INF-404"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-009",
+      "name": "Binary harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-401"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-010",
+      "name": "Ternary harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-415",
+        "INF-275"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-011",
+      "name": "Quantum harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-426",
+        "INF-427"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-012",
+      "name": "Qutrit harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-443",
+        "INF-426"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-013",
+      "name": "Hybrid computing harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-441",
+        "INF-442",
+        "INF-443"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-014",
+      "name": "Reverse engineering harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-018",
+        "INF-392"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-015",
+      "name": "Hardware harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-477",
+        "INF-599"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-016",
+      "name": "Firmware harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-477",
+        "INF-599"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-017",
+      "name": "Simulation harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-606",
+        "INF-428",
+        "INF-595"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-018",
+      "name": "Digital twin harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-041",
+        "INF-318"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-019",
+      "name": "Robotics harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-266",
+        "INF-598"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-020",
+      "name": "IoT harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-034",
+        "INF-602"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-021",
+      "name": "Computer-use harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-016",
+        "INF-017"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-022",
+      "name": "Security harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-026",
+        "INF-341"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-023",
+      "name": "Fuzzing harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-392",
+        "INF-359"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-024",
+      "name": "Formal verification harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-190",
+        "INF-410"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-025",
+      "name": "Performance harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-169",
+        "INF-289"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-026",
+      "name": "Energy harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-066",
+        "INF-283",
+        "INF-473"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-027",
+      "name": "Distributed systems harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-007",
+        "INF-145"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-028",
+      "name": "Cloud harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-007",
+        "INF-145",
+        "INF-392"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-029",
+      "name": "Integration harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-003",
+        "INF-405"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-030",
+      "name": "Regression harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-393",
+        "INF-024"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-031",
+      "name": "Scientific harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-567",
+        "INF-568"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-032",
+      "name": "Data harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-336",
+        "INF-239"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-033",
+      "name": "API harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-083",
+        "INF-160"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-034",
+      "name": "UI harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-155",
+        "INF-156",
+        "INF-163"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-035",
+      "name": "Accessibility harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-155",
+        "INF-156",
+        "INF-163"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-036",
+      "name": "Deployment harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-089",
+        "INF-074"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-037",
+      "name": "Recovery harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-365",
+        "INF-185"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-038",
+      "name": "Compliance harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-394",
+        "INF-321"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-039",
+      "name": "Evidence harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-047",
+        "INF-375",
+        "INF-323"
+      ],
+      "deduplication_status": "mapped_for_review"
+    },
+    {
+      "id": "AUEH-040",
+      "name": "Independent verification harness",
+      "subsystem": "AUEH",
+      "status": "proposed_research_candidate",
+      "authoritative_requirement_registered": false,
+      "implementation_status": "not_implemented",
+      "related_existing_requirements": [
+        "INF-024",
+        "INF-170",
+        "INF-395",
+        "INF-410"
+      ],
+      "deduplication_status": "mapped_for_review"
+    }
+  ],
+  "subsystems": [
+    {
+      "id": "AU-CUE",
+      "name": "Aetherius Universal Computer Use Engine (AU-CUE)",
+      "status": "proposed_research_architecture",
+      "source_review_status": "Hermes/Cua documentation supplied by owner; not installed, audited or functionally tested in this repository",
+      "authoritative_requirement_added": false,
+      "execution_hierarchy": [
+        "native APIs",
+        "MCP tools",
+        "command-line interfaces",
+        "browser DOM interaction",
+        "accessibility-based interaction",
+        "background graphical interaction",
+        "vision-based graphical interaction",
+        "human-assisted execution"
+      ],
+      "interchangeable_providers": [
+        "hermes-cua-driver",
+        "native-os-adapters",
+        "browser-dom",
+        "mcp-tools",
+        "vision-fallback",
+        "human-assisted"
+      ]
+    },
+    {
+      "id": "G-PWME",
+      "name": "Genesis Predictive World Model Engine (G-PWME)",
+      "status": "proposed_research_architecture",
+      "source_review_status": "Owner-supplied JEPA research review; papers/projects not independently audited or reproduced in this repository",
+      "authoritative_requirement_added": false,
+      "role": "hybrid cognitive architecture: LLM/BitNet language, perception, JEPA world model, knowledge-graph memory, neuro-symbolic reasoning, prediction, planning and simulation",
+      "roadmap": [
+        "research registry and architecture crosswalk",
+        "small reference implementation",
+        "representation-collapse and prediction-accuracy tests",
+        "small action-conditioned world model",
+        "synthetic computer-interface state transitions",
+        "controlled Genesis/Agent-Bridge connection",
+        "controlled Hermes/Cua integration",
+        "simulation and robotics environments",
+        "hybrid benchmark vs LLM-only",
+        "memory/compute/energy optimisation",
+        "independent verification and security qualification",
+        "controlled production integration"
+      ],
+      "limitations": [
+        "JEPA is not established as a complete solution to intelligence or general physical reasoning",
+        "INTACT/INTACT-Zero/SADL claims are unverified in this repository",
+        "no model training, implementation or benchmark was performed"
+      ]
+    },
+    {
+      "id": "ASHIE",
+      "name": "Aetherius Software and Hardware Intelligence Engine (ASHIE)",
+      "status": "proposed_research_architecture",
+      "source_review_status": "Owner-supplied reverse-engineering tool/research inventory; tools not installed, audited or tested in this repository",
+      "authoritative_requirement_added": false,
+      "priorities": [
+        "Ghidra",
+        "Tree-sitter + Joern",
+        "Detect It Easy + LIEF",
+        "GDB + LLDB",
+        "QEMU + Unicorn",
+        "Semgrep + CodeQL + Syft",
+        "JADX + dnSpyEx",
+        "Binwalk + UEFITool + Renode",
+        "angr + Z3 + KLEE"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x86-64",
+        "ARM",
+        "AArch64",
+        "RISC-V",
+        "OpenRISC",
+        "AVR",
+        "Xtensa",
+        "MSP430",
+        "Cortex-M",
+        "MIPS",
+        "PowerPC",
+        "SPARC",
+        "Motorola 68k",
+        "JVM",
+        ".NET CLR",
+        "WebAssembly",
+        "GPU",
+        "TPU",
+        "NPU",
+        "DSP",
+        "ternary",
+        "neuromorphic",
+        "photonic",
+        "quantum"
+      ],
+      "governance": [
+        "authorised analysis only",
+        "licence/IP compliance review",
+        "isolated execution",
+        "credential protection",
+        "artifact provenance",
+        "resource budgets",
+        "audit logs",
+        "independent verification"
+      ],
+      "limitations": [
+        "not all tools are unrestricted open source; commercial editions/features require review",
+        "decompilation does not recover exact original source",
+        "legal permissions vary by jurisdiction",
+        "AI-assisted analysis is not a substitute for independent verification"
+      ]
+    },
+    {
+      "id": "ASHIE-TRE",
+      "name": "ASHIE Ternary Reverse Engineering",
+      "status": "proposed_research_architecture",
+      "source_review_status": "Proposed research inventory; native ternary hardware unavailable/not tested",
+      "authoritative_requirement_added": false,
+      "distinction": "BitNet ternary weights are not a native ternary processor; native ternary hardware and software emulation are separate qualification states",
+      "technologies_for_review": [
+        "Setun",
+        "Setun-70",
+        "Ternac",
+        "balanced ternary arithmetic",
+        "Kleene logic",
+        "Łukasiewicz logic",
+        "ternary CMOS",
+        "memristors",
+        "carbon nanotube FETs",
+        "BitNet b1.58",
+        "LLVM/MLIR",
+        "Ghidra SLEIGH",
+        "Z3",
+        "Verilog/VHDL",
+        "SPICE"
+      ]
+    },
+    {
+      "id": "ASHIE-QRE",
+      "name": "ASHIE Quantum Reverse Engineering (including qutrits)",
+      "status": "proposed_research_architecture",
+      "source_review_status": "Proposed research inventory; no quantum hardware, simulator execution or tomography performed",
+      "authoritative_requirement_added": false,
+      "constraints": [
+        "unknown quantum states cannot be arbitrarily cloned/inspected",
+        "measurement-limited state reconstruction requires tomography",
+        "quantum circuit simulation resource requirements can grow exponentially",
+        "qutrit and higher-dimensional qudit capabilities require dedicated models"
+      ],
+      "technologies_for_review": [
+        "Qiskit",
+        "Qiskit Aer",
+        "Cirq",
+        "QuTiP",
+        "PennyLane",
+        "OpenQASM",
+        "QIR",
+        "PyGSTi",
+        "PyZX",
+        "MQT",
+        "Stim",
+        "NetSquid",
+        "Amazon Braket SDK",
+        "NVIDIA CUDA-Q",
+        "Q#",
+        "D-Wave Ocean",
+        "Strawberry Fields",
+        "OpenFermion",
+        "Quimb",
+        "TensorNetwork"
+      ]
+    },
+    {
+      "id": "AUEH",
+      "name": "Aetherius Universal Engineering Harness (AUEH)",
+      "status": "proposed_research_architecture",
+      "source_review_status": "Owner-supplied universal harness proposal; frameworks not audited/installed and no harness category implemented or physically qualified in this repository",
+      "authoritative_requirement_added": false,
+      "relationship": "Proposed evolution of existing Pi-Agent harness with specialised architecture-specific extensions, not a duplicate harness",
+      "maturity_levels": [
+        {
+          "level": "L0",
+          "name": "Discovered"
+        },
+        {
+          "level": "L1",
+          "name": "Registered"
+        },
+        {
+          "level": "L2",
+          "name": "Specified"
+        },
+        {
+          "level": "L3",
+          "name": "Architecture mapped"
+        },
+        {
+          "level": "L4",
+          "name": "Implemented"
+        },
+        {
+          "level": "L5",
+          "name": "Connected"
+        },
+        {
+          "level": "L6",
+          "name": "Unit tested"
+        },
+        {
+          "level": "L7",
+          "name": "Integration tested"
+        },
+        {
+          "level": "L8",
+          "name": "Simulated"
+        },
+        {
+          "level": "L9",
+          "name": "Isolated execution verified"
+        },
+        {
+          "level": "L10",
+          "name": "Real-world tested"
+        },
+        {
+          "level": "L11",
+          "name": "Security qualified"
+        },
+        {
+          "level": "L12",
+          "name": "Performance optimised"
+        },
+        {
+          "level": "L13",
+          "name": "Independently verified"
+        },
+        {
+          "level": "L14",
+          "name": "Production qualified"
+        },
+        {
+          "level": "L15",
+          "name": "Continuously monitored"
+        }
+      ],
+      "core_mechanisms": [
+        "Discovery",
+        "Registration",
+        "Specification",
+        "Orchestration",
+        "Execution",
+        "Context",
+        "Instrumentation",
+        "Isolation",
+        "Test generation",
+        "Verification",
+        "Reproducibility",
+        "Recovery",
+        "Optimisation",
+        "Learning",
+        "Governance",
+        "Publication"
+      ],
+      "reference_frameworks": [
+        "Inspect AI",
+        "LM Evaluation Harness",
+        "OpenAI Evals",
+        "Promptfoo",
+        "LangGraph",
+        "Temporal",
+        "Ray",
+        "pytest",
+        "Hypothesis",
+        "Playwright",
+        "Robot Framework",
+        "Testcontainers",
+        "OpenTelemetry",
+        "MLflow",
+        "DVC",
+        "QEMU",
+        "Renode",
+        "cocotb",
+        "Verilator",
+        "SymbiYosys",
+        "Qiskit Experiments",
+        "MQT QCEC",
+        "ROS 2",
+        "Gazebo",
+        "NASA Trick"
+      ],
+      "repository_responsibilities": {
+        "Pi-Agent": "authoritative engineering harness and workflow execution",
+        "Agent-Bridge": "tool adapters, execution isolation and permissions",
+        "Genesis": "cognitive and autonomous agent harness",
+        "Genesis-Model": "training, inference and intelligence evaluation",
+        "Aetherius ONE": "multi-model and multi-agent orchestration",
+        "Aetherius OS": "kernel, driver, hardware and cross-architecture harnesses",
+        "IDE-Workspace": "debugging, inspection and interactive harness management",
+        "Genesis World": "simulation, digital twins and experimental environments",
+        "MAT": "materials and physical engineering experiments",
+        "Codex": "specifications, provenance and engineering knowledge"
+      },
+      "architectural_rules": [
+        "never treat simulated/mocked/stubbed functionality as fully operational",
+        "never mark a requirement complete without acceptance evidence",
+        "support native, emulated, virtualised, cloud and physical execution",
+        "support binary, ternary, quantum and hybrid architectures",
+        "preserve failed experiments and superseded implementations",
+        "independently verify AI-generated code and conclusions",
+        "prevent unauthorised spending, privilege escalation and self-modification",
+        "maintain requirement-to-implementation-to-evidence traceability",
+        "detect regression, architectural drift and disconnected components",
+        "support continuous engineering without compromising security or evidence integrity"
+      ],
+      "simulation_vs_hardware": "Simulation/mock success is never recorded as physical hardware success; AI-generated reports are never independent verification",
+      "harness_categories_implemented": []
+    }
+  ]
+}

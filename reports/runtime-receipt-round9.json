@@ -1,0 +1,14 @@
+{
+  "schema": "runtime-receipt/r9",
+  "starting_revision": "d8da3f9d4fe69ff4663d59a3982ec7d962cfdf3b",
+  "interface": "harness-iface/1.0",
+  "loaded_policy": "Round 9: TypeScript model transports disabled; Python ProviderGate mandatory",
+  "provider_permissions": {"live": false, "mocked_only": true},
+  "budget_gate": {"python": "one-use bound ProviderGate", "typescript": "disabled before key access and transport"},
+  "execution": {"synthetic_pinned_fixture_only": true, "external_code": false},
+  "explicit_reload_evidence": {
+    "subagents": "installed and committed MD5 ed360f25c03ecb90f7178cfaa989d6f7; extension_reload succeeded; gateway_selftest 10/10",
+    "harness_bridge": "installed and committed MD5 7e36f796b26919862534b71d16af1e6c; extension_reload succeeded; loaded tool reports DISABLED"
+  },
+  "limitation": "Python cannot introspect an already-loaded TypeScript closure. Explicit reload results and post-reload mocked behaviour are recorded rather than claiming invisible runtime state."
+}

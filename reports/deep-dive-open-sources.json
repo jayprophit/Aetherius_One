@@ -1,0 +1,573 @@
+{
+  "metadata": {
+    "Aider-AI/aider": {
+      "category": "AI pair programmer",
+      "created_at": "2023-05-09T18:57:49Z",
+      "default_branch": "main",
+      "description": "aider is AI pair programming in your terminal",
+      "forks": 5197,
+      "html_url": "https://github.com/Aider-AI/aider",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "open_issues": 2075,
+      "stars": 50561,
+      "topics": [
+        "anthropic",
+        "chatgpt",
+        "claude-3",
+        "cli",
+        "command-line",
+        "gemini",
+        "gpt-3",
+        "gpt-35-turbo",
+        "gpt-4",
+        "gpt-4o",
+        "llama",
+        "openai",
+        "sonnet"
+      ],
+      "updated_at": "2026-12-21T11:30:38Z"
+    },
+    "All-Hands-AI/OpenHands": {
+      "category": "software dev agent sandbox",
+      "created_at": "2024-03-13T03:33:31Z",
+      "default_branch": "main",
+      "description": "\ud83d\ude4c OpenHands: AI-Driven Development",
+      "forks": 12917,
+      "html_url": "https://github.com/OpenHands/OpenHands",
+      "language": "TypeScript",
+      "license": "MIT",
+      "open_issues": 1452,
+      "stars": 95990,
+      "topics": [
+        "agent",
+        "artificial-intelligence",
+        "chatgpt",
+        "claude-ai",
+        "cli",
+        "developer-tools",
+        "gpt",
+        "llm",
+        "openai"
+      ],
+      "updated_at": "2026-12-21T11:37:43Z"
+    },
+    "BerriAI/litellm": {
+      "category": "LLM gateway",
+      "created_at": "2023-07-27T00:09:52Z",
+      "default_branch": "main",
+      "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+      "forks": 14257,
+      "html_url": "https://github.com/BerriAI/litellm",
+      "language": "Python",
+      "license": "NOASSERTION",
+      "open_issues": 6445,
+      "stars": 65436,
+      "topics": [
+        "ai-gateway",
+        "anthropic",
+        "azure-openai",
+        "bedrock",
+        "gateway",
+        "langchain",
+        "litellm",
+        "llm",
+        "llm-gateway",
+        "llmops",
+        "mcp-gateway",
+        "openai",
+        "openai-proxy",
+        "rust",
+        "rust-ai",
+        "vertex-ai"
+      ],
+      "updated_at": "2026-12-21T11:38:07Z"
+    },
+    "PrefectHQ/prefect": {
+      "category": "workflow orchestration",
+      "created_at": "2018-06-29T21:59:26Z",
+      "default_branch": "main",
+      "description": "Prefect is a workflow orchestration framework for building resilient data pipelines in Python.",
+      "forks": 2761,
+      "html_url": "https://github.com/PrefectHQ/prefect",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "open_issues": 905,
+      "stars": 24365,
+      "topics": [
+        "automation",
+        "data",
+        "data-engineering",
+        "data-ops",
+        "data-science",
+        "infrastructure",
+        "ml-ops",
+        "observability",
+        "orchestration",
+        "pipeline",
+        "prefect",
+        "python",
+        "workflow",
+        "workflow-engine"
+      ],
+      "updated_at": "2026-12-21T11:01:21Z"
+    },
+    "SWE-agent/SWE-agent": {
+      "category": "agent-computer interface",
+      "created_at": "2024-04-02T04:09:47Z",
+      "default_branch": "main",
+      "description": "SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice. It can also be employed for offensive cybersecurity or competitive coding challenges. [NeurIPS 2024] ",
+      "forks": 2302,
+      "html_url": "https://github.com/SWE-agent/SWE-agent",
+      "language": "Python",
+      "license": "MIT",
+      "open_issues": 198,
+      "stars": 21011,
+      "topics": [
+        "agent",
+        "agent-based-model",
+        "ai",
+        "cybersecurity",
+        "developer-tools",
+        "llm",
+        "lms"
+      ],
+      "updated_at": "2026-12-21T10:52:21Z"
+    },
+    "apache/airflow": {
+      "category": "workflow scheduler",
+      "created_at": "2015-04-13T18:04:58Z",
+      "default_branch": "main",
+      "description": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows",
+      "forks": 18661,
+      "html_url": "https://github.com/apache/airflow",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "open_issues": 2312,
+      "stars": 48003,
+      "topics": [
+        "airflow",
+        "apache",
+        "apache-airflow",
+        "automation",
+        "dag",
+        "data-engineering",
+        "data-integration",
+        "data-orchestrator",
+        "data-pipelines",
+        "data-science",
+        "elt",
+        "etl",
+        "machine-learning",
+        "mlops",
+        "orchestration",
+        "python",
+        "scheduler",
+        "workflow",
+        "workflow-engine",
+        "workflow-orchestration"
+      ],
+      "updated_at": "2026-12-21T09:57:57Z"
+    },
+    "argoproj/argo-workflows": {
+      "category": "k8s workflow engine",
+      "created_at": "2017-08-21T18:50:44Z",
+      "default_branch": "main",
+      "description": "Workflow Engine for Kubernetes",
+      "forks": 3787,
+      "html_url": "https://github.com/argoproj/argo-workflows",
+      "language": "Go",
+      "license": "Apache-2.0",
+      "open_issues": 1403,
+      "stars": 17170,
+      "topics": [
+        "airflow",
+        "argo",
+        "argo-workflows",
+        "batch-processing",
+        "cloud-native",
+        "cncf",
+        "dag",
+        "data-engineering",
+        "gitops",
+        "hacktoberfest",
+        "k8s",
+        "knative",
+        "kubernetes",
+        "machine-learning",
+        "mlops",
+        "pipelines",
+        "workflow",
+        "workflow-engine"
+      ],
+      "updated_at": "2026-12-20T18:37:00Z"
+    },
+    "crewAIInc/crewAI": {
+      "category": "multi-agent crews",
+      "created_at": "2023-10-27T03:26:59Z",
+      "default_branch": "main",
+      "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
+      "forks": 9598,
+      "html_url": "https://github.com/crewAIInc/crewAI",
+      "language": "Python",
+      "license": "MIT",
+      "open_issues": 1567,
+      "stars": 62096,
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "aiagentframework",
+        "llms"
+      ],
+      "updated_at": "2026-12-21T11:03:47Z"
+    },
+    "dagger/dagger": {
+      "category": "container pipelines",
+      "created_at": "2019-11-20T01:31:51Z",
+      "default_branch": "main",
+      "description": "Automation engine to build, test and ship any codebase. Runs locally, in CI, or directly in the cloud",
+      "forks": 979,
+      "html_url": "https://github.com/dagger/dagger",
+      "language": "Go",
+      "license": "Apache-2.0",
+      "open_issues": 375,
+      "stars": 16726,
+      "topics": [
+        "agents",
+        "caching",
+        "ci-cd",
+        "containers",
+        "continuous-deployment",
+        "continuous-integration",
+        "devops",
+        "docker",
+        "graphql",
+        "workflows"
+      ],
+      "updated_at": "2026-12-21T11:42:14Z"
+    },
+    "langchain-ai/langgraph": {
+      "category": "durable agent graphs",
+      "created_at": "2023-08-09T18:33:12Z",
+      "default_branch": "main",
+      "description": "Build resilient agents.",
+      "forks": 8133,
+      "html_url": "https://github.com/langchain-ai/langgraph",
+      "language": "Python",
+      "license": "MIT",
+      "open_issues": 557,
+      "stars": 46593,
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "chatgpt",
+        "deepagents",
+        "enterprise",
+        "framework",
+        "gemini",
+        "generative-ai",
+        "langchain",
+        "langgraph",
+        "llm",
+        "multiagent",
+        "open-source",
+        "openai",
+        "pydantic",
+        "python",
+        "rag"
+      ],
+      "updated_at": "2026-12-21T11:22:17Z"
+    },
+    "microsoft/autogen": {
+      "category": "multi-agent framework",
+      "created_at": "2023-08-18T11:43:45Z",
+      "default_branch": "main",
+      "description": "A programming framework for agentic AI",
+      "forks": 9471,
+      "html_url": "https://github.com/microsoft/autogen",
+      "language": "Python",
+      "license": "CC-BY-4.0",
+      "open_issues": 1168,
+      "stars": 62013,
+      "topics": [
+        "agentic",
+        "agentic-agi",
+        "agents",
+        "ai",
+        "autogen",
+        "autogen-ecosystem",
+        "chatgpt",
+        "framework",
+        "llm-agent",
+        "llm-framework"
+      ],
+      "updated_at": "2026-12-21T09:18:20Z"
+    },
+    "modelcontextprotocol/servers": {
+      "category": "MCP tool servers",
+      "created_at": "2024-11-19T01:10:17Z",
+      "default_branch": "main",
+      "description": "Model Context Protocol Reference Servers",
+      "forks": 12094,
+      "html_url": "https://github.com/modelcontextprotocol/servers",
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "open_issues": 6,
+      "stars": 93061,
+      "topics": [],
+      "updated_at": "2026-12-21T11:28:29Z"
+    },
+    "openai/openai-agents-python": {
+      "category": "agent SDK",
+      "created_at": "2025-03-11T03:42:36Z",
+      "default_branch": "main",
+      "description": "A lightweight, powerful framework for multi-agent workflows",
+      "forks": 5290,
+      "html_url": "https://github.com/openai/openai-agents-python",
+      "language": "Python",
+      "license": "MIT",
+      "open_issues": 32,
+      "stars": 31448,
+      "topics": [
+        "agents",
+        "ai",
+        "framework",
+        "harness",
+        "llm",
+        "openai",
+        "python"
+      ],
+      "updated_at": "2026-12-21T11:29:08Z"
+    },
+    "temporalio/temporal": {
+      "category": "durable workflow/sagas",
+      "created_at": "2019-10-16T22:15:35Z",
+      "default_branch": "main",
+      "description": "Temporal service",
+      "forks": 2231,
+      "html_url": "https://github.com/temporalio/temporal",
+      "language": "Go",
+      "license": "MIT",
+      "open_issues": 1115,
+      "stars": 25196,
+      "topics": [
+        "cronjob-scheduler",
+        "distributed-cron",
+        "distributed-systems",
+        "durable-execution",
+        "golang",
+        "microservice-framework",
+        "microservice-orchestration",
+        "microservices-architecture",
+        "orchestrator",
+        "service-bus",
+        "service-fabric",
+        "workflow-automation",
+        "workflow-engine",
+        "workflow-management",
+        "workflow-management-system",
+        "workflows"
+      ],
+      "updated_at": "2026-12-21T10:16:05Z"
+    }
+  },
+  "readme_keywords": {
+    "Aider-AI/aider": {
+      "excerpt": "<p align=\"center\">     <a href=\"https://aider.chat/\"><img src=\"https://aider.chat/assets/logo.svg\" alt=\"Aider Logo\" width=\"300\"></a> </p>  <h1 align=\"center\"> AI Pair Programming in Your Terminal </h1>   <p align=\"center\"> Aider lets you pair program with LLMs to start a new project or build on your existing codebase.  </p>  <p align=\"center\">   <img     src=\"https://aider.chat/assets/screencast.svg\"     alt=\"aider screencast\"   > </p>  <p align=\"center\"> <!--[[[cog from scripts.homepage import get_badges_md text = get_badges_md() cog.out(text) ]]]-->   <a href=\"https://github.com/Aider-AI/aid",
+      "keywords": [
+        "tool",
+        "workflow",
+        "benchmark"
+      ],
+      "readme_bytes": 12324
+    },
+    "All-Hands-AI/OpenHands": {
+      "excerpt": "<a name=\"readme-top\"></a>  <div align=\"center\">   <img src=\"https://assets.openhands.dev/logo-whitebackground.png\" alt=\"OpenHands logo\" width=\"340\">   <h1 align=\"center\" style=\"border-bottom: none\">Agent Canvas</h1>   <p align=\"center\">     <strong>The self-hosted developer control center for coding agents and automations.</strong>   </p>   <p align=\"center\">     Run OpenHands, Claude Code, Codex, Gemini, Pi, OpenCode, or any ACP-compatible agent across local, remote, and cloud backends.   </p> </div> <div align=\"center\">   <a href=\"https://github.com/OpenHands/OpenHands/actions/workflows/ci.y",
+      "keywords": [
+        "sandbox",
+        "docker",
+        "container",
+        "isolation",
+        "tool",
+        "state",
+        "workflow"
+      ],
+      "readme_bytes": 16521
+    },
+    "BerriAI/litellm": {
+      "excerpt": "<h1 align=\"center\">         \ud83d\ude85 LiteLLM     </h1>     <p align=\"center\">         <p align=\"center\">LiteLLM AI Gateway         </p>         <p align=\"center\">Open Source AI Gateway for 100+ LLMs. Self-hosted. Enterprise-ready. Call any LLM in OpenAI format.</p>         <p align=\"center\">         <a href=\"https://render.com/deploy?repo=https://github.com/BerriAI/litellm&amp;blueprintPath=litellm/deploy/render/render.yaml\" target=\"_blank\" rel=\"nofollow\"><img src=\"https://render.com/images/deploy-to-render-button.svg\" alt=\"Deploy to Render\" height=\"40\"></a>         <a href=\"https://railway.com/deplo",
+      "keywords": [
+        "checkpoint",
+        "approval",
+        "sandbox",
+        "docker",
+        "retry",
+        "timeout",
+        "observability",
+        "streaming",
+        "mcp",
+        "tool",
+        "memory",
+        "state",
+        "workflow",
+        "cost",
+        "eval",
+        "benchmark"
+      ],
+      "readme_bytes": 41019
+    },
+    "PrefectHQ/prefect": {
+      "excerpt": "<p align=\"center\"><img src=\"https://github.com/PrefectHQ/prefect/assets/3407835/c654cbc6-63e8-4ada-a92a-efd2f8f24b85\" width=1000></p>  <p align=\"center\">     <a href=\"https://pypi.org/project/prefect/\" alt=\"PyPI version\">         <img alt=\"PyPI\" src=\"https://img.shields.io/pypi/v/prefect?color=0052FF&labelColor=090422\" />     </a>     <a href=\"https://pypi.org/project/prefect/\" alt=\"PyPI downloads/month\">         <img alt=\"Downloads\" src=\"https://img.shields.io/pypi/dm/prefect?color=0052FF&labelColor=090422\" />     </a>     <a href=\"https://github.com/prefecthq/prefect/\" alt=\"Stars\">         <",
+      "keywords": [
+        "mcp",
+        "plugin",
+        "tool",
+        "workflow",
+        "cost"
+      ],
+      "readme_bytes": 9035
+    },
+    "SWE-agent/SWE-agent": {
+      "excerpt": "<p align=\"center\">   <a href=\"https://swe-agent.com/latest/\">     <img src=\"assets/swe-agent-banner.png\" alt=\"swe-agent.com\" style=\"height: 7em\" />   </a> </p>  <p align=\"center\"> <a href=\"https://swe-agent.com/latest/\"><img src=\"https://img.shields.io/badge/Docs-green?style=for-the-badge&logo=materialformkdocs&logoColor=white\" alt=\"Docs\"></a> <a href=\"https://swe-bench.slack.com\"><img src=\"https://img.shields.io/badge/Slack-4A154B?style=for-the-badge&logo=slack&logoColor=white\" alt=\"Slack\"></a> <a href=\"https://arxiv.org/abs/2405.15793\"><img src=\"https://img.shields.io/badge/arxiv-2405.15793-",
+      "keywords": [
+        "tool",
+        "state",
+        "workflow",
+        "benchmark"
+      ],
+      "readme_bytes": 8138
+    },
+    "apache/airflow": {
+      "excerpt": "<!--  Licensed to the Apache Software Foundation (ASF) under one  or more contributor license agreements.  See the NOTICE file  distributed with this work for additional information  regarding copyright ownership.  The ASF licenses this file  to you under the Apache License, Version 2.0 (the  \"License\"); you may not use this file except in compliance  with the License.  You may obtain a copy of the License at     http://www.apache.org/licenses/LICENSE-2.0   Unless required by applicable law or agreed to in writing,  software distributed under the License is distributed on an  \"AS IS\" BASIS, WI",
+      "keywords": [
+        "approval",
+        "docker",
+        "container",
+        "streaming",
+        "tool",
+        "state",
+        "workflow",
+        "eval",
+        "kubernetes",
+        "distributed"
+      ],
+      "readme_bytes": 39605
+    },
+    "argoproj/argo-workflows": {
+      "excerpt": "<!-- markdownlint-disable-next-line MD041 --> [![Security Status](https://github.com/argoproj/argo-workflows/actions/workflows/snyk.yml/badge.svg?branch=main)](https://github.com/argoproj/argo-workflows/actions/workflows/snyk.yml?query=branch%3Amain) [![OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/projects/3830/badge)](https://bestpractices.coreinfrastructure.org/projects/3830) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/argoproj/argo-workflows/badge)](https://api.securityscorecards.dev/projects/github.com/argoproj/argo-workflows) [![FOS",
+      "keywords": [
+        "resume",
+        "docker",
+        "container",
+        "retry",
+        "timeout",
+        "cancel",
+        "plugin",
+        "tool",
+        "state",
+        "workflow",
+        "budget",
+        "kubernetes",
+        "distributed"
+      ],
+      "readme_bytes": 10018
+    },
+    "crewAIInc/crewAI": {
+      "excerpt": "<p align=\"center\">   <a href=\"https://github.com/crewAIInc/crewAI\">     <img src=\"docs/images/crewai_logo.png\" width=\"600px\" alt=\"Open source Multi-AI Agent orchestration framework\">   </a> </p> <p align=\"center\" style=\"display: flex; justify-content: center; gap: 20px; align-items: center;\">   <a href=\"https://trendshift.io/repositories/11239\" target=\"_blank\">     <img src=\"https://trendshift.io/api/badge/repositories/11239\" alt=\"crewAIInc%2FcrewAI | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/>   </a> </p>  <p align=\"center\">   <a href=\"https://crewai.com\">Homepag",
+      "keywords": [
+        "checkpoint",
+        "human-in-the-loop",
+        "observability",
+        "tracing",
+        "mcp",
+        "plugin",
+        "tool",
+        "memory",
+        "state",
+        "workflow",
+        "telemetry",
+        "evidence"
+      ],
+      "readme_bytes": 32431
+    },
+    "dagger/dagger": {
+      "excerpt": "## Dagger: a better way to ship  Dagger is a platform for automating software delivery. It can build, test and ship any codebase, reliably and at scale.  Dagger runs locally, in your CI server, or directly in the cloud.  ```bash brew install dagger/tap/dagger ```  ## Why Dagger?  Dagger makes your software delivery *programmable*, *local-first*, *repeatable* and *observable*.  **Programmable**. Shell scripts and proprietary YAML are no longer acceptable for automating software delivery. Dagger provides: a complete execution engine and system API; SDKs for 8 languages; an interactive REPL; a ri",
+      "keywords": [
+        "sandbox",
+        "docker",
+        "container",
+        "tracing",
+        "tool",
+        "state",
+        "workflow",
+        "telemetry"
+      ],
+      "readme_bytes": 3016
+    },
+    "langchain-ai/langgraph": {
+      "excerpt": "<div align=\"center\">   <a href=\"https://www.langchain.com/langgraph\">     <picture>       <source media=\"(prefers-color-scheme: dark)\" srcset=\".github/images/logo-dark.svg\">       <source media=\"(prefers-color-scheme: light)\" srcset=\".github/images/logo-light.svg\">       <img alt=\"LangGraph Logo\" src=\".github/images/logo-dark.svg\" width=\"50%\">     </picture>   </a> </div>  <div align=\"center\">   <h3>Low-level orchestration framework for building stateful agents.</h3> </div>  <div align=\"center\">   <a href=\"https://opensource.org/licenses/MIT\" target=\"_blank\"><img src=\"https://img.shields.io/py",
+      "keywords": [
+        "human-in-the-loop",
+        "observability",
+        "streaming",
+        "tool",
+        "memory",
+        "state",
+        "workflow",
+        "eval",
+        "durable"
+      ],
+      "readme_bytes": 6351
+    },
+    "microsoft/autogen": {
+      "excerpt": "<a name=\"readme-top\"></a>  <div align=\"center\"> <img src=\"https://microsoft.github.io/autogen/0.2/img/ag.svg\" alt=\"AutoGen Logo\" width=\"100\">  [![Twitter](https://img.shields.io/twitter/url/https/twitter.com/cloudposse.svg?style=social&label=Follow%20%40pyautogen)](https://twitter.com/pyautogen) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Company?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/105812540) [![Discord](https://img.shields.io/badge/discord-chat-green?logo=discord)](https://aka.ms/autogen-discord) [![Documentation](https://img.shields.io/badge/Doc",
+      "keywords": [
+        "mcp",
+        "tool",
+        "state",
+        "workflow",
+        "eval",
+        "benchmark",
+        "distributed"
+      ],
+      "readme_bytes": 21508
+    },
+    "modelcontextprotocol/servers": {
+      "excerpt": "# Model Context Protocol servers  This repository is a collection of *reference implementations* for the [Model Context Protocol](https://modelcontextprotocol.io/) (MCP), as well as references to community-built servers and additional resources.  > [!IMPORTANT] > If you are looking for a list of MCP servers, you can browse published servers on [the MCP Registry](https://registry.modelcontextprotocol.io/). The repository served by this README is dedicated to housing just the small number of reference servers maintained by the MCP steering group.  > [!WARNING] > The servers in this repository ar",
+      "keywords": [
+        "retry",
+        "mcp",
+        "tool",
+        "memory",
+        "eval"
+      ],
+      "readme_bytes": 10811
+    },
+    "openai/openai-agents-python": {
+      "excerpt": "# OpenAI Agents SDK [![PyPI](https://img.shields.io/pypi/v/openai-agents?label=pypi%20package)](https://pypi.org/project/openai-agents/)  The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent workflows. It is provider-agnostic, supporting the OpenAI Responses and Chat Completions APIs, as well as 100+ other LLMs.  <img src=\"https://cdn.openai.com/API/docs/images/orchestration.png\" alt=\"Image of the Agents Tracing UI\" style=\"max-height: 803px;\">  > [!NOTE] > Looking for the JavaScript/TypeScript version? Check out [Agents SDK JS/TS](https://github.com/openai/ope",
+      "keywords": [
+        "human in the loop",
+        "sandbox",
+        "docker",
+        "container",
+        "tracing",
+        "mcp",
+        "tool",
+        "state",
+        "workflow"
+      ],
+      "readme_bytes": 9009
+    },
+    "temporalio/temporal": {
+      "excerpt": "<div class=\"title-block\" style=\"text-align: center;\" align=\"center\">  # Temporal\u2014durable execution platform  <p><img title=\"temporal logo\" src=\"https://avatars.githubusercontent.com/u/56493103?s=320\" width=\"320\" height=\"320\"></p>  [![GitHub Release](https://img.shields.io/github/v/release/temporalio/temporal)](https://github.com/temporalio/temporal/releases/latest) [![GitHub License](https://img.shields.io/github/license/temporalio/temporal)](https://github.com/temporalio/temporal/blob/main/LICENSE) [![Code Coverage](https://img.shields.io/badge/codecov-report-blue)](https://app.codecov.io/gh/",
+      "keywords": [
+        "tool",
+        "workflow",
+        "durable"
+      ],
+      "readme_bytes": 3886
+    }
+  }
+}

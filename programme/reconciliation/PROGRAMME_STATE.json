@@ -1,0 +1,355 @@
+{
+  "audf_round3": {
+    "branch": "stage22/audf-review-round3-2026-12-25",
+    "commit": "bbcb4f4069f5a1f901f7999183077bd5a7c9efc8",
+    "findings": 46,
+    "independent_acceptance": 0,
+    "status_counts": {
+      "partially_remediated_external_dependency": 1,
+      "remediated_pending_independent_acceptance": 43,
+      "remediated_with_residual_pending_independent_acceptance": 2
+    }
+  },
+  "blockers": [
+    {
+      "id": "BLK-001",
+      "status": "OPEN",
+      "title": "No independent verifier available (0/620, 0/46)"
+    },
+    {
+      "id": "BLK-002",
+      "status": "OPEN",
+      "title": "585/620 requirements remain title-only"
+    },
+    {
+      "id": "BLK-003",
+      "status": "PARTIAL",
+      "title": "Requirement universes typed but not deduplicated into canonical ID space"
+    },
+    {
+      "id": "BLK-004",
+      "status": "SPLIT",
+      "title": "CI dispatch authorised and operational (runs 51756104815/51767529238/51768312415); interactive Codespaces/Crabbox worker still unavailable"
+    },
+    {
+      "id": "BLK-005",
+      "status": "OPEN",
+      "title": "iPad device lacks node/npm/compiler and Python subprocess/fork"
+    },
+    {
+      "id": "BLK-006",
+      "status": "OPEN",
+      "title": "Obsidian and Graphify application access unavailable; pending-sync queue only"
+    }
+  ],
+  "canonical_projects": 5,
+  "contradictions_resolved": [
+    {
+      "area": "620 requirements",
+      "resolution": "Recovered from Pi-Agent fd11f78 with matching blob SHA f659042; identical copy verified in Aetherius_One registry at 4ac81a5. Both sessions were referring to the same registry; earlier 'could not locate' is superseded."
+    },
+    {
+      "area": "Linux execution",
+      "resolution": "GitHub Actions Linux x64 and arm64 are operational and authorised via workflow_dispatch/push CI (runs 51756104815, 51767529238, 51768312415 success). Interactive Linux worker/Codespaces terminal remains unavailable/unconfigured. BLK-004 split accordingly; CI dispatch portion resolved."
+    },
+    {
+      "area": "Competitor research",
+      "resolution": "Three records (SQLite, TUF, Automerge) exist in Aetherius_One registry/COMPETITOR_RESEARCH.json with fetched official-page evidence; zero-record report is stale."
+    },
+    {
+      "area": "Knowledge notes",
+      "resolution": "53-note (32772) and 46-note (38543) exports reconciled by permanent ID: 58 merged notes (46 AUDF round-3 authoritative + 7 RET + 2 WPK + 2 index + register), 42 superseded AUDF notes archived; pending-sync queue retained. Not synced to Obsidian yet."
+    },
+    {
+      "area": "Knowledge graphs",
+      "resolution": "52-node and 92-node exports merged by node id and typed edge key: 103 nodes and 140 deduplicated edges; both sources recorded per node/edge."
+    },
+    {
+      "area": "Repository revisions",
+      "resolution": "Branches moved during inspection (3 moved between 04:58Z and 10:11Z); all findings pinned to exact commits in this pack and in retirement-register; audits must cite pinned SHAs."
+    },
+    {
+      "area": "Requirement universes",
+      "resolution": "Typed classification recorded above; 6,162 claim unsupported (0 records); no renumbering performed."
+    },
+    {
+      "area": "Repository retirement",
+      "resolution": "Seven remain active with gate register; 0 deleted; statuses unchanged (2 awaiting approval, 4 blocked, 1 partially migrated)."
+    },
+    {
+      "area": "CI authorisation (BLK-004)",
+      "resolution": "Resolved for CI dispatch: real dispatch + CI success evidence exists. Interactive remote worker availability remains a separate open item."
+    },
+    {
+      "area": "AOS verification contradiction",
+      "resolution": "20 AOS capabilities reporting VERIFIED while verification_status=UNVERIFIED (GAP-000016) are treated as UNVERIFIED pending per-record evidence; correction recorded in tracking pack."
+    }
+  ],
+  "generated_at": "2026-12-25T11:14:51Z",
+  "knowledge_reconciliation": {
+    "archived_prior_notes": 42,
+    "graph_edges": 140,
+    "graph_nodes": 103,
+    "merged_export_location": "Aetherius-OS branch stage23/programme-sync-2026-12-25 path docs/second-brain-merged",
+    "notes": 58,
+    "sync_status": "pending_obsidian_graphify_sync (not synced; Obsidian and Graphify not accessible in this session)",
+    "todo_records": 5
+  },
+  "metrics": {
+    "aos_capability_records": 197,
+    "audf_findings_registered": 46,
+    "audf_independently_accepted": 0,
+    "audf_round3_branch_commit": "bbcb4f4069f5a1f901f7999183077bd5a7c9efc8",
+    "competitor_records": 3,
+    "execution_environments_registered": 14,
+    "five_star_qualified": 0,
+    "gmr_declared_entries": 5264,
+    "gmr_declared_without_item_rows": 1831,
+    "gmr_explicit_items": 3433,
+    "infrastructure_requirements": 620,
+    "note": "Populations overlap and are typed; no aggregate completion percentage is derived by summing them.",
+    "operational_execution_environments": 3,
+    "predecessor_repositories_retired": 0,
+    "predecessor_repositories_tracked": 7,
+    "requirements_capability_mapped": 31,
+    "requirements_elaborated": 35,
+    "requirements_independently_verified": 0,
+    "requirements_with_cited_tests": 33,
+    "requirements_with_implementation_evidence": 35,
+    "research_candidates": 280,
+    "tests_cited": 63
+  },
+  "next_executable_packages": [
+    "Map AUDF-F001..F046 to existing requirements without new IDs",
+    "Reconcile 12 requirement universes into typed crosswalk (no renumbering)",
+    "Elaborate next batch of title-only requirements with criteria",
+    "Review/merge Stage 22/23 development branches under owner approval",
+    "Resolve LedgerLands and Universal-Bridge licensing decisions",
+    "Complete durable remote upload for IDE-Workspace and Poietek native mirrors",
+    "Qualify additional execution environments (Windows/macOS Actions, Codespaces, Crabbox, QEMU, WASM)",
+    "Independent verification by a non-implementing reviewer"
+  ],
+  "programme_control": {
+    "cross_session_test": "harness/tests/test_programme_control.py",
+    "gate_spec": "programme/GATE_MEASUREMENT_SPEC.json",
+    "module": "harness/programme_control.py",
+    "task_count": 141,
+    "task_registry": "programme/TASKS.json"
+  },
+  "requirement_recovery": {
+    "authoritative_registry": {
+      "commit": "fd11f78440f42cb9cada05e0b3a483f9aec09e01",
+      "git_blob_sha": "f65904284c465fb53ffef44940ff050458f3cec8",
+      "path": "registry/REQUIREMENT_CROSSWALK.json",
+      "records": 620,
+      "repository": "jayprophit/Pi-Agent",
+      "sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+      "verified_by": "pi session 32772 by recomputing git blob SHA-1 from raw download"
+    },
+    "independent_copy": {
+      "commit": "4ac81a56adabbf642d991b107ad1323cae1b39727bd1b189861b90ccd171b0cf",
+      "git_blob_sha": "f65904284c465fb53ffef44940ff050458f3cec8",
+      "identical_to_recovery_source": true,
+      "path": "registry/REQUIREMENT_CROSSWALK.json",
+      "records": 620,
+      "repository": "jayprophit/Aetherius_One",
+      "verified_by": "raw fetch at commit and blob SHA recomputation"
+    },
+    "status": "accessible independently of Pi-Agent before Pi-Agent retirement (present on Aetherius_One development branch; not merged to main)"
+  },
+  "requirement_universes": [
+    {
+      "count": 620,
+      "entity_type": "authoritative_requirement",
+      "location": "Aetherius_One registry/REQUIREMENT_CROSSWALK.json (exact Pi-Agent fd11f78 copy)",
+      "universe": "INF requirements"
+    },
+    {
+      "count": 110,
+      "entity_type": "programme_requirement",
+      "location": "Aetherius-OS registry/docs (see 38848 crosswalk)",
+      "universe": "Programme requirements"
+    },
+    {
+      "count": 3433,
+      "entity_type": "building_block_item",
+      "location": "programme/registries/GMR_MASTER_ITEMS.json; declared 5264; 1831 recent-reported entries lack item rows",
+      "universe": "GMR entries"
+    },
+    {
+      "count": 197,
+      "entity_type": "capability",
+      "location": "programme/registries/AOS_CAPABILITIES.38848.json",
+      "universe": "AOS capability records"
+    },
+    {
+      "count": 280,
+      "entity_type": "proposed_research_candidate",
+      "location": "Aetherius_One registry/RESEARCH_CANDIDATES.json",
+      "universe": "Research candidates"
+    },
+    {
+      "count": "450 problems + 450 audit rows + 178 dispositions + 352/290 candidates (as inventoried in GAP-000003)",
+      "entity_type": "mixed_candidate_requirement",
+      "location": "Agent-Bridge registries; not yet deduplicated into canonical ID space",
+      "universe": "Agent-Bridge candidate/requirements"
+    },
+    {
+      "count": 0,
+      "entity_type": "unsupported_claim",
+      "location": "no per-item records found in registry v3 (GAP-000003); treated as unverified",
+      "universe": "6,162 claim"
+    },
+    {
+      "count": 46,
+      "entity_type": "security_finding",
+      "location": "Aetherius-OS bbcb4f4 docs/security/audf-findings.v1.json",
+      "universe": "AUDF findings"
+    },
+    {
+      "count": 3,
+      "entity_type": "competitor_record",
+      "location": "Aetherius_One registry/COMPETITOR_RESEARCH.json",
+      "universe": "Competitor records"
+    }
+  ],
+  "schema": "aetherius.programme-state/v1",
+  "stage": "Stage 23 programme synchronisation checkpoint (single-session execution; roles sequential)",
+  "stage25": {
+    "deleted_repositories": 0,
+    "macos_cross_platform_result": {
+      "commit": "81e636611df28ca7bff3a422172198ea4b5a32a3",
+      "macos": "success",
+      "run_id": 51771958931,
+      "ubuntu": "success",
+      "windows": "success"
+    },
+    "note": "Tasks completed on iPad local worker via ProgrammeControlStore lifecycle with evidence digests; independent acceptance remains 0/620 and 0/46.",
+    "retirement_register_update": "RET-008 football-card-game added; statuses: AWAITING_APPROVAL 3, RETIREMENT_BLOCKED 4, PARTIALLY_MIGRATED 1; 0 deleted",
+    "retirement_repositories_tracked": 8,
+    "task_execution_checkpoint": "programme/TASK_EXECUTION_CHECKPOINT.json",
+    "task_execution_state": "programme/control-state/programme-control.json",
+    "task_projects": {
+      "Aetherius-OS": 50,
+      "Aetherius_One": 90,
+      "Agent-Bridge": 5,
+      "Genesis": 5,
+      "MAT": 8
+    },
+    "tasks_completed": 5,
+    "tasks_total": 158
+  },
+  "stage27": {
+    "agent_bridge_repair": {
+      "branch": "stage27/registry-json-repair-2026-12-25",
+      "commit": "958b502ff0215bb7b96424b1b01094a9d3659e57",
+      "files_fixed": 6,
+      "remaining_invalid": 9,
+      "task": "TASK-AB-001 partial"
+    },
+    "auud_integration": {
+      "branch": "stage27/audf-integrated-2026-12-25",
+      "ci_run": 51781339405,
+      "commit": "6e63386959010902a75ddae08021658f1652e619",
+      "jobs": "ubuntu/windows/macos success incl round-3 tests"
+    },
+    "durable_backups": {
+      "IDE-Workspace": "published in 14 chunks at OS 57d4319; 14/14 blob SHAs verified; assembly sha256 4f83e099 matched",
+      "Poietek": "published in 8 chunks at OS 57d4319; 8/8 blob SHAs verified; assembly sha256 ad503192 matched"
+    },
+    "owner_authorizations_registry": "programme/reconciliation/OWNER_AUTHORIZATIONS.json",
+    "qemu_qualification": {
+      "commit": "81e636611df28ca7bff3a422172198ea4b5a32a3",
+      "conclusion": "success",
+      "run_id": 51782758491,
+      "workflow": "native-kernel-boot.yml"
+    },
+    "retirement_deleted": 0,
+    "tasks_completed": 6
+  },
+  "stage28": {
+    "agent_bridge_json_repair": {
+      "ci_runs": {
+        "68cc89a": 51783761112,
+        "958b502": 51782827045
+      },
+      "commits": [
+        "958b502ff0215bb7b96424b1b01094a9d3659e57",
+        "68cc89afcb3098069d6e51a4d6a96cab17e10f60"
+      ],
+      "invalid_after": 0,
+      "invalid_before": 15,
+      "status": "completed_via_programme_control",
+      "task": "TASK-AB-001"
+    },
+    "notes": "No deletion or protected merge authorised/performed; Genesis/IDE/Poietek/UB functional integration remains open.",
+    "retirement_deleted": 0,
+    "tasks_completed": 7
+  },
+  "stage29": {
+    "canonical_merge_authorization": "not recorded; still required",
+    "ci_confirmed": {
+      "Aetherius_One 51784029487": "success at 9ece243",
+      "Agent-Bridge 51783761112": "success at 68cc89a"
+    },
+    "licensing": {
+      "LedgerLands": {
+        "branch": "stage29/licensing-2026-12-25",
+        "commit": "fb18d2b5b8135f845e1e81c45989559d95a25f0a",
+        "decision": "AGPL-3.0-or-later for owner code; historical proprietary notice preserved; 31 direct dependency licence inventory"
+      },
+      "Universal-Bridge": {
+        "branch": "stage29/ub-licensing-2026-12-25",
+        "commit": "4a3101415bea0b7507b7d8413108ee1e50609b14",
+        "decision": "AGPL-3.0-or-later for owner code; CC0 legacy rights and third-party notices preserved; no EULA/SDK grant created"
+      }
+    },
+    "owner_authorisations_applied": [
+      "AUTH-013 licensing",
+      "AUTH-014 conditional deletion all 8",
+      "AUTH-015 Kai verification representative",
+      "AUTH-017 POL-RESOURCE-0001 \u00a30 free-first"
+    ],
+    "review_packages": {
+      "counts": {
+        "audf_findings": 46,
+        "completion_gates": 21,
+        "requirements": 35,
+        "retirements": 8,
+        "total": 110
+      },
+      "decisions_recorded": 0,
+      "index": "programme/review-packages/INDEX.json"
+    }
+  },
+  "sync_findings": {
+    "SYNC-F001": {
+      "detail": "Both copies have 620 records and identical content SHA-256 50ca97b7...; different blob identifiers arise because Aetherius_One uses SHA-256 git object format while Pi-Agent uses SHA-1; semantic equality verified.",
+      "status": "resolved_with_note"
+    },
+    "SYNC-F002": {
+      "detail": "harness/programme_control.py implements file-backed tasks, leases, heartbeats, revisions and journal; CI tests exercise thread and process contention.",
+      "status": "addressed_by_implementation"
+    },
+    "SYNC-F003": {
+      "detail": "PROGRAMME_STATE key renamed auud_round3 -> audf_round3.",
+      "status": "fixed"
+    },
+    "SYNC-F004": {
+      "detail": "programme/TASKS.json generated with 141 individually identified dependency-aware tasks.",
+      "status": "fixed"
+    },
+    "SYNC-F005": {
+      "detail": "programme/GATE_MEASUREMENT_SPEC.json defines proposed measurable evidence for 11 unmeasured gates; no values measured yet.",
+      "status": "partially_addressed"
+    },
+    "SYNC-F006": {
+      "detail": "Branch integration into canonical baselines requires owner approval/protected merge; not performed.",
+      "status": "open_blocked"
+    },
+    "SYNC-F007": {
+      "detail": "Universe classification recorded; full deduplicated crosswalk not yet produced.",
+      "status": "open_partial"
+    }
+  }
+}

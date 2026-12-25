@@ -1,0 +1,71 @@
+name: g19-qualification
+
+# Linux qualification workflow for G19 batches. Generates draft requirement
+# packages at the exact checkout and runs strict generated-artifact integration
+# tests. It does not publish to main or create commits.
+
+on:
+  push:
+    branches:
+      - recovery/g19-checkpoint-039
+      - fix/wp-g19-f008-001
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  g19-qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Structured ordinary-suite evidence (clean tree, external runtime dir)
+        run: |
+          mkdir -p "$RUNNER_TEMP/g19-runtime/evidence" "$RUNNER_TEMP/g19-runtime/artifacts"
+          python3 harness/test_evidence.py \
+            --start harness/tests \
+            --pattern 'test_*.py' \
+            --out "$RUNNER_TEMP/g19-runtime/evidence/g19-structured-test-evidence.json"
+      - name: Generate draft requirement packages at exact checkout revision
+        run: python3 gen_packages_v3.py
+      - name: Validator unit regression
+        run: |
+          python3 -m unittest -v \
+            harness.tests.test_requirement_package_validator \
+            harness.tests.test_work_package_registry
+      - name: Strict generated-artifact integration qualification
+        env:
+          PI_AGENT_STRICT_INTEGRATION: "1"
+        run: python3 -m unittest -v harness.integration_tests.test_requirement_package_artifacts
+      - name: Schema validation
+        run: python3 harness/schema.py .
+      - name: Preserve generated artifacts outside source tree
+        if: success()
+        run: |
+          mkdir -p "$RUNNER_TEMP/g19-runtime/artifacts"
+          test -f verification/requirement-packages/packages-v3.json
+          cp verification/requirement-packages/packages-v3.json "$RUNNER_TEMP/g19-runtime/artifacts/"
+          for f in verification/g19-logs/packages-v3-manifest-*.txt; do
+            test -f "$f"
+            cp "$f" "$RUNNER_TEMP/g19-runtime/artifacts/"
+          done
+          rm -f verification/requirement-packages/packages-v3.json verification/g19-logs/packages-v3-manifest-*.txt
+      - name: Upload structured test evidence (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g19-structured-evidence-${{ github.sha }}
+          if-no-files-found: error
+          path: ${{ runner.temp }}/g19-runtime/evidence/g19-structured-test-evidence.json
+      - name: Upload generated qualification artifacts (mandatory)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g19-generated-artifacts-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/g19-runtime/artifacts/packages-v3.json
+            ${{ runner.temp }}/g19-runtime/artifacts/packages-v3-manifest-*.txt

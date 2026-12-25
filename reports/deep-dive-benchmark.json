@@ -1,0 +1,341 @@
+{
+  "dimensions": [
+    {
+      "ceiling": 4.0,
+      "ceiling_reason": "No distributed saga/compensating-transaction layer; single durable state root.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/workflow.py",
+        "harness/storage.py",
+        "harness/budgets.py"
+      ],
+      "key": "durable_workflows",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "checkpoint",
+        "resume",
+        "reconcile",
+        "cancelled"
+      ],
+      "markers_missing": [],
+      "name": "Durable workflows, checkpoints, recovery",
+      "raw_score": 5.0,
+      "score": 4.0,
+      "weight": 1.2
+    },
+    {
+      "ceiling": 4.0,
+      "ceiling_reason": "Bounded synthetic container execution only; remote failure/timeout/cancel tests pending; no VM isolation or arbitrary untrusted code.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/workers.py",
+        "harness/worker_adapters.py",
+        "harness/worker_qualification.py",
+        ".github/workflows/isolated-worker.yml"
+      ],
+      "key": "worker_isolation",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "worker-result/v1",
+        "OPERATIONALLY_APPROVED",
+        "--network none",
+        "timeout"
+      ],
+      "markers_missing": [],
+      "name": "Worker contracts, isolation and remote execution",
+      "raw_score": 5.0,
+      "score": 4.0,
+      "weight": 1.2
+    },
+    {
+      "ceiling": 4.0,
+      "ceiling_reason": "Owner/reviewer identity remains caller/owner-key based; no Secure Enclave challenge-response for budget recovery; TS\u2192Python reservation protocol disabled.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/policy.py",
+        "harness/approvals.py",
+        "harness/budgets.py"
+      ],
+      "key": "governance",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "needs_owner_approval",
+        "consume",
+        "reconcile",
+        "emergency_stop"
+      ],
+      "markers_missing": [],
+      "name": "Policy, approvals, budget and audit",
+      "raw_score": 5.0,
+      "score": 4.0,
+      "weight": 1.2
+    },
+    {
+      "ceiling": 4.5,
+      "ceiling_reason": "Strong hash-bound evidence and review gates; not every event carries an independent cryptographic receipt.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/evidence.py",
+        "harness/validation.py",
+        "harness/changes.py",
+        "harness/tasks.py"
+      ],
+      "key": "evidence",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "verify_record",
+        "verify_manifest",
+        "verified_by",
+        "change-proposal/v1"
+      ],
+      "markers_missing": [],
+      "name": "Evidence, provenance and independent verification",
+      "raw_score": 5.0,
+      "score": 4.5,
+      "weight": 1.1
+    },
+    {
+      "ceiling": 3.0,
+      "ceiling_reason": "Tool loop/handoff/message bus/guardrails/evaluation implemented with injected models; no live provider-backed multi-agent runtime or A2A transport.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "extensions/subagents.ts",
+        "harness/agent_bridge.py",
+        "harness/agent_runtime.py"
+      ],
+      "key": "agents",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "subagent_parallel",
+        "handoff",
+        "tool loop",
+        "guardrail",
+        "evaluate_runtime"
+      ],
+      "markers_missing": [],
+      "name": "Multi-agent / subagent orchestration",
+      "raw_score": 5.0,
+      "score": 3.0,
+      "weight": 1.0
+    },
+    {
+      "ceiling": 3.0,
+      "ceiling_reason": "Streaming parser/budget contract added; live provider transport remains disabled under Aetherius governance.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/providers.py",
+        "harness/llm.py",
+        "harness/provider_gate.py",
+        "harness/streaming.py",
+        "harness/provider_stream.py"
+      ],
+      "key": "providers",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "ProviderGate",
+        "free",
+        "fallback",
+        "stream"
+      ],
+      "markers_missing": [],
+      "name": "Provider/model routing and cost governance",
+      "raw_score": 5.0,
+      "score": 3.0,
+      "weight": 1.0
+    },
+    {
+      "ceiling": 3.0,
+      "ceiling_reason": "Skill security scan, MCP JSON-RPC/tool contracts and logical tool sandbox added; no MCP transport/OS sandbox or marketplace.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/skills.py",
+        "harness/plugins.py",
+        "harness/mcp.py",
+        "harness/sandbox.py",
+        "extensions"
+      ],
+      "key": "extensibility",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "mcp-stdio",
+        "mcp-http",
+        "tools/call",
+        "sandbox",
+        "manifest"
+      ],
+      "markers_missing": [],
+      "name": "Plugins, skills and MCP/tool interoperability",
+      "raw_score": 5.0,
+      "score": 3.0,
+      "weight": 0.9
+    },
+    {
+      "ceiling": 3.5,
+      "ceiling_reason": "FTS5 + deterministic hash embeddings/vector search + graph edges/citations; no semantic embedding model or production vector DB.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/kbindex.py",
+        "harness/research.py",
+        "harness/web.py",
+        "harness/search.py",
+        "harness/memory.py"
+      ],
+      "key": "memory",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "fts5",
+        "robots",
+        "citations",
+        "embedding",
+        "graph"
+      ],
+      "markers_missing": [],
+      "name": "Memory, knowledge index and research",
+      "raw_score": 5.0,
+      "score": 3.5,
+      "weight": 0.8
+    },
+    {
+      "ceiling": 3.0,
+      "ceiling_reason": "Local structured tracer/metrics/alerts added; no distributed backend, live UI or streaming telemetry.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/dashboard.py",
+        "harness/live.py",
+        "web/app.py",
+        "harness/observability.py"
+      ],
+      "key": "observability",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "mission",
+        "audit",
+        "trace",
+        "metrics",
+        "alert"
+      ],
+      "markers_missing": [],
+      "name": "Observability, control plane and UI",
+      "raw_score": 5.0,
+      "score": 3.0,
+      "weight": 0.8
+    },
+    {
+      "ceiling": 4.0,
+      "ceiling_reason": "Policy/vault/SSRF/credential checks strong; no Secure Enclave identity, multi-user RBAC or plugin execution sandbox.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/vault.py",
+        "harness/workspace.py",
+        "harness/web.py",
+        "harness/policy.py"
+      ],
+      "key": "security",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "ChaCha20",
+        "SSRF",
+        "symlink",
+        "credential"
+      ],
+      "markers_missing": [],
+      "name": "Security, identity, secrets and confinement",
+      "raw_score": 5.0,
+      "score": 4.0,
+      "weight": 1.1
+    },
+    {
+      "ceiling": 2.0,
+      "ceiling_reason": "Durable local JSON queue with leases/retries added; no distributed broker, sharding or horizontal worker pool.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/storage.py",
+        "harness/store.py",
+        "harness/workers.py",
+        "harness/queue.py"
+      ],
+      "key": "scalability",
+      "marker_ratio": 0.8,
+      "markers_found": [
+        "lock",
+        "queue",
+        "lease",
+        "horizontal"
+      ],
+      "markers_missing": [
+        "shard"
+      ],
+      "name": "Scalability, concurrency and distributed execution",
+      "raw_score": 4.45,
+      "score": 2.0,
+      "weight": 0.7
+    },
+    {
+      "ceiling": 4.0,
+      "ceiling_reason": "SDK facade + pyproject + 300+ tests/CI/CLI; not published/installed on PyPI, no typed API or production UI.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "harness/cli.py",
+        "harness/iface.py",
+        "harness/sdk.py",
+        "pyproject.toml",
+        ".github/workflows/validate.yml"
+      ],
+      "key": "dx",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "unittest",
+        "schema",
+        "crosswalk",
+        "cli",
+        "AetheriusSDK"
+      ],
+      "markers_missing": [],
+      "name": "Developer experience, API, CLI, tests and CI",
+      "raw_score": 5.0,
+      "score": 4.0,
+      "weight": 0.8
+    },
+    {
+      "ceiling": 1.5,
+      "ceiling_reason": "Foundation prototype; no real supervised project, live providers or production workers; Android deferred and phases 2\u201312 not started.",
+      "file_ratio": 1.0,
+      "files_missing": [],
+      "files_present": [
+        "docs/MASTER_DELIVERY_PLAN.md",
+        "docs/MILESTONE_STATUS.md",
+        "docs/OPERATIONAL_READINESS.md"
+      ],
+      "key": "product",
+      "marker_ratio": 1.0,
+      "markers_found": [
+        "production-ready",
+        "real project",
+        "v0.1"
+      ],
+      "markers_missing": [],
+      "name": "Real-world product completeness",
+      "raw_score": 5.0,
+      "score": 1.5,
+      "weight": 1.0
+    }
+  ],
+  "generated_at": "2026-12-21T11:58:47Z",
+  "honesty_note": "Scores measure implemented/evidence markers in this repository, not external production validation. Live providers, production workers and external-project execution remain disabled.",
+  "repo_root": ".",
+  "scale": "0-5 stars (evidence-based local benchmark; not independent certification)",
+  "schema": "aetherius-benchmark/v1",
+  "weighted_average": 3.42
+}

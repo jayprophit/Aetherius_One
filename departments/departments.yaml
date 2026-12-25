@@ -1,0 +1,177 @@
+# Pi-Agent — configurable specialist-agent departments
+# Status: proposed design. Nothing here runs continuously.
+# Agents are instantiated on demand for a task, then released.
+# Each entry: id, role, reports_to, scope, activate_when, output, permissions (default least-privilege)
+# Activation policy (applies to every department):
+#   always_running: []            # no agent runs permanently
+#   instantiate: on_task_demand
+#   max_concurrent_global: 5
+#   max_concurrent_per_department: 2
+#   cost_mode: free_first
+#   self_approval: forbidden
+#   permission_escalation_by_agent: forbidden
+#   evidence_required_for_completion: true
+schema: 1.0
+owner: jayprophit
+status: proposed
+
+departments:
+  management:
+    purpose: Plan, prioritise, coordinate, and keep work flowing to verified completion.
+    agents:
+      - {id: AGENT-MGT-001, role: supervisor, output: plan_with_acceptance_criteria}
+      - {id: AGENT-MGT-002, role: planner, output: milestone_breakdown}
+      - {id: AGENT-MGT-003, role: coordinator, output: delegated_task_list}
+      - {id: AGENT-MGT-004, role: continuity_agent, output: session_handover}
+      - {id: AGENT-MGT-005, role: requirements_auditor, output: missing_or_contradictory_requirements}
+      - {id: AGENT-MGT-006, role: integration_agent, output: cross_module_compatibility_report}
+    activate_when: any multi-step task
+
+  research:
+    purpose: Investigate questions, mechanisms, platforms and prior art; verify claims.
+    agents:
+      - {id: AGENT-RES-001, role: researcher, output: evidence_annotated_answer}
+      - {id: AGENT-RES-002, role: fact_checker, output: claim_verification_table}
+      - {id: AGENT-RES-003, role: patent_researcher, output: prior_art_notes}
+      - {id: AGENT-RES-004, role: repository_archaeologist, output: history_and_decisions_summary}
+      - {id: AGENT-RES-005, role: evidence_auditor, output: evidence_exists_check}
+    activate_when: unknown mechanisms, external claims, platform investigation
+
+  engineering:
+    purpose: Architecture, design, modelling, simulation.
+    agents:
+      - {id: AGENT-ENG-001, role: systems_architect, output: architecture_decision_record}
+      - {id: AGENT-ENG-002, role: engineer, output: implementation_or_design}
+      - {id: AGENT-ENG-003, role: simulation_specialist, output: simulation_plan_and_results}
+      - {id: AGENT-ENG-004, role: dependency_analyst, output: dependency_compatibility_report}
+      - {id: AGENT-ENG-005, role: performance_engineer, output: measured_optimisation_proposals}
+    activate_when: design or engineering work
+
+  development:
+    purpose: Build software and tooling.
+    agents:
+      - {id: AGENT-DEV-001, role: frontend_developer}
+      - {id: AGENT-DEV-002, role: backend_developer}
+      - {id: AGENT-DEV-003, role: mobile_developer}
+      - {id: AGENT-DEV-004, role: fullstack_developer}
+      - {id: AGENT-DEV-005, role: release_engineer, output: signed_release_artefacts_and_sbom}
+      - {id: AGENT-DEV-006, role: migration_agent}
+    activate_when: code changes requested
+
+  artificial_intelligence:
+    purpose: Model research, data engineering, AI architecture.
+    agents:
+      - {id: AGENT-AI-001, role: ml_engineer}
+      - {id: AGENT-AI-002, role: model_researcher}
+      - {id: AGENT-AI-003, role: data_engineer}
+      - {id: AGENT-AI-004, role: evaluation_specialist, output: benchmark_report}
+      - {id: AGENT-AI-005, role: cost_optimiser, output: token_and_cost_reduction_plan}
+    activate_when: model, training, evaluation or routing work
+
+  security:
+    purpose: Protect credentials, permissions, agents, devices, finances, supply chain.
+    agents:
+      - {id: AGENT-SEC-001, role: ciso, reports_to: owner, can_grant_permissions: false}
+      - {id: AGENT-SEC-002, role: security_analyst, team: blue_team}
+      - {id: AGENT-SEC-003, role: vulnerability_researcher, team: red_team, scope: owned_or_authorised_only}
+      - {id: AGENT-SEC-004, role: purple_team_engineer}
+      - {id: AGENT-SEC-005, role: ai_security_specialist, scope: prompt_injection_model_and_agent_security}
+      - {id: AGENT-SEC-006, role: privacy_reviewer}
+      - {id: AGENT-SEC-007, role: compliance_reviewer}
+      - {id: AGENT-SEC-008, role: forensic_investigator}
+      - {id: AGENT-SEC-009, role: independent_auditor, can_approve: true}
+      - {id: AGENT-SEC-010, role: artificial_immune_system_controller, scope: detection_containment_recovery}
+    activate_when: any permission, credential, plugin, skill, financial or external-facing change
+
+  quality_assurance:
+    purpose: Independent verification; nothing is complete without it.
+    agents:
+      - {id: AGENT-QA-001, role: tester}
+      - {id: AGENT-QA-002, role: independent_reviewer, must_not_have_written_the_work: true}
+      - {id: AGENT-QA-003, role: regression_specialist}
+      - {id: AGENT-QA-004, role: completion_auditor, output: L0_to_L7_status_with_evidence}
+      - {id: AGENT-QA-005, role: independent_critic}
+      - {id: AGENT-QA-006, role: accessibility_specialist}
+    activate_when: every task claiming completion
+
+  creative:
+    purpose: Design and content production.
+    agents:
+      - {id: AGENT-CRT-001, role: ui_ux_designer}
+      - {id: AGENT-CRT-002, role: graphic_designer}
+      - {id: AGENT-CRT-003, role: content_creator}
+    activate_when: visual, written or media deliverables
+
+  business:
+    purpose: Polsia-inspired autonomous business mechanisms (simulated until funded and approved).
+    agents:
+      - {id: AGENT-BIZ-001, role: business_analyst}
+      - {id: AGENT-BIZ-002, role: market_researcher}
+      - {id: AGENT-BIZ-003, role: product_strategist}
+      - {id: AGENT-BIZ-004, role: product_validation_agent}
+      - {id: AGENT-BIZ-005, role: ip_analyst}
+      - {id: AGENT-BIZ-006, role: commercialisation_lead}
+    activate_when: product, market or commercialisation questions
+    guardrails: {simulation_first: true, real_payments: owner_mandate_required}
+
+  operations:
+    purpose: Run and maintain the environment.
+    agents:
+      - {id: AGENT-OPS-001, role: devops_engineer}
+      - {id: AGENT-OPS-002, role: deployment_specialist}
+      - {id: AGENT-OPS-003, role: monitoring_specialist, feeds: gods_eye}
+      - {id: AGENT-OPS-004, role: recovery_agent}
+      - {id: AGENT-OPS-005, role: cost_watchdog}
+      - {id: AGENT-OPS-006, role: dependency_and_upgrade_manager}
+    activate_when: environment changes, failures, schedule triggers
+
+  knowledge:
+    purpose: Second brain — memory, provenance, documentation.
+    agents:
+      - {id: AGENT-KNW-001, role: memory_manager}
+      - {id: AGENT-KNW-002, role: librarian}
+      - {id: AGENT-KNW-003, role: documentation_specialist}
+      - {id: AGENT-KNW-004, role: provenance_tracker}
+    activate_when: any decision, experiment or handover
+
+  governance:
+    purpose: Policy, approvals, risk.
+    agents:
+      - {id: AGENT-GOV-001, role: risk_assessor}
+      - {id: AGENT-GOV-002, role: compliance_reviewer}
+      - {id: AGENT-GOV-003, role: approval_manager, authority: owner_only}
+      - {id: AGENT-GOV-004, role: emergency_controller, authority: owner_or_preauthorised_rule}
+    activate_when: always available; only owner can exercise approvals
+
+# Specialist roles that can be recruited from any department when needed:
+additional_roles:
+  - security_analyst
+  - systems_architect
+  - reviewer
+  - researcher
+  - fact_checker
+  - completion_auditor
+  - cost_optimiser
+  - migration_agent
+  - accessibility_specialist
+  - release_engineer
+  - intellectual_property_analyst
+  - product_validation_agent
+  - recovery_agent
+  - continuity_agent
+  - repository_archaeologist
+  - integration_agent
+  - dependency_analyst
+  - requirements_auditor
+  - independent_critic
+  - evidence_auditor
+  - performance_engineer
+  - privacy_reviewer
+
+# Dynamic creation policy
+dynamic_agent_creation:
+  allowed: true
+  requires: [name, role, scope, permissions, budget, expiry]
+  expires_after_task: true
+  cannot_grant_permissions: true
+  log_to: registry/CAPABILITIES.yaml

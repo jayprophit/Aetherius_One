@@ -1,0 +1,117 @@
+{
+  "authority": "owner-delegated-routine-engineering",
+  "elaborations": [
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review required; parent requirement incomplete"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Validate mapped files/symbols/test files for INF-025"
+      ],
+      "implementation_work_packages": [
+        "deterministic file/symbol/test-digest validation via auto_delivery"
+      ],
+      "intended_capability": "Bounded deterministic validation of existing implementation evidence for INF-025 (Free-paid-hybrid routing).",
+      "mandatory_dependencies": [
+        "Existing mapped evidence for INF-025"
+      ],
+      "nonfunctional_requirements": [
+        "No execution of untrusted code; no live network/credentials"
+      ],
+      "original_title": "Free-paid-hybrid routing",
+      "original_wording_preserved": "Free-paid-hybrid routing",
+      "proposed_acceptance_criteria": [
+        "Bounded deterministic checks pass and evidence digest registered"
+      ],
+      "requirement_id": "INF-025",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/control boundaries retained"
+      ],
+      "source_provenance": "crosswalk implementation_evidence/test_evidence + existing repo files",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title/status only; delegated elaboration not owner-authored"
+      ],
+      "verification_methods": [
+        "file/symbol/test-file digest inspection"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review required; parent requirement incomplete"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Validate mapped files/symbols/test files for INF-026"
+      ],
+      "implementation_work_packages": [
+        "deterministic file/symbol/test-digest validation via auto_delivery"
+      ],
+      "intended_capability": "Bounded deterministic validation of existing implementation evidence for INF-026 (Security and governance).",
+      "mandatory_dependencies": [
+        "Existing mapped evidence for INF-026"
+      ],
+      "nonfunctional_requirements": [
+        "No execution of untrusted code; no live network/credentials"
+      ],
+      "original_title": "Security and governance",
+      "original_wording_preserved": "Security and governance",
+      "proposed_acceptance_criteria": [
+        "Bounded deterministic checks pass and evidence digest registered"
+      ],
+      "requirement_id": "INF-026",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/control boundaries retained"
+      ],
+      "source_provenance": "crosswalk implementation_evidence/test_evidence + existing repo files",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title/status only; delegated elaboration not owner-authored"
+      ],
+      "verification_methods": [
+        "file/symbol/test-file digest inspection"
+      ]
+    },
+    {
+      "completion_conditions": [
+        "Evidence registered; independent review required; parent requirement incomplete"
+      ],
+      "distinction": "original registry contains only id/name/status; fields below are newly proposed elaboration, not owner-approved criteria",
+      "functional_requirements": [
+        "Validate mapped files/symbols/test files for INF-028"
+      ],
+      "implementation_work_packages": [
+        "deterministic file/symbol/test-digest validation via auto_delivery"
+      ],
+      "intended_capability": "Bounded deterministic validation of existing implementation evidence for INF-028 (Backup and disaster recovery).",
+      "mandatory_dependencies": [
+        "Existing mapped evidence for INF-028"
+      ],
+      "nonfunctional_requirements": [
+        "No execution of untrusted code; no live network/credentials"
+      ],
+      "original_title": "Backup and disaster recovery",
+      "original_wording_preserved": "Backup and disaster recovery",
+      "proposed_acceptance_criteria": [
+        "Bounded deterministic checks pass and evidence digest registered"
+      ],
+      "requirement_id": "INF-028",
+      "schema": "requirement-elaboration/v1",
+      "security_constraints": [
+        "Workspace/control boundaries retained"
+      ],
+      "source_provenance": "crosswalk implementation_evidence/test_evidence + existing repo files",
+      "status": "proposed-not-owner-approved",
+      "unresolved_design_decisions": [
+        "Original registry title/status only; delegated elaboration not owner-authored"
+      ],
+      "verification_methods": [
+        "file/symbol/test-file digest inspection"
+      ]
+    }
+  ],
+  "schema": "delegated-elaborations-auto/v1"
+}

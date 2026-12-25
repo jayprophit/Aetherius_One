@@ -1,0 +1,292 @@
+{
+  "deduplication_note": "No pre-existing WPK-A..G or WPA identifiers were found in registry/, docs/ or verification/ at recovery commit 29a7f1c15461b9671dcea0cd913a45cb5b8515b3.",
+  "schema": "work-packages/v1",
+  "source": "Owner continuation directive: WPK-A Review and WPK-B-G Execution Authorisation (2026-12-24)",
+  "updated_at": "2026-12-25",
+  "work_packages": [
+    {
+      "acceptance": [
+        "Ordinary validator unit tests are self-contained and do not require generated packages-v3.json",
+        "Generated-artifact checks are separated from ordinary unit discovery",
+        "Existing validator negative coverage is preserved"
+      ],
+      "evidence": [
+        "verification/g19-logs/wpk-a-rpv-013/SUMMARY.md",
+        "verification/g19-logs/wpk-a-rpv-013/MANIFEST.txt"
+      ],
+      "findings": [
+        "RPV-013"
+      ],
+      "id": "WPK-A",
+      "status": "substantially_remediated_pending_independent_acceptance",
+      "title": "Self-contained validator fixtures and generated-artifact test separation"
+    },
+    {
+      "acceptance": [
+        "AST membership checks for implementation symbols and test identities",
+        "Strict schemas and deterministic fail-closed error handling",
+        "Authoritative criterion identities with duplicate rejection",
+        "Path containment for every repository-relative artifact",
+        "Manifest completeness and integrity for every referenced artifact",
+        "Execution revision binding and structured test outcome verification",
+        "Approval provenance and reviewer independence checks",
+        "Self-contained positive and negative regression tests separated from synthetic/provenance claims"
+      ],
+      "evidence": [
+        "verification/g19-logs/wpkb-corrective/SUMMARY.md",
+        "verification/g19-logs/wpkb-corrective/MANIFEST.txt"
+      ],
+      "findings": [
+        "RPV-001",
+        "RPV-002",
+        "RPV-003",
+        "RPV-004",
+        "RPV-005",
+        "RPV-006",
+        "RPV-007",
+        "RPV-008",
+        "RPV-009",
+        "RPV-010",
+        "RPV-011",
+        "RPV-012",
+        "RPV-013",
+        "RPV-014",
+        "WPA-001",
+        "WPA-002",
+        "WPA-003",
+        "WPA-004"
+      ],
+      "id": "WPK-B",
+      "status": "corrective_source_and_linux_qualification_green_pending_independent_review",
+      "title": "Requirement package validator hardening"
+    },
+    {
+      "acceptance": [
+        "Runtime directories live outside assessed source trees",
+        "Capability discovery covers subprocesses, filesystem, network, native execution and remote workers",
+        "Subprocess-dependent qualification routes to an authorised Linux environment",
+        "iOS-compatible in-process tests are preserved",
+        "Unsupported or unexecuted tests are never reported as passes"
+      ],
+      "evidence": [
+        "harness/platform_capabilities.py",
+        "harness/tests/test_platform_and_publication_integrity.py",
+        "verification/g19-logs/wpk-cd-qualification/SUMMARY.md",
+        "verification/g19-logs/pcd-qualification/SUMMARY.md"
+      ],
+      "findings": [
+        "EXE-001",
+        "EXQ-001",
+        "EXQ-002",
+        "EXQ-003",
+        "EXQ-004",
+        "EXQ-005",
+        "EXQ-006",
+        "EXQ-007",
+        "EXQ-008",
+        "EXQ-009",
+        "EXQ-010",
+        "EXQ-011",
+        "EXQ-012",
+        "EXQ-013",
+        "EXQ-014",
+        "PCD-001",
+        "PCD-002",
+        "PCD-003",
+        "PCD-004",
+        "PCD-005",
+        "WPA-007"
+      ],
+      "id": "WPK-C",
+      "status": "in_progress_probed_capabilities_authorised_worker_proofs_dispatch_adapter_boundary_implemented_pending_real_worker_transport_qualification",
+      "title": "Execution isolation and platform capability routing"
+    },
+    {
+      "acceptance": [
+        "Required artifacts are validated against staging, committed tree, manifest and remote readback",
+        "Ignored-log omission is reproduced as a regression test",
+        "Incomplete publication is rejected",
+        "Original evidence and exact revision provenance are preserved"
+      ],
+      "evidence": [
+        "harness/publication_integrity.py",
+        "harness/tests/test_platform_and_publication_integrity.py",
+        ".github/workflows/g19-qualification.yml",
+        "verification/g19-logs/wpk-cd-qualification/SUMMARY.md",
+        "verification/g19-logs/pcd-qualification/SUMMARY.md"
+      ],
+      "findings": [
+        "PCD-006",
+        "PCD-007",
+        "PCD-008",
+        "PCD-009",
+        "PCD-010",
+        "PCD-011",
+        "PCD-012",
+        "PUB-039-001",
+        "WPA-006"
+      ],
+      "id": "WPK-D",
+      "status": "in_progress_symlink_containment_git_index_and_committed_tree_checks_mandatory_ci_upload_implemented_pending_remote_exact_revision_automation",
+      "title": "Publication integrity"
+    },
+    {
+      "acceptance": [
+        "Reconstruct INF-411-INF-414-v3.md, INF-064-v2.md and INF-415-INF-425-inventory-v2.md",
+        "Map all 18 proposed mathematical criteria",
+        "Separate draft generation from evidence-bound generation",
+        "Strict mandatory integration mode fails when required generated artifacts are absent",
+        "Authoritative scope and historical records are preserved"
+      ],
+      "evidence": [
+        "verification/requirement-packages/INF-411-INF-414-v3.md",
+        "verification/requirement-packages/INF-064-v2.md",
+        "verification/requirement-packages/INF-415-INF-425-inventory-v2.md",
+        "gen_packages_v3.py",
+        ".github/workflows/g19-qualification.yml",
+        "registry/REQUIREMENT_CRITERIA.json",
+        "verification/g19-logs/wpke-qualification/SUMMARY.md",
+        "verification/g19-logs/wpke-qualification/MANIFEST.txt"
+      ],
+      "findings": [
+        "RPK-001",
+        "RPK-002",
+        "RPK-003",
+        "RPK-004",
+        "RPK-005",
+        "RPK-006",
+        "RPK-007",
+        "RPK-008",
+        "RPK-009",
+        "RPK-010",
+        "RPK-011",
+        "WPA-004",
+        "WPA-005"
+      ],
+      "id": "WPK-E",
+      "status": "draft_docs_generator_and_strict_integration_linux_qualified_pending_independent_review",
+      "title": "Documentation and package generation"
+    },
+    {
+      "acceptance": [
+        "Targeted and full suites execute from an isolated clean checkout at an exact revision",
+        "Subprocess-dependent qualification executes on an authorised Linux runner",
+        "Generated-artifact integration tests execute after generation",
+        "Complete raw logs, structured results, environment, revisions, exit codes and manifests are published",
+        "All discovered, executed, passed, failed, errored, skipped and unexecuted tests are reconciled"
+      ],
+      "evidence": [
+        "verification/g19-logs/wpke-qualification/g19-structured-test-evidence.e36c.json",
+        "verification/g19-logs/wpke-qualification/packages-v3.e36c.json",
+        "verification/g19-logs/wpke-qualification/SUMMARY.md",
+        "verification/g19-logs/wpk-cd-qualification/SUMMARY.md",
+        "verification/g19-logs/pcd-qualification/SUMMARY.md"
+      ],
+      "findings": [
+        "EXE-001",
+        "PUB-039-001",
+        "WPA-006",
+        "WPA-007"
+      ],
+      "id": "WPK-F",
+      "status": "in_progress_ordinary_545_and_generated_integration_2_linux_qualified_pending_full_matrix",
+      "title": "Full qualification"
+    },
+    {
+      "acceptance": [
+        "Publish qualified implementation to fix/wp-g19-f008-001",
+        "Preserve the recovery branch",
+        "Complete previously authorised accidental-file cleanup",
+        "Verify remote publication completeness",
+        "Resume remaining G19 findings, applicable completion gates, 585 remaining requirement elaborations and cross-repository integration"
+      ],
+      "findings": [
+        "G19"
+      ],
+      "id": "WPK-G",
+      "status": "registered",
+      "title": "Integration and programme advancement"
+    },
+    {
+      "acceptance": [
+        "Reproduce AUDF-F001..AUDF-F028 against the Aetherius-OS 3038d9b baseline",
+        "Implement fail-closed remediation in tools/audf_protocols.py and tools/audf_fabric.py",
+        "Add finding-mapped regression tests in tests/test_audf_security.py and run protocol/fabric suites",
+        "Publish remediation to a development branch with remote readback evidence",
+        "Verify CI at the exact published revision",
+        "Independent review of the 28 remediations and mapping to requirement records"
+      ],
+      "evidence": [
+        "Aetherius-OS:docs/security/audf-findings.v1.json",
+        "Aetherius-OS:docs/security/STAGE-21-AUDF-REMEDIATION.md",
+        "Aetherius-OS:tests/test_audf_security.py"
+      ],
+      "findings": [
+        "AUDF-F001",
+        "AUDF-F002",
+        "AUDF-F003",
+        "AUDF-F004",
+        "AUDF-F005",
+        "AUDF-F006",
+        "AUDF-F007",
+        "AUDF-F008",
+        "AUDF-F009",
+        "AUDF-F010",
+        "AUDF-F011",
+        "AUDF-F012",
+        "AUDF-F013",
+        "AUDF-F014",
+        "AUDF-F015",
+        "AUDF-F016",
+        "AUDF-F017",
+        "AUDF-F018",
+        "AUDF-F019",
+        "AUDF-F020",
+        "AUDF-F021",
+        "AUDF-F022",
+        "AUDF-F023",
+        "AUDF-F024",
+        "AUDF-F025",
+        "AUDF-F026",
+        "AUDF-F027",
+        "AUDF-F028"
+      ],
+      "id": "WPK-H",
+      "status": "implementer_remediated_pending_ci_and_independent_acceptance",
+      "title": "AUDF protocol and fabric security remediation (Stage 21)"
+    },
+    {
+      "acceptance": [
+        "Reproduce AUDF-F029..F041 against Aetherius-OS 43e4b377",
+        "Implement corrections in tools/audf_protocols.py and tools/audf_fabric.py with round-2 regression tests",
+        "Publish to a development branch and verify CI at the exact revision",
+        "Maintain retirement gate register for seven predecessor repositories with durable backups",
+        "Independent review of round-2 findings and retirement gates"
+      ],
+      "evidence": [
+        "Aetherius-OS:docs/security/audf-findings.v1.json",
+        "Aetherius-OS:docs/security/STAGE-22-AUDF-REVIEW-ROUND2.md",
+        "Aetherius-OS:tests/test_audf_security_round2.py",
+        "Aetherius-OS:migrations/retirement/retirement-register.v1.json"
+      ],
+      "findings": [
+        "AUDF-F029",
+        "AUDF-F030",
+        "AUDF-F031",
+        "AUDF-F032",
+        "AUDF-F033",
+        "AUDF-F034",
+        "AUDF-F035",
+        "AUDF-F036",
+        "AUDF-F037",
+        "AUDF-F038",
+        "AUDF-F039",
+        "AUDF-F040",
+        "AUDF-F041"
+      ],
+      "id": "WPK-I",
+      "status": "in_progress_auud_round2_ci_green_retirement_blocked_on_approval_and_merge",
+      "title": "Stage 22 AUDF review remediation, execution fabric preflight and repository retirement"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "artifact_id": "17433480017",
+  "artifact_name": "worker-result-JOB-0001",
+  "artifact_size_bytes": 1268,
+  "artifact_zip_sha256": "sha256:e8035bc891b0735e9d671a4c7dd24aaab400bb8ffde5742e169de3ccc466d0de",
+  "budget_usage": {
+    "agent": {
+      "worker": 0
+    },
+    "global": 0,
+    "project": {
+      "PROJ-ROUNDTRIP": 0
+    },
+    "task": {
+      "TASK-0001": 0
+    }
+  },
+  "dispatch_persisted_before_publication": true,
+  "evidence_path": "logical workspace worker-output/evidence.json (local materialisation path omitted)",
+  "evidence_sha256": "sha256:050b27b88c9692eb106fd170bd7f5e3c7c8797d5cc1411348327a8cbba8ee5b2",
+  "evidence_size": 807,
+  "final_job_status": "completed",
+  "github_run_id": "50789246231",
+  "job_id": "JOB-0001",
+  "job_id_github": "156735021702",
+  "limits_enforcement": {
+    "container_timeout_enforced": true,
+    "max_output_bytes_hard_cap": 200000,
+    "max_seconds_hard_cap": 120,
+    "remote_limit_verification_status": "prepared; requires separate owner-approved remote failure/timeout run"
+  },
+  "logs_zip_sha256": "sha256:12fc471f34d0117ac48c5acb817a26798829f213ec0ff3cf92eb4e4bf873571d",
+  "manifest_digest": "8ebfccf1e3664b94308977f21223bdbc7164b4d636e12d84e3f9ec2d45ea13f3",
+  "operational_approval_consumed_at": "2026-12-21T11:12:46Z",
+  "operational_approval_id": "APR-6427385a",
+  "parent_commit": "ef01d0ecaaaaf91cd43f790e5b6005f084e18eff",
+  "payload_minimisation": {
+    "absolute_workspace_root_omitted_for_future_public_payloads": true,
+    "logical_workspace_id": "WS-...",
+    "regression_test": "test_logical_workspace_payload_minimisation"
+  },
+  "published_commit": "91bb048503d2f703df2fc738c9f9d5aae0d34bae",
+  "qualification_id": "QUAL-0002",
+  "remaining_acceptance_limitations": [
+    "bounded synthetic inventory fixture only; not arbitrary/untrusted code or external project execution",
+    "actual remote failure/cancellation/recovery scenarios not executed; require separate owner authorization",
+    "task remains awaiting_evidence (evidence attached, not human/independent verified); workflow WF-0001 remains planned/defined with evidence recorded",
+    "container isolation not VM isolation; finite resource checks; proof expires 2026-12-22T10:38:04Z",
+    "local qual-state and driver not independently inspected by reviewer yet",
+    "main unchanged; no live providers, production workers, harness_llm or additional expenditure"
+  ],
+  "reservation": {
+    "charged": 0,
+    "estimate": 512,
+    "id": "res-6c7c7b7ec0a942e1",
+    "status": "reconciled"
+  },
+  "result_digest": "sha256:9debb1c85ed7c15df5ba15892a7435662af7c3a3988e89427688713bbcd92aa0",
+  "result_schema": "worker-result/v1",
+  "revision": "6c45487d656d6bc329c79ede94afd1b22c8b325d",
+  "roundtrip": "ROUNDTRIP-0001",
+  "run_attempt": 1,
+  "run_conclusion": "success",
+  "run_url": "https://github.com/jayprophit/Pi-Agent/actions/runs/50789246231",
+  "settlement_fix": {
+    "defect": "complete_job committed completed before reconciliation; _settle_budget suppressed exceptions",
+    "fix": "settlement occurs before completed transition; failure transitions to uncertain accounting-failed and raises WorkerAccountingError; reservation remains conservative",
+    "regression_test": "test_accounting_failure_prevents_completion_and_preserves_conservative_reservation"
+  },
+  "task_status": "awaiting_evidence",
+  "task_verification": {
+    "evidence_sha256": "sha256:050b27b88c9692eb106fd170bd7f5e3c7c8797d5cc1411348327a8cbba8ee5b2",
+    "source_revision": "6c45487d656d6bc329c79ede94afd1b22c8b325d",
+    "status": "verified",
+    "task_id": "TASK-0001",
+    "verified_by": "reviewer"
+  },
+  "tests": {
+    "errors": 0,
+    "failed": 0,
+    "ok": true,
+    "skipped": 0,
+    "total": 2
+  },
+  "tests_preserved": "302 passing, 0 failures, 0 skipped",
+  "triggered_workflows": {
+    "isolated-worker.yml": "50789246231 success",
+    "validate.yml pull_request": "50789252591 success",
+    "validate.yml push": "50789246099 success"
+  },
+  "usage": {
+    "total_tokens": 0
+  },
+  "worker_id": "github-actions-qualification-worker",
+  "workflow_blob_sha": "00ec3ee8467328ed2f2f4ea7f5e8de1b684b664f",
+  "workflow_completion": {
+    "phase": "complete",
+    "status": "completed",
+    "task_id": "TASK-0002",
+    "validation_ready": true,
+    "worker_evidence_preserved": true,
+    "worker_evidence_sha256": "sha256:050b27b88c9692eb106fd170bd7f5e3c7c8797d5cc1411348327a8cbba8ee5b2",
+    "workflow_id": "WF-0001"
+  },
+  "workflow_evidence_count": 1,
+  "workflow_phase": "defined",
+  "workflow_status": "planned"
+}

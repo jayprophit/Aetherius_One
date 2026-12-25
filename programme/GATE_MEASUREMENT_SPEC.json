@@ -1,0 +1,149 @@
+{
+  "gates": [
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "dependency register entries linked to requirement IDs",
+        "graph edge count"
+      ],
+      "gate": "G04",
+      "name": "Dependencies",
+      "numerator_definition": "number of the 620 requirements with at least one dependency edge recorded to a validated dependency register",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "configuration registry record per requirement",
+        "validator reference"
+      ],
+      "gate": "G06",
+      "name": "Configuration",
+      "numerator_definition": "requirements with documented/verified configuration surface or explicit 'no configurable surface' determination",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "integration test or interface contract reference",
+        "connected component ID"
+      ],
+      "gate": "G07",
+      "name": "Connectivity",
+      "numerator_definition": "requirements with verified connection to a canonical destination component/API",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "simulation log digest",
+        "environment record"
+      ],
+      "gate": "G09",
+      "name": "Simulation",
+      "numerator_definition": "requirements whose simulated evidence is recorded with simulator name/version and artifact digest",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "scanner report digest",
+        "reviewed revision"
+      ],
+      "gate": "G12",
+      "name": "Security",
+      "numerator_definition": "requirements mapped to a security analysis result (scanner/run ID plus finding count or clean result)",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "benchmark manifest",
+        "result artifact digest"
+      ],
+      "gate": "G13",
+      "name": "Performance",
+      "numerator_definition": "requirements with a reproducible benchmark workload and recorded measurement (hardware, version, result)",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "baseline and post-change measurements",
+        "methodology"
+      ],
+      "gate": "G14",
+      "name": "Optimisation",
+      "numerator_definition": "requirements with before/after measurement for a qualified optimisation change",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "evaluation config",
+        "result digest"
+      ],
+      "gate": "G15",
+      "name": "AI/ML evaluation",
+      "numerator_definition": "requirements involving AI/ML with documented evaluation dataset, metric and result",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "compatibility run logs",
+        "environment registry IDs"
+      ],
+      "gate": "G16",
+      "name": "Compatibility",
+      "numerator_definition": "requirements with verified platform/version compatibility matrix results",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "recovery test log",
+        "restored artifact digest"
+      ],
+      "gate": "G17",
+      "name": "Recovery",
+      "numerator_definition": "requirements with verified recovery/restore or crash-safety test evidence",
+      "owner_approval": "proposed",
+      "population": 620
+    },
+    {
+      "corpus_status": "definition_proposed_not_measured",
+      "definition_preserved": true,
+      "evidence_required": [
+        "doc path + revision + digest"
+      ],
+      "gate": "G18",
+      "name": "Documentation",
+      "numerator_definition": "requirements with mapped documentation reference verified at a pinned revision",
+      "owner_approval": "proposed",
+      "population": 620
+    }
+  ],
+  "generated_at": "2026-12-25T10:36:23Z",
+  "note": "Definitions are proposed measurable interpretations for gates the tracking pack marked NOT_MEASURED; no gate values are invented or marked met. Owner approval required.",
+  "schema": "aetherius.gate-measurement-spec/v1"
+}

@@ -1,0 +1,26 @@
+{
+  "executed_at": "2026-12-25T12:11:08Z",
+  "executed_by": "session-32772-local-worker",
+  "independent_verification": false,
+  "proof": {
+    "commit": "81e636611df28ca7bff3a422172198ea4b5a32a3",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "job_id": 160085788011,
+        "name": "C kernel host tests"
+      },
+      {
+        "conclusion": "success",
+        "job_id": 160085788444,
+        "name": "Rust UEFI boot build and QEMU serial smoke"
+      }
+    ],
+    "repository": "jayprophit/Aetherius-OS",
+    "run_id": 51782758491,
+    "verification": "GitHub Actions native-kernel-boot workflow completed success: C kernel host tests and Rust UEFI boot build + QEMU serial smoke.",
+    "workflow": "native-kernel-boot.yml"
+  },
+  "schema": "aetherius.task-evidence/v1",
+  "task_id": "TASK-ENV-QEMU"
+}

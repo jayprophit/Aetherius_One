@@ -1,0 +1,11 @@
+# KAI-TERNARY-20261222-01 — recover and integrate bounded software arithmetic
+
+- Target development branch baseline: `bd7308949897e54d568bb884491036c37f308868` (validate GitHub run 51017120468 succeeded).
+- Source lineage: `feat/round40-batch-controller` at `643aa11e3c8da285dfe068e03bd23d0ae5f90e37`. Imported only `harness/ternary.py` (Git blob `3c91817ef6979ec7686891ec5c2eab362426dcea`) and `harness/tests/test_ternary.py` (Git blob `74b5b0eb888f19c8ff6fdfe69b5fb4f0d0766cf3`) after verifying their bytes. Applied the recovered Round 55 validation patch to those exact files; no branch merge or authority/mandate changes.
+- Reproduced both oversized-vector failures on the feature revision: public validation accepted 10,001 trits in either representation when the intended maximum was 10,000.
+- Recovered correction: reject oversized input before traversal/copy; expose bounded unsigned base-3 conversion, addition and multiplication; preserve legacy conversion alias. Balanced conversion, canonicalisation, addition, multiplication and negation remain supported. Binary conversion here means exact conversion to/from the host's integer representation, not a new hardware encoding.
+- Patched arithmetic SHA-256: `79d203db8e369629e2cb498726abebc1a0723d39ad6cbcc8006fa241874595de`; tests SHA-256: `d3fa5c321a735554b20e54f3cf78f9dee722f0d3db4ac3dc26482fa266dc0f7e`. Both match the recovered patch evidence.
+- Verified on target tree: 4 focused ternary tests, 429 full harness tests passed (Python 3.12), registry schema and crosswalk guard passed. CI after publication is separate.
+- Candidate evidence for INF-411 (balanced arithmetic), INF-412 (unbalanced arithmetic), INF-414 (binary–ternary conversion). Keep these partial; no canonical mapping or independent completion asserted by this commit.
+- Limits: software reference arithmetic using ordinary Python integers; no native ternary processor/kernel, model acceleration, calibrated resource/performance claims, Agent Bridge tool permission or compute-router integration. Future router work needs explicit capability/resource/representation contracts and comparison against exact reference arithmetic. No hardware or training run, new dependency, paid compute, deployment or default-branch change.
+- Rollback: revert this development-branch commit. Feature branch remains unchanged.

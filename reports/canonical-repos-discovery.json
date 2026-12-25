@@ -1,0 +1,116 @@
+{
+  "fetched": 615,
+  "matches": [
+    {
+      "default_branch": "main",
+      "description": "Aetherius One",
+      "fork": false,
+      "full_name": "jayprophit/Aetherius_One",
+      "html_url": "https://github.com/jayprophit/Aetherius_One",
+      "license": null,
+      "private": false,
+      "pushed_at": "2026-12-19T16:07:40Z"
+    },
+    {
+      "default_branch": "master",
+      "description": "Ai operating system",
+      "fork": false,
+      "full_name": "jayprophit/Aetherius-OS",
+      "html_url": "https://github.com/jayprophit/Aetherius-OS",
+      "license": "AGPL-3.0",
+      "private": false,
+      "pushed_at": "2026-11-09T04:20:37Z"
+    },
+    {
+      "default_branch": "main",
+      "description": "",
+      "fork": false,
+      "full_name": "jayprophit/Genesis-Model",
+      "html_url": "https://github.com/jayprophit/Genesis-Model",
+      "license": null,
+      "private": false,
+      "pushed_at": "2026-12-21T10:13:37Z"
+    },
+    {
+      "default_branch": "main",
+      "description": "A.I",
+      "fork": false,
+      "full_name": "jayprophit/Genesis",
+      "html_url": "https://github.com/jayprophit/Genesis",
+      "license": null,
+      "private": false,
+      "pushed_at": "2026-12-17T12:38:38Z"
+    },
+    {
+      "default_branch": "main",
+      "description": "A framework for connecting AI agents, models, tools and local resources through a unified runtime.",
+      "fork": false,
+      "full_name": "jayprophit/Agent-Bridge",
+      "html_url": "https://github.com/jayprophit/Agent-Bridge",
+      "license": null,
+      "private": false,
+      "pushed_at": "2026-12-20T19:10:41Z"
+    },
+    {
+      "default_branch": "master",
+      "description": "",
+      "fork": false,
+      "full_name": "jayprophit/IDE-Workspace",
+      "html_url": "https://github.com/jayprophit/IDE-Workspace",
+      "license": null,
+      "private": false,
+      "pushed_at": "2026-12-18T19:48:04Z"
+    },
+    {
+      "default_branch": "main",
+      "description": "universal bridge for DAW's, Devices & other",
+      "fork": false,
+      "full_name": "jayprophit/Universal-Bridge",
+      "html_url": "https://github.com/jayprophit/Universal-Bridge",
+      "license": "NOASSERTION",
+      "private": false,
+      "pushed_at": "2026-12-01T21:27:00Z"
+    },
+    {
+      "default_branch": "main",
+      "description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics",
+      "fork": true,
+      "full_name": "jayprophit/arrow",
+      "html_url": "https://github.com/jayprophit/arrow",
+      "license": "Apache-2.0",
+      "private": false,
+      "pushed_at": "2026-09-12T11:18:53Z"
+    },
+    {
+      "default_branch": "dev",
+      "description": "Universal Scene Description",
+      "fork": true,
+      "full_name": "jayprophit/OpenUSD",
+      "html_url": "https://github.com/jayprophit/OpenUSD",
+      "license": "NOASSERTION",
+      "private": false,
+      "pushed_at": "2026-09-08T19:20:29Z"
+    },
+    {
+      "default_branch": "main",
+      "description": "Universal LLM Deployment Engine with ML Compilation",
+      "fork": true,
+      "full_name": "jayprophit/mlc-llm",
+      "html_url": "https://github.com/jayprophit/mlc-llm",
+      "license": "Apache-2.0",
+      "private": false,
+      "pushed_at": "2026-08-17T20:50:06Z"
+    },
+    {
+      "default_branch": "main",
+      "description": "Simulation platform for general-purpose robotics & embodied AI learning.",
+      "fork": true,
+      "full_name": "jayprophit/genesis-world",
+      "html_url": "https://github.com/jayprophit/genesis-world",
+      "license": "Apache-2.0",
+      "private": false,
+      "pushed_at": "2026-09-11T07:23:07Z"
+    }
+  ],
+  "schema": "canonical-repo-discovery/v1"
+}

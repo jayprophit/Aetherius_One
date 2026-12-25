@@ -1,0 +1,466 @@
+"""Programme control store for Aetherius ONE (Stage 24 Track A).
+
+File-backed, dependency-free task registry with leases, heartbeats, optimistic
+revision checks, idempotent registration and an append-only event journal.
+It extends the existing harness state conventions rather than creating another
+coordination system; callers may point it at a directory under the harness
+state root.
+
+Concurrency: within a process a re-entrant lock serialises access; across
+processes a POSIX advisory lock (fcntl) serialises mutations on the state file.
+On platforms without fcntl the lock degrades to thread-only and this limitation
+is recorded in ``capabilities()``. All writes are temp-file + os.replace with
+fsync. No external services or paid infrastructure are required.
+"""
+from __future__ import annotations
+import copy
+import hashlib
+import json
+import math
+import os
+import tempfile
+import threading
+import time
+
+try:  # POSIX
+    import fcntl  # type: ignore
+except Exception:  # pragma: no cover
+    fcntl = None  # type: ignore
+
+try:  # Windows
+    import msvcrt  # type: ignore
+except Exception:  # pragma: no cover
+    msvcrt = None  # type: ignore
+
+_PATH_LOCKS = {}
+_PATH_LOCKS_GUARD = threading.Lock()
+
+
+def _path_thread_lock(path):
+    key = os.path.abspath(path)
+    with _PATH_LOCKS_GUARD:
+        lock = _PATH_LOCKS.get(key)
+        if lock is None:
+            lock = threading.RLock()
+            _PATH_LOCKS[key] = lock
+        return lock
+
+STATE_SCHEMA = "aetherius.programme-control/v1"
+JOURNAL_SCHEMA = "aetherius.programme-event/v1"
+STATUSES = ("queued", "leased", "in_progress", "blocked", "completed", "cancelled")
+PRIORITIES = ("P0", "P1", "P2", "P3", "P4")
+
+
+class ProgrammeControlError(ValueError):
+    pass
+
+
+class LeaseConflict(ProgrammeControlError):
+    pass
+
+
+class RevisionConflict(ProgrammeControlError):
+    pass
+
+
+class TaskExists(ProgrammeControlError):
+    pass
+
+
+def _now(value=None):
+    if value is None:
+        value = time.time()
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+        raise ProgrammeControlError("time must be a finite number")
+    return float(value)
+
+
+def _canonical(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def _digest(obj):
+    return "sha256:" + hashlib.sha256(_canonical(obj)).hexdigest()
+
+
+class _FileLock:
+    def __init__(self, path):
+        self.state_path = path
+        self.path = path + ".lock" if path else None
+        self.fd = None
+        self._thread_lock = _path_thread_lock(path) if path else None
+        self._thread_held = False
+
+    def __enter__(self):
+        if self._thread_lock is not None:
+            self._thread_lock.acquire()
+            self._thread_held = True
+        if self.path:
+            os.makedirs(os.path.dirname(os.path.abspath(self.path)), exist_ok=True)
+            self.fd = os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600)
+            try:
+                if fcntl is not None:
+                    fcntl.flock(self.fd, fcntl.LOCK_EX)
+                elif msvcrt is not None:
+                    if os.fstat(self.fd).st_size == 0:
+                        os.write(self.fd, b"\0")
+                    os.lseek(self.fd, 0, 0)
+                    msvcrt.locking(self.fd, msvcrt.LK_LOCK, 1)
+            except OSError:
+                os.close(self.fd)
+                self.fd = None
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            if self.fd is not None:
+                try:
+                    if fcntl is not None:
+                        fcntl.flock(self.fd, fcntl.LOCK_UN)
+                    elif msvcrt is not None:
+                        os.lseek(self.fd, 0, 0)
+                        msvcrt.locking(self.fd, msvcrt.LK_UNLCK, 1)
+                finally:
+                    os.close(self.fd)
+                    self.fd = None
+        finally:
+            if self._thread_held and self._thread_lock is not None:
+                self._thread_lock.release()
+                self._thread_held = False
+
+
+def _atomic_write(path, payload):
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".pc-", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(payload, f, sort_keys=True, separators=(",", ":"), allow_nan=False, ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())
+        for attempt in range(50):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if attempt == 49:
+                    raise
+                time.sleep(0.02)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+class ProgrammeControlStore:
+    def __init__(self, state_dir):
+        if not isinstance(state_dir, str) or not state_dir:
+            raise ProgrammeControlError("state_dir required")
+        self.state_dir = state_dir
+        self.state_path = os.path.join(state_dir, "programme-control.json")
+        self.journal_path = os.path.join(state_dir, "programme-events.jsonl")
+        self._lock = threading.RLock()
+
+    # ----- capabilities and state -----
+
+    def capabilities(self):
+        return {"schema": STATE_SCHEMA, "cross_process_lock": fcntl is not None,
+                "atomic_replace": True, "journal": True, "optimistic_revisions": True,
+                "leases": True, "heartbeats": True}
+
+    def _initial(self):
+        return {"schema": STATE_SCHEMA, "revision": 0, "tasks": {}, "leases": {}, "updated_at": _now()}
+
+    def _validate_state(self, data):
+        if not isinstance(data, dict) or data.get("schema") != STATE_SCHEMA:
+            raise ProgrammeControlError("malformed programme control schema")
+        if not isinstance(data.get("revision"), int) or data["revision"] < 0:
+            raise ProgrammeControlError("invalid state revision")
+        if not isinstance(data.get("tasks"), dict) or not isinstance(data.get("leases"), dict):
+            raise ProgrammeControlError("invalid task/lease store")
+        return data
+
+    def _read(self):
+        if not os.path.exists(self.state_path):
+            return self._initial()
+        with open(self.state_path, encoding="utf-8") as f:
+            return self._validate_state(json.load(f))
+
+    def _write(self, state):
+        _atomic_write(self.state_path, state)
+
+    def _append_journal(self, event, task_id, session, at, extra=None):
+        entry = {"schema": JOURNAL_SCHEMA, "event": event, "task_id": task_id,
+                 "session": session, "at": at, "extra": extra or {}}
+        entry["digest"] = _digest({k: v for k, v in entry.items() if k != "digest"})
+        os.makedirs(self.state_dir, exist_ok=True)
+        with open(self.journal_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        return entry
+
+    # ----- task registry -----
+
+    @staticmethod
+    def _validate_task(task):
+        if not isinstance(task, dict):
+            raise ProgrammeControlError("task must be object")
+        required = ("task_id", "title", "project", "priority", "acceptance_criteria",
+                    "evidence_required", "execution_environment", "source_refs")
+        for key in required:
+            if key not in task:
+                raise ProgrammeControlError("task missing %s" % key)
+        if not isinstance(task["task_id"], str) or not task["task_id"].startswith("TASK-"):
+            raise ProgrammeControlError("task_id must start with TASK-")
+        if not isinstance(task["title"], str) or not task["title"].strip():
+            raise ProgrammeControlError("task title required")
+        if task["priority"] not in PRIORITIES:
+            raise ProgrammeControlError("invalid priority")
+        for key in ("acceptance_criteria", "evidence_required", "source_refs", "dependencies"):
+            value = task.get(key, [])
+            if not isinstance(value, list) or any(not isinstance(v, str) or not v for v in value):
+                raise ProgrammeControlError("%s must be list of strings" % key)
+        if not isinstance(task["execution_environment"], str) or not task["execution_environment"]:
+            raise ProgrammeControlError("execution_environment required")
+
+    def register_task(self, task, *, session, now=None, idempotency_key=None):
+        """Register a task. Re-registering the same id/content is idempotent;
+        a different body under the same id raises TaskExists (duplicate prevention)."""
+        self._validate_task(task)
+        if not isinstance(session, str) or not session:
+            raise ProgrammeControlError("session identity required")
+        at = _now(now)
+        body = copy.deepcopy(task)
+        body.setdefault("status", "queued")
+        body.setdefault("dependencies", [])
+        if body["status"] not in STATUSES:
+            raise ProgrammeControlError("invalid status")
+        key = idempotency_key if idempotency_key is not None else body["task_id"]
+        if not isinstance(key, str) or not key:
+            raise ProgrammeControlError("idempotency key required")
+        with self._lock, _FileLock(self.state_path):
+            state = self._read()
+            existing = state["tasks"].get(body["task_id"])
+            if existing is not None:
+                if _digest(existing["body"]) == _digest(body) and existing.get("idempotency_key") == key:
+                    return {"task": copy.deepcopy(existing), "created": False, "revision": state["revision"]}
+                raise TaskExists("task already registered with different content: " + body["task_id"])
+            revision = state["revision"] + 1
+            record = {"body": body, "idempotency_key": key, "revision": revision,
+                      "registered_by": session, "registered_at": at, "updated_at": at}
+            candidate = copy.deepcopy(state)
+            candidate["revision"] = revision
+            candidate["updated_at"] = at
+            candidate["tasks"][body["task_id"]] = record
+            self._write(candidate)
+            self._append_journal("task_registered", body["task_id"], session, at,
+                                 {"idempotency_key": key, "body_digest": _digest(body), "revision": revision})
+            return {"task": copy.deepcopy(record), "created": True, "revision": revision}
+
+    def get_task(self, task_id, *, now=None):
+        with self._lock:
+            state = self._read()
+            record = state["tasks"].get(task_id)
+            if record is None:
+                raise ProgrammeControlError("unknown task: " + str(task_id))
+            out = copy.deepcopy(record)
+            lease = state["leases"].get(task_id)
+            if lease is not None:
+                lease = copy.deepcopy(lease)
+                lease["expired"] = _now(now) >= lease["expires_at"]
+            out["lease"] = lease
+            out["revision"] = state["revision"]
+            out["status"] = self._effective_status(record, lease, _now(now))
+            return out
+
+    def list_tasks(self, *, status=None, project=None, now=None):
+        with self._lock:
+            state = self._read()
+            at = _now(now)
+            out = []
+            for task_id in sorted(state["tasks"]):
+                rec = state["tasks"][task_id]
+                lease = state["leases"].get(task_id)
+                eff = self._effective_status(rec, lease, at)
+                if status is not None and eff != status:
+                    continue
+                if project is not None and rec["body"]["project"] != project:
+                    continue
+                out.append({"task_id": task_id, "title": rec["body"]["title"], "project": rec["body"]["project"],
+                            "priority": rec["body"]["priority"], "status": eff,
+                            "dependencies": list(rec["body"]["dependencies"]),
+                            "leased_by": lease["session"] if lease and lease["expires_at"] > at else None,
+                            "lease_expires_at": lease["expires_at"] if lease else None,
+                            "revision": rec["revision"]})
+            return {"tasks": out, "revision": state["revision"]}
+
+    @staticmethod
+    def _effective_status(record, lease, at):
+        if lease is not None and lease["expires_at"] > at and record["body"]["status"] in ("queued", "leased", "in_progress"):
+            return "leased" if record["body"]["status"] != "in_progress" else "in_progress"
+        return record["body"]["status"]
+
+    # ----- leases, heartbeats, progress -----
+
+    def acquire_lease(self, task_id, *, session, lease_seconds=300.0, now=None, expected_revision=None):
+        if not isinstance(session, str) or not session:
+            raise ProgrammeControlError("session identity required")
+        if isinstance(lease_seconds, bool) or not isinstance(lease_seconds, (int, float)) or not math.isfinite(float(lease_seconds)) or float(lease_seconds) <= 0:
+            raise ProgrammeControlError("lease_seconds must be positive and finite")
+        at = _now(now)
+        with self._lock, _FileLock(self.state_path):
+            state = self._read()
+            if expected_revision is not None and expected_revision != state["revision"]:
+                raise RevisionConflict("expected revision %s, current %s" % (expected_revision, state["revision"]))
+            rec = state["tasks"].get(task_id)
+            if rec is None:
+                raise ProgrammeControlError("unknown task: " + str(task_id))
+            if rec["body"]["status"] in ("completed", "cancelled"):
+                raise ProgrammeControlError("task is not leaseable: " + rec["body"]["status"])
+            existing = state["leases"].get(task_id)
+            if existing is not None and existing["expires_at"] > at and existing["session"] != session:
+                raise LeaseConflict("task %s is leased by %s until %s" % (task_id, existing["session"], existing["expires_at"]))
+            lease_id = "lease-" + hashlib.sha256(_canonical({"task": task_id, "session": session,
+                                                              "at": at, "rev": state["revision"] + 1})).hexdigest()[:24]
+            candidate = copy.deepcopy(state)
+            candidate["revision"] += 1
+            candidate["updated_at"] = at
+            candidate["leases"][task_id] = {"lease_id": lease_id, "session": session, "acquired_at": at,
+                                            "expires_at": at + float(lease_seconds),
+                                            "heartbeat_at": at, "lease_seconds": float(lease_seconds)}
+            candidate["tasks"][task_id]["revision"] = candidate["revision"]
+            candidate["tasks"][task_id]["updated_at"] = at
+            candidate["tasks"][task_id]["body"]["status"] = "leased"
+            self._write(candidate)
+            self._append_journal("lease_acquired", task_id, session, at,
+                                 {"lease_id": lease_id, "expires_at": at + float(lease_seconds), "revision": candidate["revision"]})
+            return {"lease": copy.deepcopy(candidate["leases"][task_id]), "revision": candidate["revision"]}
+
+    def heartbeat(self, task_id, *, session, lease_seconds=None, now=None):
+        at = _now(now)
+        with self._lock, _FileLock(self.state_path):
+            state = self._read()
+            lease = state["leases"].get(task_id)
+            if lease is None or lease["session"] != session or lease["expires_at"] <= at:
+                raise LeaseConflict("no active lease for session on task " + str(task_id))
+            seconds = float(lease_seconds if lease_seconds is not None else lease["lease_seconds"])
+            if seconds <= 0 or not math.isfinite(seconds):
+                raise ProgrammeControlError("invalid lease_seconds")
+            candidate = copy.deepcopy(state)
+            candidate["revision"] += 1
+            candidate["updated_at"] = at
+            candidate["leases"][task_id].update({"heartbeat_at": at, "expires_at": at + seconds, "lease_seconds": seconds})
+            self._write(candidate)
+            self._append_journal("heartbeat", task_id, session, at, {"expires_at": at + seconds, "revision": candidate["revision"]})
+            return {"lease": copy.deepcopy(candidate["leases"][task_id]), "revision": candidate["revision"]}
+
+    def release_lease(self, task_id, *, session, now=None, status="queued"):
+        at = _now(now)
+        if status not in ("queued", "blocked", "cancelled"):
+            raise ProgrammeControlError("release status must be queued, blocked or cancelled")
+        with self._lock, _FileLock(self.state_path):
+            state = self._read()
+            lease = state["leases"].get(task_id)
+            if lease is None or lease["session"] != session:
+                raise LeaseConflict("session does not own lease for " + str(task_id))
+            candidate = copy.deepcopy(state)
+            candidate["revision"] += 1
+            candidate["updated_at"] = at
+            candidate["leases"].pop(task_id, None)
+            candidate["tasks"][task_id]["body"]["status"] = status
+            candidate["tasks"][task_id]["revision"] = candidate["revision"]
+            candidate["tasks"][task_id]["updated_at"] = at
+            self._write(candidate)
+            self._append_journal("lease_released", task_id, session, at, {"status": status, "revision": candidate["revision"]})
+            return {"revision": candidate["revision"]}
+
+    def complete_task(self, task_id, *, session, evidence_digest, result_summary="", now=None):
+        at = _now(now)
+        if not isinstance(evidence_digest, str) or not evidence_digest.startswith("sha256:"):
+            raise ProgrammeControlError("evidence_digest must be sha256:...")
+        with self._lock, _FileLock(self.state_path):
+            state = self._read()
+            lease = state["leases"].get(task_id)
+            if lease is None or lease["session"] != session or lease["expires_at"] <= at:
+                raise LeaseConflict("no active lease for session on task " + str(task_id))
+            rec = state["tasks"].get(task_id)
+            if rec is None:
+                raise ProgrammeControlError("unknown task")
+            body = rec["body"]
+            deps = body.get("dependencies", [])
+            for dep in deps:
+                dep_rec = state["tasks"].get(dep)
+                if dep_rec is None or dep_rec["body"]["status"] != "completed":
+                    raise ProgrammeControlError("dependency not completed: " + dep)
+            candidate = copy.deepcopy(state)
+            candidate["revision"] += 1
+            candidate["updated_at"] = at
+            candidate["leases"].pop(task_id, None)
+            candidate["tasks"][task_id]["body"]["status"] = "completed"
+            candidate["tasks"][task_id]["body"]["completion"] = {"by": session, "at": at,
+                                                                  "evidence_digest": evidence_digest,
+                                                                  "result_summary": str(result_summary)[:2000]}
+            candidate["tasks"][task_id]["revision"] = candidate["revision"]
+            candidate["tasks"][task_id]["updated_at"] = at
+            self._write(candidate)
+            self._append_journal("task_completed", task_id, session, at,
+                                 {"evidence_digest": evidence_digest, "revision": candidate["revision"]})
+            return {"revision": candidate["revision"], "status": "completed"}
+
+    def recover_expired_leases(self, *, now=None, session="recovery"):
+        """Release expired leases so tasks return to the queue after interruption."""
+        at = _now(now)
+        with self._lock, _FileLock(self.state_path):
+            state = self._read()
+            expired = []
+            candidate = copy.deepcopy(state)
+            for task_id, lease in state["leases"].items():
+                if lease["expires_at"] <= at:
+                    expired.append({"task_id": task_id, "session": lease["session"], "expired_at": lease["expires_at"]})
+                    candidate["leases"].pop(task_id, None)
+                    if candidate["tasks"].get(task_id):
+                        candidate["tasks"][task_id]["body"]["status"] = "queued"
+            if expired:
+                candidate["revision"] += 1
+                candidate["updated_at"] = at
+                self._write(candidate)
+                for item in expired:
+                    self._append_journal("lease_expired_recovered", item["task_id"], session, at, item)
+            return {"recovered": expired, "revision": candidate["revision"]}
+
+    def journal(self):
+        if not os.path.exists(self.journal_path):
+            return []
+        events = []
+        with open(self.journal_path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                entry = json.loads(line)
+                claimed = entry.get("digest")
+                actual = _digest({k: v for k, v in entry.items() if k != "digest"})
+                entry["verified"] = claimed == actual
+                events.append(entry)
+        return events
+
+    def eligible_tasks(self, *, session=None, now=None, environment=None):
+        """Dependency-aware ready queue: queued tasks whose dependencies are all completed."""
+        data = self.list_tasks(now=now)
+        completed = {t["task_id"] for t in data["tasks"] if t["status"] == "completed"}
+        ready = []
+        for t in data["tasks"]:
+            if t["status"] != "queued":
+                continue
+            if any(dep not in completed for dep in t["dependencies"]):
+                continue
+            rec = self.get_task(t["task_id"], now=now)["body"]
+            if environment is not None and rec["execution_environment"] != environment:
+                continue
+            ready.append(t)
+        priority_order = {p: i for i, p in enumerate(PRIORITIES)}
+        ready.sort(key=lambda t: (priority_order[t["priority"]], t["task_id"]))
+        return ready

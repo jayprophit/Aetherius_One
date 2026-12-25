@@ -1,0 +1,214 @@
+{
+ "schema": "tracking/gap-register/v1",
+ "generated_at": "2026-12-25T10:15:33Z",
+ "count": 23,
+ "gaps": [
+  {
+   "id": "GAP-000001",
+   "title": "585 of 620 requirements are title-only",
+   "severity": "HIGH",
+   "status": "OPEN",
+   "action": "Elaborate in batches project-by-project; owner-approved acceptance criteria only",
+   "evidence": "Pi-Agent/registry/REQUIREMENT_CROSSWALK.json: 585 records have no evidence_status/next_action/known_limitations; integration_status=unmapped",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000002",
+   "title": "0 of 620 requirements independently verified",
+   "severity": "HIGH",
+   "status": "OPEN",
+   "action": "Independent review of the 35 elaborated items first",
+   "evidence": "crosswalk field independent_verification=false for all 620; 33 are integration_status=self-tested",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000003",
+   "title": "Requirement universes unreconciled",
+   "severity": "HIGH",
+   "status": "PARTIAL",
+   "action": "Decide canonical ID space; parse Aetherius-OS docs registries; semantic dedupe across U1/U4/U9 without renumbering",
+   "evidence": "12 universes inventoried: 620 INF (Pi-Agent), 450 problems + 450 audit rows + 178 dispositions + 352/290 candidates (Agent-Bridge), 110 programme REQs (Aetherius-OS), 245 repo entries; 0 records for the 6,162 claim",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000004",
+   "title": "11 Agent-Bridge .json files are not valid JSON",
+   "severity": "MEDIUM",
+   "status": "RESOLVED (extraction)",
+   "action": null,
+   "evidence": "WPK-000003: tolerant parser produced canonical JSON for all 11 (MANIFEST with sha256/BOM/blocks); 1 block genuinely unparseable (Python dict comprehension in SHARED_COMPONENT_STATES), recorded",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000005",
+   "title": "Genesis vs Genesis-Model duplicate trees",
+   "severity": "MEDIUM",
+   "status": "OPEN",
+   "action": "Diff the two repos; record ADR",
+   "evidence": "Both contain genesis_model/, registry/, ARCHITECTURE.md, CHANGELOG.md, configs/, data/, scripts/",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000006",
+   "title": "Governance docs duplicated in every repo root",
+   "severity": "MEDIUM",
+   "status": "OPEN",
+   "action": "Hash and diff; pick one canonical set, others reference it",
+   "evidence": "AGENTS.md, AI_ASSISTANCE.md, DECENTRALISED_DATA_POLICY.md, GOVERNANCE_AND_COMPLIANCE.md, ONBOARDING_AND_NETWORK_ID.md present in Pi-Agent, Genesis, Genesis-Model, Agent-Bridge, Aetherius_One",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000007",
+   "title": "6 of 10 named projects not yet inspected; 597 of 602 repos uninspected",
+   "severity": "MEDIUM",
+   "status": "OPEN",
+   "action": "Inspect IDE-Workspace, MAT, hive-mind-rea-template, Aetherius_One selectively (raw files / tree listing, not full clones - the 205 MB Aetherius-OS clone preceded shell instability)",
+   "evidence": "SOURCE_REGISTRY.json",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000008",
+   "title": "Aetherius_One clone fails ('error parsing REF pkt-line')",
+   "severity": "LOW",
+   "status": "OPEN",
+   "action": "Fetch raw files or tarball; record as environment quirk",
+   "evidence": "two clone attempts failed; contents API listed 8 root entries (docs-only)",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000009",
+   "title": "Shell tool intermittently unresponsive",
+   "severity": "HIGH_FOR_EXECUTION",
+   "status": "WORKAROUND",
+   "action": "Keep commands small; avoid os.walk over the 205 MB Aetherius-OS repo; write long output to files",
+   "evidence": "Recurring: echo returns nothing / exit 2 or 127 after heavy commands; recovered each time; 'Too many instances of this command are already running' once; python3 non-zero-exit run of a 570 KB parse produced no output (likely killed under memory pressure)",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000010",
+   "title": "Commit hashes not captured",
+   "severity": "LOW",
+   "status": "RESOLVED",
+   "action": null,
+   "evidence": "WPK-000001: clone commits recorded in SOURCE_REGISTRY.json; local README commits recorded too",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000011",
+   "title": "REQUIREMENT_REGISTRY_v3.json has 0 records and non-balancing statistics",
+   "severity": "HIGH",
+   "status": "OPEN",
+   "action": "Register the 6,162 as UNVERIFIED CLAIM; if source records exist (another repo, chat corpus), locate them by provenance before using the figure",
+   "evidence": "Extracted REQUIREMENT_STATISTICS: TOTAL 6162; sums BY_PROJECT 6077 (-85), BY_TYPE 5748 (-414), BY_PRIORITY 7162 (+1000), BY_STATUS 10402 (+4240); only BY_SOURCE balances. Blocks: schema, statistics, capability summary, reconciliation integration = no records.",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-000012",
+   "title": "Inconsistent requirement ID schemes across universes",
+   "severity": "MEDIUM",
+   "status": "OPEN",
+   "action": "Add a mapping registry (source id -> canonical id) with preserved originals",
+   "evidence": "INF-001 (Pi-Agent), AI-001 (Agent-Bridge problems), REQ-p19-skill-discovery and REQ-000001/REQ-001 (Aetherius-OS), REQ-XXXXXX (v3 schema)",
+   "source": "ESTATE"
+  },
+  {
+   "id": "GAP-C1",
+   "title": "Overlapping execution/governance authority",
+   "severity": "critical",
+   "status": "open",
+   "action": "Define versioned authority contracts; Agent-Bridge sole execution/approval boundary; Pi-Agent/Aetherius One/Genesis call through it.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-C2",
+   "title": "No demonstrated complete integrated ecosystem release",
+   "severity": "critical",
+   "status": "open",
+   "action": "Prove one authorised end-to-end task through OS/ONE/Genesis/Bridge with evidence, verification and recovery.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-C3",
+   "title": "Requirements completion ambiguity (spec vs code vs tested vs verified)",
+   "severity": "critical",
+   "status": "open",
+   "action": "Maintain per-requirement fields: source ID, acceptance criteria, owner, files, commit SHA, tests, independent verification, integration evidence, limitations.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-H1",
+   "title": "Repository consolidation/absorption incomplete",
+   "severity": "high",
+   "status": "partially_addressed",
+   "action": "Continue absorption with provenance; 12 old repos snapshotted/deleted and 353 forks routed/provenance-ingested; Genesis/Pi-Agent/IDE/hive consolidation remains.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-H2",
+   "title": "Historical Genesis architecture conflict",
+   "severity": "high",
+   "status": "open",
+   "action": "Reconcile canonical Genesis Organism/Model/Human roles and legacy Genesis repo without discarding unique code/research.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-H3",
+   "title": "Mobile-first deployment gap",
+   "severity": "high",
+   "status": "open",
+   "action": "Replace Windows/PowerShell-only setup paths with browser/iPad/Android/desktop parity and test on device.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-H4",
+   "title": "Licensing/dependency compatibility exposure",
+   "severity": "high",
+   "status": "open",
+   "action": "Component-level licence inventory (AGPL/MIT/GPL/CC/proprietary); preserve legacy notices; no blind upstream code vendoring.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-H5",
+   "title": "Security verification gaps (isolation, secrets, devices)",
+   "severity": "high",
+   "status": "open",
+   "action": "Threat model, secret scan, sandbox/worker isolation tests, permission tests and independent assessment.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-H6",
+   "title": "Product breadth exceeds functional depth",
+   "severity": "high",
+   "status": "open",
+   "action": "Define acceptance criteria per app; distinguish domain-core tests from UI/backend/persistence/device integration.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-M1",
+   "title": "Historical conversation/research traceability",
+   "severity": "medium",
+   "status": "open",
+   "action": "Ingest owner-pasted conversation text/images with provenance; await ChatGPT export for exhaustive coverage.",
+   "evidence": null,
+   "source": "ARCH"
+  },
+  {
+   "id": "GAP-M2",
+   "title": "Owner-gated infrastructure",
+   "severity": "medium",
+   "status": "blocked_owner_input",
+   "action": "GPU/CUDA, Supabase/Firebase, KMS/KYC, app signing and live chain/Nostr require owner credentials/approval.",
+   "evidence": null,
+   "source": "ARCH"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "approval_id": "APR-OPENROUTER-FREE-0001",
+  "at": "2026-12-21T15:49:38Z",
+  "attempts": 1,
+  "conservative_settlement": {
+    "charged": 49,
+    "conservative": true,
+    "overrun": false,
+    "remaining_global": 49951,
+    "reservation": "res-620c820f762b4971",
+    "suspended": false
+  },
+  "credential_available_to_extension": true,
+  "credential_handoff": "Pi extension pi.secrets.get('OPENROUTER_API_KEY') injected into Python child-process env only; never printed/logged/written",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "http_status": 429,
+  "model": "google/gemma-4-26b-a4b-it:free",
+  "note": "Live call reached OpenRouter and returned HTTP 429 rate limit; one-use approval consumed; conservative settlement retained; no retry under old approval",
+  "paid_fallback": false,
+  "provider": "openrouter-free",
+  "provider_request_id": "req-f17ec94398465816a7db1f8a",
+  "provider_status": "uncertain",
+  "provider_usage_tokens": null,
+  "request_digest": "sha256:a56f7399ddcd74f61f76c2641fd5e172c08221f12e4aa31ab1c176665012263d",
+  "result": {
+    "error": "provider stream failed after dispatch: OpenRouter HTTP 429",
+    "ok": false,
+    "stage": "error"
+  },
+  "retry_performed": false,
+  "schema": "live-provider-result/v1"
+}

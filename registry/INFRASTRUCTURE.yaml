@@ -1,0 +1,1899 @@
+# Pi-Agent — permanent infrastructure requirement registry
+# IDs are permanent. Never renumber or delete; supersede with a new ID and note the parent.
+# Every entry is status: proposed, verified: false until tested; owner_approval_required: true for any consequential action.
+schema: 1.0
+status: proposed
+total_proposed_ids: 620
+verified_ids: []
+owner_approval_required: true
+requirements:
+  # --- Core infrastructure (INF-001 .. INF-028)
+  - id: INF-001
+    name: Pi orchestration
+    status: proposed
+  - id: INF-002
+    name: Multi-agent teams
+    status: proposed
+  - id: INF-003
+    name: Agent Bridge
+    status: proposed
+  - id: INF-004
+    name: GitHub
+    status: proposed
+  - id: INF-005
+    name: Centralised infrastructure
+    status: proposed
+  - id: INF-006
+    name: Decentralised infrastructure
+    status: proposed
+  - id: INF-007
+    name: Distributed computing
+    status: proposed
+  - id: INF-008
+    name: Local-first computing
+    status: proposed
+  - id: INF-009
+    name: Nostr
+    status: proposed
+  - id: INF-010
+    name: Blockchain and Web3
+    status: proposed
+  - id: INF-011
+    name: Universal chat application
+    status: proposed
+  - id: INF-012
+    name: VoIP and telephony
+    status: proposed
+  - id: INF-013
+    name: Offline mesh networking
+    status: proposed
+  - id: INF-014
+    name: Digital humans
+    status: proposed
+  - id: INF-015
+    name: Multimodal generation
+    status: proposed
+  - id: INF-016
+    name: Computer-use automation
+    status: proposed
+  - id: INF-017
+    name: Browser automation and pagination
+    status: proposed
+  - id: INF-018
+    name: Reverse Engineer Anything
+    status: proposed
+  - id: INF-019
+    name: Craft Anything
+    status: proposed
+  - id: INF-020
+    name: Polsia-inspired business mechanisms
+    status: proposed
+  - id: INF-021
+    name: Autonomous AI organisations
+    status: proposed
+  - id: INF-022
+    name: Knowledge and capability registry
+    status: proposed
+  - id: INF-023
+    name: Continuous improvement
+    status: proposed
+  - id: INF-024
+    name: Independent verification
+    status: proposed
+  - id: INF-025
+    name: Free-paid-hybrid routing
+    status: proposed
+  - id: INF-026
+    name: Security and governance
+    status: proposed
+  - id: INF-027
+    name: Cross-device communication
+    status: proposed
+  - id: INF-028
+    name: Backup and disaster recovery
+    status: proposed
+  # --- God's Eye and intelligence (INF-029 .. INF-050)
+  - id: INF-029
+    name: God's Eye unified intelligence
+    status: proposed
+  - id: INF-030
+    name: Global public intelligence
+    status: proposed
+  - id: INF-031
+    name: Geospatial intelligence
+    status: proposed
+  - id: INF-032
+    name: System observability
+    status: proposed
+  - id: INF-033
+    name: Agent performance monitoring
+    status: proposed
+  - id: INF-034
+    name: Device and sensor intelligence
+    status: proposed
+  - id: INF-035
+    name: Authorised computer vision
+    status: proposed
+  - id: INF-036
+    name: Security intelligence
+    status: proposed
+  - id: INF-037
+    name: Blockchain intelligence
+    status: proposed
+  - id: INF-038
+    name: Nostr intelligence
+    status: proposed
+  - id: INF-039
+    name: Knowledge graphs
+    status: proposed
+  - id: INF-040
+    name: Predictive analytics
+    status: proposed
+  - id: INF-041
+    name: Digital twins
+    status: proposed
+  - id: INF-042
+    name: Anomaly detection
+    status: proposed
+  - id: INF-043
+    name: Early warning system
+    status: proposed
+  - id: INF-044
+    name: Opportunity detection
+    status: proposed
+  - id: INF-045
+    name: Automated incident management
+    status: proposed
+  - id: INF-046
+    name: Controlled self-repair
+    status: proposed
+  - id: INF-047
+    name: Evidence and provenance tracking
+    status: proposed
+  - id: INF-048
+    name: Unified command centre
+    status: proposed
+  - id: INF-049
+    name: Resource and budget monitoring
+    status: proposed
+  - id: INF-050
+    name: Privacy and data governance
+    status: proposed
+  # --- JARVIS (INF-051 .. INF-068)
+  - id: INF-051
+    name: JARVIS universal personal assistant
+    status: proposed
+  - id: INF-052
+    name: Natural conversational intelligence
+    status: proposed
+  - id: INF-053
+    name: Wake-word activation
+    status: proposed
+  - id: INF-054
+    name: Voice recognition
+    status: proposed
+  - id: INF-055
+    name: Real-time speech synthesis
+    status: proposed
+  - id: INF-056
+    name: Contextual awareness
+    status: proposed
+  - id: INF-057
+    name: Screen awareness
+    status: proposed
+  - id: INF-058
+    name: Proactive personal assistance
+    status: proposed
+  - id: INF-059
+    name: Executive command processing
+    status: proposed
+  - id: INF-060
+    name: Cross-device task continuity
+    status: proposed
+  - id: INF-061
+    name: Configurable operating modes
+    status: proposed
+  - id: INF-062
+    name: Smart home and IoT integration
+    status: proposed
+  - id: INF-063
+    name: Gesture recognition
+    status: proposed
+  - id: INF-064
+    name: Universal command interface
+    status: proposed
+  - id: INF-065
+    name: Personalisation engine
+    status: proposed
+  - id: INF-066
+    name: Energy-efficient execution
+    status: proposed
+  - id: INF-067
+    name: Emergency stop mechanism
+    status: proposed
+  - id: INF-068
+    name: Unified human-AI interaction
+    status: proposed
+  # --- Universal Capability Engine (INF-069 .. INF-100)
+  - id: INF-069
+    name: Universal Capability Engine
+    status: proposed
+  - id: INF-070
+    name: Universal Skill Format
+    status: proposed
+  - id: INF-071
+    name: Universal Plugin Format
+    status: proposed
+  - id: INF-072
+    name: Universal Agent Format
+    status: proposed
+  - id: INF-073
+    name: Universal Workflow Format
+    status: proposed
+  - id: INF-074
+    name: Universal Package Format
+    status: proposed
+  - id: INF-075
+    name: Claude Skills compatibility
+    status: proposed
+  - id: INF-076
+    name: Hermes Skills compatibility
+    status: proposed
+  - id: INF-077
+    name: Pi extension compatibility
+    status: proposed
+  - id: INF-078
+    name: OpenClaw compatibility
+    status: proposed
+  - id: INF-079
+    name: OpenCode compatibility
+    status: proposed
+  - id: INF-080
+    name: Codex skills compatibility
+    status: proposed
+  - id: INF-081
+    name: MCP integration
+    status: proposed
+  - id: INF-082
+    name: A2A interoperability
+    status: proposed
+  - id: INF-083
+    name: Universal API adapters
+    status: proposed
+  - id: INF-084
+    name: Intelligent capability discovery
+    status: proposed
+  - id: INF-085
+    name: Dynamic skill loading
+    status: proposed
+  - id: INF-086
+    name: Automated skill generation
+    status: proposed
+  - id: INF-087
+    name: Automated plugin generation
+    status: proposed
+  - id: INF-088
+    name: Capability evaluation engine
+    status: proposed
+  - id: INF-089
+    name: Capability package manager
+    status: proposed
+  - id: INF-090
+    name: Dependency management
+    status: proposed
+  - id: INF-091
+    name: Universal capability marketplace
+    status: proposed
+  - id: INF-092
+    name: Decentralised package distribution
+    status: proposed
+  - id: INF-093
+    name: Capability licensing
+    status: proposed
+  - id: INF-094
+    name: Publisher verification
+    status: proposed
+  - id: INF-095
+    name: Package signing
+    status: proposed
+  - id: INF-096
+    name: Plugin sandboxing
+    status: proposed
+  - id: INF-097
+    name: Capability version management
+    status: proposed
+  - id: INF-098
+    name: Capability rollback
+    status: proposed
+  - id: INF-099
+    name: Capability performance monitoring
+    status: proposed
+  - id: INF-100
+    name: Continuous capability improvement
+    status: proposed
+  # --- Permissions, finance and credentials (INF-101 .. INF-130)
+  - id: INF-101
+    name: Universal Access and Permission Engine
+    status: proposed
+  - id: INF-102
+    name: Authorised camera access
+    status: proposed
+  - id: INF-103
+    name: Authorised microphone access
+    status: proposed
+  - id: INF-104
+    name: Live multimodal perception
+    status: proposed
+  - id: INF-105
+    name: Audio intelligence
+    status: proposed
+  - id: INF-106
+    name: Screen capture and analysis
+    status: proposed
+  - id: INF-107
+    name: Universal Financial Engine
+    status: proposed
+  - id: INF-108
+    name: Open Banking integration
+    status: proposed
+  - id: INF-109
+    name: Financial account monitoring
+    status: proposed
+  - id: INF-110
+    name: Payment processing
+    status: proposed
+  - id: INF-111
+    name: Accounting integration
+    status: proposed
+  - id: INF-112
+    name: Agent financial mandates
+    status: proposed
+  - id: INF-113
+    name: Autonomous budget management
+    status: proposed
+  - id: INF-114
+    name: Authorised trading integration
+    status: proposed
+  - id: INF-115
+    name: Cryptocurrency wallet integration
+    status: proposed
+  - id: INF-116
+    name: DeFi integration
+    status: proposed
+  - id: INF-117
+    name: Financial fraud monitoring
+    status: proposed
+  - id: INF-118
+    name: Secure credential vault
+    status: proposed
+  - id: INF-119
+    name: Temporary credential delegation
+    status: proposed
+  - id: INF-120
+    name: Granular resource permissions
+    status: proposed
+  - id: INF-121
+    name: Standing authorisation
+    status: proposed
+  - id: INF-122
+    name: Permission revocation
+    status: proposed
+  - id: INF-123
+    name: Device permission adapters
+    status: proposed
+  - id: INF-124
+    name: Financial transaction auditing
+    status: proposed
+  - id: INF-125
+    name: Financial emergency stop
+    status: proposed
+  - id: INF-126
+    name: Privacy and recording controls
+    status: proposed
+  - id: INF-127
+    name: Hardware-backed authentication
+    status: proposed
+  - id: INF-128
+    name: Transaction simulation and validation
+    status: proposed
+  - id: INF-129
+    name: Merchant and recipient authorisation
+    status: proposed
+  - id: INF-130
+    name: Unified permission management interface
+    status: proposed
+  # --- Independent harness and UI/UX (INF-131 .. INF-175)
+  - id: INF-131
+    name: Independent universal AI harness
+    status: proposed
+  - id: INF-132
+    name: Native agent runtime
+    status: proposed
+  - id: INF-133
+    name: Agent execution loop
+    status: proposed
+  - id: INF-134
+    name: Context management engine
+    status: proposed
+  - id: INF-135
+    name: Context compression
+    status: proposed
+  - id: INF-136
+    name: Context isolation
+    status: proposed
+  - id: INF-137
+    name: Universal model routing
+    status: proposed
+  - id: INF-138
+    name: Provider failover
+    status: proposed
+  - id: INF-139
+    name: Model capability negotiation
+    status: proposed
+  - id: INF-140
+    name: Durable workflow execution
+    status: proposed
+  - id: INF-141
+    name: Persistent session management
+    status: proposed
+  - id: INF-142
+    name: Execution checkpointing
+    status: proposed
+  - id: INF-143
+    name: Task scheduling
+    status: proposed
+  - id: INF-144
+    name: Event-driven execution
+    status: proposed
+  - id: INF-145
+    name: Distributed task management
+    status: proposed
+  - id: INF-146
+    name: Agent lifecycle management
+    status: proposed
+  - id: INF-147
+    name: Concurrency management
+    status: proposed
+  - id: INF-148
+    name: Task idempotency
+    status: proposed
+  - id: INF-149
+    name: Distributed task leasing
+    status: proposed
+  - id: INF-150
+    name: Agent heartbeat monitoring
+    status: proposed
+  - id: INF-151
+    name: Execution replay
+    status: proposed
+  - id: INF-152
+    name: Native Aetherius ONE application
+    status: proposed
+  - id: INF-153
+    name: Universal UI/UX design system
+    status: proposed
+  - id: INF-154
+    name: Configurable workspaces
+    status: proposed
+  - id: INF-155
+    name: Native iPadOS interface
+    status: proposed
+  - id: INF-156
+    name: Native Android interface
+    status: proposed
+  - id: INF-157
+    name: Progressive web application
+    status: proposed
+  - id: INF-158
+    name: Universal command-line interface
+    status: proposed
+  - id: INF-159
+    name: Developer SDK
+    status: proposed
+  - id: INF-160
+    name: Universal harness API
+    status: proposed
+  - id: INF-161
+    name: Integrated development environment
+    status: proposed
+  - id: INF-162
+    name: Visual workflow builder
+    status: proposed
+  - id: INF-163
+    name: Visual agent organisation builder
+    status: proposed
+  - id: INF-164
+    name: Customisable interface themes
+    status: proposed
+  - id: INF-165
+    name: Accessibility engine
+    status: proposed
+  - id: INF-166
+    name: Internationalisation
+    status: proposed
+  - id: INF-167
+    name: Offline synchronisation
+    status: proposed
+  - id: INF-168
+    name: Cross-device conflict resolution
+    status: proposed
+  - id: INF-169
+    name: Harness benchmarking
+    status: proposed
+  - id: INF-170
+    name: Independent runtime verification
+    status: proposed
+  - id: INF-171
+    name: Backward compatibility
+    status: proposed
+  - id: INF-172
+    name: Automated data migrations
+    status: proposed
+  - id: INF-173
+    name: Graceful degradation
+    status: proposed
+  - id: INF-174
+    name: Pi compatibility adapter
+    status: proposed
+  - id: INF-175
+    name: Pi-independent execution
+    status: proposed
+  # --- Foundational and advanced intelligence (INF-176 .. INF-200)
+  - id: INF-176
+    name: Requirements traceability
+    status: proposed
+  - id: INF-177
+    name: Single source of truth
+    status: proposed
+  - id: INF-178
+    name: Capability dependency graph
+    status: proposed
+  - id: INF-179
+    name: Zero-trust architecture
+    status: proposed
+  - id: INF-180
+    name: System-wide identity management
+    status: proposed
+  - id: INF-181
+    name: External policy enforcement
+    status: proposed
+  - id: INF-182
+    name: Hardware abstraction
+    status: proposed
+  - id: INF-183
+    name: Software supply-chain security
+    status: proposed
+  - id: INF-184
+    name: Data portability
+    status: proposed
+  - id: INF-185
+    name: Disaster recovery verification
+    status: proposed
+  - id: INF-186
+    name: Neuro-symbolic reasoning
+    status: proposed
+  - id: INF-187
+    name: Causal reasoning
+    status: proposed
+  - id: INF-188
+    name: Bayesian reasoning
+    status: proposed
+  - id: INF-189
+    name: Constraint solving
+    status: proposed
+  - id: INF-190
+    name: Formal verification
+    status: proposed
+  - id: INF-191
+    name: Evolutionary optimisation
+    status: proposed
+  - id: INF-192
+    name: Swarm intelligence
+    status: proposed
+  - id: INF-193
+    name: Metacognition
+    status: proposed
+  - id: INF-194
+    name: Counterfactual reasoning
+    status: proposed
+  - id: INF-195
+    name: Spatial intelligence
+    status: proposed
+  - id: INF-196
+    name: Temporal intelligence
+    status: proposed
+  - id: INF-197
+    name: Scientific reasoning
+    status: proposed
+  - id: INF-198
+    name: Analogical reasoning
+    status: proposed
+  - id: INF-199
+    name: World modelling
+    status: proposed
+  - id: INF-200
+    name: Collective intelligence
+    status: proposed
+  # --- Unconventional mechanisms (INF-201 .. INF-215)
+  - id: INF-201
+    name: Artificial subconscious
+    status: proposed
+  - id: INF-202
+    name: Memory consolidation engine
+    status: proposed
+  - id: INF-203
+    name: Parallel future simulator
+    status: proposed
+  - id: INF-204
+    name: Digital capability genome
+    status: proposed
+  - id: INF-205
+    name: Artificial immune system
+    status: proposed
+  - id: INF-206
+    name: Emergent agent organisations
+    status: proposed
+  - id: INF-207
+    name: Cross-disciplinary invention engine
+    status: proposed
+  - id: INF-208
+    name: Digital continuity passport
+    status: proposed
+  - id: INF-209
+    name: Computational metabolism
+    status: proposed
+  - id: INF-210
+    name: Artificial scientific laboratory
+    status: proposed
+  - id: INF-211
+    name: Digital reflexes
+    status: proposed
+  - id: INF-212
+    name: Artificial curiosity
+    status: proposed
+  - id: INF-213
+    name: Artificial imagination
+    status: proposed
+  - id: INF-214
+    name: Digital homeostasis
+    status: proposed
+  - id: INF-215
+    name: Serendipity engine
+    status: proposed
+  # --- Conversational intelligence (INF-216 .. INF-230)
+  - id: INF-216
+    name: Full-duplex conversation
+    status: proposed
+  - id: INF-217
+    name: Interruption handling
+    status: proposed
+  - id: INF-218
+    name: Turn-taking intelligence
+    status: proposed
+  - id: INF-219
+    name: Conversational patience
+    status: proposed
+  - id: INF-220
+    name: Speaker diarisation
+    status: proposed
+  - id: INF-221
+    name: Personalised pronunciation
+    status: proposed
+  - id: INF-222
+    name: Conversational state migration
+    status: proposed
+  - id: INF-223
+    name: Shared visual attention
+    status: proposed
+  - id: INF-224
+    name: Multi-agent discussions
+    status: proposed
+  - id: INF-225
+    name: Independent agent debate
+    status: proposed
+  - id: INF-226
+    name: Proactive conversation
+    status: proposed
+  - id: INF-227
+    name: Private conversation mode
+    status: proposed
+  - id: INF-228
+    name: Conversation replay
+    status: proposed
+  - id: INF-229
+    name: Action extraction
+    status: proposed
+  - id: INF-230
+    name: Persistent conversational identity
+    status: proposed
+  # --- Advanced memory (INF-231 .. INF-240)
+  - id: INF-231
+    name: Episodic memory
+    status: proposed
+  - id: INF-232
+    name: Procedural memory
+    status: proposed
+  - id: INF-233
+    name: Spatial memory
+    status: proposed
+  - id: INF-234
+    name: Temporal memory
+    status: proposed
+  - id: INF-235
+    name: Experimental memory
+    status: proposed
+  - id: INF-236
+    name: Failure memory
+    status: proposed
+  - id: INF-237
+    name: Prospective memory
+    status: proposed
+  - id: INF-238
+    name: Counterfactual memory
+    status: proposed
+  - id: INF-239
+    name: Evidence-bound memory
+    status: proposed
+  - id: INF-240
+    name: Superseded memory
+    status: proposed
+  # --- Patents and intellectual property (INF-241 .. INF-255)
+  - id: INF-241
+    name: Patent intelligence engine
+    status: proposed
+  - id: INF-242
+    name: Prior-art discovery
+    status: proposed
+  - id: INF-243
+    name: Patent family mapping
+    status: proposed
+  - id: INF-244
+    name: Patent claim analysis
+    status: proposed
+  - id: INF-245
+    name: Preliminary freedom-to-operate assessment
+    status: proposed
+  - id: INF-246
+    name: Confidential invention registry
+    status: proposed
+  - id: INF-247
+    name: Inventorship records
+    status: proposed
+  - id: INF-248
+    name: Patent provenance
+    status: proposed
+  - id: INF-249
+    name: Intellectual property portfolio
+    status: proposed
+  - id: INF-250
+    name: Patent monitoring
+    status: proposed
+  - id: INF-251
+    name: Licensing management
+    status: proposed
+  - id: INF-252
+    name: Invention genealogy
+    status: proposed
+  - id: INF-253
+    name: Trade-secret protection
+    status: proposed
+  - id: INF-254
+    name: Trademark management
+    status: proposed
+  - id: INF-255
+    name: Intellectual property commercialisation
+    status: proposed
+  # --- Privacy and trust (INF-256 .. INF-265)
+  - id: INF-256
+    name: Confidential computing
+    status: proposed
+  - id: INF-257
+    name: Remote attestation
+    status: proposed
+  - id: INF-258
+    name: Selective disclosure
+    status: proposed
+  - id: INF-259
+    name: Zero-knowledge proofs
+    status: proposed
+  - id: INF-260
+    name: Federated learning
+    status: proposed
+  - id: INF-261
+    name: Differential privacy
+    status: proposed
+  - id: INF-262
+    name: Secure multiparty computation
+    status: proposed
+  - id: INF-263
+    name: Post-quantum cryptographic readiness
+    status: proposed
+  - id: INF-264
+    name: Information-flow control
+    status: proposed
+  - id: INF-265
+    name: Cryptographic agility
+    status: proposed
+  # --- Physical and future systems (INF-266 .. INF-275)
+  - id: INF-266
+    name: Robotics integration
+    status: proposed
+  - id: INF-267
+    name: CAD/CAM integration
+    status: proposed
+  - id: INF-268
+    name: Industrial automation
+    status: proposed
+  - id: INF-269
+    name: Laboratory automation
+    status: proposed
+  - id: INF-270
+    name: Environmental intelligence
+    status: proposed
+  - id: INF-271
+    name: Extended reality
+    status: proposed
+  - id: INF-272
+    name: Haptic interfaces
+    status: proposed
+  - id: INF-273
+    name: Neuromorphic computing research
+    status: proposed
+  - id: INF-274
+    name: Quantum computing adapters
+    status: proposed
+  - id: INF-275
+    name: Ternary computing research
+    status: proposed
+  # --- Commercialisation and sustainability (INF-276 .. INF-290)
+  - id: INF-276
+    name: Product commercialisation engine
+    status: proposed
+  - id: INF-277
+    name: Product lifecycle management
+    status: proposed
+  - id: INF-278
+    name: Customer feedback intelligence
+    status: proposed
+  - id: INF-279
+    name: Regulatory compliance
+    status: proposed
+  - id: INF-280
+    name: Market validation
+    status: proposed
+  - id: INF-281
+    name: Product profitability assessment
+    status: proposed
+  - id: INF-282
+    name: Sustainable computing engine
+    status: proposed
+  - id: INF-283
+    name: Energy-aware inference
+    status: proposed
+  - id: INF-284
+    name: Thermal-aware scheduling
+    status: proposed
+  - id: INF-285
+    name: Carbon-aware scheduling
+    status: proposed
+  - id: INF-286
+    name: Adaptive numerical precision
+    status: proposed
+  - id: INF-287
+    name: Semantic caching
+    status: proposed
+  - id: INF-288
+    name: Model distillation
+    status: proposed
+  - id: INF-289
+    name: Energy benchmarking
+    status: proposed
+  - id: INF-290
+    name: Hardware lifecycle management
+    status: proposed
+  # --- Advanced UI/UX (INF-291 .. INF-300)
+  - id: INF-291
+    name: Adaptive workspaces
+    status: proposed
+  - id: INF-292
+    name: Universal command palette
+    status: proposed
+  - id: INF-293
+    name: Infinite research canvas
+    status: proposed
+  - id: INF-294
+    name: Visual knowledge graph
+    status: proposed
+  - id: INF-295
+    name: Execution replay interface
+    status: proposed
+  - id: INF-296
+    name: Approval inbox
+    status: proposed
+  - id: INF-297
+    name: Custom interface builder
+    status: proposed
+  - id: INF-298
+    name: Plugin-generated interfaces
+    status: proposed
+  - id: INF-299
+    name: Universal evidence viewer
+    status: proposed
+  - id: INF-300
+    name: Cross-system search
+    status: proposed
+  # --- Open resources, technology intelligence and governance (INF-301 .. INF-340)
+  - id: INF-301
+    name: Universal Open Resource Engine
+    status: proposed
+  - id: INF-302
+    name: GitHub discovery adapter
+    status: proposed
+  - id: INF-303
+    name: Hugging Face discovery adapter
+    status: proposed
+  - id: INF-304
+    name: GitLab discovery adapter
+    status: proposed
+  - id: INF-305
+    name: Alternative repository discovery
+    status: proposed
+  - id: INF-306
+    name: Universal package registry integration
+    status: proposed
+  - id: INF-307
+    name: Open AI model registry
+    status: proposed
+  - id: INF-308
+    name: Open dataset registry
+    status: proposed
+  - id: INF-309
+    name: Scientific research registry
+    status: proposed
+  - id: INF-310
+    name: Open hardware registry
+    status: proposed
+  - id: INF-311
+    name: Open-source technology radar
+    status: proposed
+  - id: INF-312
+    name: Repository DNA analyser
+    status: proposed
+  - id: INF-313
+    name: Technology genealogy engine
+    status: proposed
+  - id: INF-314
+    name: Abandoned technology recovery
+    status: proposed
+  - id: INF-315
+    name: Expired patent opportunity discovery
+    status: proposed
+  - id: INF-316
+    name: Cross-disciplinary mechanism discovery
+    status: proposed
+  - id: INF-317
+    name: Automated capability acquisition
+    status: proposed
+  - id: INF-318
+    name: Open-source digital twin
+    status: proposed
+  - id: INF-319
+    name: Negative-result discovery
+    status: proposed
+  - id: INF-320
+    name: Technology forecasting
+    status: proposed
+  - id: INF-321
+    name: Licence intelligence engine
+    status: proposed
+  - id: INF-322
+    name: Commercial-use compatibility assessment
+    status: proposed
+  - id: INF-323
+    name: Resource provenance registry
+    status: proposed
+  - id: INF-324
+    name: Resource assessment engine
+    status: proposed
+  - id: INF-325
+    name: Dependency health monitoring
+    status: proposed
+  - id: INF-326
+    name: Automatic alternative discovery
+    status: proposed
+  - id: INF-327
+    name: Repository security assessment
+    status: proposed
+  - id: INF-328
+    name: Software preservation engine
+    status: proposed
+  - id: INF-329
+    name: Reproducibility engine
+    status: proposed
+  - id: INF-330
+    name: Resource benchmark registry
+    status: proposed
+  - id: INF-331
+    name: Universal resource acquisition lifecycle
+    status: proposed
+  - id: INF-332
+    name: Automated dependency deduplication
+    status: proposed
+  - id: INF-333
+    name: Open-resource compatibility testing
+    status: proposed
+  - id: INF-334
+    name: Open-resource adaptation engine
+    status: proposed
+  - id: INF-335
+    name: Model licence assessment
+    status: proposed
+  - id: INF-336
+    name: Dataset provenance assessment
+    status: proposed
+  - id: INF-337
+    name: Hardware design provenance
+    status: proposed
+  - id: INF-338
+    name: Offline resource library
+    status: proposed
+  - id: INF-339
+    name: Free compute resource discovery
+    status: proposed
+  - id: INF-340
+    name: Open technology continuous improvement
+    status: proposed
+  # --- Cybersecurity foundation and AI security (INF-341 .. INF-360)
+  - id: INF-341
+    name: Universal Cybersecurity Engine
+    status: proposed
+  - id: INF-342
+    name: Security Operations Centre
+    status: proposed
+  - id: INF-343
+    name: Cybersecurity agent organisation
+    status: proposed
+  - id: INF-344
+    name: Red Team
+    status: proposed
+  - id: INF-345
+    name: Blue Team
+    status: proposed
+  - id: INF-346
+    name: Purple Team
+    status: proposed
+  - id: INF-347
+    name: Network security
+    status: proposed
+  - id: INF-348
+    name: Endpoint security
+    status: proposed
+  - id: INF-349
+    name: Application security
+    status: proposed
+  - id: INF-350
+    name: Mobile security
+    status: proposed
+  - id: INF-351
+    name: Prompt injection defence
+    status: proposed
+  - id: INF-352
+    name: Model security assessment
+    status: proposed
+  - id: INF-353
+    name: Memory poisoning protection
+    status: proposed
+  - id: INF-354
+    name: Agent identity verification
+    status: proposed
+  - id: INF-355
+    name: Agent behavioural monitoring
+    status: proposed
+  - id: INF-356
+    name: Agent circuit breakers
+    status: proposed
+  - id: INF-357
+    name: Tool execution security
+    status: proposed
+  - id: INF-358
+    name: MCP security assessment
+    status: proposed
+  - id: INF-359
+    name: AI adversarial evaluation
+    status: proposed
+  - id: INF-360
+    name: Agent resource abuse prevention
+    status: proposed
+  # --- Artificial immune system and threat intelligence (INF-361 .. INF-380)
+  - id: INF-361
+    name: Digital antibodies
+    status: proposed
+  - id: INF-362
+    name: Digital immune memory
+    status: proposed
+  - id: INF-363
+    name: Adaptive threat containment
+    status: proposed
+  - id: INF-364
+    name: Automated quarantine
+    status: proposed
+  - id: INF-365
+    name: Verified security recovery
+    status: proposed
+  - id: INF-366
+    name: Security digital twin
+    status: proposed
+  - id: INF-367
+    name: Moving target defence
+    status: proposed
+  - id: INF-368
+    name: Cybernetic defensive reflexes
+    status: proposed
+  - id: INF-369
+    name: Predictive vulnerability analysis
+    status: proposed
+  - id: INF-370
+    name: Adaptive trust engine
+    status: proposed
+  - id: INF-371
+    name: Threat intelligence aggregation
+    status: proposed
+  - id: INF-372
+    name: Vulnerability intelligence
+    status: proposed
+  - id: INF-373
+    name: Security knowledge graph
+    status: proposed
+  - id: INF-374
+    name: Digital forensic engine
+    status: proposed
+  - id: INF-375
+    name: Evidence chain of custody
+    status: proposed
+  - id: INF-376
+    name: Incident investigation
+    status: proposed
+  - id: INF-377
+    name: Security timeline reconstruction
+    status: proposed
+  - id: INF-378
+    name: Malware detection research
+    status: proposed
+  - id: INF-379
+    name: Incident response orchestration
+    status: proposed
+  - id: INF-380
+    name: Defensive threat simulation
+    status: proposed
+  # --- Financial, cryptographic and security governance (INF-381 .. INF-400)
+  - id: INF-381
+    name: Financial immune system
+    status: proposed
+  - id: INF-382
+    name: Wallet security monitoring
+    status: proposed
+  - id: INF-383
+    name: Smart contract security assessment
+    status: proposed
+  - id: INF-384
+    name: Transaction anomaly detection
+    status: proposed
+  - id: INF-385
+    name: Cryptographic identity management
+    status: proposed
+  - id: INF-386
+    name: Post-quantum migration
+    status: proposed
+  - id: INF-387
+    name: Threshold cryptography
+    status: proposed
+  - id: INF-388
+    name: Secure signing infrastructure
+    status: proposed
+  - id: INF-389
+    name: Credential exposure detection
+    status: proposed
+  - id: INF-390
+    name: Cryptographic policy enforcement
+    status: proposed
+  - id: INF-391
+    name: Cybersecurity laboratory
+    status: proposed
+  - id: INF-392
+    name: Authorised security testing
+    status: proposed
+  - id: INF-393
+    name: Security regression testing
+    status: proposed
+  - id: INF-394
+    name: Security compliance registry
+    status: proposed
+  - id: INF-395
+    name: Security control verification
+    status: proposed
+  - id: INF-396
+    name: Software supply-chain attestation
+    status: proposed
+  - id: INF-397
+    name: Security benchmark registry
+    status: proposed
+  - id: INF-398
+    name: Mobile security adapters
+    status: proposed
+  - id: INF-399
+    name: Cybersecurity research and patent registry
+    status: proposed
+  - id: INF-400
+    name: Continuous cybersecurity improvement
+    status: proposed
+  # --- Universal computational architecture and ternary computing (INF-401 .. INF-425)
+  - id: INF-401
+    name: Universal Computational Architecture Engine
+    status: proposed
+  - id: INF-402
+    name: Computational architecture discovery
+    status: proposed
+  - id: INF-403
+    name: Universal computational router
+    status: proposed
+  - id: INF-404
+    name: Hardware abstraction layer
+    status: proposed
+  - id: INF-405
+    name: Cross-architecture execution
+    status: proposed
+  - id: INF-406
+    name: Universal intermediate representation
+    status: proposed
+  - id: INF-407
+    name: Computational state migration
+    status: proposed
+  - id: INF-408
+    name: Architecture compatibility testing
+    status: proposed
+  - id: INF-409
+    name: Computational resource estimation
+    status: proposed
+  - id: INF-410
+    name: Architecture-independent verification
+    status: proposed
+  - id: INF-411
+    name: Balanced ternary arithmetic
+    status: proposed
+  - id: INF-412
+    name: Unbalanced ternary arithmetic
+    status: proposed
+  - id: INF-413
+    name: Ternary logic engine
+    status: proposed
+  - id: INF-414
+    name: Binary-ternary conversion
+    status: proposed
+  - id: INF-415
+    name: Ternary virtual machine
+    status: proposed
+  - id: INF-416
+    name: Ternary instruction set
+    status: proposed
+  - id: INF-417
+    name: Ternary assembler
+    status: proposed
+  - id: INF-418
+    name: Ternary compiler
+    status: proposed
+  - id: INF-419
+    name: Ternary memory abstraction
+    status: proposed
+  - id: INF-420
+    name: Ternary neural networks
+    status: proposed
+  - id: INF-421
+    name: Ternary tensor engine
+    status: proposed
+  - id: INF-422
+    name: Ternary compression research
+    status: proposed
+  - id: INF-423
+    name: Ternary FPGA research
+    status: proposed
+  - id: INF-424
+    name: Ternary processor research
+    status: proposed
+  - id: INF-425
+    name: Ternary operating environment
+    status: proposed
+  # --- Quantum computing (INF-426 .. INF-440)
+  - id: INF-426
+    name: Quantum Computing Engine
+    status: proposed
+  - id: INF-427
+    name: Quantum circuit construction
+    status: proposed
+  - id: INF-428
+    name: Quantum simulation
+    status: proposed
+  - id: INF-429
+    name: Quantum optimisation
+    status: proposed
+  - id: INF-430
+    name: Quantum machine learning
+    status: proposed
+  - id: INF-431
+    name: Quantum chemistry
+    status: proposed
+  - id: INF-432
+    name: Quantum annealing
+    status: proposed
+  - id: INF-433
+    name: Quantum error correction
+    status: proposed
+  - id: INF-434
+    name: Quantum error mitigation
+    status: proposed
+  - id: INF-435
+    name: Quantum circuit compilation
+    status: proposed
+  - id: INF-436
+    name: Quantum resource estimation
+    status: proposed
+  - id: INF-437
+    name: Quantum provider adapters
+    status: proposed
+  - id: INF-438
+    name: Quantum networking research
+    status: proposed
+  - id: INF-439
+    name: Quantum sensing integration
+    status: proposed
+  - id: INF-440
+    name: Quantum benchmarking
+    status: proposed
+  # --- Hybrid and future computational architectures (INF-441 .. INF-465)
+  - id: INF-441
+    name: Binary-ternary hybrid execution
+    status: proposed
+  - id: INF-442
+    name: Binary-quantum hybrid execution
+    status: proposed
+  - id: INF-443
+    name: Ternary-quantum hybrid research
+    status: proposed
+  - id: INF-444
+    name: Qutrit computing
+    status: proposed
+  - id: INF-445
+    name: Qudit computing
+    status: proposed
+  - id: INF-446
+    name: Quantum-inspired optimisation
+    status: proposed
+  - id: INF-447
+    name: Cross-architecture workload partitioning
+    status: proposed
+  - id: INF-448
+    name: Heterogeneous computational metabolism
+    status: proposed
+  - id: INF-449
+    name: Hybrid execution recovery
+    status: proposed
+  - id: INF-450
+    name: Hybrid computational verification
+    status: proposed
+  - id: INF-451
+    name: Multi-valued logic research
+    status: proposed
+  - id: INF-452
+    name: Neuromorphic computing
+    status: proposed
+  - id: INF-453
+    name: Photonic computing
+    status: proposed
+  - id: INF-454
+    name: Analog computing
+    status: proposed
+  - id: INF-455
+    name: Reversible computing
+    status: proposed
+  - id: INF-456
+    name: Stochastic computing
+    status: proposed
+  - id: INF-457
+    name: Probabilistic computing
+    status: proposed
+  - id: INF-458
+    name: Memristive computing
+    status: proposed
+  - id: INF-459
+    name: In-memory computing
+    status: proposed
+  - id: INF-460
+    name: Molecular computing
+    status: proposed
+  - id: INF-461
+    name: Spintronic computing
+    status: proposed
+  - id: INF-462
+    name: Magnonic computing
+    status: proposed
+  - id: INF-463
+    name: Reservoir computing
+    status: proposed
+  - id: INF-464
+    name: Hyperdimensional computing
+    status: proposed
+  - id: INF-465
+    name: Approximate computing
+    status: proposed
+  # --- Computational security, research and sustainability (INF-466 .. INF-480)
+  - id: INF-466
+    name: Quantum threat modelling
+    status: proposed
+  - id: INF-467
+    name: Post-quantum identity research
+    status: proposed
+  - id: INF-468
+    name: Quantum-resistant communications research
+    status: proposed
+  - id: INF-469
+    name: Quantum-resistant storage
+    status: proposed
+  - id: INF-470
+    name: Quantum blockchain migration research
+    status: proposed
+  - id: INF-471
+    name: Quantum provider isolation
+    status: proposed
+  - id: INF-472
+    name: Quantum workload verification
+    status: proposed
+  - id: INF-473
+    name: Ternary energy benchmarking
+    status: proposed
+  - id: INF-474
+    name: Quantum energy benchmarking
+    status: proposed
+  - id: INF-475
+    name: Computational architecture research laboratory
+    status: proposed
+  - id: INF-476
+    name: Cross-architecture patent research
+    status: proposed
+  - id: INF-477
+    name: Computational hardware registry
+    status: proposed
+  - id: INF-478
+    name: Quantum and ternary experiment registry
+    status: proposed
+  - id: INF-479
+    name: Computational advantage verification
+    status: proposed
+  - id: INF-480
+    name: Continuous computational evolution
+    status: proposed
+  # --- Temporal computing and time crystals (INF-481 .. INF-530)
+  - id: INF-481
+    name: Temporal Computing and Time Crystal Engine
+    status: proposed
+  - id: INF-482
+    name: Temporal architecture abstraction
+    status: proposed
+  - id: INF-483
+    name: Temporal computational routing
+    status: proposed
+  - id: INF-484
+    name: Temporal information representation
+    status: proposed
+  - id: INF-485
+    name: Temporal logic engine
+    status: proposed
+  - id: INF-486
+    name: Temporal state management
+    status: proposed
+  - id: INF-487
+    name: Temporal signal processing
+    status: proposed
+  - id: INF-488
+    name: Temporal pattern recognition
+    status: proposed
+  - id: INF-489
+    name: Temporal simulation engine
+    status: proposed
+  - id: INF-490
+    name: Temporal computational verification
+    status: proposed
+  - id: INF-491
+    name: Discrete time crystal research
+    status: proposed
+  - id: INF-492
+    name: Continuous time crystal research
+    status: proposed
+  - id: INF-493
+    name: Prethermal time crystal research
+    status: proposed
+  - id: INF-494
+    name: Topological time crystal research
+    status: proposed
+  - id: INF-495
+    name: Dissipative time crystal research
+    status: proposed
+  - id: INF-496
+    name: Magnon time crystal research
+    status: proposed
+  - id: INF-497
+    name: Coupled time crystal research
+    status: proposed
+  - id: INF-498
+    name: Floquet engineering
+    status: proposed
+  - id: INF-499
+    name: Many-body localisation research
+    status: proposed
+  - id: INF-500
+    name: Temporal symmetry-breaking analysis
+    status: proposed
+  - id: INF-501
+    name: Binary-temporal integration
+    status: proposed
+  - id: INF-502
+    name: Ternary-temporal integration
+    status: proposed
+  - id: INF-503
+    name: Quantum-temporal integration
+    status: proposed
+  - id: INF-504
+    name: Qutrit-temporal research
+    status: proposed
+  - id: INF-505
+    name: Photonic-temporal integration
+    status: proposed
+  - id: INF-506
+    name: Temporal neural networks
+    status: proposed
+  - id: INF-507
+    name: Temporal reservoir computing
+    status: proposed
+  - id: INF-508
+    name: Temporal quantum memory
+    status: proposed
+  - id: INF-509
+    name: Temporal information encoding
+    status: proposed
+  - id: INF-510
+    name: Temporal error resistance
+    status: proposed
+  - id: INF-511
+    name: Time quasicrystal research
+    status: proposed
+  - id: INF-512
+    name: Space-time crystal research
+    status: proposed
+  - id: INF-513
+    name: Photonic time crystal research
+    status: proposed
+  - id: INF-514
+    name: Temporal metamaterials
+    status: proposed
+  - id: INF-515
+    name: Oscillatory neural computation
+    status: proposed
+  - id: INF-516
+    name: Phase-based computation
+    status: proposed
+  - id: INF-517
+    name: Temporal synchronisation
+    status: proposed
+  - id: INF-518
+    name: Temporal quantum sensing
+    status: proposed
+  - id: INF-519
+    name: Temporal digital twins
+    status: proposed
+  - id: INF-520
+    name: Temporal cybersecurity
+    status: proposed
+  - id: INF-521
+    name: Time crystal scientific laboratory
+    status: proposed
+  - id: INF-522
+    name: Temporal experiment registry
+    status: proposed
+  - id: INF-523
+    name: Temporal computational benchmarking
+    status: proposed
+  - id: INF-524
+    name: Temporal energy efficiency research
+    status: proposed
+  - id: INF-525
+    name: Temporal computational metabolism
+    status: proposed
+  - id: INF-526
+    name: Temporal hardware registry
+    status: proposed
+  - id: INF-527
+    name: Temporal patent research
+    status: proposed
+  - id: INF-528
+    name: Temporal scientific evidence registry
+    status: proposed
+  - id: INF-529
+    name: Temporal computational advantage verification
+    status: proposed
+  - id: INF-530
+    name: Continuous temporal technology discovery
+    status: proposed
+  # --- Advanced cognitive intelligence (second edition) (INF-531 .. INF-545)
+  - id: INF-531
+    name: Neuro-symbolic reasoning
+    status: proposed
+  - id: INF-532
+    name: Causal intelligence
+    status: proposed
+  - id: INF-533
+    name: Counterfactual reasoning
+    status: proposed
+  - id: INF-534
+    name: World modelling
+    status: proposed
+  - id: INF-535
+    name: Spatial intelligence
+    status: proposed
+  - id: INF-536
+    name: Temporal intelligence
+    status: proposed
+  - id: INF-537
+    name: Embodied intelligence
+    status: proposed
+  - id: INF-538
+    name: Metacognitive monitoring
+    status: proposed
+  - id: INF-539
+    name: Collective intelligence
+    status: proposed
+  - id: INF-540
+    name: Swarm intelligence
+    status: proposed
+  - id: INF-541
+    name: Active learning
+    status: proposed
+  - id: INF-542
+    name: Continual learning
+    status: proposed
+  - id: INF-543
+    name: Federated learning
+    status: proposed
+  - id: INF-544
+    name: Formal reasoning
+    status: proposed
+  - id: INF-545
+    name: Epistemic intelligence
+    status: proposed
+  # --- Conversational intelligence (second edition) (INF-546 .. INF-560)
+  - id: INF-546
+    name: Full-duplex conversation
+    status: proposed
+  - id: INF-547
+    name: Conversational turn prediction
+    status: proposed
+  - id: INF-548
+    name: Barge-in handling
+    status: proposed
+  - id: INF-549
+    name: Conversational backchanneling
+    status: proposed
+  - id: INF-550
+    name: Contextual voice modulation
+    status: proposed
+  - id: INF-551
+    name: Multi-person conversations
+    status: proposed
+  - id: INF-552
+    name: Multi-agent meetings
+    status: proposed
+  - id: INF-553
+    name: Real-time translation
+    status: proposed
+  - id: INF-554
+    name: Screen-aware conversation
+    status: proposed
+  - id: INF-555
+    name: Camera-aware conversation
+    status: proposed
+  - id: INF-556
+    name: Collaborative whiteboards
+    status: proposed
+  - id: INF-557
+    name: Conversation branching
+    status: proposed
+  - id: INF-558
+    name: Conversational programming
+    status: proposed
+  - id: INF-559
+    name: Conversation privacy management
+    status: proposed
+  - id: INF-560
+    name: Conversation-to-execution pipeline
+    status: proposed
+  # --- Scientific discovery (INF-561 .. INF-575)
+  - id: INF-561
+    name: Universal Scientific Discovery Engine
+    status: proposed
+  - id: INF-562
+    name: Automated hypothesis generation
+    status: proposed
+  - id: INF-563
+    name: Experimental design engine
+    status: proposed
+  - id: INF-564
+    name: Scientific reproducibility engine
+    status: proposed
+  - id: INF-565
+    name: Automated literature analysis
+    status: proposed
+  - id: INF-566
+    name: Scientific scepticism engine
+    status: proposed
+  - id: INF-567
+    name: Scientific evidence weighting
+    status: proposed
+  - id: INF-568
+    name: Experiment provenance
+    status: proposed
+  - id: INF-569
+    name: Cross-disciplinary discovery
+    status: proposed
+  - id: INF-570
+    name: Scientific contradiction detection
+    status: proposed
+  - id: INF-571
+    name: Assumption registry
+    status: proposed
+  - id: INF-572
+    name: Failure intelligence
+    status: proposed
+  - id: INF-573
+    name: Serendipity engine
+    status: proposed
+  - id: INF-574
+    name: Idea recombination
+    status: proposed
+  - id: INF-575
+    name: Scientific opportunity discovery
+    status: proposed
+  # --- Biomimetic and unconventional intelligence (INF-576 .. INF-590)
+  - id: INF-576
+    name: Computational homeostasis
+    status: proposed
+  - id: INF-577
+    name: Digital circadian rhythms
+    status: proposed
+  - id: INF-578
+    name: Artificial life research
+    status: proposed
+  - id: INF-579
+    name: Digital evolution
+    status: proposed
+  - id: INF-580
+    name: Morphogenetic computing
+    status: proposed
+  - id: INF-581
+    name: Biomimetic network research
+    status: proposed
+  - id: INF-582
+    name: Biological computing research
+    status: proposed
+  - id: INF-583
+    name: Programmable matter research
+    status: proposed
+  - id: INF-584
+    name: Oscillatory intelligence
+    status: proposed
+  - id: INF-585
+    name: Thermodynamic computing
+    status: proposed
+  - id: INF-586
+    name: Artificial ecosystems
+    status: proposed
+  - id: INF-587
+    name: Computational developmental systems
+    status: proposed
+  - id: INF-588
+    name: Adaptive agent specialisation
+    status: proposed
+  - id: INF-589
+    name: Evolutionary hardware research
+    status: proposed
+  - id: INF-590
+    name: Idle-time memory consolidation
+    status: proposed
+  # --- Engineering and physical integration (INF-591 .. INF-605)
+  - id: INF-591
+    name: Autonomous engineering laboratory
+    status: proposed
+  - id: INF-592
+    name: Generative design
+    status: proposed
+  - id: INF-593
+    name: Topology optimisation
+    status: proposed
+  - id: INF-594
+    name: Universal CAD interoperability
+    status: proposed
+  - id: INF-595
+    name: Multiphysics simulation
+    status: proposed
+  - id: INF-596
+    name: Electronics design automation
+    status: proposed
+  - id: INF-597
+    name: Manufacturing simulation
+    status: proposed
+  - id: INF-598
+    name: Robotics integration
+    status: proposed
+  - id: INF-599
+    name: Hardware-in-the-loop testing
+    status: proposed
+  - id: INF-600
+    name: Software-in-the-loop testing
+    status: proposed
+  - id: INF-601
+    name: Physical safety interlocks
+    status: proposed
+  - id: INF-602
+    name: Universal sensor adapters
+    status: proposed
+  - id: INF-603
+    name: Environmental lifecycle assessment
+    status: proposed
+  - id: INF-604
+    name: Design for repair
+    status: proposed
+  - id: INF-605
+    name: Design for recycling
+    status: proposed
+  # --- Simulation and future-proofing (INF-606 .. INF-620)
+  - id: INF-606
+    name: Universal scenario simulation
+    status: proposed
+  - id: INF-607
+    name: Multi-objective scenario evaluation
+    status: proposed
+  - id: INF-608
+    name: Simulation-before-execution
+    status: proposed
+  - id: INF-609
+    name: Technology substitution engine
+    status: proposed
+  - id: INF-610
+    name: Capability retirement engine
+    status: proposed
+  - id: INF-611
+    name: Knowledge decay management
+    status: proposed
+  - id: INF-612
+    name: Digital legacy preservation
+    status: proposed
+  - id: INF-613
+    name: Controlled self-reconstruction
+    status: proposed
+  - id: INF-614
+    name: Portable execution state
+    status: proposed
+  - id: INF-615
+    name: Universal data interoperability
+    status: proposed
+  - id: INF-616
+    name: Automated migration verification
+    status: proposed
+  - id: INF-617
+    name: Computational curiosity engine
+    status: proposed
+  - id: INF-618
+    name: Intellectual diversity engine
+    status: proposed
+  - id: INF-619
+    name: Consensus and dissent engine
+    status: proposed
+  - id: INF-620
+    name: Long-term technological evolution
+    status: proposed

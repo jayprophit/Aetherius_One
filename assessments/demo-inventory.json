@@ -1,0 +1,106 @@
+{
+  "backlog": [],
+  "component_graph": {
+    "tests/test_inventory.py": [
+      "inventory.py"
+    ]
+  },
+  "digest": "sha256:018ee345b54ea915dac6b08d2b2396fedda69556d9209183896ee85a76a6966f",
+  "documentation": [
+    "AGENTS.md",
+    "README.md",
+    "REQUIREMENTS.md"
+  ],
+  "external_imports": [],
+  "findings": [
+    {
+      "detail": "test results, runtime behaviour, dependency installation and performance require an isolated execution environment (not run by assessment)",
+      "kind": "requires-runtime-verification"
+    }
+  ],
+  "gaps": [],
+  "generated_at": "2026-12-20T08:32:34Z",
+  "inventory": [
+    {
+      "bytes": 103,
+      "ext": ".md",
+      "path": "AGENTS.md"
+    },
+    {
+      "bytes": 134,
+      "ext": ".md",
+      "path": "README.md"
+    },
+    {
+      "bytes": 118,
+      "ext": ".md",
+      "path": "REQUIREMENTS.md"
+    },
+    {
+      "bytes": 208,
+      "ext": ".py",
+      "path": "inventory.py"
+    },
+    {
+      "bytes": 379,
+      "ext": ".py",
+      "path": "tests/test_inventory.py"
+    }
+  ],
+  "limitations": [
+    "read-only static analysis; no code imported/executed; no tests run; no source transmitted",
+    "heuristics only; findings need human/independent verification"
+  ],
+  "milestones": [],
+  "modules": {
+    "inventory.py": {
+      "classes": [],
+      "functions": [
+        "add_item",
+        "total_value"
+      ],
+      "lines": 9
+    },
+    "tests/test_inventory.py": {
+      "classes": [
+        "TestInventory"
+      ],
+      "functions": [
+        "setUp",
+        "test_add_quantity",
+        "test_total_value"
+      ],
+      "lines": 15
+    }
+  },
+  "overview": {
+    "bytes": 942,
+    "files": 5,
+    "frameworks_detected": [],
+    "languages": {
+      "Markdown": 3,
+      "Python": 2
+    },
+    "python_modules": 2,
+    "requirement_lines": 2,
+    "tests_detected": 2
+  },
+  "recommended_changes": [],
+  "requirements_static": [
+    "- add_item stores the quantity passed by the caller",
+    "- total_value sums price * quantity for all items"
+  ],
+  "root_name": "demo-inventory",
+  "schema": "assess/v1",
+  "security_concerns": [],
+  "skipped": [],
+  "source_unchanged": true,
+  "technical_debt": [],
+  "tests": [
+    {
+      "lines": 15,
+      "path": "tests/test_inventory.py",
+      "test_functions": 2
+    }
+  ]
+}
