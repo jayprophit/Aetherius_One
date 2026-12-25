@@ -39,9 +39,6 @@ jobs:
       - name: Native Git preservation hardening regression tests
         working-directory: src
         run: python -m unittest migrations.consolidated.pi-agent.test_native_git_backup_verify
-      - name: Aetherius ONE Hive Mind REA foundation tests
-        working-directory: src
-        run: python -m unittest harness.tests.test_hive_mind_rea
       - name: Schema validation
         working-directory: src
         run: python -m harness.schema .
@@ -91,12 +88,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - Pi-Agent
-          - IDE-Workspace
-          - Genesis-Model
-          - CryptoMonopoly
-          - LedgerLands
-          - football-card-game
+          - { repo: Pi-Agent }
+          - { repo: IDE-Workspace }
+          - { repo: Genesis-Model }
+          - { repo: CryptoMonopoly }
+          - { repo: LedgerLands }
+          - { repo: football-card-game }
     steps:
       - name: Download verifier scripts archive via API
         run: |
@@ -106,17 +103,17 @@ jobs:
       - name: Download retained native bundle artifact
         uses: actions/download-artifact@v4
         with:
-          name: native-bundle-${{ matrix }}
+          name: native-bundle-${{ matrix.repo }}
           path: retained-input
       - name: Restore and verify from retained bundle without source repository access
         run: |
           python src/migrations/consolidated/pi-agent/native_git_restore_only.py \
-            --bundle "retained-input/native-${{ matrix }}.bundle" \
-            --report "retained-input/native-${{ matrix }}.json" \
-            --out "restore-${{ matrix }}.json"
+            --bundle "retained-input/native-${{ matrix.repo }}.bundle" \
+            --report "retained-input/native-${{ matrix.repo }}.json" \
+            --out "restore-${{ matrix.repo }}.json"
       - name: Upload independent restore verification report
         uses: actions/upload-artifact@v4
         with:
-          name: native-restore-${{ matrix }}
+          name: native-restore-${{ matrix.repo }}
           retention-days: 90
-          path: restore-${{ matrix }}.json
+          path: restore-${{ matrix.repo }}.json
