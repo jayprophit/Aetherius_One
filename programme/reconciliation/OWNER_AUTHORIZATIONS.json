@@ -93,6 +93,14 @@
       "scope": "canonical_branch_integration",
       "source": "Owner Stage 30 standing authorisation (2026-12-25)",
       "status": "authorised_standing"
+    },
+    {
+      "authority": "Owner Jonathan Powell Stage 32",
+      "conditions": "Explicitly confirms POL-SCOPE-0001 and authorises removal/resolution of remaining administrative, technical, architectural, dependency and unnecessary restriction blockers across all five canonical projects, without bypassing security, evidence, licensing, scientific validity, preservation or verification safeguards.",
+      "id": "AUTH-019",
+      "scope": "blocker_resolution_and_scope_policy",
+      "source": "Stage 32 owner directive 2026-12-25",
+      "status": "owner_authorised_standing"
     }
   ],
   "canonical_merge_authorization": {
@@ -113,7 +121,7 @@
     "financial_expenditure",
     "external_service_access"
   ],
-  "generated_at": "2026-12-25T12:45:37Z",
+  "generated_at": "2026-12-25T13:17:45Z",
   "note": "Recovered from supplied owner directives and Kai's Stage 26 statement that conditional deletion authorisation for Genesis-Model and Football Card Game (in addition to Pi-Agent, LedgerLands, CryptoMonopoly) was already given following successful absorption. Authorisations are conditional; no unconditional deletion or licensing permission is inferred. Stage 29 owner instruction (2026-12-25) adds explicit licensing authority, deletion authorisation for all eight predecessors, Kai appointment as technical verification and acceptance representative for all 620 requirements, and POL-RESOURCE-0001 free-first resource policy. These authorisations permit work; they are not evidence that work/acceptance is complete. Canonical branch merging is still not explicitly authorised in the supplied instruction. Stage 30 standing canonical merge authorisation recorded; qualified canonical merges executed 2026-12-25 (Aetherius-OS, Aetherius_One, Agent-Bridge).",
   "owner_actions_pending": [
     {
@@ -149,5 +157,19 @@
     "name": "Free-First Resource and Expenditure Policy",
     "status": "standing_owner_policy"
   },
-  "schema": "aetherius.owner-authorisations/v1"
+  "schema": "aetherius.owner-authorisations/v1",
+  "scope_policy": {
+    "id": "POL-SCOPE-0001",
+    "merged_commits": {
+      "Aetherius_One": "ddc450029244f73c04361101622fe9488700e9c4eb567433c58ca60af6bc3978",
+      "Genesis": "ac7a77c01444aa3fe4cac52f514eb9ec2b2d07ed"
+    },
+    "owner_authorisation_date": "2026-12-25",
+    "propagation_pending": [
+      "Aetherius-OS",
+      "Agent-Bridge",
+      "MAT"
+    ],
+    "status": "owner_authorised"
+  }
 }
