@@ -129,10 +129,19 @@ jobs:
           tar -xzf repo.tar.gz -C src --strip-components=1
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - name: Install Playwright and Chromium
+      - name: Install Playwright Python client and locate system browser
         run: |
           python -m pip install --quiet playwright==1.51.0
-          python -m playwright install --with-deps chromium
+          for p in /usr/bin/google-chrome /usr/bin/google-chrome-stable /usr/bin/chromium /usr/bin/chromium-browser; do
+            if [ -x "$p" ]; then echo "CHROMIUM_PATH=$p" >> "$GITHUB_ENV"; echo "using $p"; break; fi
+          done
+          if ! grep -q '^CHROMIUM_PATH=' "$GITHUB_ENV"; then
+            sudo apt-get update
+            sudo apt-get install -y chromium || sudo apt-get install -y chromium-browser
+            for p in /usr/bin/chromium /usr/bin/chromium-browser /usr/bin/google-chrome; do
+              if [ -x "$p" ]; then echo "CHROMIUM_PATH=$p" >> "$GITHUB_ENV"; echo "using $p"; break; fi
+            done
+          fi
       - name: HTTP endpoint end-to-end qualification
         working-directory: src
         run: python harness/tests/visual_http_e2e.py
