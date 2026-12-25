@@ -1,19 +1,19 @@
 {
   "counts": {
     "by_priority": {
-      "P0": 14,
+      "P0": 15,
       "P1": 112,
       "P2": 34
     },
     "by_project": {
-      "Aetherius-OS": 52,
+      "Aetherius-OS": 53,
       "Aetherius_One": 90,
       "Agent-Bridge": 5,
       "Genesis": 5,
       "MAT": 8
     },
-    "completed": 9,
-    "total": 160
+    "completed": 10,
+    "total": 161
   },
   "generated_at": "2026-12-25T10:36:23Z",
   "note": "Tasks are queued obligations generated from authoritative records; none are marked complete. Tasks can be registered into harness/programme_control.ProgrammeControlStore for leasing and evidence. Research candidates are not auto-converted into mandatory requirements.",
@@ -4320,6 +4320,44 @@
       ],
       "task_id": "TASK-OS-BRIDGE-002",
       "title": "Harden Tri-Compute Middle Bridge per TCB-F001..F025"
+    },
+    {
+      "acceptance_criteria": [
+        "Network constraint cannot expand policy",
+        "Runtime registration authority + hardware verifier enforced",
+        "Durable reservations/crash recovery/transactional ledger outbox",
+        "Quantum independent reference validation",
+        "Adversarial regression tests pass CI"
+      ],
+      "completion_evidence": {
+        "completed_at": "2026-12-25T14:23:59Z",
+        "evidence_digest": "sha256:9a5d8fe04086f773829cb37d56810ad5ceaaa2be8d6c25bd9643d6355aa09449",
+        "independent_verification": false
+      },
+      "dependencies": [
+        "TASK-OS-BRIDGE-002"
+      ],
+      "evidence_required": [
+        "commit SHA",
+        "CI runs",
+        "test results"
+      ],
+      "execution_environment": "github-actions-ubuntu-latest-x64",
+      "priority": "P0",
+      "project": "Aetherius-OS",
+      "source_refs": [
+        "docs/security/STAGE35-TRI-COMPUTE-RESIDUAL-REMEDIATION.md",
+        "kernel/compute/aetherius_kernel/bridge.py",
+        "kernel/compute/tests/test_bridge_residual.py"
+      ],
+      "status": "completed",
+      "tags": [
+        "kernel",
+        "security",
+        "hybrid-computing"
+      ],
+      "task_id": "TASK-OS-BRIDGE-003",
+      "title": "Remediate residual Tri-Compute review findings (Stage 35 v3)"
     }
   ]
 }

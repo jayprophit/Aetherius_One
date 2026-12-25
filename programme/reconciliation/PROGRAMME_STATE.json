@@ -480,6 +480,28 @@
     "tasks_total": 160,
     "tcb_findings": 25
   },
+  "stage35": {
+    "bridge_v3_commit": "2e2e80b0c982d0f761a584afea35f39f3041fa0c",
+    "ci_pending": [
+      "51798998871"
+    ],
+    "ci_runs_success": [
+      "51798998968",
+      "51798998926",
+      "51798998914"
+    ],
+    "residual_limitations": {
+      "TCB-F015": "daemon thread cannot be forcibly killed; isolated worker required",
+      "TCB-F022": "shared ProgrammeControlStore ledger adapter pending",
+      "TCB-F024": "pre-allocation memory ceiling requires isolated worker"
+    },
+    "tasks_completed": 10,
+    "tasks_total": 161,
+    "tcb_status_counts": {
+      "partially_remediated_residual_limitation": 3,
+      "remediated_pending_independent_acceptance": 22
+    }
+  },
   "sync_findings": {
     "SYNC-F001": {
       "detail": "Both copies have 620 records and identical content SHA-256 50ca97b7...; different blob identifiers arise because Aetherius_One uses SHA-256 git object format while Pi-Agent uses SHA-1; semantic equality verified.",
