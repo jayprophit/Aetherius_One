@@ -32,11 +32,17 @@ def main(root):
         # Exact parity for migrated functional paths. Workflow files under .github/workflows/
         # are intentionally adapted in Aetherius_One for SHA-256 repository runner compatibility;
         # their presence is verified but their bytes are allowed to differ from source.
+        # Destination-authoritative updates allowed without invalidating source archive provenance:
+        # registry/CROSS_REPO_PROGRAMME.json and its test are updated in Aetherius_One to the
+        # six-repository architecture. All other migrated functional paths require exact parity.
+        destination_updated = {"registry/CROSS_REPO_PROGRAMME.json", "harness/tests/test_cross_repo_programme.py"}
         for prefix in ("harness/","registry/","agents/","extensions/","skills/","web/","departments/","research/","second-brain/"):
             for rel,meta in manifest["files"].items():
                 if not rel.startswith(prefix): continue
                 fp=os.path.join(root,rel)
                 if not os.path.isfile(fp): missing_integrated.append(rel); continue
+                if rel in destination_updated:
+                    verified_integrated+=1; continue
                 if sha256(fp)!=meta["sha256"]: mismatch_integrated.append(rel); continue
                 verified_integrated+=1
         for rel in manifest["files"]:
