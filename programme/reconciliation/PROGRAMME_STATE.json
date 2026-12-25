@@ -85,7 +85,7 @@
       "resolution": "20 AOS capabilities reporting VERIFIED while verification_status=UNVERIFIED (GAP-000016) are treated as UNVERIFIED pending per-record evidence; correction recorded in tracking pack."
     }
   ],
-  "generated_at": "2026-12-25T10:30:15Z",
+  "generated_at": "2026-12-25T11:14:51Z",
   "knowledge_reconciliation": {
     "archived_prior_notes": 42,
     "graph_edges": 140,
@@ -215,6 +215,30 @@
   ],
   "schema": "aetherius.programme-state/v1",
   "stage": "Stage 23 programme synchronisation checkpoint (single-session execution; roles sequential)",
+  "stage25": {
+    "deleted_repositories": 0,
+    "macos_cross_platform_result": {
+      "commit": "81e636611df28ca7bff3a422172198ea4b5a32a3",
+      "macos": "success",
+      "run_id": 51771958931,
+      "ubuntu": "success",
+      "windows": "success"
+    },
+    "note": "Tasks completed on iPad local worker via ProgrammeControlStore lifecycle with evidence digests; independent acceptance remains 0/620 and 0/46.",
+    "retirement_register_update": "RET-008 football-card-game added; statuses: AWAITING_APPROVAL 3, RETIREMENT_BLOCKED 4, PARTIALLY_MIGRATED 1; 0 deleted",
+    "retirement_repositories_tracked": 8,
+    "task_execution_checkpoint": "programme/TASK_EXECUTION_CHECKPOINT.json",
+    "task_execution_state": "programme/control-state/programme-control.json",
+    "task_projects": {
+      "Aetherius-OS": 50,
+      "Aetherius_One": 90,
+      "Agent-Bridge": 5,
+      "Genesis": 5,
+      "MAT": 8
+    },
+    "tasks_completed": 5,
+    "tasks_total": 158
+  },
   "sync_findings": {
     "SYNC-F001": {
       "detail": "Both copies have 620 records and identical content SHA-256 50ca97b7...; different blob identifiers arise because Aetherius_One uses SHA-256 git object format while Pi-Agent uses SHA-1; semantic equality verified.",

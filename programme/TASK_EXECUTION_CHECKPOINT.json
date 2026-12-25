@@ -1,0 +1,56 @@
+{
+  "completed": [
+    {
+      "evidence_digest": "sha256:18db78249e6108bb859411cc8e55fb5d0407e1192b904dfbdd800b126699a42b",
+      "revision_complete": 4,
+      "revision_heartbeat": 3,
+      "revision_lease": 2,
+      "task_id": "TASK-SYNC-001"
+    },
+    {
+      "evidence_digest": "sha256:12f61aeb9ae835980250b3aaa257b7b80d646927b2c84ae9588c170acfdd6dbc",
+      "revision_complete": 8,
+      "revision_heartbeat": 7,
+      "revision_lease": 6,
+      "task_id": "TASK-SYNC-003"
+    },
+    {
+      "evidence_digest": "sha256:69ebb3762cf692a6c96e4a9dec84f12e6d4411bccc72b97cc48e8c76f9118945",
+      "revision_complete": 12,
+      "revision_heartbeat": 11,
+      "revision_lease": 10,
+      "task_id": "TASK-SYNC-004"
+    },
+    {
+      "evidence_digest": "sha256:c63ee1fe65760a56341b267c50da2a6b0a44afb5d27859ae76f406faf90358d4",
+      "revision_complete": 16,
+      "revision_heartbeat": 15,
+      "revision_lease": 14,
+      "task_id": "TASK-ENV-WINDOWS"
+    },
+    {
+      "evidence_digest": "sha256:3bbda980df85c3895911c7790f6a682f3bbc4900f91edb61e14acf03a538cb8f",
+      "revision_complete": 20,
+      "revision_heartbeat": 19,
+      "revision_lease": 18,
+      "task_id": "TASK-ENV-MACOS"
+    }
+  ],
+  "completed_count": 5,
+  "generated_at": "2026-12-25T11:14:31Z",
+  "journal_all_digests_verified": true,
+  "journal_events": 20,
+  "lifecycle": [
+    "register_task",
+    "acquire_lease",
+    "heartbeat",
+    "execute_verification",
+    "write_evidence",
+    "complete_task(evidence_digest)"
+  ],
+  "mechanism": "harness/programme_control.py (ProgrammeControlStore)",
+  "note": "Tasks executed on the iPad local worker; independent acceptance is a separate gate and remains 0.",
+  "schema": "aetherius.task-execution-checkpoint/v1",
+  "state_revision": 20,
+  "worker": "session-32772-local-worker (iPad Pi shell/Python)"
+}

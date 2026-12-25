@@ -2,9 +2,9 @@
   "counts": {
     "discovered_not_probed": 6,
     "not_configured_or_available": 4,
-    "operational": 4,
+    "operational": 5,
     "paid_resources_activated": 0,
-    "pending": 1,
+    "pending": 0,
     "total": 16
   },
   "environments": [
@@ -700,15 +700,19 @@
       "installed_tools": [
         "python3"
       ],
-      "integration_status": "probe_submitted_queued",
+      "integration_status": "operational_qualified_for_workflows_run",
       "isolation": "GitHub-hosted ephemeral VM",
-      "known_limitations": [
-        "macOS qualification run was still queued when this checkpoint was written"
-      ],
+      "known_limitations": [],
       "languages": [
         "python"
       ],
-      "last_successful_execution": null,
+      "last_successful_execution": {
+        "commit": "81e636611df28ca7bff3a422172198ea4b5a32a3",
+        "conclusion": "success",
+        "job_id": 160051201361,
+        "repository": "jayprophit/Aetherius-OS",
+        "run_id": 51771958931
+      },
       "licence_usage_restrictions": "GitHub Terms; public repository standard runners",
       "memory_storage": "GitHub-hosted standard runner",
       "network_permissions": "internet in job",
@@ -721,7 +725,8 @@
       "qualification_evidence": [
         "cross-platform run 51771630854: macos-latest failed fork multiprocess test (event store TOCTOU)",
         "fix: pre-read stat signature in event store + per-path lock (commit 81e6366)",
-        "cross-platform run 51771958931: macos-latest job queued at checkpoint; result not yet verified"
+        "cross-platform run 51771958931: macos-latest job queued at checkpoint; result not yet verified",
+        "cross-platform run 51771958931 job 160051201361: macos-latest python 3.12 all AUDF suites success (after TOCTOU/lock fix commit 81e6366)"
       ],
       "workloads": [
         "stdlib_tests",
@@ -730,7 +735,7 @@
       "zero_additional_spend_required": true
     }
   ],
-  "generated_at": "2026-12-25T10:44:29Z",
+  "generated_at": "2026-12-25T11:14:51Z",
   "lifecycle": [
     "DISCOVER",
     "REGISTER",

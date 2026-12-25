@@ -1,16 +1,19 @@
 {
   "counts": {
     "by_priority": {
-      "P0": 12,
-      "P1": 100,
-      "P2": 29
+      "P0": 14,
+      "P1": 110,
+      "P2": 34
     },
     "by_project": {
       "Aetherius-OS": 50,
       "Aetherius_One": 90,
-      "Genesis": 1
+      "Agent-Bridge": 5,
+      "Genesis": 5,
+      "MAT": 8
     },
-    "total": 141
+    "completed": 5,
+    "total": 158
   },
   "generated_at": "2026-12-25T10:36:23Z",
   "note": "Tasks are queued obligations generated from authoritative records; none are marked complete. Tasks can be registered into harness/programme_control.ProgrammeControlStore for leasing and evidence. Research candidates are not auto-converted into mandatory requirements.",
@@ -21,6 +24,11 @@
       "acceptance_criteria": [
         "Verify semantic equality of recovered crosswalk copies and record registry authority model acceptance recorded with evidence"
       ],
+      "completion_evidence": {
+        "completed_at": "2026-12-25T11:14:31Z",
+        "evidence_digest": "sha256:18db78249e6108bb859411cc8e55fb5d0407e1192b904dfbdd800b126699a42b",
+        "independent_verification": false
+      },
       "dependencies": [],
       "evidence_required": [
         "sha256 artifact digest",
@@ -33,7 +41,7 @@
         "SYNC-F001",
         "REQUIREMENT_CROSSWALK f659042"
       ],
-      "status": "queued",
+      "status": "completed",
       "tags": [
         "programme-control"
       ],
@@ -66,6 +74,11 @@
       "acceptance_criteria": [
         "Correct program state naming (auud_round3 -> audf_round3) via schema-versioned migration acceptance recorded with evidence"
       ],
+      "completion_evidence": {
+        "completed_at": "2026-12-25T11:14:31Z",
+        "evidence_digest": "sha256:12f61aeb9ae835980250b3aaa257b7b80d646927b2c84ae9588c170acfdd6dbc",
+        "independent_verification": false
+      },
       "dependencies": [],
       "evidence_required": [
         "sha256 artifact digest",
@@ -77,7 +90,7 @@
       "source_refs": [
         "SYNC-F003"
       ],
-      "status": "queued",
+      "status": "completed",
       "tags": [
         "programme-control"
       ],
@@ -88,6 +101,11 @@
       "acceptance_criteria": [
         "Replace descriptive next-package strings with executable dependency-aware TASKS registry acceptance recorded with evidence"
       ],
+      "completion_evidence": {
+        "completed_at": "2026-12-25T11:14:31Z",
+        "evidence_digest": "sha256:69ebb3762cf692a6c96e4a9dec84f12e6d4411bccc72b97cc48e8c76f9118945",
+        "independent_verification": false
+      },
       "dependencies": [],
       "evidence_required": [
         "sha256 artifact digest",
@@ -99,7 +117,7 @@
       "source_refs": [
         "SYNC-F004"
       ],
-      "status": "queued",
+      "status": "completed",
       "tags": [
         "programme-control"
       ],
@@ -3596,6 +3614,11 @@
       "acceptance_criteria": [
         "real probe execution recorded with environment version, commands, exit codes and log digest"
       ],
+      "completion_evidence": {
+        "completed_at": "2026-12-25T11:14:31Z",
+        "evidence_digest": "sha256:c63ee1fe65760a56341b267c50da2a6b0a44afb5d27859ae76f406faf90358d4",
+        "independent_verification": false
+      },
       "dependencies": [],
       "evidence_required": [
         "probe log",
@@ -3607,7 +3630,7 @@
       "source_refs": [
         "EXECUTION_ENVIRONMENTS.json"
       ],
-      "status": "queued",
+      "status": "completed",
       "tags": [
         "execution-fabric"
       ],
@@ -3618,6 +3641,11 @@
       "acceptance_criteria": [
         "real probe execution recorded with environment version, commands, exit codes and log digest"
       ],
+      "completion_evidence": {
+        "completed_at": "2026-12-25T11:14:31Z",
+        "evidence_digest": "sha256:3bbda980df85c3895911c7790f6a682f3bbc4900f91edb61e14acf03a538cb8f",
+        "independent_verification": false
+      },
       "dependencies": [],
       "evidence_required": [
         "probe log",
@@ -3629,7 +3657,7 @@
       "source_refs": [
         "EXECUTION_ENVIRONMENTS.json"
       ],
-      "status": "queued",
+      "status": "completed",
       "tags": [
         "execution-fabric"
       ],
@@ -3834,6 +3862,383 @@
       ],
       "task_id": "TASK-COMP-BATCH-003",
       "title": "Competitive research batch 3: scientific, creative and distributed"
+    },
+    {
+      "acceptance_criteria": [
+        "README/TODO state corrected or historical note added consistent with Genesis as canonical destination; precedent preserved"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "updated docs digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P0",
+      "project": "Genesis",
+      "source_refs": [
+        "Genesis README.md",
+        "Genesis TODO_AI_HANDOFF.md",
+        "docs/GAP_ANALYSIS.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "docs",
+        "consolidation"
+      ],
+      "task_id": "TASK-GEN-001",
+      "title": "Resolve canonical-direction conflict: Genesis README/TODO_state claims Genesis-Model supersedes Genesis"
+    },
+    {
+      "acceptance_criteria": [
+        "Genesis runtime imports migrated genesis_model package and smoke test evidence recorded"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "test log digest",
+        "exact commit"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P0",
+      "project": "Genesis",
+      "source_refs": [
+        "Genesis-Model snapshot bc3e980",
+        "Genesis migrations/consolidated/genesis-model"
+      ],
+      "status": "queued",
+      "tags": [
+        "runtime",
+        "integration"
+      ],
+      "task_id": "TASK-GEN-002",
+      "title": "Integrate migrated Genesis-Model package into Genesis runtime and run smoke import/training tests"
+    },
+    {
+      "acceptance_criteria": [
+        "interface seam compiled/tested or blocker recorded with missing dependency"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "build/test log digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Genesis",
+      "source_refs": [
+        "Genesis-Model docs/COMPONENT_CHECKLIST.md",
+        "docs/GAP_ANALYSIS.md item 4/6/9"
+      ],
+      "status": "queued",
+      "tags": [
+        "runtime",
+        "integration"
+      ],
+      "task_id": "TASK-GEN-003",
+      "title": "Implement and verify IModelRuntime seam (C23/C24) and C++20 runtime target evidence (C19)"
+    },
+    {
+      "acceptance_criteria": [
+        "merge review package with diff summary, tests and conflicts listed"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "package digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Genesis",
+      "source_refs": [
+        "Genesis consolidation/authorized-2026-12-25"
+      ],
+      "status": "queued",
+      "tags": [
+        "consolidation",
+        "approval"
+      ],
+      "task_id": "TASK-GEN-004",
+      "title": "Prepare owner merge package for Genesis consolidation branch vs main baseline"
+    },
+    {
+      "acceptance_criteria": [
+        "invalid JSON files parse under strict json.loads and registry record count reported"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "validation output digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Agent-Bridge",
+      "source_refs": [
+        "Agent-Bridge REQUIREMENT_REGISTRY_v3.json",
+        "GAP-000004 (29745 GAP_REGISTER)"
+      ],
+      "status": "queued",
+      "tags": [
+        "registry",
+        "quality"
+      ],
+      "task_id": "TASK-AB-001",
+      "title": "Repair invalid JSON in REQUIREMENT_REGISTRY_v3.json and other invalid JSON files (GAP-000004)"
+    },
+    {
+      "acceptance_criteria": [
+        "script outputs re-executed or documented as stale with current results"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "command transcript/result digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Agent-Bridge",
+      "source_refs": [
+        "Agent-Bridge TODO.md",
+        "analyze_not_covered_gaps.py",
+        "gap_classification_progress.py"
+      ],
+      "status": "queued",
+      "tags": [
+        "quality"
+      ],
+      "task_id": "TASK-AB-002",
+      "title": "Verify gap scripts output against current codebase"
+    },
+    {
+      "acceptance_criteria": [
+        "decision recorded; if implemented, protocol test evidence"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "design note/test digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P2",
+      "project": "Agent-Bridge",
+      "source_refs": [
+        "Agent-Bridge TODO.md Phase 12"
+      ],
+      "status": "queued",
+      "tags": [
+        "protocol"
+      ],
+      "task_id": "TASK-AB-003",
+      "title": "Evaluate and implement streaming/cancellation endpoints if Genesis exposes them (TODO Phase 12)"
+    },
+    {
+      "acceptance_criteria": [
+        "approval hook tested or dependency blocker recorded"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "test digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P2",
+      "project": "Agent-Bridge",
+      "source_refs": [
+        "Agent-Bridge TODO.md Phase 12"
+      ],
+      "status": "queued",
+      "tags": [
+        "ui",
+        "approval"
+      ],
+      "task_id": "TASK-AB-004",
+      "title": "Implement tool-approval UI/hook for phase4 tools on IDE side (TODO Phase 12)"
+    },
+    {
+      "acceptance_criteria": [
+        "typed crosswalk produced with no renumbering and unresolved items flagged"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "crosswalk digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Agent-Bridge",
+      "source_refs": [
+        "GAP-000003 12 universes",
+        "docs/requirements/PREVIOUS_REGISTRY_DISPOSITION.json",
+        "REQUIREMENT_REGISTRY_v3.json"
+      ],
+      "status": "queued",
+      "tags": [
+        "registry"
+      ],
+      "task_id": "TASK-AB-005",
+      "title": "Reconcile Agent-Bridge requirement populations (problems, audit rows, dispositions, candidates) into typed crosswalk"
+    },
+    {
+      "acceptance_criteria": [
+        "e2e tablet reading-layout test passes on Ubuntu in CI"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "CI run id/log digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "MAT",
+      "source_refs": [
+        "MAT TODO_AI_HANDOFF.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "testing",
+        "ui"
+      ],
+      "task_id": "TASK-MAT-001",
+      "title": "Fix Studio Build Ubuntu e2e tablet reading-layout overflow test"
+    },
+    {
+      "acceptance_criteria": [
+        "curated batch recorded with sources and unknown states preserved"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "data batch digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "MAT",
+      "source_refs": [
+        "MAT TODO_AI_HANDOFF.md",
+        "docs/PROJECT-TODOS"
+      ],
+      "status": "queued",
+      "tags": [
+        "science"
+      ],
+      "task_id": "TASK-MAT-002",
+      "title": "Continue scientific data curation per docs/PROJECT-TODOS with honest unknown/no-data states"
+    },
+    {
+      "acceptance_criteria": [
+        "connector interface references identities without copying unverified claims; integration test recorded"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "test digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "MAT",
+      "source_refs": [
+        "MAT TODO_AI_HANDOFF.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "integration"
+      ],
+      "task_id": "TASK-MAT-003",
+      "title": "Link MAT knowledge connector to Genesis/Aetherius platform search/research registry without copying unverified data"
+    },
+    {
+      "acceptance_criteria": [
+        "review checklist/process implemented and demonstrated on one batch"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "review evidence digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "MAT",
+      "source_refs": [
+        "MAT TODO_AI_HANDOFF.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "science",
+        "governance"
+      ],
+      "task_id": "TASK-MAT-004",
+      "title": "Add independent scientific review/data-licence checks before publication changes"
+    },
+    {
+      "acceptance_criteria": [
+        "integration tests run with real fixture data and recorded results"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "test log digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P2",
+      "project": "MAT",
+      "source_refs": [
+        "MAT TODO_AI_HANDOFF.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "testing"
+      ],
+      "task_id": "TASK-MAT-005",
+      "title": "Add full integration tests for platform connectors (no fabricated measurements)"
+    },
+    {
+      "acceptance_criteria": [
+        "schemas implemented and round-trip validated on small sample"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "schema/test digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P2",
+      "project": "MAT",
+      "source_refs": [
+        "MAT unified-gap-analysis recommendations priority 3"
+      ],
+      "status": "queued",
+      "tags": [
+        "data-model"
+      ],
+      "task_id": "TASK-MAT-006",
+      "title": "Implement typed shared envelopes for source, claim, state, artifact, task and acceptance evidence and validate round-trip"
+    },
+    {
+      "acceptance_criteria": [
+        "review batches recorded with source uncertainties or unavailable uncertainty explicitly stated"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "review batch digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P2",
+      "project": "MAT",
+      "source_refs": [
+        "MAT unified-gap-analysis recommendations priority 2"
+      ],
+      "status": "queued",
+      "tags": [
+        "science"
+      ],
+      "task_id": "TASK-MAT-007",
+      "title": "Continue isomer/branch-specific Q-value review, isotope-specific NMR and spectral/state-specific measurements"
+    },
+    {
+      "acceptance_criteria": [
+        "fully_advanced_elements remains 0 until per-element provenance and acceptance recorded"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "register digest"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "MAT",
+      "source_refs": [
+        "MAT unified-gap-analysis recommendations priority 1"
+      ],
+      "status": "queued",
+      "tags": [
+        "science",
+        "provenance"
+      ],
+      "task_id": "TASK-MAT-008",
+      "title": "Complete provenance and acceptance review before assigning fully advanced status"
     }
   ]
 }
