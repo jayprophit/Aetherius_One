@@ -1,0 +1,1726 @@
+{
+  "generated_at": "2026-12-25T04:58:17Z",
+  "method": "GitHub recursive git-tree API capture plus GitHub tarball streaming content digest/classification",
+  "repositories": [
+    {
+      "archive_bytes": 4811215,
+      "archive_files": 307,
+      "archive_sha256": "7770bdabf299f4435819cb932060ed3a351ac1272138a5918f83d3451bd8199e",
+      "binary_files": 5,
+      "branch": "consolidation/authorized-2026-12-25",
+      "categories": {
+        "archive_or_data": 5,
+        "configuration": 9,
+        "documentation": 131,
+        "other": 23,
+        "source": 89,
+        "test": 50
+      },
+      "conflicts": [
+        {
+          "finding": "README claims Genesis-Model supersedes this repository",
+          "path": "README.md"
+        },
+        {
+          "finding": "README claims Genesis-Model supersedes this repository",
+          "path": "TODO_AI_HANDOFF.md"
+        }
+      ],
+      "dependency_manifests": [
+        "migrations/consolidated/genesis-model/pyproject.toml",
+        "pyproject.toml"
+      ],
+      "docs": 9,
+      "duplicate_content_groups": 109,
+      "duplicate_files_total": 218,
+      "extensions_top20": [
+        [
+          ".py",
+          137
+        ],
+        [
+          ".md",
+          126
+        ],
+        [
+          ".json",
+          22
+        ],
+        [
+          "(none)",
+          4
+        ],
+        [
+          ".txt",
+          3
+        ],
+        [
+          ".gz",
+          3
+        ],
+        [
+          ".yml",
+          2
+        ],
+        [
+          ".jsonl",
+          2
+        ],
+        [
+          ".bak",
+          2
+        ],
+        [
+          ".yaml",
+          2
+        ],
+        [
+          ".toml",
+          2
+        ],
+        [
+          ".zip",
+          2
+        ]
+      ],
+      "extra_in_archive": [],
+      "inspection_outcomes": {
+        "content_hashed_binary_not_semantically_decoded": 5,
+        "content_hashed_text_scanned": 302
+      },
+      "languages": {
+        "Binary": 5,
+        "JSON": 22,
+        "JSON Lines": 2,
+        "Markdown": 126,
+        "Python": 137,
+        "TOML": 2,
+        "Text": 3,
+        "Text/Other": 6,
+        "YAML": 4
+      },
+      "missing_from_archive": [],
+      "name": "Genesis",
+      "placeholder_examples": [
+        "DECENTRALISED_DATA_POLICY.md",
+        "TODO_AI_HANDOFF.md",
+        "data/sft/tool_use.jsonl",
+        "docs/AETHERIUS_ENGINEERING_DIRECTIVE_AND_DOCUMENT_TO_ARCHITECTURE_PROTOCOL_2026-12-23.md",
+        "docs/ECOSYSTEM_ANALYSIS_2026-10-23.md",
+        "docs/GAP_ANALYSIS.md",
+        "docs/GENESIS_3D_BLOCKCHAIN_HANDOFF.md",
+        "docs/GENESIS_60_STATE_COGNITIVE_ARCHITECTURE_HANDOFF.md",
+        "docs/GENESIS_AETHERIUS_SCIENCE_REGISTRY_AND_MAT_CONVERSATION_2026-10-03.md",
+        "docs/GENESIS_AETHERIUS_SCIENCE_REGISTRY_AND_MAT_HANDOFF.md",
+        "docs/GENESIS_AI_CORE_VALUES_CONSTITUTION_HANDOFF.md",
+        "docs/GENESIS_AI_LAWS_AND_HUMANITY_PROTECTION_HANDOFF.md",
+        "docs/GENESIS_AI_PROTOCOL_ECOSYSTEM_HANDOFF.md",
+        "docs/GENESIS_BRAIN_INSPIRED_AI_ARCHITECTURE_CONVERSATION_2026-12-23.md",
+        "docs/GENESIS_BRAIN_INSPIRED_AI_ARCHITECTURE_HANDOFF.md",
+        "docs/GENESIS_CRYPTOCONNECT_DECENTRALIZED_MESSAGING_PROJECT_OVERVIEW_CONVERSATION_2025-01-27.md",
+        "docs/GENESIS_CRYPTOCONNECT_PROJECT_OVERVIEW_HANDOFF.md",
+        "docs/GENESIS_FINANCIAL_INTELLIGENCE_CONVERSATION_2026-04-25.md",
+        "docs/GENESIS_FINANCIAL_INTELLIGENCE_HANDOFF.md",
+        "docs/GENESIS_MULTILAYERED_CYBERSECURITY_HANDOFF.md",
+        "docs/GENESIS_OMNISYNTHESIS_HANDOFF.md",
+        "docs/GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_CONVERSATION_2025-01-24.md",
+        "docs/GENESIS_PROCUREMENT_SUPPLY_ROBOTICS_HANDOFF.md",
+        "docs/GENESIS_PROJECT_ASSESSMENT_HANDOFF.md",
+        "docs/GENESIS_STATUS.yaml"
+      ],
+      "placeholder_marked_files": 49,
+      "ref": "5dfa029e3cb54a0e2b6021f905309083a489b8fa",
+      "repository": "jayprophit/Genesis",
+      "tests": 50,
+      "text_files": 302,
+      "top_directories_top25": [
+        [
+          "migrations",
+          150
+        ],
+        [
+          "docs",
+          64
+        ],
+        [
+          "genesis_model",
+          31
+        ],
+        [
+          "tests",
+          24
+        ],
+        [
+          "scripts",
+          13
+        ],
+        [
+          "(root)",
+          11
+        ],
+        [
+          "configs",
+          3
+        ],
+        [
+          "data",
+          3
+        ],
+        [
+          "registry",
+          3
+        ],
+        [
+          "reports",
+          3
+        ],
+        [
+          ".github",
+          1
+        ],
+        [
+          "resources",
+          1
+        ]
+      ],
+      "total_content_bytes": 6962838,
+      "total_text_lines": 49052,
+      "tree_directories": 38,
+      "tree_entries": 345,
+      "tree_files": 307,
+      "tree_sha": "5dfa029e3cb54a0e2b6021f905309083a489b8fa",
+      "tree_truncated": false
+    },
+    {
+      "archive_bytes": 46845127,
+      "archive_files": 690,
+      "archive_sha256": "66f49534d370214306b9d70c79f73f3662f0307985bef3d44b55033fc21bec60",
+      "binary_files": 21,
+      "branch": "consolidation/pi-agent-into-aetherius-one-2026-12-25",
+      "categories": {
+        "archive_or_data": 3,
+        "asset": 6,
+        "configuration": 25,
+        "documentation": 206,
+        "other": 76,
+        "source": 245,
+        "test": 129
+      },
+      "conflicts": [],
+      "dependency_manifests": [
+        "ide/references/vibe-prototype/aetherius-ide/package.json",
+        "ide/references/vibe-prototype/aetherius-ide/tsconfig.json",
+        "ide/references/vibe-prototype/aetherius-ide/vite.config.ts",
+        "ide/workspace/app/package-lock.json",
+        "ide/workspace/app/package.json",
+        "ide/workspace/app/tsconfig.json",
+        "ide/workspace/app/vite.config.ts",
+        "pyproject.toml"
+      ],
+      "docs": 15,
+      "duplicate_content_groups": 35,
+      "duplicate_files_total": 73,
+      "extensions_top20": [
+        [
+          ".py",
+          228
+        ],
+        [
+          ".md",
+          200
+        ],
+        [
+          ".tsx",
+          73
+        ],
+        [
+          ".json",
+          63
+        ],
+        [
+          ".ts",
+          56
+        ],
+        [
+          ".yml",
+          8
+        ],
+        [
+          ".yaml",
+          7
+        ],
+        [
+          ".png",
+          6
+        ],
+        [
+          "(none)",
+          5
+        ],
+        [
+          ".txt",
+          5
+        ],
+        [
+          ".html",
+          5
+        ],
+        [
+          ".css",
+          5
+        ],
+        [
+          ".example",
+          2
+        ],
+        [
+          ".h",
+          2
+        ],
+        [
+          ".log",
+          2
+        ],
+        [
+          ".err",
+          2
+        ],
+        [
+          ".ps1",
+          2
+        ],
+        [
+          ".gz",
+          2
+        ],
+        [
+          ".test",
+          1
+        ],
+        [
+          ".zip",
+          1
+        ]
+      ],
+      "extra_in_archive": [],
+      "inspection_outcomes": {
+        "content_hashed_binary_not_semantically_decoded": 21,
+        "content_hashed_text_scanned": 669
+      },
+      "languages": {
+        "Binary": 19,
+        "C++": 1,
+        "C/C++ header": 2,
+        "CSS": 5,
+        "CSV": 1,
+        "HTML": 5,
+        "JSON": 63,
+        "JavaScript": 1,
+        "Markdown": 200,
+        "PowerShell": 2,
+        "Python": 228,
+        "Shell": 1,
+        "TOML": 1,
+        "Text": 5,
+        "Text/Other": 12,
+        "TypeScript": 56,
+        "TypeScript/React": 73,
+        "YAML": 15
+      },
+      "missing_from_archive": [],
+      "name": "Aetherius_One",
+      "placeholder_examples": [
+        "DECENTRALISED_DATA_POLICY.md",
+        "TODO_AI_HANDOFF.md",
+        "assessments/pi-agent-round9.json",
+        "assessments/pi-agent-round9.md",
+        "assessments/pi-agent.json",
+        "assessments/pi-agent.md",
+        "docs/AETHERIUS_ENGINEERING_DIRECTIVE_AND_DOCUMENT_TO_ARCHITECTURE_PROTOCOL_2026-12-23.md",
+        "docs/AETHERIUS_ONE_AND_OS_ROADMAP.md",
+        "docs/COMMIT_MANIFEST.md",
+        "docs/COVERAGE_AUDIT.md",
+        "docs/FOUNDATION_HARDENING_REPORT.md",
+        "docs/GENESIS_AETHERIUS_SCIENCE_REGISTRY_AND_MAT_CONVERSATION_2026-10-03.md",
+        "docs/HARNESS.md",
+        "docs/ROUND7_REPORT.md",
+        "docs/ROUND8_REPORT.md",
+        "docs/TODO.md",
+        "extensions/aetherius_app.ts",
+        "extensions/subagents.ts",
+        "harness/assess.py",
+        "harness/tests/test_evidence_paths.py",
+        "harness/tests/test_platform_and_publication_integrity.py",
+        "harness/tests/test_round8.py",
+        "ide/DECENTRALISED_DATA_POLICY.md",
+        "ide/FINAL_REPORT.md",
+        "ide/TODO_AI_HANDOFF.md"
+      ],
+      "placeholder_marked_files": 94,
+      "ref": "f0538ab50b7d5d748d119e914a5e2928424fd464a8ef21d0aa98f380454f00d6",
+      "repository": "jayprophit/Aetherius_One",
+      "tests": 129,
+      "text_files": 669,
+      "top_directories_top25": [
+        [
+          "ide",
+          271
+        ],
+        [
+          "harness",
+          173
+        ],
+        [
+          "docs",
+          106
+        ],
+        [
+          "migrations",
+          33
+        ],
+        [
+          "reports",
+          30
+        ],
+        [
+          "(root)",
+          16
+        ],
+        [
+          "second-brain",
+          14
+        ],
+        [
+          "registry",
+          13
+        ],
+        [
+          "extensions",
+          8
+        ],
+        [
+          "assessments",
+          6
+        ],
+        [
+          ".github",
+          5
+        ],
+        [
+          "agents",
+          5
+        ],
+        [
+          "research",
+          3
+        ],
+        [
+          "skills",
+          3
+        ],
+        [
+          "web",
+          3
+        ],
+        [
+          "departments",
+          1
+        ]
+      ],
+      "total_content_bytes": 53998459,
+      "total_text_lines": 177005,
+      "tree_directories": 71,
+      "tree_entries": 761,
+      "tree_files": 690,
+      "tree_sha": "f0538ab50b7d5d748d119e914a5e2928424fd464a8ef21d0aa98f380454f00d6",
+      "tree_truncated": false
+    },
+    {
+      "archive_bytes": 48147811,
+      "archive_files": 11093,
+      "archive_sha256": "29f4e191b210529e18ea1f744e11b24dfcd502d2f70ca61efec0775870e5c492",
+      "binary_files": 178,
+      "branch": "consolidation/master-integration-2026-12-25",
+      "categories": {
+        "archive_or_data": 6,
+        "asset": 306,
+        "configuration": 320,
+        "documentation": 3506,
+        "other": 916,
+        "source": 5460,
+        "test": 579
+      },
+      "conflicts": [],
+      "dependency_manifests": [
+        "apps/Athena/package.json",
+        "apps/Decentralized Messaging App/package.json",
+        "apps/LedgerLands/apps/api/Dockerfile",
+        "apps/LedgerLands/apps/api/package.json",
+        "apps/LedgerLands/apps/api/tsconfig.json",
+        "apps/LedgerLands/apps/web/Dockerfile",
+        "apps/LedgerLands/apps/web/package.json",
+        "apps/LedgerLands/apps/web/tsconfig.json",
+        "apps/LedgerLands/apps/web/vite.config.ts",
+        "apps/LedgerLands/docker-compose.yml",
+        "apps/LedgerLands/package-lock.json",
+        "apps/LedgerLands/package.json",
+        "apps/LedgerLands/packages/aetherius-sdk/package.json",
+        "apps/LedgerLands/packages/aetherius-sdk/tsconfig.json",
+        "apps/LedgerLands/packages/auth/package.json",
+        "apps/LedgerLands/packages/auth/tsconfig.json",
+        "apps/LedgerLands/packages/blockchain/package.json",
+        "apps/LedgerLands/packages/blockchain/tsconfig.json",
+        "apps/LedgerLands/packages/game-ai/package.json",
+        "apps/LedgerLands/packages/game-ai/tsconfig.json",
+        "apps/LedgerLands/packages/game-engine/package.json",
+        "apps/LedgerLands/packages/game-engine/tsconfig.json",
+        "apps/LedgerLands/packages/ledger/package.json",
+        "apps/LedgerLands/packages/ledger/tsconfig.json",
+        "apps/LedgerLands/packages/marketplace/package.json",
+        "apps/LedgerLands/packages/marketplace/tsconfig.json",
+        "apps/LedgerLands/packages/match-store/package.json",
+        "apps/LedgerLands/packages/match-store/tsconfig.json",
+        "apps/LedgerLands/packages/matchmaking/package.json",
+        "apps/LedgerLands/packages/matchmaking/tsconfig.json",
+        "apps/LedgerLands/packages/ranked/package.json",
+        "apps/LedgerLands/packages/ranked/tsconfig.json",
+        "apps/LedgerLands/packages/shared-types/package.json",
+        "apps/LedgerLands/packages/shared-types/tsconfig.json",
+        "apps/LedgerLands/packages/tournaments/package.json",
+        "apps/LedgerLands/packages/tournaments/tsconfig.json",
+        "apps/accessibility/package.json",
+        "apps/aetherius-access/package.json",
+        "apps/aetherius-accessible/package.json",
+        "apps/aetherius-accounts/package.json",
+        "apps/aetherius-analytics/package.json",
+        "apps/aetherius-api-lab/package.json",
+        "apps/aetherius-app-suite/package.json",
+        "apps/aetherius-archive/package.json",
+        "apps/aetherius-athena-athletics/package.json",
+        "apps/aetherius-athena-health/package.json",
+        "apps/aetherius-backup/package.json",
+        "apps/aetherius-bio-lab/package.json",
+        "apps/aetherius-broadcast/package.json",
+        "apps/aetherius-browser/package.json",
+        "apps/aetherius-business/package.json",
+        "apps/aetherius-calculator/package.json",
+        "apps/aetherius-calendar/package.json",
+        "apps/aetherius-camera/package.json",
+        "apps/aetherius-campaigns/package.json",
+        "apps/aetherius-canvas/package.json",
+        "apps/aetherius-clipboard/package.json",
+        "apps/aetherius-clock/package.json",
+        "apps/aetherius-cloud/package.json",
+        "apps/aetherius-commerce/package.json",
+        "apps/aetherius-community/package.json",
+        "apps/aetherius-companion/package.json",
+        "apps/aetherius-compute-notebook/package.json",
+        "apps/aetherius-compute/package.json",
+        "apps/aetherius-contacts/package.json",
+        "apps/aetherius-course-author/package.json",
+        "apps/aetherius-crm/package.json",
+        "apps/aetherius-crossplatform/package.json",
+        "apps/aetherius-data-flows/package.json",
+        "apps/aetherius-database/package.json",
+        "apps/aetherius-design/package.json",
+        "apps/aetherius-desktop/package.json",
+        "apps/aetherius-devices/package.json",
+        "apps/aetherius-diagnostics/package.json",
+        "apps/aetherius-diskUtility/package.json",
+        "apps/aetherius-documents/package.json",
+        "apps/aetherius-drive/package.json",
+        "apps/aetherius-earth-lab/package.json",
+        "apps/aetherius-editor/package.json",
+        "apps/aetherius-energy/package.json",
+        "apps/aetherius-engine/package.json",
+        "apps/aetherius-engineering-studio/package-lock.json",
+        "apps/aetherius-engineering-studio/package.json",
+        "apps/aetherius-engineering-studio/tsconfig.json",
+        "apps/aetherius-engineering-studio/vite.config.ts",
+        "apps/aetherius-engineering/package.json",
+        "apps/aetherius-events/package.json",
+        "apps/aetherius-family/package.json",
+        "apps/aetherius-files/package.json",
+        "apps/aetherius-finance/package.json",
+        "apps/aetherius-focus/package.json",
+        "apps/aetherius-food-wiki/package.json",
+        "apps/aetherius-football-card-game/package.json",
+        "apps/aetherius-forms/package.json",
+        "apps/aetherius-games/package.json",
+        "apps/aetherius-guide/package.json",
+        "apps/aetherius-health-library/package.json",
+        "apps/aetherius-health/package.json",
+        "apps/aetherius-ide/package.json",
+        "apps/aetherius-industrial/package.json",
+        "apps/aetherius-innovation/package.json",
+        "apps/aetherius-input/package.json",
+        "apps/aetherius-jobs/package.json",
+        "apps/aetherius-knowledge/package.json",
+        "apps/aetherius-language/package.json",
+        "apps/aetherius-layout/package.json",
+        "apps/aetherius-learning/package.json",
+        "apps/aetherius-ledgerlands/package.json",
+        "apps/aetherius-legal/package.json",
+        "apps/aetherius-mail/package.json",
+        "apps/aetherius-maps/package.json",
+        "apps/aetherius-mediaPlayer/package.json",
+        "apps/aetherius-medical-research/package.json",
+        "apps/aetherius-meet/package.json",
+        "apps/aetherius-messages/package.json",
+        "apps/aetherius-ml-ops/package.json",
+        "apps/aetherius-model-lab/package.json",
+        "apps/aetherius-monitor/package.json",
+        "apps/aetherius-music/package.json",
+        "apps/aetherius-nearby/package.json",
+        "apps/aetherius-network/package.json",
+        "apps/aetherius-news/package.json",
+        "apps/aetherius-node-graph/package.json",
+        "apps/aetherius-notes/package.json",
+        "apps/aetherius-operations/package.json",
+        "apps/aetherius-pdf/package.json",
+        "apps/aetherius-people/package.json",
+        "apps/aetherius-photos/package.json",
+        "apps/aetherius-pipelines/package.json",
+        "apps/aetherius-preview/package.json",
+        "apps/aetherius-print/package.json",
+        "apps/aetherius-property/package.json",
+        "apps/aetherius-reader/package.json",
+        "apps/aetherius-recorder/package.json",
+        "apps/aetherius-reminders/package.json",
+        "apps/aetherius-remote/package.json",
+        "apps/aetherius-renderer/package.json",
+        "apps/aetherius-research/package.json",
+        "apps/aetherius-safety/package.json",
+        "apps/aetherius-scan/package.json",
+        "apps/aetherius-scientific-visuals/package.json",
+        "apps/aetherius-screenshot/package.json",
+        "apps/aetherius-search/package.json",
+        "apps/aetherius-security/package.json",
+        "apps/aetherius-service/package.json",
+        "apps/aetherius-settings/package.json",
+        "apps/aetherius-sheets/package.json",
+        "apps/aetherius-slides/package.json",
+        "apps/aetherius-source/package.json",
+        "apps/aetherius-spatial/package.json",
+        "apps/aetherius-store/package.json",
+        "apps/aetherius-sync/package.json",
+        "apps/aetherius-taskManager/package.json",
+        "apps/aetherius-tasks/package.json",
+        "apps/aetherius-terminal/package.json",
+        "apps/aetherius-textEditor/package.json",
+        "apps/aetherius-travel/package.json",
+        "apps/aetherius-updates/package.json",
+        "apps/aetherius-vault/package.json",
+        "apps/aetherius-video/package.json",
+        "apps/aetherius-virtual-stage/package.json",
+        "apps/aetherius-vpn/package.json",
+        "apps/aetherius-wallet/package.json",
+        "apps/aetherius-wear/package.json",
+        "apps/aetherius-weather/package.json",
+        "apps/aetherius-writer/package.json",
+        "apps/app-kit/package.json",
+        "apps/app-launcher/package.json",
+        "apps/backup-restore/package.json",
+        "apps/font-viewer/package.json",
+        "apps/football-card-game/other main files/tsconfig.json",
+        "apps/football-card-game/package.json",
+        "apps/football-card-game/tsconfig.json",
+        "apps/help-support/package.json",
+        "apps/on-screen-keyboard/package.json",
+        "apps/openclaw-models/package.json",
+        "apps/print-manager/package.json",
+        "apps/quantum-ai-assistant/package.json",
+        "apps/screen-recorder/package.json",
+        "apps/security-center/package.json",
+        "apps/sovereign-financial-os/package.json",
+        "apps/tsconfig.json",
+        "apps/update-manager/package.json",
+        "apps/voice-assistant/package.json",
+        "deploy/selfhost/docker-compose.yml",
+        "docs/absorbed/QVA-merged/Dockerfile",
+        "docs/absorbed/QVA-merged/docker-compose.yml",
+        "docs/absorbed/QVA-merged/requirements.txt",
+        "docs/absorbed/self-building-ai/devcontainer/docker-compose.yml",
+        "docs/absorbed/self-building-ai/devcontainer/requirements.txt",
+        "kernel/compute/pyproject.toml",
+        "legacy-imports/Aetherial/02 folder/tsconfig.json",
+        "legacy-imports/Aetherial/04 folder/package.json",
+        "legacy-imports/Aetherial/06 folder/package.json",
+        "legacy-imports/Aetherial/07 folder/tsconfig.json",
+        "legacy-imports/Aetherial/08 folder/tsconfig.json",
+        "legacy-imports/Aetherial/08 folder/vite.config.ts",
+        "legacy-imports/Aetherial/09 folder/vite.config.ts",
+        "legacy-imports/Aetherial/11 folder/requirements.txt",
+        "legacy-imports/Aetherial/11 folder/vite.config.js",
+        "legacy-imports/Aetherial/13 folder/requirements.txt",
+        "legacy-imports/Aetherial/13 folder/vite.config.js",
+        "legacy-imports/Niche_platform/package-lock.json",
+        "legacy-imports/Niche_platform/package.json",
+        "legacy-imports/Niche_platform/tsconfig.json",
+        "legacy-imports/QVA-merged/Dockerfile",
+        "legacy-imports/QVA-merged/docker-compose.yml",
+        "legacy-imports/QVA-merged/requirements.txt",
+        "legacy-imports/Veyra/apps/desktop/package.json",
+        "legacy-imports/Veyra/apps/mobile/package.json",
+        "legacy-imports/Veyra/apps/smart-devices/package.json",
+        "legacy-imports/Veyra/apps/smart-glasses/package.json",
+        "legacy-imports/Veyra/apps/smart-tv/package.json",
+        "legacy-imports/Veyra/apps/smart-watch/package.json",
+        "legacy-imports/Veyra/apps/tablet/package.json",
+        "legacy-imports/Veyra/apps/web/package-lock.json",
+        "legacy-imports/Veyra/apps/web/package.json",
+        "legacy-imports/Veyra/apps/web/tsconfig.json",
+        "legacy-imports/Veyra/apps/web/vite.config.ts",
+        "legacy-imports/Veyra/docker/Dockerfile",
+        "legacy-imports/Veyra/infrastructure/cloudflare/package.json",
+        "legacy-imports/Veyra/infrastructure/docker/docker/Dockerfile",
+        "legacy-imports/Veyra/package-lock.json",
+        "legacy-imports/Veyra/package.json",
+        "legacy-imports/Veyra/packages/config/Dockerfile",
+        "legacy-imports/Veyra/packages/config/Makefile",
+        "legacy-imports/Veyra/packages/config/docker-compose.yml",
+        "legacy-imports/Veyra/packages/config/docker/Dockerfile",
+        "legacy-imports/Veyra/packages/config/pyproject.toml",
+        "legacy-imports/Veyra/packages/config/requirements.txt",
+        "legacy-imports/Veyra/services/api-gateway/Dockerfile",
+        "legacy-imports/Veyra/services/api-gateway/requirements.txt",
+        "legacy-imports/Veyra/tests/integration/tests/e2e/package.json",
+        "legacy-imports/aetherial-platform/Dockerfile",
+        "legacy-imports/aetherial-platform/docker-compose.yml",
+        "legacy-imports/aetherial-platform/docs/package.json",
+        "legacy-imports/aetherial-platform/docs/pnpm-lock.yaml",
+        "legacy-imports/aetherial-platform/docs/tsconfig.json",
+        "legacy-imports/aetherial-platform/package-lock.json",
+        "legacy-imports/aetherial-platform/package.json",
+        "legacy-imports/aetherial-platform/pnpm-lock.yaml",
+        "legacy-imports/aetherial-platform/server/ai/1_core_infrastructure/docker-compose.yml",
+        "legacy-imports/aetherial-platform/src/lib/blt/package.json",
+        "legacy-imports/aetherial-platform/src/lib/blt/tsconfig.json",
+        "legacy-imports/aetherial-platform/tsconfig.json",
+        "legacy-imports/aetherial-platform/vite.config.ts",
+        "legacy-imports/aetherium/aetherium/Dockerfile",
+        "legacy-imports/aetherium/aetherium/ai-systems/frontend/package.json",
+        "legacy-imports/aetherium/aetherium/ai-systems/modules/erp/infra/docker-compose.yml",
+        "legacy-imports/aetherium/aetherium/package.json",
+        "legacy-imports/aetherium/aetherium/platform/docker-compose.yml",
+        "legacy-imports/aetherium/aetherium/platform/frontend/package.json",
+        "legacy-imports/aetherium/aetherium/platform/requirements.txt",
+        "legacy-imports/aetherium/aetherium/resources/knowledge-base/documentation/system requirement docs/applications/desktop/desktop/package.json",
+        "legacy-imports/aetherium/aetherium/resources/knowledge-base/documentation/system requirement docs/applications/web/frontend/package.json",
+        "legacy-imports/aetherium/config/docker-compose.yml",
+        "legacy-imports/aetherium/package-lock.json",
+        "legacy-imports/aetherium/package.json",
+        "legacy-imports/aetherium/requirements.txt",
+        "legacy-imports/aetherium/tsconfig.json",
+        "legacy-imports/aetherium/vite.config.ts",
+        "legacy-imports/self-building-ai/devcontainer/docker-compose.yml",
+        "legacy-imports/self-building-ai/devcontainer/requirements.txt",
+        "migrations/consolidated/football-card-game/other main files/tsconfig.json",
+        "migrations/consolidated/football-card-game/package.json",
+        "migrations/consolidated/football-card-game/tsconfig.json",
+        "migrations/consolidated/ledgerlands/apps/api/Dockerfile",
+        "migrations/consolidated/ledgerlands/apps/api/package.json",
+        "migrations/consolidated/ledgerlands/apps/api/tsconfig.json",
+        "migrations/consolidated/ledgerlands/apps/web/Dockerfile",
+        "migrations/consolidated/ledgerlands/apps/web/package.json",
+        "migrations/consolidated/ledgerlands/apps/web/tsconfig.json",
+        "migrations/consolidated/ledgerlands/apps/web/vite.config.ts",
+        "migrations/consolidated/ledgerlands/docker-compose.yml",
+        "migrations/consolidated/ledgerlands/package-lock.json",
+        "migrations/consolidated/ledgerlands/package.json",
+        "migrations/consolidated/ledgerlands/packages/aetherius-sdk/package.json",
+        "migrations/consolidated/ledgerlands/packages/aetherius-sdk/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/auth/package.json",
+        "migrations/consolidated/ledgerlands/packages/auth/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/blockchain/package.json",
+        "migrations/consolidated/ledgerlands/packages/blockchain/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/game-ai/package.json",
+        "migrations/consolidated/ledgerlands/packages/game-ai/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/game-engine/package.json",
+        "migrations/consolidated/ledgerlands/packages/game-engine/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/ledger/package.json",
+        "migrations/consolidated/ledgerlands/packages/ledger/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/marketplace/package.json",
+        "migrations/consolidated/ledgerlands/packages/marketplace/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/match-store/package.json",
+        "migrations/consolidated/ledgerlands/packages/match-store/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/matchmaking/package.json",
+        "migrations/consolidated/ledgerlands/packages/matchmaking/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/ranked/package.json",
+        "migrations/consolidated/ledgerlands/packages/ranked/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/shared-types/package.json",
+        "migrations/consolidated/ledgerlands/packages/shared-types/tsconfig.json",
+        "migrations/consolidated/ledgerlands/packages/tournaments/package.json",
+        "migrations/consolidated/ledgerlands/packages/tournaments/tsconfig.json",
+        "native/Cargo.toml",
+        "native/aether-boot-logic/Cargo.toml",
+        "native/aether-boot/Cargo.toml",
+        "native/kernel/Makefile",
+        "package-lock.json",
+        "package.json",
+        "packaging/vm/Dockerfile",
+        "packaging/vm/docker-compose.yml",
+        "research/rea/test-app/package.json",
+        "src-tauri/Cargo.toml",
+        "tsconfig.json",
+        "vite.config.ts"
+      ],
+      "docs": 617,
+      "duplicate_content_groups": 1336,
+      "duplicate_files_total": 3983,
+      "extensions_top20": [
+        [
+          ".md",
+          2952
+        ],
+        [
+          ".py",
+          2523
+        ],
+        [
+          ".ts",
+          1495
+        ],
+        [
+          ".tsx",
+          984
+        ],
+        [
+          ".json",
+          540
+        ],
+        [
+          ".txt",
+          510
+        ],
+        [
+          ".jsx",
+          298
+        ],
+        [
+          ".yaml",
+          264
+        ],
+        [
+          ".js",
+          249
+        ],
+        [
+          ".css",
+          158
+        ],
+        [
+          ".svg",
+          155
+        ],
+        [
+          "(none)",
+          113
+        ],
+        [
+          ".sql",
+          71
+        ],
+        [
+          ".mjs",
+          70
+        ],
+        [
+          ".yml",
+          66
+        ],
+        [
+          ".sh",
+          63
+        ],
+        [
+          ".html",
+          60
+        ],
+        [
+          ".png",
+          58
+        ],
+        [
+          ".unavailable",
+          56
+        ],
+        [
+          ".wav",
+          54
+        ]
+      ],
+      "extra_in_archive": [],
+      "inspection_outcomes": {
+        "content_hashed_binary_not_semantically_decoded": 178,
+        "content_hashed_text_scanned": 10915
+      },
+      "languages": {
+        "Binary": 177,
+        "C": 5,
+        "C/C++ header": 7,
+        "CSS": 158,
+        "CSV": 2,
+        "HTML": 60,
+        "INI": 1,
+        "JSON": 540,
+        "JSON Lines": 8,
+        "JavaScript": 325,
+        "JavaScript/React": 298,
+        "Kotlin": 3,
+        "Markdown": 2952,
+        "PowerShell": 23,
+        "Python": 2523,
+        "Rust": 28,
+        "SQL": 71,
+        "SVG": 155,
+        "Shell": 63,
+        "Swift": 3,
+        "TOML": 14,
+        "Text": 510,
+        "Text/Other": 357,
+        "TypeScript": 1495,
+        "TypeScript/React": 984,
+        "XML": 1,
+        "YAML": 330
+      },
+      "missing_from_archive": [],
+      "name": "Aetherius-OS",
+      "placeholder_examples": [
+        ".github/workflows/absorb-apps-and-book.yml",
+        ".github/workflows/add-athena-athletics-app.yml",
+        ".github/workflows/add-project-app-slices.yml",
+        ".gitignore",
+        ".opencode/skills/graphify/SKILL.md",
+        ".opencode/skills/graphify/references/query.md",
+        "BUILD86-R7-FINAL.md",
+        "HOW-TO-RUN-AETHERIUS-IDE.md",
+        "README.md",
+        "TODO_AI_HANDOFF.md",
+        "WORKSTATION-CLOSURE-2026-10-07.md",
+        "apps/APP_ECOSYSTEM_REGISTRY.md",
+        "apps/Athena/build.yaml",
+        "apps/Decentralized Messaging App/THREAT-MODEL.md",
+        "apps/Decentralized Messaging App/build.yaml",
+        "apps/LedgerLands/AGENT.md",
+        "apps/LedgerLands/BUILD-TODO.md",
+        "apps/LedgerLands/_AETHERIUS_IMPORT.json",
+        "apps/LedgerLands/build.yaml",
+        "apps/LedgerLands/docs/AUTH.md",
+        "apps/LedgerLands/docs/BUILD_STATUS.md",
+        "apps/LedgerLands/docs/DECENTRALISED_DATA_POLICY.md",
+        "apps/LedgerLands/docs/OPENCODE-CONTINUATION-PROMPT.md",
+        "apps/LedgerLands/docs/ROADMAP.md",
+        "apps/LedgerLands/docs/TOURNAMENTS.md"
+      ],
+      "placeholder_marked_files": 1209,
+      "ref": "537bfd1e93a24241ecba119f36f74d0c486aaf56",
+      "repository": "jayprophit/Aetherius-OS",
+      "tests": 579,
+      "text_files": 10915,
+      "top_directories_top25": [
+        [
+          "legacy-imports",
+          6782
+        ],
+        [
+          "apps",
+          1436
+        ],
+        [
+          "books",
+          798
+        ],
+        [
+          "docs",
+          540
+        ],
+        [
+          "migrations",
+          428
+        ],
+        [
+          "src",
+          259
+        ],
+        [
+          "components",
+          202
+        ],
+        [
+          "research",
+          193
+        ],
+        [
+          "tools",
+          95
+        ],
+        [
+          "native",
+          67
+        ],
+        [
+          "tests",
+          62
+        ],
+        [
+          "(root)",
+          41
+        ],
+        [
+          "orchestration",
+          28
+        ],
+        [
+          "scripts",
+          26
+        ],
+        [
+          "kernel",
+          20
+        ],
+        [
+          "src-tauri",
+          13
+        ],
+        [
+          ".github",
+          11
+        ],
+        [
+          ".opencode",
+          11
+        ],
+        [
+          "predecessors",
+          11
+        ],
+        [
+          "release",
+          10
+        ],
+        [
+          "acceptance",
+          9
+        ],
+        [
+          "registry",
+          8
+        ],
+        [
+          "packaging",
+          7
+        ],
+        [
+          "deploy",
+          6
+        ],
+        [
+          "public",
+          6
+        ]
+      ],
+      "total_content_bytes": 147866956,
+      "total_text_lines": 2909098,
+      "tree_directories": 2405,
+      "tree_entries": 13498,
+      "tree_files": 11093,
+      "tree_sha": "537bfd1e93a24241ecba119f36f74d0c486aaf56",
+      "tree_truncated": false
+    },
+    {
+      "archive_bytes": 3601958,
+      "archive_files": 800,
+      "archive_sha256": "9c8954393c686fa085810125dde9c954e730bcd655be4cc68fe69c2ecf5f168d",
+      "binary_files": 16,
+      "branch": "main",
+      "categories": {
+        "asset": 8,
+        "configuration": 26,
+        "documentation": 158,
+        "other": 79,
+        "source": 350,
+        "test": 179
+      },
+      "conflicts": [],
+      "dependency_manifests": [
+        "pyproject.toml"
+      ],
+      "docs": 7,
+      "duplicate_content_groups": 5,
+      "duplicate_files_total": 14,
+      "extensions_top20": [
+        [
+          ".py",
+          504
+        ],
+        [
+          ".md",
+          142
+        ],
+        [
+          ".json",
+          100
+        ],
+        [
+          ".txt",
+          16
+        ],
+        [
+          ".ps1",
+          11
+        ],
+        [
+          ".png",
+          8
+        ],
+        [
+          ".js",
+          6
+        ],
+        [
+          "(none)",
+          3
+        ],
+        [
+          ".mjs",
+          2
+        ],
+        [
+          ".html",
+          2
+        ],
+        [
+          ".yml",
+          1
+        ],
+        [
+          ".yaml",
+          1
+        ],
+        [
+          ".jsonl",
+          1
+        ],
+        [
+          ".csv",
+          1
+        ],
+        [
+          ".toml",
+          1
+        ],
+        [
+          ".glb",
+          1
+        ]
+      ],
+      "extra_in_archive": [],
+      "inspection_outcomes": {
+        "content_hashed_binary_not_semantically_decoded": 16,
+        "content_hashed_text_scanned": 784
+      },
+      "languages": {
+        "Binary": 9,
+        "CSV": 1,
+        "HTML": 2,
+        "JSON": 100,
+        "JSON Lines": 1,
+        "JavaScript": 8,
+        "Markdown": 142,
+        "PowerShell": 11,
+        "Python": 504,
+        "TOML": 1,
+        "Text": 16,
+        "Text/Other": 3,
+        "YAML": 2
+      },
+      "missing_from_archive": [],
+      "name": "Agent-Bridge",
+      "placeholder_examples": [
+        "AETHERIUS_HUMAN_VALIDATION_REQUIREMENT.md",
+        "DECENTRALISED_DATA_POLICY.md",
+        "GLOBAL_CAPABILITY_CLOSURE_MATRIX.json",
+        "TODO.md",
+        "TODO_AI_HANDOFF.md",
+        "analyze_repos.py",
+        "analyze_repos_v2.py",
+        "analyze_repos_v3.py",
+        "analyze_repos_v4.py",
+        "app_registry.py",
+        "browser_cdp.py",
+        "build.yaml",
+        "build_normalized_registry.ps1",
+        "comms/fabric.py",
+        "comms/telephone.py",
+        "docs/AETHERIUS-PHASE0-EVIDENCE-INVENTORY-2026-10-15.md",
+        "docs/AETHERIUS_ENGINEERING_DIRECTIVE_AND_DOCUMENT_TO_ARCHITECTURE_PROTOCOL_2026-12-23.md",
+        "docs/CLOUD_HYBRID_RUNTIME_READINESS.md",
+        "docs/GENESIS_AETHERIUS_SCIENCE_REGISTRY_AND_MAT_CONVERSATION_2026-10-03.md",
+        "docs/SUPERVISOR_DASHBOARD_RECONCILIATION.md",
+        "docs/SUPERVISOR_RECOVERY_CHECKPOINT.md",
+        "docs/releases/v0.8/V08_FINAL_ACCEPTANCE_REPORT.md",
+        "extract_dat_deltas.py",
+        "finalize_candidates.ps1",
+        "ides/embedding.py"
+      ],
+      "placeholder_marked_files": 62,
+      "ref": "70f2c227aa8d827f29166b0df10affc5b059c1c3",
+      "repository": "jayprophit/Agent-Bridge",
+      "tests": 179,
+      "text_files": 784,
+      "top_directories_top25": [
+        [
+          "(root)",
+          204
+        ],
+        [
+          "tests",
+          173
+        ],
+        [
+          "docs",
+          139
+        ],
+        [
+          "reports",
+          35
+        ],
+        [
+          "migration",
+          29
+        ],
+        [
+          "compute",
+          28
+        ],
+        [
+          "models",
+          28
+        ],
+        [
+          "scripts",
+          26
+        ],
+        [
+          "tools",
+          17
+        ],
+        [
+          "knowledge_fabric",
+          10
+        ],
+        [
+          "nodes",
+          10
+        ],
+        [
+          "ui",
+          10
+        ],
+        [
+          "multimodal",
+          7
+        ],
+        [
+          "resources",
+          7
+        ],
+        [
+          "agents",
+          6
+        ],
+        [
+          "ides",
+          6
+        ],
+        [
+          "prompts",
+          6
+        ],
+        [
+          "agent",
+          5
+        ],
+        [
+          "benchmarks",
+          5
+        ],
+        [
+          "compat",
+          5
+        ],
+        [
+          "device",
+          5
+        ],
+        [
+          "reference_agent_shell",
+          5
+        ],
+        [
+          "avatar",
+          4
+        ],
+        [
+          "data_fabric",
+          4
+        ],
+        [
+          "delegation_test_fixtures",
+          4
+        ]
+      ],
+      "total_content_bytes": 16368252,
+      "total_text_lines": 440000,
+      "tree_directories": 56,
+      "tree_entries": 856,
+      "tree_files": 800,
+      "tree_sha": "70f2c227aa8d827f29166b0df10affc5b059c1c3",
+      "tree_truncated": false
+    },
+    {
+      "archive_bytes": 149726406,
+      "archive_files": 7261,
+      "archive_sha256": "320d9daafec7f8a1f5ccdca8b91569deed9be4891737f56303ce84f6c8132127",
+      "binary_files": 73,
+      "branch": "main",
+      "categories": {
+        "archive_or_data": 2,
+        "asset": 629,
+        "configuration": 19,
+        "documentation": 1198,
+        "other": 5037,
+        "source": 311,
+        "test": 65
+      },
+      "conflicts": [],
+      "dependency_manifests": [
+        "package-lock.json",
+        "package.json",
+        "studio/package-lock.json",
+        "studio/package.json",
+        "studio/tsconfig.json",
+        "studio/vite.config.ts"
+      ],
+      "docs": 19,
+      "duplicate_content_groups": 9,
+      "duplicate_files_total": 2003,
+      "extensions_top20": [
+        [
+          "(none)",
+          1993
+        ],
+        [
+          ".yaml",
+          1733
+        ],
+        [
+          ".json",
+          1305
+        ],
+        [
+          ".md",
+          998
+        ],
+        [
+          ".svg",
+          582
+        ],
+        [
+          ".txt",
+          199
+        ],
+        [
+          ".mjs",
+          193
+        ],
+        [
+          ".csv",
+          84
+        ],
+        [
+          ".png",
+          35
+        ],
+        [
+          ".ts",
+          23
+        ],
+        [
+          ".css",
+          20
+        ],
+        [
+          ".glb",
+          19
+        ],
+        [
+          ".tsx",
+          19
+        ],
+        [
+          ".py",
+          15
+        ],
+        [
+          ".html",
+          10
+        ],
+        [
+          ".js",
+          8
+        ],
+        [
+          ".pdf",
+          6
+        ],
+        [
+          ".pyc",
+          4
+        ],
+        [
+          ".ps1",
+          3
+        ],
+        [
+          ".webp",
+          2
+        ]
+      ],
+      "extra_in_archive": [],
+      "inspection_outcomes": {
+        "content_hashed_binary_not_semantically_decoded": 71,
+        "content_hashed_oversized_semantic_review_pending": 3,
+        "content_hashed_text_scanned": 7187
+      },
+      "languages": {
+        "Binary": 73,
+        "CSS": 20,
+        "CSV": 84,
+        "HTML": 10,
+        "JSON": 1305,
+        "JavaScript": 201,
+        "Markdown": 998,
+        "PowerShell": 3,
+        "Python": 15,
+        "SVG": 582,
+        "Text": 199,
+        "Text/Other": 1995,
+        "TypeScript": 23,
+        "TypeScript/React": 19,
+        "YAML": 1734
+      },
+      "missing_from_archive": [],
+      "name": "MAT",
+      "placeholder_examples": [
+        "DECENTRALISED_DATA_POLICY.md",
+        "MAT-ADVANCED-RESUME.md",
+        "MAT_CODEX_CONTINUATION_HANDOFF.md",
+        "TODO_AI_HANDOFF.md",
+        "archive/source-intake/integration-2026-09-14/MAT_DISCOVERY_SUMMARY.md",
+        "archive/source-intake/mat-42-52/47.txt",
+        "archive/source-intake/review-briefs-2026-09-09/architecture-review.txt",
+        "archive/source-intake/review-briefs-2026-09-09/studio-recovery-review.txt",
+        "book/book.js",
+        "book/index.html",
+        "book/manifest.json",
+        "book/offline-index.json",
+        "book/search-index.json",
+        "book/styles.css",
+        "book/styles/codex-panels.css",
+        "book/vendor/tex-svg.js",
+        "book/vendor/three.module.js",
+        "build.yaml",
+        "data/indexes/source-navigation.json",
+        "data/intake/review-briefs-2026-09-09.json",
+        "data/intake/user-reference-batches-2026-09-14.json",
+        "data/publication/generated/chapters/0496e616567c285209fa.json",
+        "data/publication/generated/chapters/09ab9e18993448b01cb9.json",
+        "data/publication/generated/chapters/18537200f294e276b68b.json",
+        "data/publication/generated/chapters/1cba0ae470355226a046.json"
+      ],
+      "placeholder_marked_files": 170,
+      "ref": "14b01e55fc72d99179de3fd0fb17c56b2d2c891d",
+      "repository": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+      "tests": 65,
+      "text_files": 7188,
+      "top_directories_top25": [
+        [
+          "records",
+          5229
+        ],
+        [
+          "data",
+          1467
+        ],
+        [
+          "scripts",
+          186
+        ],
+        [
+          "docs",
+          123
+        ],
+        [
+          "book",
+          107
+        ],
+        [
+          "studio",
+          51
+        ],
+        [
+          "archive",
+          50
+        ],
+        [
+          "(root)",
+          16
+        ],
+        [
+          "downloadfiles",
+          15
+        ],
+        [
+          "templates",
+          7
+        ],
+        [
+          "assets",
+          5
+        ],
+        [
+          "dist",
+          3
+        ],
+        [
+          ".github",
+          1
+        ],
+        [
+          "output",
+          1
+        ]
+      ],
+      "total_content_bytes": 421875261,
+      "total_text_lines": 7201011,
+      "tree_directories": 3233,
+      "tree_entries": 10494,
+      "tree_files": 7261,
+      "tree_sha": "14b01e55fc72d99179de3fd0fb17c56b2d2c891d",
+      "tree_truncated": false
+    },
+    {
+      "archive_bytes": 3162223,
+      "archive_files": 239,
+      "archive_sha256": "8992c29960e1646168cfea19431bc52fe69213a0b7caa985dc4e6e8bdf319d5f",
+      "binary_files": 17,
+      "branch": "main",
+      "categories": {
+        "archive_or_data": 1,
+        "configuration": 1,
+        "documentation": 128,
+        "other": 69,
+        "source": 24,
+        "test": 16
+      },
+      "conflicts": [],
+      "dependency_manifests": [],
+      "docs": 7,
+      "duplicate_content_groups": 1,
+      "duplicate_files_total": 10,
+      "extensions_top20": [
+        [
+          ".md",
+          120
+        ],
+        [
+          ".json",
+          27
+        ],
+        [
+          ".yaml",
+          26
+        ],
+        [
+          ".py",
+          17
+        ],
+        [
+          ".png",
+          16
+        ],
+        [
+          "(none)",
+          15
+        ],
+        [
+          ".txt",
+          7
+        ],
+        [
+          ".ps1",
+          5
+        ],
+        [
+          ".yml",
+          2
+        ],
+        [
+          ".js",
+          1
+        ],
+        [
+          ".db",
+          1
+        ],
+        [
+          ".sig",
+          1
+        ],
+        [
+          ".html",
+          1
+        ]
+      ],
+      "extra_in_archive": [],
+      "inspection_outcomes": {
+        "content_hashed_binary_not_semantically_decoded": 17,
+        "content_hashed_text_scanned": 222
+      },
+      "languages": {
+        "Binary": 17,
+        "HTML": 1,
+        "JSON": 27,
+        "JavaScript": 1,
+        "Markdown": 120,
+        "PowerShell": 5,
+        "Python": 17,
+        "Text": 7,
+        "Text/Other": 16,
+        "YAML": 28
+      },
+      "missing_from_archive": [],
+      "name": "hive-mind-rea-template",
+      "placeholder_examples": [
+        ".opencode/skills/graphify/SKILL.md",
+        ".opencode/skills/graphify/references/query.md",
+        "DECENTRALISED_DATA_POLICY.md",
+        "TODO_AI_HANDOFF.md",
+        "data/index.json",
+        "docs/CLOUD-SERVICES-ANALYSIS.md",
+        "docs/COMPETITOR-POLSIA-DEEP-RESEARCH.md",
+        "docs/COVERAGE-AND-GAPS.md",
+        "docs/REQUIREMENT-AUDIT-100.md",
+        "docs/TEAM-BRIEF.md",
+        "graphify-out/graph.html",
+        "scripts/build_requirement_audit.py",
+        "scripts/office.py"
+      ],
+      "placeholder_marked_files": 13,
+      "ref": "151e7ef36bcfd7e68533ca43019669e829b4805e",
+      "repository": "jayprophit/hive-mind-rea-template",
+      "tests": 16,
+      "text_files": 222,
+      "top_directories_top25": [
+        [
+          "hermes",
+          57
+        ],
+        [
+          "docs",
+          44
+        ],
+        [
+          "opencode",
+          22
+        ],
+        [
+          "scripts",
+          17
+        ],
+        [
+          "tests",
+          16
+        ],
+        [
+          "graphify-out",
+          12
+        ],
+        [
+          "obsidian-vault",
+          12
+        ],
+        [
+          ".opencode",
+          11
+        ],
+        [
+          "evidence",
+          11
+        ],
+        [
+          "(root)",
+          9
+        ],
+        [
+          "samples",
+          8
+        ],
+        [
+          "data",
+          5
+        ],
+        [
+          "tools",
+          5
+        ],
+        [
+          "grafana",
+          3
+        ],
+        [
+          "platforms",
+          3
+        ],
+        [
+          ".github",
+          1
+        ],
+        [
+          "core",
+          1
+        ],
+        [
+          "docker",
+          1
+        ],
+        [
+          "mcp",
+          1
+        ]
+      ],
+      "total_content_bytes": 14896400,
+      "total_text_lines": 39611,
+      "tree_directories": 72,
+      "tree_entries": 311,
+      "tree_files": 239,
+      "tree_sha": "151e7ef36bcfd7e68533ca43019669e829b4805e",
+      "tree_truncated": false
+    }
+  ],
+  "schema": "aetherius-recursive-inventory/v1",
+  "scope_note": "All tracked files in each captured revision receive a per-file record. Text files <=10MB are content-hashed and heuristic-scanned; binaries and oversized files are content-hashed but explicitly not semantically decoded.",
+  "totals": {
+    "binary_files": 310,
+    "content_bytes": 661968166,
+    "directories": 5875,
+    "docs": 674,
+    "files": 20390,
+    "placeholder_marked_files": 1597,
+    "repositories": 6,
+    "tests": 1018,
+    "text_files": 20080
+  }
+}
