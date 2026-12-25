@@ -153,3 +153,36 @@ Not yet qualified:
 - full Blockly-style block language, visual debugger, code generator, templates/marketplace;
 - Agent Bridge/Genesis/Aetherius OS/MAT domain adapters;
 - native Touch OS integration and Parent/Child/Grandchild OS permission boundaries.
+
+## 6. VS-F001–VS-F025 hardening pass
+
+A subsequent security/integration pass remediated the independent Visual Studio findings and is
+recorded in `docs/VS_F_REMEDIATION.md`. Key changes:
+
+- every executable block now runs through the migrated authoritative `ToolBoundary.execute`
+  with atomic request receipts, output schema validation, audit records and resource limits;
+- non-zero block token costs are reserved and settled through `BudgetService` (default budget zero);
+- execution requires a configured identity verifier and per-execution `actor_proof`; policy
+  decisions other than exact `allow`/`needs_approval` fail closed;
+- owner approvals are bound to exact graph digest, node ID, block version, parameters and feedback
+  pass; all preflight checks run before any approval is consumed;
+- required/duplicate input connections are validated; condition edges perform real downstream
+  skipping; security/physical/AI-delegation connections have domain-specific validation and runtime
+  behaviour; execution ports order start/end blocks;
+- feedback uses per-edge limits and only repeats cycle-scoped pure nodes; policy/approvals are
+  checked and consumed per pass;
+- workspace file IO uses directory-fd traversal with `O_NOFOLLOW`, atomic temp+fsync+replace writes
+  and `.bak` recovery copies;
+- block versions are explicitly pinned; specialised data types enforce finite domain shapes;
+  graph/node/output/time/size limits are enforced;
+- visual project history requires authenticated actor ownership; execution receipts/checkpoints and
+  non-feedback resume are persisted in the authoritative execution store;
+- untrusted executable plugins are refused and reviewed plugins require owner approval bound to a
+  provenance digest;
+- an authenticated `VisualExecutionService.dispatch()` handler exposes validate/execute to a future
+  browser HTTP client, and declarative UI blocks can be exported as a standalone interactive HTML
+  artifact (partial application-builder scope).
+
+Remaining gaps are explicitly tracked: full data-bound application builder/deployment, dedicated
+Touch OS/voice/spatial runtime environments, OS-isolated third-party plugin execution, and automated
+Playwright/browser/physical-device qualification.
