@@ -10,9 +10,15 @@ jobs:
       - name: Materialize SHA-256 repository archive via API
         run: |
           set -eu
+          # persist-credentials: false - no Git credentials are stored; only a short-lived API token is used for this archive download.
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
           tar -xzf repo.tar.gz --strip-components=1
           rm -f repo.tar.gz
+          git init -q
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git add -A
+          git commit -qm "materialized archive snapshot"
       - name: Registry files parse
         run: |
           python3 -m pip install --quiet pyyaml
