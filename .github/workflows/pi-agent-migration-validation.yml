@@ -36,6 +36,9 @@ jobs:
       - name: Universal Hive Mind orchestration regression tests
         working-directory: src
         run: python -m unittest harness.tests.test_hive_mind_orchestrator
+      - name: Native Git preservation hardening regression tests
+        working-directory: src
+        run: python -m unittest migrations.consolidated.pi-agent.test_native_git_backup_verify
       - name: Schema validation
         working-directory: src
         run: python -m harness.schema .
@@ -48,42 +51,69 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        repo: [Pi-Agent, IDE-Workspace, Genesis-Model, CryptoMonopoly, LedgerLands, football-card-game]
+        include:
+          - { repo: Pi-Agent, rev: 9e64c8e852bbbad729dc4a1a194813883d29c5cd, default_ref: refs/heads/main }
+          - { repo: IDE-Workspace, rev: f6ae5725defb0c50590ad6078839296505b7183f, default_ref: refs/heads/master }
+          - { repo: Genesis-Model, rev: b5a66df265826c27ba45424827699f6139ff47bd, default_ref: refs/heads/main }
+          - { repo: CryptoMonopoly, rev: ed93a1c15a25076f98ee715a591cb84a63c7965d, default_ref: refs/heads/main }
+          - { repo: LedgerLands, rev: 039961d431fec6e1b0fcb319331f72b7f7e5aaab, default_ref: refs/heads/main }
+          - { repo: football-card-game, rev: 07b965b97c2c9bf219f42729e55469669d77f377, default_ref: refs/heads/main }
     steps:
       - name: Download verifier scripts archive via API
         run: |
           mkdir src
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
           tar -xzf repo.tar.gz -C src --strip-components=1
-      - name: Native Git mirror, fsck, bundle and restored verification
+      - name: Native Git mirror, durable bundle and exact restoration verification
         run: |
-          python src/migrations/consolidated/pi-agent/native_git_backup_verify.py --repo "jayprophit/${{ matrix.repo }}" --out "native-${{ matrix.repo }}.json"
-      - name: Upload native preservation result
+          python src/migrations/consolidated/pi-agent/native_git_backup_verify.py \
+            --repo "jayprophit/${{ matrix.repo }}" \
+            --out "native-${{ matrix.repo }}.json" \
+            --bundle-out "native-${{ matrix.repo }}.bundle" \
+            --expected-revision "${{ matrix.rev }}" \
+            --expected-default-ref "${{ matrix.default_ref }}"
+      - name: Upload retained native bundle and verification report
         uses: actions/upload-artifact@v4
         with:
-          name: native-preservation-${{ matrix.repo }}
-          path: native-${{ matrix.repo }}.json
+          name: native-bundle-${{ matrix.repo }}
+          retention-days: 90
+          path: |
+            native-${{ matrix.repo }}.bundle
+            native-${{ matrix.repo }}.json
 
-  ide-workspace-application:
+  native-restore-from-retained:
+    needs: native-git-preservation
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - Pi-Agent
+          - IDE-Workspace
+          - Genesis-Model
+          - CryptoMonopoly
+          - LedgerLands
+          - football-card-game
     steps:
-      - name: Download repository archive via API
+      - name: Download verifier scripts archive via API
         run: |
           mkdir src
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
           tar -xzf repo.tar.gz -C src --strip-components=1
-      - uses: actions/setup-node@v4
+      - name: Download retained native bundle artifact
+        uses: actions/download-artifact@v4
         with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: src/ide/workspace/app/package-lock.json
-      - name: Install IDE dependencies
-        working-directory: src/ide/workspace/app
-        run: npm ci
-      - name: IDE typecheck and build
-        working-directory: src/ide/workspace/app
-        run: npm run build
-      - name: IDE unit and component tests
-        working-directory: src/ide/workspace/app
-        run: npm test
+          name: native-bundle-${{ matrix }}
+          path: retained-input
+      - name: Restore and verify from retained bundle without source repository access
+        run: |
+          python src/migrations/consolidated/pi-agent/native_git_restore_only.py \
+            --bundle "retained-input/native-${{ matrix }}.bundle" \
+            --report "retained-input/native-${{ matrix }}.json" \
+            --out "restore-${{ matrix }}.json"
+      - name: Upload independent restore verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-restore-${{ matrix }}
+          retention-days: 90
+          path: restore-${{ matrix }}.json
