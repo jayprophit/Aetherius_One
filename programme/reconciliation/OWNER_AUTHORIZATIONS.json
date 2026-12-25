@@ -1,0 +1,161 @@
+{
+  "authorisations": [
+    {
+      "conditions": "authorised repositories; no secret exposure",
+      "id": "AUTH-001",
+      "scope": "source_inspection",
+      "source": "cumulative owner directives Stages 1-26",
+      "status": "standing"
+    },
+    {
+      "conditions": "no protected-branch merges without approval; zero additional spend",
+      "id": "AUTH-002",
+      "scope": "development_branch_publication",
+      "source": "cumulative owner directives Stages 1-26",
+      "status": "standing"
+    },
+    {
+      "conditions": "within canonical/development repositories; preserve provenance/licences",
+      "id": "AUTH-003",
+      "scope": "source_modification",
+      "source": "owner directives",
+      "status": "standing"
+    },
+    {
+      "conditions": "all 14 applicable gates; independent acceptance; approval recorded",
+      "id": "AUTH-004",
+      "scope": "repository_retirement",
+      "source": "owner directives: execute authorised retirements only after preservation/integration/acceptance gates pass",
+      "status": "conditional"
+    },
+    {
+      "conditions": "all applicable retirement gates pass; deletion only via authorised GitHub API; verify deletion",
+      "id": "AUTH-005",
+      "repositories": [
+        "Pi-Agent",
+        "LedgerLands",
+        "CryptoMonopoly"
+      ],
+      "scope": "repository_deletion",
+      "source": "prior owner directive (recovered summary): execute authorised retirements only after preservation/integration/acceptance gates pass",
+      "status": "conditional_authorised"
+    },
+    {
+      "conditions": "successful absorption verified; applicable preservation/restoration/integration gates pass; approval recorded",
+      "id": "AUTH-006",
+      "repositories": [
+        "Genesis-Model",
+        "Football Card Game"
+      ],
+      "scope": "repository_deletion",
+      "source": "Kai Stage 26 statement: earlier instructions included conditional deletion authorisation following successful absorption",
+      "status": "conditional_authorised"
+    },
+    {
+      "conditions": "owner explicit authorisation required",
+      "id": "AUTH-007",
+      "repositories": [
+        "IDE-Workspace",
+        "Poietek",
+        "Universal-Bridge"
+      ],
+      "scope": "repository_deletion",
+      "source": "no explicit deletion authorisation recovered",
+      "status": "not_recorded"
+    },
+    {
+      "conditions": "requires explicit owner approval selection",
+      "id": "AUTH-008",
+      "scope": "canonical_branch_integration",
+      "source": "Stage 24/26 owner decision options; no explicit selection recorded in supplied messages",
+      "status": "not_recorded"
+    },
+    {
+      "components": [
+        "LedgerLands",
+        "Universal-Bridge"
+      ],
+      "conditions": "owner/licence-holder decision required; no relicensing performed",
+      "id": "AUTH-009",
+      "scope": "licensing_decisions",
+      "source": "Stage 24/26 options; no explicit selection recorded",
+      "status": "not_recorded"
+    },
+    {
+      "conditions": "no paid services/charges",
+      "id": "AUTH-010",
+      "scope": "financial_expenditure",
+      "source": "standing zero additional paid expenditure policy",
+      "status": "prohibited"
+    },
+    {
+      "conditions": "public docs/APIs; free public GitHub Actions standard runners; no paid provisioning",
+      "id": "AUTH-011",
+      "scope": "external_service_access",
+      "source": "owner directives",
+      "status": "standing_authorised_public"
+    },
+    {
+      "conditions": "owner approval required",
+      "id": "AUTH-012",
+      "scope": "deployment",
+      "source": "no deployment authorisation for protected releases recorded",
+      "status": "not_recorded"
+    }
+  ],
+  "categories": [
+    "source_inspection",
+    "source_modification",
+    "development_branch_publication",
+    "canonical_branch_integration",
+    "licensing_decisions",
+    "repository_retirement",
+    "repository_deletion",
+    "deployment",
+    "financial_expenditure",
+    "external_service_access"
+  ],
+  "generated_at": "2026-12-25T12:02:13Z",
+  "note": "Recovered from supplied owner directives and Kai's Stage 26 statement that conditional deletion authorisation for Genesis-Model and Football Card Game (in addition to Pi-Agent, LedgerLands, CryptoMonopoly) was already given following successful absorption. Authorisations are conditional; no unconditional deletion or licensing permission is inferred.",
+  "owner_actions_pending": [
+    {
+      "action": "canonical branch integration approval",
+      "blocked_gates": [
+        "gate 12 canonical_branch_integration_completed"
+      ],
+      "id": "OA-001",
+      "repos": [
+        "Aetherius-OS master",
+        "Aetherius_One main",
+        "Genesis main"
+      ]
+    },
+    {
+      "action": "licensing boundary decision",
+      "blocked_gates": [
+        "gate 5 licensing_resolved"
+      ],
+      "components": [
+        "LedgerLands",
+        "Universal-Bridge"
+      ],
+      "id": "OA-002"
+    },
+    {
+      "action": "explicit deletion authorisation for IDE-Workspace, Poietek, Universal-Bridge",
+      "blocked_gates": [
+        "gate 13 retirement_approval_recorded"
+      ],
+      "id": "OA-003"
+    },
+    {
+      "action": "renew/authorise deletion execution for the five conditionally authorised repos after remaining gates (independent verification, canonical merge where required)",
+      "blocked_gates": [
+        "gate 12",
+        "independent acceptance"
+      ],
+      "id": "OA-004"
+    }
+  ],
+  "schema": "aetherius.owner-authorisations/v1"
+}
