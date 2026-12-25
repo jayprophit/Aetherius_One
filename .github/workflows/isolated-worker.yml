@@ -50,6 +50,7 @@ jobs:
           set -eu
           # persist-credentials: false - no Git credentials are stored; only a short-lived API token is used for this archive download.
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          ARCHIVE_SHA=$(sha256sum repo.tar.gz | awk '{print $1}')
           tar -xzf repo.tar.gz --strip-components=1
           rm -f repo.tar.gz
           git init -q
@@ -57,6 +58,26 @@ jobs:
           git config user.name CI
           git add -A
           git commit -qm "materialized archive snapshot"
+          python3 - "$ARCHIVE_SHA" <<'PY'
+          import json, os, subprocess, sys, time
+          binding = {
+            "schema": "aetherius-ci-source-binding/v1",
+            "repository": os.environ.get("GITHUB_REPOSITORY"),
+            "event": os.environ.get("GITHUB_EVENT_NAME"),
+            "ref": os.environ.get("GITHUB_REF_NAME"),
+            "authoritative_remote_revision": os.environ.get("GITHUB_SHA"),
+            "archive_sha256": sys.argv[1],
+            "archive_source": "GitHub API tarball of authoritative revision",
+            "materialized_snapshot_commit": subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip(),
+            "snapshot_note": "materialized local Git snapshot is synthetic and is not an authoritative remote commit identity",
+            "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+            "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+            "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+          }
+          os.makedirs("ci", exist_ok=True)
+          with open("ci/source-binding.json", "w", encoding="utf-8") as f:
+              json.dump(binding, f, indent=2, sort_keys=True)
+          PY
       - name: Validate fixed synthetic worker contract inputs
         env:
           JOB_ID: ${{ inputs.job_id }}

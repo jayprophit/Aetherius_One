@@ -12,6 +12,7 @@ jobs:
           set -eu
           # persist-credentials: false - no Git credentials are stored; only a short-lived API token is used for this archive download.
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          ARCHIVE_SHA=$(sha256sum repo.tar.gz | awk '{print $1}')
           tar -xzf repo.tar.gz --strip-components=1
           rm -f repo.tar.gz
           git init -q
@@ -19,6 +20,26 @@ jobs:
           git config user.name CI
           git add -A
           git commit -qm "materialized archive snapshot"
+          python3 - "$ARCHIVE_SHA" <<'PY'
+          import json, os, subprocess, sys, time
+          binding = {
+            "schema": "aetherius-ci-source-binding/v1",
+            "repository": os.environ.get("GITHUB_REPOSITORY"),
+            "event": os.environ.get("GITHUB_EVENT_NAME"),
+            "ref": os.environ.get("GITHUB_REF_NAME"),
+            "authoritative_remote_revision": os.environ.get("GITHUB_SHA"),
+            "archive_sha256": sys.argv[1],
+            "archive_source": "GitHub API tarball of authoritative revision",
+            "materialized_snapshot_commit": subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip(),
+            "snapshot_note": "materialized local Git snapshot is synthetic and is not an authoritative remote commit identity",
+            "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+            "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+            "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+          }
+          os.makedirs("ci", exist_ok=True)
+          with open("ci/source-binding.json", "w", encoding="utf-8") as f:
+              json.dump(binding, f, indent=2, sort_keys=True)
+          PY
       - name: Registry files parse
         run: |
           python3 -m pip install --quiet pyyaml
@@ -48,39 +69,10 @@ jobs:
         with:
           name: mission-control
           path: dist/mission.html
+      - name: Upload machine-readable source binding
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-binding
+          path: ci/source-binding.json
       - name: Basic secret scan
-        run: |
-          set -e
-          python3 - <<'PY'
-          import os, re, sys
-          # Round 2: never print matched credential material; report redacted locations only;
-          # scanner errors are failures; fixed tests-directory exclusion (previously ineffective).
-          pats = [re.compile(r) for r in [
-              '(?<![A-Za-z0-9_-])s'+'k-[A-Za-z0-9_-]{20,}', '(?<![A-Za-z0-9_-])gh'+'p_[A-Za-z0-9]{20,}', '(?<![A-Za-z0-9_-])github'+'_pat_[A-Za-z0-9_]{20,}',
-              '-----BEGIN [A-Z ]*PRIVATE KEY-----', 'AKIA[0-9A-Z]{16}', 'xox[baprs]-[A-Za-z0-9-]{10,}',
-          ]]
-          # synthetic fixtures explicitly allow-listed by exact relative path (narrow, not whole dirs)
-          allow = {".github/workflows/validate.yml"}
-          findings = []
-          try:
-              for d, dirs, fs in os.walk("."):
-                  dirs[:] = [x for x in dirs if x not in (".git", "node_modules", "dist", "__pycache__")]
-                  for f in fs:
-                      rel = os.path.relpath(os.path.join(d, f), ".").replace(os.sep, "/")
-                      if rel in allow: continue
-                      p = os.path.join(d, f)
-                      try:
-                          if os.path.getsize(p) > 2_000_000: continue
-                          t = open(p, encoding="utf-8", errors="ignore").read()
-                      except OSError as e:
-                          print("scan read error:", rel, type(e).__name__); sys.exit(2)
-                      for i, pat in enumerate(pats):
-                          if pat.search(t):
-                              findings.append((rel, "rule%d" % (i + 1)))
-          except Exception as e:
-              print("scanner error:", type(e).__name__); sys.exit(2)
-          if findings:
-              for rel, rule in findings: print("possible secret (redacted) in", rel, "rule", rule)
-              sys.exit(1)
-          print("secret scan clean")
-          PY
+        run: python3 tools/secret_scan.py

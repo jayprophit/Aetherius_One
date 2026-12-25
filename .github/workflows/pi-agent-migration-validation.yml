@@ -15,13 +15,35 @@ jobs:
         run: |
           mkdir src
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          ARCHIVE_SHA=$(sha256sum repo.tar.gz | awk '{print $1}')
           tar -xzf repo.tar.gz -C src --strip-components=1
+          rm -f repo.tar.gz
           cd src
           git init -q
           git config user.email ci@example.invalid
           git config user.name CI
           git add -A
           git commit -qm "materialized migration snapshot for harness qualification"
+          python3 - "$ARCHIVE_SHA" <<'PY'
+          import json, os, subprocess, sys, time
+          binding = {
+            "schema": "aetherius-ci-source-binding/v1",
+            "repository": os.environ.get("GITHUB_REPOSITORY"),
+            "event": os.environ.get("GITHUB_EVENT_NAME"),
+            "ref": os.environ.get("GITHUB_REF_NAME"),
+            "authoritative_remote_revision": os.environ.get("GITHUB_SHA"),
+            "archive_sha256": sys.argv[1],
+            "archive_source": "GitHub API tarball of authoritative revision",
+            "materialized_snapshot_commit": subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip(),
+            "snapshot_note": "materialized local Git snapshot is synthetic and is not an authoritative remote commit identity",
+            "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+            "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+            "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+          }
+          os.makedirs("ci", exist_ok=True)
+          with open("ci/source-binding.json", "w", encoding="utf-8") as f:
+              json.dump(binding, f, indent=2, sort_keys=True)
+          PY
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - name: Verify source archive, manifest and integrated harness parity
@@ -45,6 +67,11 @@ jobs:
       - name: Run migrated Pi-Agent harness tests
         working-directory: src
         run: python -m unittest discover -s harness/tests
+      - name: Upload machine-readable source binding
+        uses: actions/upload-artifact@v4
+        with:
+          name: migration-source-binding
+          path: src/ci/source-binding.json
 
   native-git-preservation:
     runs-on: ubuntu-latest
