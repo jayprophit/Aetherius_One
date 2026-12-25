@@ -46,11 +46,13 @@ def main():
         digest = sha256_file(args.bundle)
         result["bundle_sha256"] = digest; result["bundle_bytes"] = os.path.getsize(args.bundle)
         if digest != rep.get("bundle_sha256"): errors.append("bundle sha256 differs from retained report")
-        run(["git", "bundle", "verify", args.bundle])
-        result["bundle_verify_ok"] = True
         with tempfile.TemporaryDirectory() as td:
+            check_repo = os.path.join(td, "check.git")
+            run(["git", "init", "-q", "--bare", check_repo])
+            run(["git", "-C", check_repo, "bundle", "verify", os.path.abspath(args.bundle)])
+            result["bundle_verify_ok"] = True
             restored = os.path.join(td, "restored.git")
-            run(["git", "clone", "--mirror", args.bundle, restored])
+            run(["git", "clone", "--mirror", os.path.abspath(args.bundle), restored])
             run(["git", "-C", restored, "fsck", "--full"])
             result["restored_fsck_ok"] = True
             rr = refs(restored)
