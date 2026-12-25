@@ -111,9 +111,9 @@ class VisualHttpHandler(BaseHTTPRequestHandler):
         out = self.server.service.dispatch("POST", path, body, actor or "", proof)
         if out.get("ok"):
             status = 200
-        elif out.get("error") == "authentication_failed":
+        elif out.get("error") in ("authentication_failed", "actor_required"):
             status = 401
-        elif out.get("error") in ("actor_required", "actor_mismatch"):
+        elif out.get("error") == "actor_mismatch":
             status = 403
         elif out.get("error") in ("method_not_allowed", "not_found"):
             status = 405 if out.get("error") == "method_not_allowed" else 404
