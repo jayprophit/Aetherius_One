@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
       - name: Structured ordinary-suite evidence (clean tree, external runtime dir)
         run: |
           mkdir -p "$RUNNER_TEMP/g19-runtime/evidence" "$RUNNER_TEMP/g19-runtime/artifacts"

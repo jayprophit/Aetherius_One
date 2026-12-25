@@ -47,6 +47,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.head_ref || github.ref_name }}
+        with:
           persist-credentials: false
       - name: Validate fixed synthetic worker contract inputs
         env:
@@ -127,6 +129,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -230,6 +234,8 @@ jobs:
           print("fixed synthetic roundtrip request validated; workflow blob", wf_blob)
           PY
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
         with:
           ref: ${{ steps.request.outputs.source_revision }}
           path: source
