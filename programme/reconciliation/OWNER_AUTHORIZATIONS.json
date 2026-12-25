@@ -85,11 +85,21 @@
       "scope": "financial_expenditure",
       "source": "Stage 29 POL-RESOURCE-0001",
       "status": "policy_free_first_cap_zero"
+    },
+    {
+      "authority": "Owner standing instruction",
+      "conditions": "qualified development/consolidation branches; applicable integration, security, preservation and verification checks pass; preserve history/licenses/provenance",
+      "id": "AUTH-018",
+      "scope": "canonical_branch_integration",
+      "source": "Owner Stage 30 standing authorisation (2026-12-25)",
+      "status": "authorised_standing"
     }
   ],
   "canonical_merge_authorization": {
-    "note": "Stage 29 message states protected canonical branch integration remains subject to separately recorded authorisation; the confirmation sentence was not included in the supplied instruction.",
-    "status": "not_recorded"
+    "authority": "Owner standing instruction 2026-12-25: Kai and Pi authorised to merge qualified development and consolidation branches into canonical branches of all five primary repositories after applicable integration, security, preservation and verification checks pass",
+    "conditions": "checks must pass; branch protection respected; authorisation is not technical completion evidence",
+    "effective_date": "2026-12-25",
+    "status": "authorised_standing"
   },
   "categories": [
     "source_inspection",
@@ -103,21 +113,9 @@
     "financial_expenditure",
     "external_service_access"
   ],
-  "generated_at": "2026-12-25T12:33:28Z",
-  "note": "Recovered from supplied owner directives and Kai's Stage 26 statement that conditional deletion authorisation for Genesis-Model and Football Card Game (in addition to Pi-Agent, LedgerLands, CryptoMonopoly) was already given following successful absorption. Authorisations are conditional; no unconditional deletion or licensing permission is inferred. Stage 29 owner instruction (2026-12-25) adds explicit licensing authority, deletion authorisation for all eight predecessors, Kai appointment as technical verification and acceptance representative for all 620 requirements, and POL-RESOURCE-0001 free-first resource policy. These authorisations permit work; they are not evidence that work/acceptance is complete. Canonical branch merging is still not explicitly authorised in the supplied instruction.",
+  "generated_at": "2026-12-25T12:45:37Z",
+  "note": "Recovered from supplied owner directives and Kai's Stage 26 statement that conditional deletion authorisation for Genesis-Model and Football Card Game (in addition to Pi-Agent, LedgerLands, CryptoMonopoly) was already given following successful absorption. Authorisations are conditional; no unconditional deletion or licensing permission is inferred. Stage 29 owner instruction (2026-12-25) adds explicit licensing authority, deletion authorisation for all eight predecessors, Kai appointment as technical verification and acceptance representative for all 620 requirements, and POL-RESOURCE-0001 free-first resource policy. These authorisations permit work; they are not evidence that work/acceptance is complete. Canonical branch merging is still not explicitly authorised in the supplied instruction. Stage 30 standing canonical merge authorisation recorded; qualified canonical merges executed 2026-12-25 (Aetherius-OS, Aetherius_One, Agent-Bridge).",
   "owner_actions_pending": [
-    {
-      "action": "canonical branch integration approval",
-      "blocked_gates": [
-        "gate 12 canonical_branch_integration_completed"
-      ],
-      "id": "OA-001",
-      "repos": [
-        "Aetherius-OS master",
-        "Aetherius_One main",
-        "Genesis main"
-      ]
-    },
     {
       "action": "licensing boundary decision",
       "blocked_gates": [
