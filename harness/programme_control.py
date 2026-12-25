@@ -27,6 +27,24 @@ try:  # POSIX
 except Exception:  # pragma: no cover
     fcntl = None  # type: ignore
 
+try:  # Windows
+    import msvcrt  # type: ignore
+except Exception:  # pragma: no cover
+    msvcrt = None  # type: ignore
+
+_PATH_LOCKS = {}
+_PATH_LOCKS_GUARD = threading.Lock()
+
+
+def _path_thread_lock(path):
+    key = os.path.abspath(path)
+    with _PATH_LOCKS_GUARD:
+        lock = _PATH_LOCKS.get(key)
+        if lock is None:
+            lock = threading.RLock()
+            _PATH_LOCKS[key] = lock
+        return lock
+
 STATE_SCHEMA = "aetherius.programme-control/v1"
 JOURNAL_SCHEMA = "aetherius.programme-event/v1"
 STATUSES = ("queued", "leased", "in_progress", "blocked", "completed", "cancelled")
@@ -67,27 +85,48 @@ def _digest(obj):
 
 class _FileLock:
     def __init__(self, path):
+        self.state_path = path
         self.path = path + ".lock" if path else None
         self.fd = None
+        self._thread_lock = _path_thread_lock(path) if path else None
+        self._thread_held = False
 
     def __enter__(self):
-        if self.path and fcntl is not None:
+        if self._thread_lock is not None:
+            self._thread_lock.acquire()
+            self._thread_held = True
+        if self.path:
             os.makedirs(os.path.dirname(os.path.abspath(self.path)), exist_ok=True)
             self.fd = os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600)
             try:
-                fcntl.flock(self.fd, fcntl.LOCK_EX)
+                if fcntl is not None:
+                    fcntl.flock(self.fd, fcntl.LOCK_EX)
+                elif msvcrt is not None:
+                    if os.fstat(self.fd).st_size == 0:
+                        os.write(self.fd, b"\0")
+                    os.lseek(self.fd, 0, 0)
+                    msvcrt.locking(self.fd, msvcrt.LK_LOCK, 1)
             except OSError:
                 os.close(self.fd)
                 self.fd = None
         return self
 
     def __exit__(self, *exc):
-        if self.fd is not None:
-            try:
-                fcntl.flock(self.fd, fcntl.LOCK_UN)
-            finally:
-                os.close(self.fd)
-                self.fd = None
+        try:
+            if self.fd is not None:
+                try:
+                    if fcntl is not None:
+                        fcntl.flock(self.fd, fcntl.LOCK_UN)
+                    elif msvcrt is not None:
+                        os.lseek(self.fd, 0, 0)
+                        msvcrt.locking(self.fd, msvcrt.LK_UNLCK, 1)
+                finally:
+                    os.close(self.fd)
+                    self.fd = None
+        finally:
+            if self._thread_held and self._thread_lock is not None:
+                self._thread_lock.release()
+                self._thread_held = False
 
 
 def _atomic_write(path, payload):
@@ -99,7 +138,14 @@ def _atomic_write(path, payload):
             json.dump(payload, f, sort_keys=True, separators=(",", ":"), allow_nan=False, ensure_ascii=False)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tmp, path)
+        for attempt in range(50):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if attempt == 49:
+                    raise
+                time.sleep(0.02)
     except Exception:
         try:
             os.unlink(tmp)
