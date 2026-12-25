@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-25T13:06:05Z",
+  "policy_id": "POL-SCOPE-0001",
+  "recovery_blockers": [
+    {
+      "id": "SCOPE-REC-001",
+      "item": "Verbatim 102-section Genesis master handoff attachment",
+      "scope": "ecosystem",
+      "status": "blocked_missing_artifact"
+    }
+  ],
+  "schema": "aetherius.scope-register/v1",
+  "scope_items": [
+    {
+      "area": "IDE",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-001",
+      "status": "TARGET_NOT_VERIFIED"
+    },
+    {
+      "area": "Visual development",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-002",
+      "status": "TARGET_NOT_VERIFIED"
+    },
+    {
+      "area": "Harness engineering",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-003",
+      "status": "TARGET_NOT_VERIFIED"
+    },
+    {
+      "area": "Execution fabric",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-004",
+      "status": "TARGET_NOT_VERIFIED"
+    },
+    {
+      "area": "Orchestration",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-005",
+      "status": "TARGET_NOT_VERIFIED"
+    },
+    {
+      "area": "AI interoperability",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-006",
+      "status": "TARGET_NOT_VERIFIED"
+    },
+    {
+      "area": "Engineering",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-007",
+      "status": "TARGET_NOT_VERIFIED"
+    },
+    {
+      "area": "Knowledge",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-008",
+      "status": "TARGET_NOT_VERIFIED"
+    },
+    {
+      "area": "Automation",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-009",
+      "status": "TARGET_NOT_VERIFIED"
+    },
+    {
+      "area": "Verification",
+      "canonical_ref": "docs/scope/COMPLETE_PRODUCT_SCOPE.md",
+      "id": "A1-SCOPE-010",
+      "status": "TARGET_NOT_VERIFIED"
+    }
+  ]
+}
