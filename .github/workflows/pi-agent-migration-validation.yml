@@ -16,6 +16,12 @@ jobs:
           mkdir src
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
           tar -xzf repo.tar.gz -C src --strip-components=1
+          cd src
+          git init -q
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git add -A
+          git commit -qm "materialized migration snapshot for harness qualification"
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - name: Verify source archive, manifest and integrated harness parity
