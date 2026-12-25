@@ -1,0 +1,97 @@
+name: isolated-worker-qualification
+
+# Fixed, narrowly scoped isolation qualification probe. Manual dispatch only.
+# NOTE: workflow_dispatch requires this workflow on the repository default branch (docs verified
+# 2026-12-20). Do not merge to main to bypass; owner decision required for default-branch presence.
+# Accepts only qualification id, challenge nonce and config digest; no commands/job specs.
+on:
+  workflow_dispatch:
+    inputs:
+      qualification_id:
+        description: "QUAL-#### id"
+        required: true
+        type: string
+      challenge_nonce:
+        description: "one-use qualification nonce"
+        required: true
+        type: string
+      config_digest:
+        description: "sha256 qualification configuration digest"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  qualification-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate qualification inputs
+        env:
+          QUAL_ID: ${{ inputs.qualification_id }}
+          CHALLENGE: ${{ inputs.challenge_nonce }}
+          CONFIG_DIGEST: ${{ inputs.config_digest }}
+        run: |
+          set -eu
+          printf '%s' "$QUAL_ID" | grep -Eq '^QUAL-[0-9]{4}$' || { echo "invalid qualification id" >&2; exit 2; }
+          printf '%s' "$CHALLENGE" | grep -Eq '^[A-Za-z0-9_-]{16,128}$' || { echo "invalid challenge nonce" >&2; exit 2; }
+          printf '%s' "$CONFIG_DIGEST" | grep -Eq '^sha256:[0-9a-f]{64}$' || { echo "invalid config digest" >&2; exit 2; }
+      - name: Run fixed qualification probe in restricted container
+        env:
+          QUAL_ID: ${{ inputs.qualification_id }}
+          CHALLENGE: ${{ inputs.challenge_nonce }}
+          CONFIG_DIGEST: ${{ inputs.config_digest }}
+          TRIGGER_COMMIT: ${{ github.sha }}
+          WORKFLOW_BLOB_SHA: ${{ github.workflow_sha }}
+        run: |
+          set -eu
+          docker run --rm \
+            --name "qualification-probe-${QUAL_ID}" \
+            --network none \
+            --read-only \
+            --user 65534:65534 \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
+            --memory 256m \
+            --memory-swap 256m \
+            --cpus 1 \
+            --pids-limit 64 \
+            --ulimit nofile=256:256 \
+            --ulimit nproc=64:64 \
+            --ipc none \
+            --mount type=bind,source="$PWD",target=/workspace,readonly \
+            -w /workspace \
+            -e QUALIFICATION_ID="$QUAL_ID" \
+            -e CHALLENGE_NONCE="$CHALLENGE" \
+            -e GITHUB_REPOSITORY \
+            -e GITHUB_SHA \
+            -e GITHUB_WORKFLOW_REF \
+            -e GITHUB_RUN_ID \
+            -e GITHUB_RUN_ATTEMPT \
+            python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 \
+            python3 harness/worker_isolation_probe.py \
+              --qualification-id "$QUAL_ID" \
+              --challenge-nonce "$CHALLENGE" \
+              --container-image "python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14" \
+              --container-image-digest "sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14" \
+              --source-revision "$TRIGGER_COMMIT" \
+              --trigger-commit "$TRIGGER_COMMIT" \
+              --workflow-commit "$TRIGGER_COMMIT" \
+              --workflow-file-blob-sha "$WORKFLOW_BLOB_SHA" \
+              --workflow-run-head-sha "$TRIGGER_COMMIT" \
+              --workflow-ref ".github/workflows/isolated-worker-qualification.yml" \
+              --runtime-config-digest "sha256:c74ce9867e6041843627a06c80344ac329833dba8a508293087e50cd91245440" \
+              --probe-version "iso-probe-1" \
+              --policy-version "isolation-policy-1" > proof.json
+      - name: Upload qualification proof artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualification-proof-${{ inputs.qualification_id }}
+          path: proof.json
+          retention-days: 7

@@ -1,0 +1,730 @@
+# Pi-Agent — open-resource registry (schema + initial candidate catalogue)
+# NOTHING here is installed, tested, approved or verified. status: candidate means "discovered".
+# automatic_installation is always false. Licence, security, compatibility and commercial-use
+# must be verified per resource before integration (see assessment.rubric).
+schema: 1.0
+status: catalogue_only
+automatic_installation: false
+owner_policy_required: true
+
+record_schema:
+  id: RES-000001            # permanent id, never reused
+  name: llama.cpp
+  type: inference-engine
+  source: null              # URL (verify before use)
+  status: candidate         # candidate | under_assessment | approved | rejected | retired
+  provenance: {commit: null, release: null, content_hash: null, retrieved_at: null}
+  assessment: {licence_verified: false, security_reviewed: false, compatibility_tested: false, commercial_use_verified: false}
+  integration: {genesis: candidate, aetherius_one: candidate, agent_bridge: candidate}
+  platforms: {ipados: unverified, android: unverified, desktop: future, cloud: candidate}
+  resources: {memory_requirements: null, storage_requirements: null, compute_requirements: null, estimated_cost: null}
+  verification: {tests: [], evidence: [], independent_review: pending}
+  permissions: {automatic_installation: false, owner_policy_required: true}
+
+assessment_rubric:
+  scale: 0-10 each, weighted total out of 100
+  weights:
+    functional_suitability: 20
+    licence_compatibility: 15
+    security: 15
+    mobile_compatibility: 10
+    maintenance_and_activity: 10
+    test_coverage_and_evidence: 10
+    resource_efficiency: 10
+    integration_complexity: 5
+    long_term_portability: 5
+  hard_blocks: [licensing incompatibility for intended use, critical security issue, unauthorised permissions required]
+  note: star count alone is not a criterion.
+
+acquisition_lifecycle:
+  steps: [discover, classify, deduplicate, investigate (REA), inspect licence/security/privacy, benchmark, adapt, verify, owner approval, integrate, monitor (God's Eye), maintain]
+  rule: a discovered resource is never treated as approved or installed.
+
+candidate_catalogue:
+  note: grouped candidate list; each item is unverified. Prefer the initial stack at the bottom.
+  by_domain:
+    harnesses_agents_orchestration:
+      - {name: Pi, note: current orchestrator}
+      - {name: Hermes Agent, note: reference only}
+      - {name: OpenCode}
+      - {name: OpenClaw}
+      - {name: OpenAI Codex}
+      - {name: OpenHands}
+      - {name: LangGraph}
+      - {name: LangChain}
+      - {name: AutoGen}
+      - {name: CrewAI}
+      - {name: Pydantic AI}
+      - {name: OpenAI Agents SDK}
+      - {name: Google ADK}
+      - {name: Agno}
+      - {name: smolagents}
+      - {name: MetaGPT}
+      - {name: DSPy}
+      - {name: Haystack}
+      - {name: LlamaIndex}
+      - {name: CAMEL}
+      - {name: SWE-agent}
+    models_and_inference:
+      - {name: Hugging Face Models}
+      - {name: ModelScope}
+      - {name: Ollama}
+      - {name: Kaggle Models}
+      - {name: OpenRouter}
+      - {name: llama.cpp}
+      - {name: GGML}
+      - {name: MLC LLM}
+      - {name: MLX}
+      - {name: ExecuTorch}
+      - {name: ONNX Runtime}
+      - {name: LiteRT}
+      - {name: MediaPipe}
+      - {name: Transformers}
+      - {name: PyTorch}
+      - {name: vLLM}
+      - {name: SGLang}
+      - {name: Candle}
+      - {name: Burn}
+      - {name: Unsloth}
+      - {name: Axolotl}
+      - {name: nanoGPT}
+      - {name: LitGPT}
+      - {name: Tokenizers}
+      - {name: SentencePiece}
+    skills_plugins_interop:
+      - {name: Agent Skills specification}
+      - {name: Anthropic Skills, licence_note: reference only}
+      - {name: OpenAI Skills, licence_note: reference only}
+      - {name: MCP Servers}
+      - {name: MCP Registry}
+      - {name: MCP Python SDK}
+      - {name: MCP TypeScript SDK}
+      - {name: A2A}
+      - {name: OpenAPI}
+      - {name: Public APIs}
+      - {name: n8n, licence_note: check licence}
+      - {name: Activepieces}
+      - {name: Node-RED}
+      - {name: Dify}
+      - {name: Flowise}
+      - {name: Langflow}
+      - {name: Composio}
+    voice_conversation_digital_humans:
+      - {name: Whisper}
+      - {name: whisper.cpp}
+      - {name: Kokoro}
+      - {name: Piper}
+      - {name: sherpa-onnx}
+      - {name: Silero VAD}
+      - {name: openWakeWord}
+      - {name: OpenVoice}
+      - {name: Pipecat}
+      - {name: LiveKit Agents}
+      - {name: OpenCV}
+      - {name: OpenAvatarChat}
+      - {name: LivePortrait}
+      - {name: MuseTalk}
+      - {name: Three.js}
+      - {name: three-vrm}
+      - {name: Blender}
+      - {name: OpenXR}
+    multimodal_creative:
+      - {name: ComfyUI}
+      - {name: Diffusers}
+      - {name: FLUX, licence_note: check model licence}
+      - {name: Krita}
+      - {name: GIMP}
+      - {name: AudioCraft}
+      - {name: Stable Audio Tools}
+      - {name: Demucs}
+      - {name: Audacity}
+      - {name: LMMS}
+      - {name: Wan Video}
+      - {name: LTX-Video}
+      - {name: HunyuanVideo}
+      - {name: FFmpeg}
+      - {name: Kdenlive}
+      - {name: TripoSR}
+      - {name: Hunyuan3D}
+      - {name: COLMAP}
+      - {name: Open3D}
+      - {name: MeshLab}
+      - {name: Godot}
+      - {name: Bevy}
+      - {name: Phaser}
+      - {name: Babylon.js}
+      - {name: raylib}
+    memory_knowledge:
+      - {name: Mem0}
+      - {name: Letta}
+      - {name: GraphRAG}
+      - {name: LightRAG}
+      - {name: NetworkX}
+      - {name: Neo4j}
+      - {name: Qdrant}
+      - {name: Chroma}
+      - {name: FAISS}
+      - {name: sqlite-vec}
+      - {name: Logseq}
+      - {name: Joplin}
+      - {name: AFFiNE}
+      - {name: AppFlowy}
+      - {name: Docling}
+      - {name: Apache Tika}
+      - {name: Tesseract}
+      - {name: Open WebUI}
+      - {name: Obsidian, note: 'owner-requested 19 Dec 2026; candidate local Markdown vault viewer over second-brain/ and docs/; free for personal use per vendor terms — licence/commercial terms unverified', status: candidate}
+      - {name: Graphite, aka: graphify, note: 'owner confirmed 19 Dec 2026 Graphite = graphify — wikilink graph export skill/plugin in hive-mind-rea-template (optional layer; Obsidian already draws graph natively); candidate viewer for second-brain vault; no integration built', status: candidate, see: second-brain/notes/HIVE-MIND-REA-TEMPLATE.md}
+      - {name: Demobase, note: 'owner-requested 19 Dec 2026; per hive-mind-rea-template README: a sample/vector store for demos, optional index layer disabled by default, not shipped; pick one semantic layer only', status: candidate, see: second-brain/notes/HIVE-MIND-REA-TEMPLATE.md}
+      - {name: REA (Reverse Engineer Anything), note: 'reference platform for REA workbench; upstream identifier morluto/rea per deep-dive — verify licence/current state before use; no code copied', status: candidate, owner_note: second-brain/notes/REA.md}
+      - {name: Craft Anything, note: 'per hive README a real MCP tool (craft-anything 0.6.0, 38 tools over stdio); our own capability plan in second-brain/notes/CRAFT-ANYTHING.md; wire via Pi MCP client when a host is reachable', status: candidate, owner_note: second-brain/notes/CRAFT-ANYTHING.md}
+      - {name: Jev (OpenCode Go decision model), note: 'hosted reference — System One typed-question endpoint; optional only; our free equivalent is harness/decision.py', status: reference, see: second-brain/notes/JEV.md}
+      - {name: Own JEV-equivalent decision engine, note: 'implemented: harness/decision.py (free, offline, deterministic, zero tokens) + 11 tests', status: implemented, see: second-brain/notes/JEV.md}
+      - {name: Laya, note: 'owner clarified 19 Dec 2026: Laya is an alternative to JEV (typed-question decision engine). Implemented as soft-evidence engine evaluate_laya() in harness/decision.py with 6 tests; no external dependency', status: implemented, see: second-brain/notes/LAYA.md}
+      - {name: Hive Mind REA Template, note: 'jayprophit/hive-mind-rea-template — inspected read-only 19 Dec 2026; reuse conventions/docs/index patterns; not duplicated', status: existing_owner_repo, see: second-brain/notes/HIVE-MIND-REA-TEMPLATE.md}
+    browser_rea_reverse_engineering:
+      - {name: Playwright}
+      - {name: Puppeteer}
+      - {name: Selenium}
+      - {name: Browser Use}
+      - {name: Stagehand}
+      - {name: Scrapy}
+      - {name: Crawl4AI}
+      - {name: Firecrawl}
+      - {name: Appium}
+      - {name: Maestro}
+      - {name: Termux}
+      - {name: Termux API}
+      - {name: Tree-sitter}
+      - {name: Ghidra}
+      - {name: JADX}
+      - {name: Apktool}
+      - {name: Radare2}
+      - {name: mitmproxy}
+      - {name: Wireshark}
+      - {name: Graphviz}
+      - {name: Mermaid}
+    decentralised_comms:
+      - {name: Nostr NIPs}
+      - {name: nostr-tools}
+      - {name: rust-nostr}
+      - {name: Amethyst}
+      - {name: Damus}
+      - {name: Amber}
+      - {name: strfry}
+      - {name: Blossom}
+      - {name: Bitcoin Core}
+      - {name: LND}
+      - {name: Alby}
+      - {name: Ethereum Geth}
+      - {name: Foundry}
+      - {name: OpenZeppelin}
+      - {name: Safe}
+      - {name: IPFS Kubo}
+      - {name: libp2p}
+      - {name: Bitchat}
+      - {name: Meshtastic}
+      - {name: Matrix}
+      - {name: Element}
+      - {name: SimpleX}
+      - {name: LiveKit}
+      - {name: Jitsi}
+      - {name: Asterisk}
+      - {name: FreeSWITCH}
+      - {name: Linphone}
+      - {name: coturn}
+    gods_eye_monitoring:
+      - {name: Grafana}
+      - {name: Prometheus}
+      - {name: OpenTelemetry}
+      - {name: Loki}
+      - {name: Tempo}
+      - {name: OpenSearch}
+      - {name: Wazuh}
+      - {name: Suricata}
+      - {name: Uptime Kuma}
+      - {name: Netdata}
+      - {name: Home Assistant}
+      - {name: QGIS}
+      - {name: CesiumJS}
+      - {name: MapLibre}
+      - {name: Apache Superset}
+      - {name: Metabase}
+    business_finance:
+      - {name: ERPNext}
+      - {name: Odoo}
+      - {name: Dolibarr}
+      - {name: Twenty}
+      - {name: Mautic}
+      - {name: Chatwoot}
+      - {name: Medusa}
+      - {name: Saleor}
+      - {name: Invoice Ninja}
+      - {name: Actual Budget}
+      - {name: Firefly III}
+      - {name: Kill Bill}
+      - {name: CCXT}
+      - {name: Freqtrade}
+      - {name: Hummingbot}
+      - {name: QuantConnect Lean}
+      - {name: OpenBB}
+      - {name: "guardrail: paper_or_readonly_first"}
+    science_engineering_simulation:
+      - {name: NumPy}
+      - {name: SciPy}
+      - {name: SymPy}
+      - {name: JAX}
+      - {name: Z3}
+      - {name: Lean}
+      - {name: OR-Tools}
+      - {name: PyMC}
+      - {name: DEAP}
+      - {name: FreeCAD}
+      - {name: OpenSCAD}
+      - {name: CadQuery}
+      - {name: OpenFOAM}
+      - {name: SU2}
+      - {name: FEniCS}
+      - {name: Elmer FEM}
+      - {name: OpenModelica}
+      - {name: OpenMDAO}
+      - {name: KiCad}
+      - {name: Qucs-S}
+      - {name: LAMMPS}
+      - {name: Quantum ESPRESSO}
+      - {name: RDKit}
+      - {name: Open Babel}
+      - {name: DeepChem}
+      - {name: Biopython}
+      - {name: AlphaFold}
+      - {name: Astropy}
+      - {name: SunPy}
+      - {name: EnergyPlus}
+      - {name: PyPSA}
+      - {name: OpenStudio}
+    robotics_hardware_unconventional:
+      - {name: ROS 2}
+      - {name: Gazebo}
+      - {name: MuJoCo}
+      - {name: PyBullet}
+      - {name: LeRobot}
+      - {name: OpenCV}
+      - {name: Arduino}
+      - {name: ESP-IDF}
+      - {name: MicroPython}
+      - {name: Zephyr}
+      - {name: FreeRTOS}
+      - {name: RISC-V}
+      - {name: Qiskit}
+      - {name: PennyLane}
+      - {name: Cirq}
+      - {name: Brian2}
+      - {name: snnTorch}
+      - {name: Nengo}
+      - {name: OpenSpiel}
+      - {name: PettingZoo}
+      - {name: Gymnasium}
+    ternary_quantum_temporal_research:
+      - {name: Microsoft BitNet}
+      - {name: Brevitas}
+      - {name: FINN}
+      - {name: hls4ml}
+      - {name: Apache TVM}
+      - {name: MLIR}
+      - {name: Yosys}
+      - {name: Verilator}
+      - {name: Chisel}
+      - {name: Amaranth}
+      - {name: Logisim Evolution}
+      - {name: QuTiP}
+      - {name: QuSpin}
+      - {name: TeNPy}
+      - {name: ITensor}
+      - {name: NetKet}
+      - {name: Qulacs}
+      - {name: CUDA-Q}
+      - {name: OpenQASM}
+      - {name: OpenFermion}
+      - {name: OpenJij}
+      - {name: D-Wave Ocean}
+      - {name: Stim}
+      - {name: PyMatching}
+      - {name: Mitiq}
+      - {name: Qibo}
+      - {name: MQT}
+      - {name: Tequila}
+      - {name: Mumax3}
+      - {name: Meep}
+      - {name: ReservoirPy}
+    ui_ux_application:
+      - {name: Flutter}
+      - {name: React Native}
+      - {name: Expo}
+      - {name: Tauri}
+      - {name: React}
+      - {name: Svelte}
+      - {name: Penpot}
+      - {name: Monaco Editor}
+      - {name: CodeMirror}
+      - {name: Eclipse Theia}
+      - {name: xterm.js}
+      - {name: React Flow}
+      - {name: Rete.js}
+      - {name: tldraw}
+      - {name: Excalidraw}
+      - {name: Storybook}
+      - {name: Lucide}
+      - {name: Apache ECharts}
+      - {name: D3.js}
+    infrastructure_security:
+      - {name: SQLite}
+      - {name: PostgreSQL}
+      - {name: DuckDB}
+      - {name: NATS}
+      - {name: Temporal}
+      - {name: Ray}
+      - {name: Valkey}
+      - {name: Syncthing}
+      - {name: Automerge}
+      - {name: Yjs}
+      - {name: Restic}
+      - {name: Rclone}
+      - {name: Wasmtime}
+      - {name: Podman}
+      - {name: K3s}
+      - {name: Open Policy Agent}
+      - {name: OpenFGA}
+      - {name: Keycloak}
+      - {name: OpenBao}
+      - {name: KeePassXC}
+      - {name: KeePassDX}
+      - {name: Sigstore}
+      - {name: Trivy}
+      - {name: Semgrep}
+      - {name: Syft}
+      - {name: Grype}
+      - {name: OSV Scanner}
+      - {name: OpenSSF Scorecard}
+      - {name: Falco}
+      - {name: Open Quantum Safe}
+      - {name: Qiskit Aer}
+      - {name: Cirq}
+    cybersecurity:
+      - {name: Wazuh, note: endpoint/security monitoring}
+      - {name: Security Onion}
+      - {name: Suricata}
+      - {name: Zeek}
+      - {name: Snort}
+      - {name: Falco}
+      - {name: osquery}
+      - {name: YARA}
+      - {name: Sigma}
+      - {name: CrowdSec}
+      - {name: Nmap, scope: owned_or_authorised_only}
+      - {name: OWASP ZAP, scope: owned_or_authorised_only}
+      - {name: Nuclei, scope: owned_or_authorised_only}
+      - {name: Greenbone, scope: owned_or_authorised_only}
+      - {name: Lynis, scope: owned_or_authorised_only}
+      - {name: testssl.sh, scope: owned_or_authorised_only}
+      - {name: MobSF, scope: owned_or_authorised_only}
+      - {name: Frida, scope: owned_or_authorised_only}
+      - {name: Ghidra, scope: authorised_research_only}
+      - {name: CodeQL}
+      - {name: Gitleaks}
+      - {name: TruffleHog}
+      - {name: Bandit}
+      - {name: Renovate}
+      - {name: in-toto}
+      - {name: Garak, note: LLM vulnerability assessment}
+      - {name: PyRIT}
+      - {name: Promptfoo}
+      - {name: Inspect AI}
+      - {name: ModelScan}
+      - {name: Safetensors}
+      - {name: Guardrails AI}
+      - {name: NeMo Guardrails}
+      - {name: Autopsy}
+      - {name: The Sleuth Kit}
+      - {name: Volatility 3}
+      - {name: Velociraptor}
+      - {name: Plaso}
+      - {name: Timesketch}
+      - {name: CyberChef}
+      - {name: YARA-X}
+      - {name: Slither}
+      - {name: Echidna}
+      - {name: Mythril}
+      - {name: libsodium}
+      - {name: OpenSSL}
+      - {name: RustCrypto}
+      - {name: WireGuard}
+    research_data_standards:
+      - {name: arXiv}
+      - {name: PubMed}
+      - {name: Europe PMC}
+      - {name: Semantic Scholar}
+      - {name: OpenAlex}
+      - {name: Crossref}
+      - {name: CORE}
+      - {name: Zenodo}
+      - {name: Open Science Framework}
+      - {name: bioRxiv}
+      - {name: medRxiv}
+      - {name: OpenReview}
+      - {name: DOAJ}
+      - {name: NASA Technical Reports}
+      - {name: OSTI}
+      - {name: CERN Open Data}
+      - {name: Hugging Face Datasets}
+      - {name: Kaggle Datasets}
+      - {name: UCI Repository}
+      - {name: Google Dataset Search}
+      - {name: Common Crawl}
+      - {name: Wikimedia Dumps}
+      - {name: Wikidata}
+      - {name: Internet Archive}
+      - {name: Project Gutenberg, note: jurisdiction dependent}
+      - {name: OpenStreetMap}
+      - {name: NASA Earthdata}
+      - {name: Copernicus}
+      - {name: World Bank Open Data}
+      - {name: Data.gov.uk}
+      - {name: ONS}
+      - {name: GDELT}
+      - {name: GBIF}
+      - {name: Materials Project}
+      - {name: Protein Data Bank}
+      - {name: PubChem}
+      - {name: Google Patents}
+      - {name: Espacenet}
+      - {name: WIPO PATENTSCOPE}
+      - {name: The Lens}
+      - {name: USPTO Open Data}
+      - {name: Open Source Hardware Association}
+      - {name: Open Source Ecology}
+      - {name: Open Hardware Repository}
+      - {name: Hackaday.io}
+      - {name: Hackster}
+      - {name: Printables}
+      - {name: Thingiverse}
+      - {name: GrabCAD}
+      - {name: Wikisource}
+      - {name: Perseus Digital Library}
+      - {name: Europeana}
+      - {name: Smithsonian Open Access}
+      - {name: Nostr NIPs}
+    threat_intelligence_and_standards:
+      - {name: MITRE ATT&CK}
+      - {name: MITRE ATLAS}
+      - {name: CVE}
+      - {name: NVD}
+      - {name: OSV}
+      - {name: CISA KEV}
+      - {name: UK NCSC}
+      - {name: ENISA}
+      - {name: OWASP}
+      - {name: MISP}
+      - {name: OpenCTI}
+      - {name: abuse.ch}
+      - {name: URLhaus}
+      - {name: MalwareBazaar}
+      - {name: FIRST EPSS}
+      - {name: GitHub Security Advisories}
+      - {name: NIST CSF 2.0}
+      - {name: NIST AI RMF}
+      - {name: ISO/IEC 27001}
+      - {name: ISO/IEC 42001}
+      - {name: CIS Controls}
+      - {name: OWASP ASVS}
+      - {name: OWASP MASVS}
+      - {name: OWASP SAMM}
+      - {name: SLSA}
+      - {name: UK Cyber Essentials}
+      - {name: UK GDPR}
+      - {name: PCI DSS}
+      - {name: IEC 62443}
+      - {name: ETSI EN 303 645}
+      - {name: FIPS 203/204/205}
+    training_labs_and_packages:
+      - {name: OWASP Juice Shop}
+      - {name: OWASP WebGoat}
+      - {name: DVWA}
+      - {name: PortSwigger Web Security Academy}
+      - {name: picoCTF}
+      - {name: OverTheWire}
+      - {name: TryHackMe, note: paid tiers exist}
+      - {name: Hack The Box, note: paid tiers exist}
+      - {name: MITRE CALDERA}
+      - {name: Atomic Red Team}
+    free_compute_candidates:
+      - {name: Google Colab}
+      - {name: Kaggle Notebooks}
+      - {name: GitHub Actions}
+      - {name: GitHub Codespaces}
+      - {name: Hugging Face Spaces}
+      - {name: Google AI Studio}
+      - {name: NVIDIA Build}
+      - {name: Groq}
+      - {name: Cerebras}
+      - {name: Cloudflare Developers}
+      - {name: Supabase}
+      - {name: Firebase}
+      - {name: Vercel}
+      - {name: Netlify}
+      - {name: OpenRouter}
+    package_registries:
+      - {name: PyPI}
+      - {name: npm}
+      - {name: crates.io}
+      - {name: Go Packages}
+      - {name: Maven Central}
+      - {name: NuGet}
+      - {name: Packagist}
+      - {name: RubyGems}
+      - {name: pub.dev}
+      - {name: Swift Package Index}
+      - {name: Conda Forge}
+      - {name: Docker Hub}
+      - {name: Artifact Hub}
+      - {name: GitHub Packages}
+      - {name: Flathub}
+      - {name: Open VSX}
+      - {name: F-Droid}
+
+initial_stack_for_ipad_android:
+  note: smallest workable set; each still requires the assessment lifecycle before use.
+  items:
+    - {item: Pi, role: current orchestrator}
+    - {item: own lightweight Python harness prototype, role: eventual permanent harness}
+    - {item: GitHub + Working Copy, role: source control}
+    - {item: Termux, role: Android execution}
+    - {item: llama.cpp / PocketPal, role: local inference research}
+    - {item: OpenRouter free models, role: cloud inference}
+    - {item: Agent Bridge, role: interoperability (subject to audit)}
+    - {item: Genesis, role: own intelligence (subject to audit)}
+    - {item: Agent Skills-compatible specification, role: skills}
+    - {item: MCP, role: external tools}
+    - {item: SQLite, role: local state}
+    - {item: NetworkX, role: knowledge relationships}
+    - {item: Playwright, role: browser automation on compatible worker}
+    - {item: whisper.cpp, role: speech recognition}
+    - {item: Kokoro or Piper, role: speech synthesis}
+    - {item: Pipecat / WebRTC, role: real-time communication}
+    - {item: Nostr, role: decentralised messaging}
+    - {item: initial web UI then native mobile, role: own UI/UX}
+    - {item: GitHub Actions, role: automated testing}
+    - {item: "GitHub, Hugging Face, OpenAlex, patent databases", role: research discovery}
+
+platform_fullstack_catalogue:
+  note: added 19 Dec 2026 per owner request; all candidate/unverified; see second-brain/notes/OPS-FULLSTACK.md for feasibility and owners
+  network_privacy_web:
+    - {name: harness/web.py, note: built — read-only HTTPS fetch, HTML→text, injection markers, size cap; 4 tests + live run, status: implemented}
+    - {name: Tor, status: candidate, platforms: [linux, android_termux], note: onion routing via SOCKS on a host/Android; not possible system-wide on iPadOS}
+    - {name: Orbot, status: candidate, platforms: [android], note: Tor proxy app for Android node}
+    - {name: Onion Browser (Guardian Project), status: candidate, platforms: [ios]}
+  data_analysis:
+    - {name: DuckDB, status: candidate, note: single-file SQL analytics; native wheel — verify on device}
+    - {name: Polars} 
+    - {name: pandas}
+    - {name: NumPy}
+    - {name: SciPy}
+    - {name: Jupyter}
+    - {name: marimo, note: reactive git-friendly notebooks}
+    - {name: Plotly}
+    - {name: D3.js}
+    - {name: Apache ECharts}
+    - {name: dbt, note: remote}
+    - {name: pandera}
+  devops_codeops:
+    - {name: GitHub Actions, note: current CI runner}
+    - {name: Dagger}
+    - {name: OpenTofu}
+    - {name: Ansible}
+    - {name: Argo CD}
+    - {name: Helm}
+    - {name: Renovate}
+    - {name: pre-commit}
+    - {name: release-please}
+    - {name: Semgrep}
+    - {name: Trivy}
+    - {name: Syft}
+    - {name: Grype}
+    - {name: Gitleaks}
+    - {name: OpenSSF Scorecard}
+  mlops:
+    - {name: MLflow}
+    - {name: DVC}
+    - {name: Ray}
+    - {name: vLLM}
+    - {name: SGLang}
+    - {name: Unsloth}
+    - {name: Evidently}
+    - {name: ZenML}
+    - {name: Hugging Face Hub}
+  aiops_observability:
+    - {name: OpenTelemetry}
+    - {name: Prometheus}
+    - {name: Grafana}
+    - {name: Loki}
+    - {name: Tempo}
+    - {name: Uptime Kuma}
+    - {name: Netdata}
+    - {name: ntfy}
+  containers_orchestration:
+    - {name: Docker, status: candidate, platforms: [remote], note: cannot run on iPadOS; CI/host only}
+    - {name: Podman, status: candidate, platforms: [linux_remote], note: rootless limitations on Android Termux}
+    - {name: Docker Compose, platforms: [remote]}
+    - {name: Kubernetes, platforms: [remote]}
+    - {name: K3s, platforms: [remote]}
+    - {name: Kind, platforms: [remote]}
+    - {name: Buildah / Kaniko, platforms: [remote]}
+    - {name: OpenBao / SOPS+age, note: secrets for ops; on-device = Keychain}
+  ordinals_opcodes_research:
+    - {name: Bitcoin Ordinals (inscriptions protocol), status: research_candidate, note: read-only indexers/testnet only; never personal/confidential data on-chain; needs prior-art/legal review}
+    - {name: "ord indexer", status: research_candidate}
+    - {name: EVM opcodes / Bitcoin Script, status: research_only, note: for REA & analysis}
+    - {name: WASM tooling (wasmtime, wabt), status: candidate, note: sandboxed opcode research on remote}
+    - {name: Own ternary VM opcodes, status: research, ref: INF-416}
+  fullstack_stacks:
+    front_end: [TypeScript, React, Vite, SvelteKit, Vue/Nuxt, Astro, Tailwind CSS]
+    back_end: [Python FastAPI, Flask, Node Fastify, NestJS, Go net/http, Rust Axum, Django, Laravel, Rails, .NET, Java Spring]
+    mobile: [Flutter, React Native, Expo, SwiftUI, Kotlin, Swift Playgrounds]
+    databases: [SQLite, DuckDB, PostgreSQL, Valkey, MongoDB, pgvector, Qdrant]
+    messaging_jobs: [NATS, Temporal, DBOS, Redis/Valkey streams, Postgres queues]
+    realtime: [WebSocket, WebRTC/LiveKit, SSE]
+    quality: [unittest, pytest, vitest, Playwright, ruff, eslint, prettier, Semgrep, Trivy]
+    near_term_decision: "core = Python stdlib harness + TS extensions; grow to FastAPI + React/Vite in separate web/ project consuming dashboard snapshot JSON, built by GitHub Actions; containers remote-only"
+
+web_research_monetisation:
+  note: added 19 Dec 2026 per owner request; candidates unverified unless marked implemented; ethics/ToS policy in second-brain/notes/BRAVE-RESEARCH-MONETISATION.md
+  search_apis:
+    - {name: Brave Search API, status: implemented_client, note: harness/search.py brave_search; official API; key secret BRAVE_API_KEY (Keychain/env); free tier limits — verify current plan; third-party results are untrusted data}
+    - {name: Google Programmable Search, status: candidate}
+    - {name: Bing Web Search API, status: candidate}
+    - {name: SearXNG (self-hosted meta-search), status: candidate, platforms: [remote]}
+    - {name: Exa / Tavily (AI search APIs), status: candidate}
+    - {name: DuckDuckGo, note: no official free API — do not scrape; use only via licensed alternatives}
+  crawling_scraping:
+    - {name: harness/web.py, status: implemented, note: read-only fetch, limits, injection markers}
+    - {name: robots.txt compliance helper, status: implemented, note: harness/search.py robots_allowed(); fail-closed}
+    - {name: Crawl4AI / Firecrawl, status: candidate}
+    - {name: Scrapy, status: candidate, platforms: [remote]}
+    - {name: Playwright (pagination contract in harness/pagination.py), status: candidate_remote}
+  official_open_data_apis:
+    - {name: OpenAlex, status: candidate, licence_note: check CC0/terms}
+    - {name: Crossref, status: candidate}
+    - {name: GitHub REST API, status: implemented_reads}
+    - {name: Hugging Face Datasets, status: candidate, licence_note: per-dataset}
+    - {name: data.gov.uk / ONS / World Bank / GDELT, status: candidate}
+  earning_paths_owner_approved_only:
+    - {name: research/data reports as paid service, status: proposal}
+    - {name: own-data products (licence-checked), status: proposal}
+    - {name: API/agents-as-a-service with metered billing (Stripe), status: proposal}
+    - {name: agent marketplace with escrow (PAT-027), status: proposal}
+    - {name: bug bounties / paid OSS / grants, status: proposal}
+    - {name: NOT ADOPTED — residential bandwidth/traffic-sharing apps (Honeygain/Grass-style), status: rejected, reason: device/IP abuse risk, security, ToS, unreliable on iOS}
+    - {name: NOT ADOPTED — deceptive scraping / anti-bot bypass / extension mining, status: rejected, reason: legal/ToS/GDPR risk}
+  billing_candidates:
+    - {name: Stripe, status: candidate}
+    - {name: Gumroad, status: candidate}
+    - {name: Lemon Squeezy, status: candidate, note: verify status/ownership}

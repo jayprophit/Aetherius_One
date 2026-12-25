@@ -1,0 +1,50 @@
+{
+  "schema": "requirement-criteria/v1",
+  "status": "PROPOSED — OWNER APPROVAL PENDING",
+  "source": "verification/requirement-packages/NORMATIVE-PROPOSALS-INF-411-414.md",
+  "note": "Authoritative criterion IDs/counts for INF-411..414 used by the requirement package validator; owner approval remains pending.",
+  "requirements": [
+    {
+      "requirement_id": "INF-411",
+      "count": 5,
+      "criteria": [
+        {"id": "INF-411-AC01", "text": "Balanced encoding/decoding exactness"},
+        {"id": "INF-411-AC02", "text": "Signed addition and multiplication exactness"},
+        {"id": "INF-411-AC03", "text": "Negation, canonicalisation and immutability"},
+        {"id": "INF-411-AC04", "text": "Reject invalid trits/booleans/overflow"},
+        {"id": "INF-411-AC05", "text": "Independent arithmetic oracle and bounds"}
+      ]
+    },
+    {
+      "requirement_id": "INF-412",
+      "count": 5,
+      "criteria": [
+        {"id": "INF-412-AC01", "text": "Unbalanced encoding/decoding exactness"},
+        {"id": "INF-412-AC02", "text": "Unsigned addition and multiplication exactness"},
+        {"id": "INF-412-AC03", "text": "Canonicalisation and carry"},
+        {"id": "INF-412-AC04", "text": "Invalid/overflow rejection"},
+        {"id": "INF-412-AC05", "text": "Independent unsigned arithmetic oracle (0..728 exhaustive, strict ints, immutability)"}
+      ]
+    },
+    {
+      "requirement_id": "INF-413",
+      "count": 4,
+      "criteria": [
+        {"id": "INF-413-AC01", "text": "Strong-Kleene NOT truth table (3 cases)"},
+        {"id": "INF-413-AC02", "text": "Strong-Kleene AND truth table (9 cases)"},
+        {"id": "INF-413-AC03", "text": "Strong-Kleene OR truth table (9 cases)"},
+        {"id": "INF-413-AC04", "text": "Strict operand/operation/backend validation and algebraic laws"}
+      ]
+    },
+    {
+      "requirement_id": "INF-414",
+      "count": 4,
+      "criteria": [
+        {"id": "INF-414-AC01", "text": "Binary two's-complement encode/decode against independent reference"},
+        {"id": "INF-414-AC02", "text": "Cross-format conversion (all nine compatible directions)"},
+        {"id": "INF-414-AC03", "text": "Incompatible format and overflow rejection"},
+        {"id": "INF-414-AC04", "text": "Deterministic receipt, independent digest, non-mutation"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "attribution": "Pi-assisted work; backlog is proposed, not executed",
+  "baseline_revision": "7e3ef72788e2dafab1190c7a94ec0c143bb1d61e",
+  "generated_at": "2026-12-20T13:21:44Z",
+  "schema": "pi-agent-backlog/v1",
+  "tasks": [
+    {
+      "acceptance": [
+        "TS transport consumes a one-use Python-issued reservation bound to payload/task/agent",
+        "fabricated/replayed/expired reservation reaches mocked transport zero times",
+        "live calls remain disabled until independent review"
+      ],
+      "allowed_scope": [
+        "extensions/subagents.ts",
+        "harness/provider_gate.py",
+        "harness/budgets.py",
+        "harness/tests"
+      ],
+      "depends_on": [],
+      "estimated_tokens": 4000,
+      "evidence_requirements": [
+        "mocked transport invocation log",
+        "reservation/reconciliation record",
+        "tests"
+      ],
+      "owner_approval": "pending",
+      "priority": "P0",
+      "project_id": "PROJ-PI-AGENT",
+      "rollback": "revert atomic commit",
+      "status": "proposed",
+      "task_id": "PI-001",
+      "title": "Secure one-use TypeScript\u2194Python provider reservation protocol"
+    },
+    {
+      "acceptance": [
+        "external repo code never runs in privileged harness process",
+        "worker capability detection reports absence honestly on iPad",
+        "no network source transmission"
+      ],
+      "allowed_scope": [
+        "harness/adapters/",
+        "harness/tests"
+      ],
+      "depends_on": [
+        "PI-001"
+      ],
+      "estimated_tokens": 5000,
+      "evidence_requirements": [
+        "isolation test",
+        "capability receipt"
+      ],
+      "owner_approval": "pending",
+      "priority": "P0",
+      "project_id": "PROJ-PI-AGENT",
+      "rollback": "revert atomic commit",
+      "status": "proposed",
+      "task_id": "PI-002",
+      "title": "Isolated worker adapter for imported project execution"
+    },
+    {
+      "acceptance": [
+        "emergency-stop clear and limit increases require signed challenge verified by harness",
+        "secret-only comparison retained only as legacy mode with warning"
+      ],
+      "allowed_scope": [
+        "extensions/receipts.ts",
+        "harness/provider_gate.py",
+        "harness/budgets.py",
+        "harness/tests"
+      ],
+      "depends_on": [],
+      "estimated_tokens": 3000,
+      "evidence_requirements": [
+        "signed challenge test vectors",
+        "negative tests"
+      ],
+      "owner_approval": "pending",
+      "priority": "P0",
+      "project_id": "PROJ-PI-AGENT",
+      "rollback": "revert atomic commit",
+      "status": "proposed",
+      "task_id": "PI-003",
+      "title": "Secure Enclave owner authorisation for budget recovery/limits"
+    },
+    {
+      "acceptance": [
+        "modified staging causes every display to show stale-unverified",
+        "dashboard derives status from validation gate, not raw task field"
+      ],
+      "allowed_scope": [
+        "harness/dashboard.py",
+        "harness/iface.py",
+        "harness/tests"
+      ],
+      "depends_on": [],
+      "estimated_tokens": 1500,
+      "evidence_requirements": [
+        "regression test modifying staging",
+        "rendered HTML check"
+      ],
+      "implementation": [
+        "harness/dashboard.py:_run_gates",
+        "harness/tests/test_round11.py::TestRound11.test_mission_control_shows_stale_after_staging_change"
+      ],
+      "owner_approval": "pending",
+      "priority": "P1",
+      "project_id": "PROJ-PI-AGENT",
+      "rollback": "revert atomic commit",
+      "status": "implemented-self-tested",
+      "task_id": "PI-004",
+      "title": "Authoritative staleness rendering in Mission Control and task views"
+    },
+    {
+      "acceptance": [
+        "CI fails if a mapped path/test disappears",
+        "unmapped records stay explicit; no fabricated evidence"
+      ],
+      "allowed_scope": [
+        "harness/crosswalk.py",
+        "registry/REQUIREMENT_CROSSWALK.json",
+        "harness/tests"
+      ],
+      "depends_on": [],
+      "estimated_tokens": 2500,
+      "evidence_requirements": [
+        "CI run",
+        "crosswalk unit test"
+      ],
+      "implementation": [
+        "harness/crosswalk.py:verify",
+        ".github/workflows/validate.yml",
+        "harness/tests/test_round11.py::TestRound11.test_crosswalk_ci_guard_passes_on_repo"
+      ],
+      "owner_approval": "pending",
+      "priority": "P1",
+      "project_id": "PROJ-PI-AGENT",
+      "rollback": "revert atomic commit",
+      "status": "implemented-self-tested",
+      "task_id": "PI-005",
+      "title": "Establish CI-exact crosswalk validation for remaining 608 INF records"
+    },
+    {
+      "acceptance": [
+        "threat model and replay/conflict rules reviewed",
+        "no native Android client claimed"
+      ],
+      "allowed_scope": [
+        "docs/ANDROID_COMPANION_INTERFACE.md"
+      ],
+      "depends_on": [
+        "PI-003"
+      ],
+      "estimated_tokens": 2000,
+      "evidence_requirements": [
+        "owner review"
+      ],
+      "owner_approval": "pending",
+      "priority": "P2",
+      "project_id": "PROJ-PI-AGENT",
+      "rollback": "revert atomic commit",
+      "status": "proposed",
+      "task_id": "PI-006",
+      "title": "Android companion pairing/sync protocol design validation (no client yet)"
+    },
+    {
+      "acceptance": [
+        "schema validator rejects duplicate IDs and bad shapes",
+        "verified task filter excludes stale verification",
+        "CI runs schema check before crosswalk check"
+      ],
+      "allowed_scope": [
+        "harness/schema.py",
+        "harness/iface.py",
+        "harness/tests",
+        ".github/workflows/validate.yml"
+      ],
+      "depends_on": [],
+      "estimated_tokens": 1200,
+      "evidence_requirements": ["Round 13 tests", "CI run"],
+      "implementation": [
+        "harness/schema.py",
+        "harness/tests/test_round13.py::TestRound13.test_workflow_state_validates_and_stale_verified_filtered_from_task_list"
+      ],
+      "owner_approval": "pending",
+      "priority": "P1",
+      "project_id": "PROJ-PI-AGENT",
+      "rollback": "revert atomic commit",
+      "status": "implemented-self-tested",
+      "task_id": "PI-007",
+      "title": "Structural schema validation + stale-verified task-list filtering"
+    },
+    {
+      "acceptance": [
+        "reviewer/owner actions require a Secure Enclave-signed challenge verified by the harness",
+        "self-review cannot be recorded as independent verification without a distinct authorised key"
+      ],
+      "allowed_scope": ["extensions/receipts.ts", "harness/validation.py", "harness/tasks.py", "harness/tests"],
+      "depends_on": ["PI-003"],
+      "estimated_tokens": 3500,
+      "evidence_requirements": ["signature verification vectors", "negative replay tests"],
+      "owner_approval": "pending",
+      "priority": "P0",
+      "project_id": "PROJ-PI-AGENT",
+      "rollback": "revert atomic commit",
+      "status": "proposed",
+      "task_id": "PI-008",
+      "title": "Secure Enclave reviewer/owner challenge-response identity for approvals and independent-review attribution"
+    }
+  ]
+}

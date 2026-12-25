@@ -1,0 +1,110 @@
+# Pi-Agent — patent and IP research register
+# RESEARCH CANDIDATES ONLY. Nothing here is a filed application, a granted patent, or a claim
+# of novelty/patentability. Prior-art searches, technical experiments and human inventive
+# contribution assessment have NOT been done. Confidential: do not publish unsearched details.
+schema: 1.0
+status: research_candidates_only
+filed: []
+prior_art_searched: []
+assessment: >
+  Under UK/EU practice, software is patentable only where it provides a technical contribution
+  beyond an abstract idea or business method. Oxo-combining existing AI agents, blockchain, chat
+  and automation is not patentable by itself. Stronger candidates define a specific execution
+  mechanism solving a technical problem with measurable technical effects (e.g. energy-aware
+  partitioning of workloads across heterogeneous devices preserving execution state).
+  Practical steps: confidential invention registry -> prior-art search (Google Patents, Espacenet,
+  WIPO PATENTSCOPE, The Lens, Crossref, OpenAlex) -> technical evidence/experiments -> professional
+  advice -> UKIPO/EPO filing. UK official fees start at £405+ (GOV.UK); professional costs are £1,000s.
+  Do not disclose publicly before assessment.
+
+candidates:
+  - {id: PAT-001, title: Digital continuity passport, problem: Secure migration of agent state between incompatible runtimes, priority: High}
+  - {id: PAT-002, title: Computational metabolism, problem: Energy-efficient distributed AI execution, priority: High}
+  - {id: PAT-003, title: Artificial immune system, problem: Automated isolation and recovery of compromised AI components, priority: High}
+  - {id: PAT-004, title: Digital capability genome, problem: Controlled recombination and verification of executable capabilities, priority: Medium}
+  - {id: PAT-005, title: Universal permission broker, problem: Consistent access enforcement across heterogeneous devices, priority: High}
+  - {id: PAT-006, title: Distributed agent recovery protocol, problem: Recover interrupted tasks without duplicate external actions, priority: High}
+  - {id: PAT-007, title: Adaptive multimodal context compression, problem: Reduce memory, bandwidth and inference consumption, priority: High}
+  - {id: PAT-008, title: Conversational state migration, problem: Maintain live conversations when changing devices or models, priority: High}
+  - {id: PAT-009, title: Evidence-bound memory architecture, problem: Prevent unsupported information contaminating persistent memory, priority: Medium}
+  - {id: PAT-010, title: Autonomous capability compatibility engine, problem: Translate and validate incompatible executable extensions, priority: High}
+  - {id: PAT-011, title: Privacy-preserving agent collaboration, problem: Coordinate agents without unnecessary confidential data exposure, priority: High}
+  - {id: PAT-012, title: Cross-device sensor intelligence, problem: Efficiently coordinate authorised cameras, microphones and sensors, priority: Medium}
+  - {id: PAT-013, title: Predictive resource allocation, problem: Anticipate AI workload and hardware requirements, priority: High}
+  - {id: PAT-014, title: Verified self-repair architecture, problem: Restore compromised or failed components using tested recovery paths, priority: High}
+  - {id: PAT-015, title: Dynamic agent execution topology, problem: Reconfigure distributed execution according to available resources, priority: High}
+  - {id: PAT-016, title: Adaptive offline mesh AI, problem: Coordinate AI tasks across intermittently connected devices, priority: High}
+  - {id: PAT-017, title: Cryptographically bound execution evidence, problem: Verify provenance and integrity of distributed task results, priority: High}
+  - {id: PAT-018, title: Multimodal conversational interruption engine, problem: Reduce latency and improve synchronisation during live interaction, priority: Medium}
+  - {id: PAT-019, title: Hardware-aware capability migration, problem: Move workloads between different processor architectures, priority: High}
+  - {id: PAT-020, title: Privacy-aware context routing, problem: Select execution environments based on data sensitivity and capability, priority: High}
+  - {id: PAT-021, title: Distributed artificial immune system for autonomous AI agents}
+  - {id: PAT-022, title: Cryptographically scoped agent permission inheritance}
+  - {id: PAT-023, title: Evidence-bound AI memory integrity firewall}
+  - {id: PAT-024, title: Adaptive security-aware AI workload migration}
+  - {id: PAT-025, title: Automated quarantine and verified capability restoration}
+  - {id: PAT-026, title: Cross-device agent behavioural fingerprinting}
+  - {id: PAT-027, title: Transaction-bound AI financial authorisation}
+  - {id: PAT-028, title: Privacy-preserving distributed security intelligence}
+  - {id: PAT-029, title: Energy-efficient mobile cybersecurity monitoring}
+  - {id: PAT-030, title: Adaptive post-quantum agent identity migration}
+  - {id: PAT-031, title: Secure cross-harness agent continuity and revocation}
+  - {id: PAT-032, title: Agent execution circuit breaker with recoverable checkpoints}
+  - {id: PAT-033, title: Automated defensive policy generation from verified incidents}
+  - {id: PAT-034, title: Multimodal sensor permission enforcement architecture}
+  - {id: PAT-035, title: Distributed security digital twin for AI organisations}
+  - {id: PAT-036, title: Unified binary-ternary-quantum workload routing}
+  - {id: PAT-037, title: Cross-architecture computational state migration}
+  - {id: PAT-038, title: Energy-aware ternary AI inference scheduling}
+  - {id: PAT-039, title: Adaptive ternary neural weight representation}
+  - {id: PAT-040, title: Hardware-independent ternary virtual machine}
+  - {id: PAT-041, title: Hybrid quantum-ternary optimisation framework}
+  - {id: PAT-042, title: Resource-aware quantum circuit partitioning}
+  - {id: PAT-043, title: Cross-architecture computational continuity passport}
+  - {id: PAT-044, title: Adaptive binary-ternary tensor execution}
+  - {id: PAT-045, title: Quantum-aware distributed agent scheduling}
+  - {id: PAT-046, title: Qutrit-assisted hybrid information processing}
+  - {id: PAT-047, title: Computational metabolism across heterogeneous processors}
+  - {id: PAT-048, title: Verified quantum-classical execution recovery}
+  - {id: PAT-049, title: Adaptive quantum-resistant agent identity architecture}
+  - {id: PAT-050, title: Universal computational intermediate representation}
+  - {id: PAT-051, title: Hybrid binary-ternary-quantum temporal execution architecture}
+  - {id: PAT-052, title: Temporal-state computational routing}
+  - {id: PAT-053, title: Time-crystalline information encoding and readout}
+  - {id: PAT-054, title: Qutrit-based temporal information processing}
+  - {id: PAT-055, title: Coupled temporal computational networks}
+  - {id: PAT-056, title: Adaptive Floquet computational control}
+  - {id: PAT-057, title: Temporal reservoir-based artificial intelligence}
+  - {id: PAT-058, title: Energy-aware temporal workload scheduling}
+  - {id: PAT-059, title: Temporal-state error detection and recovery}
+  - {id: PAT-060, title: Hybrid photonic-temporal information processing}
+  - {id: PAT-061, title: Temporal quantum memory management}
+  - {id: PAT-062, title: Temporal synchronisation of distributed intelligence}
+  - {id: PAT-063, title: Time-crystal-inspired computational metabolism}
+  - {id: PAT-064, title: Cross-architecture temporal information representation}
+  - {id: PAT-065, title: Automated temporal phase discovery and optimisation}
+  - {id: PAT-066, title: Universal cross-harness execution continuity, status: research_candidate}
+  - {id: PAT-067, title: Permission-bound multimodal conversational execution, status: research_candidate}
+  - {id: PAT-068, title: Evidence-driven autonomous scientific discovery architecture, status: research_candidate}
+  - {id: PAT-069, title: Cross-disciplinary mechanism recombination engine, status: research_candidate}
+  - {id: PAT-070, title: Adaptive biomimetic computational homeostasis, status: research_candidate}
+  - {id: PAT-071, title: Digital circadian resource scheduling, status: research_candidate}
+  - {id: PAT-072, title: Verified autonomous capability evolution, status: research_candidate}
+  - {id: PAT-073, title: Cross-device cognitive state migration, status: research_candidate}
+  - {id: PAT-074, title: Distributed agent dissent and verification architecture, status: research_candidate}
+  - {id: PAT-075, title: Privacy-preserving federated agent memory, status: research_candidate}
+  - {id: PAT-076, title: Uncertainty-aware autonomous task execution, status: research_candidate}
+  - {id: PAT-077, title: Conversation-to-engineering execution pipeline, status: research_candidate}
+  - {id: PAT-078, title: Multimodal collaborative AI meeting orchestration, status: research_candidate}
+  - {id: PAT-079, title: Simulation-gated physical device control, status: research_candidate}
+  - {id: PAT-080, title: Energy-aware heterogeneous intelligence allocation, status: research_candidate}
+  - {id: PAT-081, title: Automated scientific hypothesis validation pipeline, status: research_candidate}
+  - {id: PAT-082, title: Failure-derived reusable computational mechanisms, status: research_candidate}
+  - {id: PAT-083, title: Cross-domain computational invention discovery, status: research_candidate}
+  - {id: PAT-084, title: Autonomous technology substitution with regression verification, status: research_candidate}
+  - {id: PAT-085, title: Cryptographically verifiable experiment provenance, status: research_candidate}
+  - {id: PAT-086, title: Dynamic agent specialisation and controlled resource inheritance, status: research_candidate}
+  - {id: PAT-087, title: Self-reconstructing portable AI execution environment, status: research_candidate}
+  - {id: PAT-088, title: Temporal-state-aware computational homeostasis, status: research_candidate}
+  - {id: PAT-089, title: Multi-objective sustainable engineering optimisation, status: research_candidate}
+  - {id: PAT-090, title: Independent safety reflex architecture for autonomous agents, status: research_candidate}

@@ -1,0 +1,22 @@
+name: pi-agent-migration-validation
+on:
+  push:
+    branches: [consolidation/pi-agent-into-aetherius-one-2026-12-25]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migration-and-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Verify source archive, manifest and integrated harness parity
+        run: python migrations/consolidated/pi-agent/verify_migration.py .
+      - name: Schema validation
+        run: python -m harness.schema .
+      - name: Run migrated Pi-Agent harness tests
+        run: python -m unittest discover -s harness/tests

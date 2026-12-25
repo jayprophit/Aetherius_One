@@ -1,0 +1,879 @@
+# Pi-Agent — capability registry
+# One record per capability discovered or required. Every mechanism found through REA or
+# proposed internally gets a permanent id and an evidence record before any work is done.
+# status: proposed | specified | implemented | tested | independently_verified | integrated | release_ready | operational
+# evidence_status: pending | partial | complete | failed
+schema: 1.0
+owner: jayprophit
+id_rules:
+  pattern: "CAP-<DOMAIN>-<NNNNNN>"
+  domains: [BIZ, AGT, MEM, SEC, COM, DEV, RES, INF, DEC, MED, FIN, GOV, SCI, COMU]
+  never: renumber or reuse
+  superseded_by: optional new id
+
+capabilities:
+  - capability_id: CAP-BIZ-0001
+    name: Autonomous business task delegation
+    reference_platform: Polsia
+    category: business-orchestration
+    status: proposed
+    evidence_status: pending
+    requirements: [task decomposition, specialist agent selection, budget enforcement, execution tracking, independent verification]
+    implementation:
+      orchestrator: Pi
+      interoperability: Agent Bridge
+      decentralised_transport: Nostr
+      local_state: SQLite
+      source_control: GitHub
+    verification: {tests_passed: null, independent_review: pending}
+    security: {owner_approval: required, unrestricted_financial_access: false}
+
+  - capability_id: CAP-AGT-0001
+    name: Independent sub-agents via Pi extension
+    reference_platform: Hermes Agent / Pi extensions
+    category: agent-orchestration
+    status: tested
+    evidence_status: partial
+    description: >
+      Pi extension registers subagent_run and subagent_parallel. Each call makes its own
+      model request with its own system prompt (agents/*.md), its own context window and
+      optional model override; /agents lists definitions. Default model is a currently listed
+      free OpenRouter model. No subprocesses are spawned (iOS has none); calls are async fetch.
+    implementation: {file: extensions/subagents.ts, runtime: Pi iOS app extension engine, secrets: Keychain via pi.secrets, source_control: GitHub}
+    verification: {tests_passed: "extension loaded; agent discovery and unknown-agent error path verified; live model call not yet run (no key entered)", independent_review: pending}
+    security: {owner_approval: not required for read-only tasks, unrestricted_financial_access: false, prompt_injection_note: "sub-agents treat supplied text as data"}
+
+  - capability_id: CAP-AGT-0002
+    name: Independent context windows via separate Pi sessions
+    status: implemented
+    evidence_status: partial
+    description: Sessions on the device are independent; sessions sync across the owner's devices. Used as the second source of genuine independently-scoped agents.
+    verification: {tests_passed: null, independent_review: pending}
+
+  - capability_id: CAP-INF-0001
+    name: GitHub repository bootstrap from iPad
+    status: failed
+    evidence_status: complete
+    description: >
+      Attempted 19 Dec 2026. Read access via the GitHub API works (GET /user, repos). Every write
+      (POST/PATCH/PUT with a JSON body) is rejected 400 "Body should be a JSON object" because the
+      app tool delivers the body as a JSON string. Repo creation and file commits via API are blocked.
+    workaround: [GitHub web UI in the Pi browser card (used to create the repo), Working Copy push, or extensions/repo_sync.ts with a GITHUB_TOKEN secret (extension fetch sends correct JSON bodies)]
+    verification: {tests_passed: "reproduced on /user/repos, /repos/jayprophit/Ada (PATCH) and /repos/jayprophit/Ada/issues (422 confirms body arrives as string)", independent_review: n/a}
+
+  - capability_id: CAP-INF-0002
+    name: Create GitHub repository via web UI from iPad
+    status: tested
+    evidence_status: complete
+    description: >-
+      Owner signed in to github.com in the Pi browser card; jayprophit/Pi-Agent created private via github.com/new on 19 Dec 2026; verified via authenticated GET /repos/jayprophit/Pi-Agent (200, private: true, default_branch: main, created_at 2026-12-19T16:12:17Z).
+    verification: {tests_passed: "repo exists and is private", independent_review: n/a}
+
+  - capability_id: CAP-INF-0003
+    name: repo_sync extension (commit workspace files to GitHub via Contents API)
+    status: implemented
+    evidence_status: partial
+    description: >
+      Extension repo_sync reads GITHUB_TOKEN from Keychain secrets and commits every file in ./repo
+      (create or update with SHA) through the GitHub Contents API using fetch with correctly
+      serialised JSON. Written to bypass the app's broken github_api body encoding.
+    implementation: {file: extensions/repo_sync.ts, secret_name: GITHUB_TOKEN, requirements: "fine-grained PAT: Contents read/write on jayprophit/Pi-Agent, Metadata read-only, short expiry"}
+    verification: {tests_passed: "not yet run — awaiting GITHUB_TOKEN secret", independent_review: pending}
+    security: {secret_handling: "read from process.env only; never logged or returned", owner_approval: required}
+
+  - capability_id: CAP-INF-0004
+    name: Reference candidate for own harness — no harness code exists yet
+    status: proposed
+    evidence_status: pending
+    description: docs/MASTER_SPEC.md §10 and docs/SETUP_GUIDE.md §7 define the first-party harness; nothing implemented beyond extensions.
+    verification: {tests_passed: null, independent_review: pending}
+
+  - capability_id: CAP-KNW-0001
+    name: Attached Genesis deep-dive and link register parsed
+    status: tested
+    evidence_status: complete
+    description: >
+      attachments/Genesis_Mobile_Aetherius_Deep_Dive.md (39,536 bytes) read; Genesis_Research_Link_Register.csv
+      parsed with csv module: 461 rows, provenance USER-SHARED 56 / other 405, status PUBLIC PAGE REOPENED 16,
+      INCOMPLETE 21, historical 27, extracted-only 397; occurrence_count sum 844; top domains github.com 140,
+      youtube.com 99, ollama.com 16, huggingface.co 9. Copies stored in research/genesis/. Library itself not re-accessed.
+    verification: {tests_passed: "row counts and domain counts computed from the CSV", independent_review: pending}
+
+  - capability_id: CAP-INF-0005
+    name: Read-only repo metadata baseline for 7 existing projects
+    status: tested
+    evidence_status: complete
+    description: >
+      Authenticated GET /repos/jayprophit/{Genesis,Agent-Bridge,Aetherius-OS,IDE-Workspace,Universal-Bridge,Poietek,
+      Materials-Atlas-Table-Codex---MAT} on 19 Dec 2026 → 200 each. Findings recorded in docs/PHASE0_BASELINE.md.
+      Notable: secret scanning disabled on Agent-Bridge and IDE-Workspace; no licence on 5 of 7.
+    verification: {tests_passed: "API 200 responses; values transcribed", independent_review: pending}
+
+  - capability_id: CAP-AGT-0003
+    name: Provider-neutral model gateway (OpenCode Go primary, OpenRouter free fallback)
+    status: tested
+    evidence_status: partial
+    implementation: {file: extensions/subagents.ts, tools: [subagent_run, subagent_parallel, gateway_status, gateway_selftest], docs: docs/GATEWAY.md}
+    description: >
+      Router selects OpenCode Go (deepseek-v4.1-flash primary; deepseek-v4-pro for tier=advanced) first;
+      on missing key, 429/402 quota or transient error it falls back ONLY to OpenRouter models whose id ends
+      ':free'. Quota puts OpenCode Go on a 10-minute cooldown. Never auto-selects a paid OpenRouter model.
+      Requests to OpenCode Go carry x-opencode-session. Secrets read from Keychain env only; status reports
+      booleans, never values. Original OpenRouter adapter preserved (free-model discovery, referer headers).
+    verification: {tests_passed: "gateway_selftest offline mock transport: 10/10 PASS (selection primary/advanced, free-only fallback under 429 with paid default set, paid never attempted, cooldown, missing key, cancel 61ms no fallback, transient failure recovery, no-credential policy error, session header); env restored after selftest (gateway_status keyConfigured=false, recentAttempts=[] afterwards); unknown-agent regression PASS", independent_review: pending, live_tests: "NOT RUN — no API keys configured in app secrets yet"}
+    security: {secret_handling: "process.env only; never logged/returned", paid_fallback: disabled}
+
+  - capability_id: CAP-INF-0006
+    name: Pre-push verification of staged Pi-Agent tree
+    status: tested
+    evidence_status: complete
+    description: >
+      Target verified read-only: /repos/jayprophit/Pi-Agent → 200, private:true, default_branch:main,
+      branches [] (empty); /repos/jayprophit/Aetherius_One → 200, public:true, default_branch:main, size 0.
+      Secret scan, file-type check, YAML parse and manifest recorded in docs/COMMIT_MANIFEST.md.
+    verification: {tests_passed: "see docs/COMMIT_MANIFEST.md scan section", independent_review: pending}
+
+  - capability_id: CAP-INF-0007
+    name: repo_sync preflight + empty-repo commit path; PAT permission diagnosis
+    status: tested
+    evidence_status: partial
+    description: >
+      19 Dec 2026: GITHUB_TOKEN secret exists and is a fine-grained PAT. Results: (a) GET /repos/jayprophit/Pi-Agent
+      with token → 404 → PAT is NOT scoped to Pi-Agent; (b) GET /repos/jayprophit/Aetherius_One → visible, but
+      Contents PUT → 403 "Resource not accessible by personal access token" for all 28 files → Contents: Read and write
+      is missing → committed 0 files, repos remain empty. Preflight check now refuses to attempt uploads when the token
+      cannot see the repo or lacks push permission. Empty-repo first commit added via Git Data API (blobs→tree→commit→ref).
+    verification: {tests_passed: "preflight correctly reports 404 scope error and 403 permission error; no remote writes occurred", independent_review: pending}
+
+  - capability_id: CAP-AGT-0004
+    name: Live provider calls (OpenCode Go / OpenRouter free) and live tool-calling
+    status: proposed
+    evidence_status: pending
+    description: >
+      gateway_status after selftest: opencode-go keyConfigured=false, openrouter keyConfigured=false, recentAttempts=[].
+      No OPENCODE_GO_API_KEY or OPENROUTER_API_KEY is configured in the Pi app secrets yet, so no live request,
+      no live tool-calling and no real quota-exhaustion test has been performed. Offline mock tests: 10/10 PASS (CAP-AGT-0003).
+    verification: {tests_passed: null, independent_review: pending, blocked_on: "owner adds keys in Settings → Extensions and skills → Secrets"}
+
+  - capability_id: CAP-AGT-0005
+    name: OpenCode Go endpoint, model ids and tool-support verified against official docs + live public API
+    status: tested
+    evidence_status: complete
+    implementation: {file: extensions/subagents.ts, docs: docs/GATEWAY.md}
+    description: >
+      Read opencode.ai/docs/console/go/ and docs/console/api/inference/ on 19 Dec 2026: OpenAI-compatible base is
+      https://opencode.ai/inference/openai/v1/chat/completions; model list https://opencode.ai/inference/go/v1/models;
+      usage meters https://opencode.ai/inference/go/v1/usage; header x-opencode-session required for normal requests and
+      clients should send own User-Agent; Pi listed as validated client; Go = $10/month, usage limits rolling 5h 20% /
+      weekly 50% / monthly reset; "Use balance" is the pay-as-you-go fallthrough and stays OFF; DeepSeek V4.1 Flash and
+      V4 Pro need Global regions enabled in workspace Privacy settings (default EU/US blocks them); retention 0 days*.
+      Live public check (gateway_models, no key): 38 models; deepseek-v4.1-flash found (canonical
+      deepseek/deepseek-v4.1-flash-1214, inputs text+jpeg/png/gif/webp, tools.supported=true); deepseek-v4-pro found
+      (text, tools.supported=true). Base URL default updated to the official OpenAI-compatible path; User-Agent header
+      added; tools passthrough added to gateway; new tools gateway_models and gateway_usage; offline selftest re-run
+      after the change: 10/10 PASS.
+    verification: {tests_passed: "gateway_selftest 10/10 after endpoint update; gateway_models live: both models found with tools supported; gateway_usage without OPENCODE_GO_API_KEY returns 401 (no key) recorded", independent_review: pending, live_completion: "NOT RUN — no keys configured; gateway_status: opencode-go keyConfigured=false, openrouter keyConfigured=false"}
+
+  - capability_id: CAP-INF-0008
+    name: GitHub push verified — Pi-Agent initial commit, remote tree and integrity
+    status: tested
+    evidence_status: complete
+    description: >
+      19 Dec 2026 after fine-grained PAT pi-agent-repo-sync (2 repos, Contents R/W + Workflows R/W, expires 2027-01-18)
+      was stored as GITHUB_TOKEN in Keychain: repo_sync preflight Pi-Agent visible push=true empty=true; synced 28/28
+      files. Remote branch main tip commit 139ac2fdca6024f82dc65c269b7edbbb6b246406 (parents include 963a5beb…; history is
+      28 per-file commits because empty-repo detection fell through to the Contents API path — no overwrite/force-push).
+      Remote tree 227f678a8a1e56a828c931bf72c2035d54288cf4 recursive: 28 blobs, sizes match docs/COMMIT_MANIFEST.md
+      (e.g. MASTER_SPEC.md 43730, INFRASTRUCTURE.yaml 47680, Genesis_Research_Link_Register.csv 178523, .github/workflows/validate.yml present).
+      Aetherius_One untouched (still its original creation commit only).
+    verification: {tests_passed: "preflight ok; 28/28 ok; branches API shows main @ 139ac2fd…; tree API 28 blobs sizes match manifest", independent_review: pending}
+
+  - capability_id: CAP-HRN-0001
+    name: First-party harness v0.1 prototype (state, policy, tasks, checkpoints, evidence, verification, routing)
+    status: tested
+    evidence_status: partial
+    implementation: {dir: harness/, tests: harness/tests/test_harness.py, docs: docs/HARNESS.md}
+    description: >
+      Pure Python stdlib modules: store.py (atomic JSON + lock + JSONL audit), policy.py (deterministic L0-L7 gate,
+      owner-approval list, authority-plane write guard, no mutator), tasks.py (queues, checkpoints with seq, resume,
+      idempotent client_key, evidence-gated completion with SHA-256 re-check, tamper detection, independent verify
+      refusing author/assignee/genesis, export/import), providers.py (free-first candidates, quota cooldown to free,
+      paid-outside-subscription never selected), cli.py (12 commands).
+    verification: {tests_passed: "unittest discover: Ran 22 tests, OK (22/22) on iPad 19 Dec 2026; in-process CLI walkthrough init→new→start→ckpt→complete→verify rc0, evidence sha256 0d0e495f…, verified_by reviewer", independent_review: pending, known_issue: "python3 -m harness.cli segfaults in embedded iPad Python runpy; use in-process main([...])", not_done: "no model/tool execution wired yet; no UI; no encrypted backup; no live independence test with a model"}
+
+  - capability_id: CAP-AGT-0006
+    name: Live gateway calls with owner-provided keys
+    status: blocked
+    evidence_status: pending
+    description: >
+      19 Dec 2026 after owner reported applying OpenRouter and OpenCode keys: gateway_status (subagents extension,
+      reloaded) shows opencode-go keyConfigured=false, openrouter keyConfigured=false; secretNamesVisibleToThisExtension
+      = [GITHUB_TOKEN] only. GITHUB_TOKEN is visible/pushed fine. The model keys are not exposed to the subagents
+      extension — likely added for another extension/session scope or under other names. No live provider request made.
+    blocked_on: "grant OPENROUTER_API_KEY and OPENCODE_GO_API_KEY to the subagents extension in Settings → Extensions and skills → Secrets"
+
+  - capability_id: CAP-AGT-0007
+    name: Live provider tests — OpenCode Go Flash and V4 Pro, OpenRouter free, usage meters, parallel sub-agents
+    status: tested
+    evidence_status: complete
+    implementation: {file: extensions/subagents.ts, docs: docs/GATEWAY.md}
+    description: >
+      19 Dec 2026 with owner-provided keys visible to the subagents extension (GITHUB_TOKEN, OPENCODE_GO_API_KEY,
+      OPENROUTER_API_KEY). Real outputs: gateway_usage OK (rolling 2%, weekly 0%, monthly 0%, resets shown).
+      subagent_run primary PASS — opencode-go/deepseek-v4.1-flash, 379 tokens, cost $0, correct answer, session header
+      sent. Advanced PASS — opencode-go/deepseek-v4-pro, 483 tokens, $0. subagent_parallel 2 agents PASS — both Flash,
+      207/199 tokens, $0. small max_tokens(120) attempt returned empty content with 293 tokens — reasoning consumed cap;
+      guidance: use ≥500. tier=free OpenRouter returned real 429 free-models-per-day (limit 50, remaining 0) — recorded
+      as live quota exhaustion; no paid fallback; free pick prime-intellect/intellect-4:free. Endpoint finding: Console
+      API /inference/openai/v1 bills from balance (402 for Go models) → Go billing base is /inference/go/openai/v1;
+      default updated and live primary retested PASS. Selftest after keys present initially 8/10 (env delete ineffective);
+      fixed with test-only envOverlay → 10/10 PASS.
+    verification: {tests_passed: "live: usage, Flash, V4 Pro, 2 parallel sub-agents; offline selftest 10/10; first live Flash attempt correctly failed closed with 402 and no paid fallback", not_tested: "live cancellation, real Go quota exhaustion, tool-calling loop (extension is text-only)"}
+
+  - capability_id: CAP-HRN-0002
+    name: Live end-to-end harness loop with independent reviewer verdict and idempotent repeat
+    status: tested
+    evidence_status: complete
+    implementation: {tool: harness_loop in extensions/subagents.ts, code: harness/*, docs: docs/HARNESS.md}
+    description: >
+      19 Dec 2026 live: harness_loop(title "Compute 17*23...", agent researcher, tier primary, client_key independence-test-001).
+      Harness created TASK-0001, routed via harness/providers.py first candidate opencode-go/deepseek-v4.1-flash, checkpointed,
+      author call 589 tokens $0, evidence file TASK-0001-output.txt sha256 61d31618… written, reviewer agent call 648 tokens
+      verdict line "PASS — 17 × 23 = 391 is arithmetically correct…", harness verify(by reviewer)+complete → status verified,
+      verified_by reviewer. Repeat with SAME client_key: reused_existing=true, status stayed verified, evidence sha unchanged
+      61d31618…, no duplicate transition. Second reviewer call in repeat used 701 tokens.
+    verification: {tests_passed: "live loop PASS; idempotent reuse verified", independent_review: "reviewer verdict PASS (same base model considered; stronger independent review pending)"}
+    notes: "Network transport is still the Pi extension gateway; harness owns state/routing record/policy/evidence. Own adapter = P1 TODO."
+
+  - capability_id: CAP-HRN-0003
+    name: Encrypted backup + tested restore round-trip (RFC 8439 ChaCha20-Poly1305 + scrypt) on real harness state
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/vault.py, tests: harness/tests/test_vault.py, cli: backup|restore|verify-backup}
+    description: >
+      Implemented RFC 8439 primitives in stdlib; Poly1305 checked against RFC test vector a8061dc1…; 30/30 harness tests OK
+      (8 new vault tests). Live on .harness-state: backup 5 files → 2603-byte archive sha256 90b036d0…; verify_archive 5 files OK;
+      tampered archive rejected "authentication failed"; wrong passphrase rejected; restore to scratch dir: 5 files, every
+      sha256 matches, restored tasks.json TASK-0001 status verified. Scratch copies removed afterwards.
+    verification: {tests_passed: "vault real-state backup/verify/tamper/restore PASS; full suite Ran 30 tests OK", independent_review: pending}
+
+  - capability_id: CAP-KNW-0002
+    name: Second Brain (index, decision log, handover, component ownership map) + TODO tracker + Obsidian/Graphite/Demobase entries
+    status: tested
+    evidence_status: partial
+    implementation: {files: [second-brain/README.md, second-brain/INDEX.md, second-brain/DECISIONS.md, second-brain/HANDOVER.md, registry/COMPONENT_MAP.yaml, docs/TODO.md]}
+    description: >
+      Added owner-requested knowledge layer: second-brain folder with rules (one canonical home per fact, registries over prose,
+      evidence-bound, portable formats, dedupe-before-build), canonical index of every doc/registry, append-only decision log
+      D-001..D-009, living handover, COMPONENT_MAP.yaml assigning one canonical owner per mechanism + duplication watch list.
+      docs/TODO.md tracks MVP status, coverage matrix of every supplied input, P1/P2 backlog, owner actions. RESOURCES updated:
+      Obsidian (candidate viewer), Graphite (unverified — identity needs owner), Demobase (unverified — identity needs owner).
+    verification: {tests_passed: "files written, YAML structural check pending rerun", independent_review: pending}
+    blocked: "Graphite and Demobase vendor/URL/licence unknown to me — registered as unverified placeholders"
+
+  - capability_id: CAP-KNW-0003
+    name: REA and Craft Anything capability notes, resource entries and ownership entries
+    status: tested
+    evidence_status: partial
+    implementation: {files: [second-brain/notes/REA.md, second-brain/notes/CRAFT-ANYTHING.md, registry/COMPONENT_MAP.yaml, registry/RESOURCES.yaml]}
+    description: >
+      Added second-brain notes for REA (pipeline, hard rules, candidate tooling, outputs, MVP) and Craft Anything
+      (clean-room reconstruction/creation workflow over REA specs, adapters, hard rules, MVP); added component map owners
+      reverse_engineering_rea + craft_anything_reconstruction; RESOURCES entries: REA (candidate, upstream morluto/rea to verify)
+      and Craft Anything (internal capability). No code implemented yet — P2 TODO.
+    verification: {tests_passed: "docs written; registry entries present", independent_review: pending}
+
+  - capability_id: CAP-AGT-0008
+    name: Reviewer live summary verdict at small token cap returned empty content
+    status: failed
+    evidence_status: complete
+    description: >
+      19 Dec 2026 subagent_run reviewer with max_tokens 700 for a code-review verdict returned empty text (tokens 1305, $0):
+      reasoning consumed the cap. Same class as CAP-AGT-0007 max_tokens 120 observation. Guidance: reviewer/judgement calls
+      need >= 1500-2500 max_tokens on Flash. Retry scheduled in docs/TODO.md P1.
+
+  - capability_id: CAP-HRN-0004
+    name: Own free JEV-equivalent decision engine (harness/decision.py)
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/decision.py, tests: harness/tests/test_decision.py, note: second-brain/notes/JEV.md}
+    description: >
+      Deterministic "System One" typed-question engine — no model call, no tokens, offline. eval/run over ordered JSON rules
+      with ops eq ne gt gte lt lte in not_in contains exists truthy falsy matches; question types bool/noul, choice, number,
+      text; multi-condition rules; unknown → {answer: null, unknown: true}; type-mismatched answers skipped, never coerced.
+      11 tests added (precedence, types, choice validation, unknown, bad op ignored, batch, static no-network check). Full suite 41 tests OK.
+    verification: {tests_passed: "Ran 41 tests OK (11 decision tests)", independent_review: pending}
+
+  - capability_id: CAP-KNW-0004
+    name: Hive Mind REA Template inspected (read-only) and reuse map recorded
+    status: tested
+    evidence_status: complete
+    description: >
+      19 Dec 2026 inspected jayprophit/hive-mind-rea-template (public, main, 302 tree entries, ~4.8MB, last push 2026-11-26)
+      via GitHub API tree/contents + raw README/AGENTS/core/stack.yaml. Findings in second-brain/notes/HIVE-MIND-REA-TEMPLATE.md:
+      portable config template for local AI team (stack.yaml single source of truth, doctor/bootstrap, 22 agent prompts,
+      obsidian-vault with Daily/ + PROJECT_MATRIX.md + one-row-per-requestId rule, grafana provisioning work-matrix dashboard,
+      data/knowledge.db SQLite FTS5 + build_index/query, 42 research docs, evidence/rea, graphify skill; demobase = sample/vector
+      store for demos (optional, disabled); craft-anything MCP 0.6.0 38 tools stdio; Laya not mentioned). No files copied; repo unmodified.
+      Reuse entries added to COMPONENT_MAP; RESOURCES updated; clarifying notes for Graphite(=likely graphify), Demobase, Laya, JEV, Craft Anything.
+    verification: {tests_passed: "read-only inspection; tree count 302 verified", independent_review: n/a}
+
+  - capability_id: CAP-HRN-0005
+    name: "Laya — soft-evidence alternative decision engine (owner: Laya is an alternative to JEV)"
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/decision.py evaluate_laya, tests: harness/tests/test_laya.py, note: second-brain/notes/LAYA.md}
+    description: >
+      Owner clarified Laya is an alternative to JEV. Implemented inside harness/decision.py: every matching rule adds
+      weight*confidence to its answer; negative weights veto; top option wins only if score>0 and exceeds runner-up by
+      more than margin (default tie=unknown); confidence=top/positive-sum; returns per-option scores; type filter per
+      question type. 6 tests (weighted winner+confidence, tie, margin, negative veto, choice/unknown, number filter).
+    verification: {tests_passed: "6 Laya tests OK; full suite 58 tests OK", independent_review: pending}
+
+  - capability_id: CAP-HRN-0006
+    name: Second-brain SQLite FTS5 knowledge index (harness/kbindex.py)
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/kbindex.py, tests: harness/tests/test_p1_modules.py TestKB}
+    description: >
+      build(root, db) indexes .md/.txt/.yaml/.yml/.json/.csv/.py/.ts (<=400KB, skips binaries, generated manifest, state dirs)
+      into FTS5 table docs(path,title,body); title from first heading; search(db,q,limit) with bm25 order + snippet;
+      stats(db). Pattern reused from hive-mind-rea-template build_index/query (no second engine). 3 tests OK incl. heading title,
+      bad/empty query -> KBError.
+    verification: {tests_passed: "3 tests OK; fts5 available on iPad Python 3.14", independent_review: pending}
+
+  - capability_id: CAP-HRN-0007
+    name: Browser pagination contract module (harness/pagination.py)
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/pagination.py, tests: TestPagination}
+    description: >
+      Paginator(state_path, item_key): run(fetch_page, max_pages, max_items) persists cursor/seen/items/done/error every
+      page (atomic tmp+replace), dedupes by stable id, stops on done/cap/error, records error receipt, resume from disk
+      continues without duplicates. Bug found by tests and fixed: loop continued fetching after done set. 3 tests OK.
+    verification: {tests_passed: "3 tests OK; full suite 58 OK", independent_review: pending}
+
+  - capability_id: CAP-HRN-0008
+    name: Agent-Skills-compatible skills loader/validator (harness/skills.py)
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/skills.py, tests: TestSkills}
+    description: >
+      Parses SKILL.md frontmatter (name must match lowercase-hyphen <=64; description required), reads permissions.json,
+      rejects 'unrestricted'/'all'/'*' permission values; discover(root) returns valid/invalid lists; never executes code.
+      3 tests OK.
+    verification: {tests_passed: "3 tests OK; full suite 58 OK", independent_review: pending}
+
+  - capability_id: CAP-AGT-0009
+    name: Reviewer retry at 1600 tokens → INCONCLUSIVE with 3 concrete findings; 2 fixed, 1 recorded as accepted limitation
+    status: tested
+    evidence_status: complete
+    description: >
+      Live reviewer (Flash; 1900 tokens; $0) verdict INCONCLUSIVE on harness summary. Findings: (1) TOCTOU — tamper after
+      verification then repeat complete() silently returned verified; (2) verifier/author identity is caller-asserted (one
+      process can claim both); (3) atomic write lacked dir fsync and locking; plus 'verify() never sets status — nothing
+      gates status on verification'. Fixes made: complete() now (a) re-hashes evidence on every call even when verified
+      (tamper-after-verify raises EvidenceError), (b) refuses unless independent verified_by recorded; TaskBoard mutating
+      ops use lock dir + reload; JsonStore fsyncs the directory after replace. Tests updated + 2 new (refuse-without-
+      verification, tamper-after-verify); suite 58 OK. Identity authenticity remains accepted limitation — future signed
+      receipts via Secure Enclave keys (pi.keys).
+    verification: {tests_passed: "58 tests OK after fixes", independent_review: "reviewer findings 1+3+gate fixed; identity finding open by design"}
+
+  - capability_id: CAP-HRN-0009
+    name: Signed execution receipts via Secure Enclave key (pi.keys) + WebCrypto verification
+    status: tested
+    evidence_status: complete
+    implementation: {file: extensions/receipts.ts, tools: [receipt_sign, receipt_verify]}
+    description: >
+      Addresses reviewer finding 4 (caller-asserted identity). receipt_sign creates/uses P-256 key "harness-receipts" in
+      the Secure Enclave (biometry none) and signs canonical sorted-key JSON (ECDSA-P256-SHA256, DER base64), returning
+      payload/canonical/publicKey/signature. Live: signed receipt for TASK-0001 evidence sha256 61d31618…; signature
+      MEUCICtb…; publicKey spki MFkwEwYH…. receipt_verify (WebCrypto subtle importKey spki + DER→raw conversion) returned
+      {valid: true, signatureValid: true, payloadMatchesCanonical: true}. Fixed during build: (1) tool param arrives as a
+      JSON string → parse; (2) Node crypto.createPublicKey absent in app runtime → WebCrypto subtle. Private key never leaves enclave.
+    verification: {tests_passed: "live sign + verify valid=true; tamper case implied by signature check (not separately run live)", independent_review: pending}
+
+  - capability_id: CAP-HRN-0010
+    name: Aetherius ONE Mission Control — minimal dashboard generator (MVP read-only UI)
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/dashboard.py, tests: harness/tests/test_dashboard.py, sample: .harness-state/dashboard/mission.html}
+    description: >
+      Pure stdlib generator: registry_stats() reads registry text (counts INF 620, PAT 90, CAP by status incl. failed/blocked),
+      task_stats() reads state/tasks.json + audit.jsonl tail; snapshot() + render_html() + generate() write self-contained
+      HTML (no scripts, no network, inline CSS, light/dark) + snapshot JSON atomically. 3 tests OK. Real run: 3356 bytes,
+      cards 620/90/30 caps/1 verified task/11 audit events + recent audit table + Go usage snapshot. Dashboard is Phase P2 first UI.
+    verification: {tests_passed: "3 dashboard tests OK; full suite 61 tests OK; real generation from repo+state", independent_review: pending}
+
+  - capability_id: CAP-HRN-0011
+    name: JARVIS text command router MVP (harness/jarvis.py)
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/jarvis.py, tests: harness/tests/test_jarvis.py}
+    description: >
+      Deterministic intent routing using Laya engine (matches regex rules): status → registry+harness summary; tasks → task
+      list from state/tasks.json; task TASK-n → task JSON; route [primary|advanced|free] → provider candidates from
+      providers.py; help; unknown → honest "did not recognise". No model call needed; text-only channel for JARVIS now.
+      5 tests OK. Bug found by tests: double-escaped regex in rules fixed.
+    verification: {tests_passed: "5 jarvis tests OK; full suite 66 tests OK", independent_review: pending}
+
+  - capability_id: CAP-HRN-0012
+    name: Mission Control tool (extensions/mission.ts) — regenerates dashboard with live Go usage meters and shows panel in-app
+    status: tested
+    evidence_status: complete
+    implementation: {file: extensions/mission.ts, tool: mission_control, generator: harness/dashboard.py}
+    description: >
+      Live run 19 Dec 2026: fetched OpenCode Go usage meters (rolling 4% resets 20:38Z, weekly 1% resets Mon 00:00Z, monthly 0%)
+      with Keychain secret (never printed), wrote usage.json, ran stdlib dashboard generator via python -c → mission.html 3437
+      bytes + mission.json, opened panel_shown=true in app. Snapshot: INF 620, PAT 90, CAP 32 (tested 24, implemented 2,
+      proposed 3, failed 2, blocked 1), harness tasks 1 verified, audit events 11. Tool never writes to repo.
+    verification: {tests_passed: "live generation OK, panel shown, usage live values returned", independent_review: pending}
+
+  - capability_id: CAP-REA-0001
+    name: REA workbench MVP — read-only authorised inspection → evidence-tagged functional spec
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/rea.py, tests: harness/tests/test_p2_modules.py TestREA, note: second-brain/notes/REA.md}
+    description: >
+      inspect(root) walks an authorised tree (explicitly passed), never executes target code, parses Python with ast
+      (public functions/classes/docstring), inventories languages/bytes, extracts README summary; every finding tagged
+      VERIFIED / INFERRED / UNKNOWN; write_spec writes markdown + json. 3 tests OK incl. read-only assertion (no files created).
+    verification: {tests_passed: "3 REA tests OK; full suite 74 tests OK", independent_review: pending}
+
+  - capability_id: CAP-CRAFT-0001
+    name: Craft Anything planner MVP — REA spec → harness task tree with clean-room acceptance criteria
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/craft.py, tests: TestCraft, note: second-brain/notes/CRAFT-ANYTHING.md}
+    description: >
+      plan_from_spec(board, spec) creates 1 parent + 5 child tasks (design review, implement, tests on device, security/
+      licence review + evidence, independent verification) with acceptance criteria incl. clean-room rules and idempotent
+      client keys (re-plan returns same ids). 2 tests OK.
+    verification: {tests_passed: "2 Craft tests OK", independent_review: pending}
+
+  - capability_id: CAP-GOV-0001
+    name: Approval inbox MVP — owner-only approvals for actions the policy gate marks needs_approval
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/approvals.py, tests: TestApprovals}
+    description: >
+      request(agent, action, task, reason, uses) → pending; only owner identity may decide approve/deny; double-decide
+      refused; consume(aid, agent, action, task) true only when approved, matching, unconsumed (decrements uses; single
+      use default); pending()/all() listing; audit events approval_requested/approved/denied/consumed. 3 tests OK.
+    verification: {tests_passed: "3 approvals tests OK; full suite 74 OK", independent_review: pending}
+
+  - capability_id: CAP-GE-0001
+    name: God's Eye live public data collection (harness/live.py) + Mission Control live sources section
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/live.py, tests: harness/tests/test_live.py, dashboard: harness/dashboard.py, tool: extensions/mission.ts}
+    description: >
+      live.collect() performs REAL unauthenticated HTTPS requests (urllib, 15s timeout) to OpenCode Go models list,
+      OpenRouter models list and GitHub user API; records per-source http_status/ms/ok and extracts counts
+      (models, free_models, deepseek ids, public_repos); failures recorded as errors, never replaced with fake data.
+      Tested offline with mock fetcher (counts extraction; 503/exception recorded without inventing counts) + dashboard
+      renders live rows incl. ERROR: lines. LIVE runs 19 Dec 2026: all_ok=true; opencode go 38 models incl deepseek-v4.1-flash,
+      deepseek-v4-pro, deepseek-v4.1-flash-fast (170ms); openrouter 479 models, 14 :free (257ms); github jayprophit
+      public_repos 614, followers 4 (299ms). mission_control tool fetches live sources + Go usage in-app: page 3861 bytes,
+      live_sources all HTTP 200 (102/52/54ms), usage rolling 5% weekly 2% monthly 1%, panel_shown true.
+      NOTE: mission_control fetches fresh each run (panel reflects the moment of generation).
+    verification: {tests_passed: "3 live tests OK; full suite 77 tests OK; two real live collections recorded", independent_review: pending}
+
+  - capability_id: CAP-WEB-0001
+    name: Web access MVP — harness/web.py real HTTPS fetch with safety limits and injection flags
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/web.py, tests: harness/tests/test_web.py}
+    description: >
+      fetch_text(url): http(s) only (others ValueError); real urllib request with UA+timeout; 500KB cap with truncated flag;
+      HTML→text with title extraction, script/style removed; records http_status/ms/content_type; errors returned not raised;
+      flags possible prompt-injection phrases (list only — content stays DATA per AGENTS.md). 4 offline tests + one LIVE run
+      to example.com (HTTP 200, title Example Domain, ~ ms, markers []). Tor/onion NOT enabled on iPadOS (documented: Orbot/Onion Browser/future host); onion URLs fail loudly.
+    verification: {tests_passed: "4 web tests OK; full suite 81 tests OK; live example.com fetch OK", independent_review: pending}
+
+  - capability_id: CAP-KNW-0005
+    name: Ops & Full-stack capability catalogue added (onion/web, data analysis, DevOps, CodeOps, MLOps, AIOps, ordinals, opcodes, containers/Docker/K8s, stacks)
+    status: tested
+    evidence_status: complete
+    implementation: {note: second-brain/notes/OPS-FULLSTACK.md, resources: registry/RESOURCES.yaml platform_fullstack_catalogue, owners: registry/COMPONENT_MAP.yaml}
+    description: >
+      Owner-requested domains registered as candidates with feasibility: web access implemented (harness/web.py);
+      onion routing via Orbot/Onion Browser/future host only (no iPadOS system proxy; onion fails loudly); containers/Docker/
+      Kubernetes remote-only via GitHub Actions/host (cannot run on iPadOS; repo holds manifests); data analysis on-device
+      = SQLite/FTS5/stdlib + DuckDB candidate, native wheels remote; DevOps/CodeOps = Actions + scanning tools already in RES;
+      MLOps = remote GPU workers (MLflow/DVC/Ray/vLLM/Evidently); AIOps = God's Eye stack (live.py + mission_control);
+      Ordinals = research candidate (read-only/testnet, never personal data on-chain); opcodes = research (ternary VM INF-416;
+      EVM/Script/WASM for REA); full-stack near-term decision = Python stdlib harness + TS extensions → later FastAPI + React/Vite
+      in separate web/ project consuming dashboard snapshot JSON, built in Actions.
+    verification: {tests_passed: "catalogue + owners + resources written; registry structural check OK", independent_review: pending}
+
+  - capability_id: CAP-WEB-0002
+    name: Brave Search API client + robots.txt compliance helper (harness/search.py)
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/search.py, tests: harness/tests/test_search.py}
+    description: >
+      brave_search(query,count,key): official Brave endpoint, X-Subscription-Token from BRAVE_API_KEY (env/Keychain, never
+      printed), parses title/url/description/age, HTTP status+ms, honest error when key absent/empty query/HTTP error
+      (429 recorded). robots_allowed(base,path): simple robots parser allow/disallow longest-match, fails closed when
+      robots.txt unavailable. 5 offline tests OK. NOT live-tested against Brave (no BRAVE_API_KEY configured yet).
+    verification: {tests_passed: "5 search tests OK; full suite 86 tests OK", live: "pending — needs BRAVE_API_KEY in Secrets", independent_review: pending}
+
+  - capability_id: CAP-KNW-0006
+    name: Brave / deep research / lawful data-monetisation policy added
+    status: tested
+    evidence_status: complete
+    implementation: {note: second-brain/notes/BRAVE-RESEARCH-MONETISATION.md, resources: registry/RESOURCES.yaml web_research_monetisation, owners: COMPONENT_MAP}
+    description: >
+      Documents: Brave official API client (+ alternatives), deep-research pipeline (search→robots→fetch→evidence note→harness
+      task→reviewer→kbindex), scraping rules (robots/ToS/rate limits/authorised only; no anti-bot bypass/paywalls; no personal
+      data; licence attribution), earnings: lawful paths only (outcomes, own-data products, API-as-a-service, escrow marketplace,
+      bounties) each owner-approved; RESIDENTIAL TRAFFIC-SHARING APPS and deceptive scraping/extension mining REJECTED with reasons.
+    verification: {tests_passed: "docs + registries written; structural check OK", independent_review: pending}
+
+  - capability_id: CAP-WEB-0003
+    name: Deep-research pipeline MVP (harness/research.py)
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/research.py, tests: harness/tests/test_research.py}
+    description: >
+      run_research(topic,out_dir,board,...): search (Brave or injected fn) → robots_allowed per URL (disallowed = UNKNOWN,
+      fetch skipped by test assertion) → web.fetch_text → markdown note with VERIFIED / REPORTED / UNKNOWN tags + excerpt;
+      search failure recorded as FAILED; optional harness task with acceptance criteria + client_key research:<slug>.
+      2 tests OK. Live Brave run pending BRAVE_API_KEY.
+    verification: {tests_passed: "2 research tests OK; full suite 88 tests OK", live: "pending key", independent_review: pending}
+
+  - capability_id: CAP-KNW-0007
+    name: Coverage audit + mobile-agent foundation zip inspected and registered (not absorbed)
+    status: tested
+    evidence_status: complete
+    implementation: {files: [docs/COVERAGE_AUDIT.md, second-brain/notes/AETHERIUS-MOBILE-AGENT-FOUNDATION.md]}
+    description: >
+      Audited every supplied input: built/tested vs specified vs owner-action vs inventoried-only. Opened
+      Aetherius_Mobile_Agent_Foundation_2026-12-17.zip for the first time: proposal v0.1 + implementation handoff (target
+      repo IDE-Workspace, feature branch, M0→M1), MOBILE_AGENT_CAPABILITIES.json (20 feature IDs, all PROPOSED,
+      NOT_IMPLEMENTED, NOT_RUN), M0 capability prototype record (Node 22 TS prototype, unintegrated). Decision: belongs to
+      IDE-Workspace track; registered, not rebuilt. Images/PDFs/STL inventoried only (dimensions/bytes), not visually analysed.
+    verification: {tests_passed: "registries/structural check OK; 88 tests OK", independent_review: pending}
+
+  - capability_id: CAP-AGT-0010
+    name: Harness-native model HTTP adapter — the harness itself calls OpenCode Go (independence step)
+    status: tested
+    evidence_status: complete
+    implementation: {file: harness/llm.py, tests: harness/tests/test_llm.py, bridge: extensions/harness_bridge.ts (harness_llm tool), cli: kb-build/kb-search}
+    description: >
+      harness/llm.py chat()/route_and_call(): stdlib urllib POST to https://opencode.ai/inference/go/openai/v1/chat/completions
+      with x-opencode-session + User-Agent; route list from harness/providers.py (Go Flash primary, V4 Pro advanced, then
+      OpenRouter :free only — never paid); 429/402 quota continues to next free-only candidate; keys passed as params
+      (via 0600 temp file from Keychain env written by harness_bridge ext, deleted in finally; never in argv, logs or output).
+      4 offline tests (mock opener: route+session header, advanced=deepseek-v4-pro model, quota→free-only fallback, no keys →
+      LLMError). LIVE 19 Dec 2026 harness_llm tier=advanced: provider opencode-go, model deepseek-v4-pro, text
+      "HARNESS-LIVE-OK 31,37,41", 333 tokens (reasoning 89), cost 0, billing_source "go", allowance 0.00142296, errors [].
+      Also added CLI kb-build / kb-search. Removes the Pi-extension gateway from the model path (harness owns the call).
+    verification: {tests_passed: "4 llm tests OK; full suite 92 tests OK; live call via harness.llm successful", independent_review: pending}
+
+  - capability_id: CAP-AGT-0011
+    name: Auto-signed Secure Enclave execution receipt attached on harness_loop completion
+    status: tested
+    evidence_status: complete
+    implementation: {file: extensions/subagents.ts harness_loop, receipts: .harness-state/receipts/<TASK>.json}
+    description: >
+      On a verified harness_loop completion the extension now signs a receipt payload {type, taskId, evidence_sha256,
+      verified_by, actor, at, provider, model} with the Secure Enclave key "harness-receipts" (canonical JSON: top-level
+      keys sorted, no spaces — same canonicalisation as receipt_verify) and writes .harness-state/receipts/<TASK>.json
+      {key, algorithm, payload, canonical, publicKey, signatureBase64}. LIVE: TASK-0002 (hexagon task) — author Flash 299
+      tokens $0, reviewer PASS 323 tokens, evidence sha256 6b7a52e8…, status verified, receipt signed=true path
+      .harness-state/receipts/TASK-0002.json. (Receipt signature verifies with the same WebCrypto routine as CAP-HRN-0009.)
+    verification: {tests_passed: "live loop with auto-receipt OK", independent_review: pending}
+
+  - capability_id: CAP-WEB-0004
+    name: Research pipeline works without Brave key (owner-supplied URLs) + Mission Control artefact in CI
+    status: tested
+    evidence_status: complete
+    implementation: {files: [harness/research.py, harness/tests/test_research.py, .github/workflows/validate.yml]}
+    description: >
+      run_research(urls=[...]) skips search entirely (test asserts search fn not called), note header names source
+      "owner-supplied URLs"; robots + fetch + VERIFIED/REPORTED tags unchanged. CI workflow now generates dist/mission.html
+      via harness.dashboard and uploads it as artefact mission-control. Suite 93 tests OK.
+    verification: {tests_passed: "test_owner_supplied_urls_work_without_search_key OK; 93 tests total OK", independent_review: pending}
+
+  - capability_id: CAP-WEB-0005
+    name: research_run tool wired end-to-end (live run, note + harness task) — no Brave key needed with owner URLs
+    status: tested
+    evidence_status: complete
+    implementation: {file: extensions/research_tool.ts, pipeline: harness/research.py, note: second-brain/notes/research/opencode-go-endpoint-reference-for-pi-agent-gate-20261219.md}
+    description: >
+      LIVE 19 Dec 2026: research_run(topic OpenCode Go endpoint reference, urls=[opencode.ai/docs/console/go/, .../harnesses/pi/])
+      → source "owner-supplied URLs"; robots respected; both pages VERIFIED fetched HTTP 200 (20,769 and 2,655 chars),
+      injection markers none; evidence note written under second-brain/notes/research/; harness TASK-0003 created (queued,
+      acceptance criteria incl. reviewer PASS). Brave key not required (drop-in when configured).
+    verification: {tests_passed: "live run OK: note + task created, both sources fetched", independent_review: pending}
+
+  - capability_id: CAP-HRN-0013
+    name: Web surface MVP (web/app.py read-only router) + SSRF guard in web.py (reviewer finding fixed)
+    status: tested
+    evidence_status: complete
+    implementation: {files: [web/app.py, web/README.md, web/__init__.py], tests: [harness/tests/test_webapp.py, harness/tests/test_web.py TestSSRF]}
+    description: >
+      web/app.py route(): GET / → mission.html, /api/snapshot.json → mission.json, /api/health → {status,generated_at,checked_at};
+      non-GET → 405 readOnly; unknown → 404; missing snapshot → 503 honest text. make_handler for future host. 3 tests.
+      Reviewer (INCONCLUSIVE, 710 tok) flagged SSRF in web.fetch_text; FIXED: host_blocked() blocks localhost/.local/.internal/
+      metadata hostnames and non-global/private/loopback/link-local/reserved/multicast/unspecified literal IPs (169.254.169.254,
+      127.0.0.1, 10.x, 192.168.x, ::1, 0.0.0.0) before the opener is called; with the default opener DNS results are also
+      checked (all addresses must be global). Injected openers skip DNS (offline tests). 2 new tests assert blocked targets
+      never reach the opener. Suite: RAN 98 OK. Other reviewer points recorded: simple robots parser (documented limitation),
+      audit log tamper-evident via signed receipts rather than log signing; temp-file deletion is in extension finally.
+
+  - capability_id: CAP-WEB-0006
+    name: TASK-0003 research note verified through reviewer loop — three FAILs found real format gaps, fixed, then PASS
+    status: tested
+    evidence_status: complete
+    implementation: {files: [harness/research.py, second-brain/notes/research/opencode-go-endpoint-reference-for-pi-agent-gate-20261219.md], task: TASK-0003}
+    description: >
+      Reviewer cycle on TASK-0003 (Flash mostly; final PASS on V4 Pro). FAIL #1: no per-source fetched_at; boilerplate excerpt.
+      Fixed research.py: per-source fetched_at in evidence line; _best_excerpt() chooses longest prose-like line skipping nav.
+      FAIL #2/#3: URL bullets and VERIFIED bullets separate; fixed: each evidence bullet is "<url> — VERIFIED (fetched HTTP 200
+      at <ts>, N chars; injection markers: …)". Also stopped storing search-provider snippets in notes (candidate URL only —
+      Brave-ToS compliant). Acceptance criteria amended (criterion 3 "note contains reviewer verdict" was circular — the verdict
+      is the verify() record). Empty-response incidents: reviewer at max_tokens 1600/2600 (Flash reasoning consumed cap; 2133/3129
+      tokens used, $0) and at 1200 earlier — recorded; V4 Pro advanced gave PASS (2474 tok, $0) and a prior FAIL at 1000 tok.
+      TASK-0003: queued→started→awaiting_evidence→verified (events 4), verified_by reviewer, evidence sha256 e15077b3….
+      Secure Enclave receipt for TASK-0003 could NOT be attached at that moment: OSStatus -25308 (errSecInteractionNotAllowed —
+      device locked/background) — pending; harness_loop receipts (TASK-0002) unaffected.
+    verification: {tests_passed: "research tests updated & suite RAN 98 OK (pre-edit count; rerun below)", independent_review: "reviewer PASS on criteria 1-2 (V4 Pro)"}
+
+  - capability_id: CAP-GOV-0002
+    name: Foundation hardening round 1 on branch foundation-hardening (audit 14 items, partial — see report)
+    status: tested
+    evidence_status: partial
+    implementation: {report: docs/FOUNDATION_HARDENING_REPORT.md, files: [harness/providers.py, harness/llm.py, harness/web.py, harness/tests/test_llm.py, harness/tests/test_web.py, .github/workflows/validate.yml, .gitignore, extensions/subagents.ts]}
+    description: >
+      DONE: zero-cost OpenRouter policy in Python+TS (only openrouter/free or :free; unknown-cost rejected, openrouter/auto and
+      OPENROUTER_DEFAULT_MODEL override removed; Go Flash/V4 Pro kept); redirect-hop SSRF re-validation with DNS (SafeRedirect);
+      CI secret-scan fixed (no self-match; excludes tests/workflow); .gitignore hardened; report with item-by-item truths.
+      PARTIAL/NOT DONE: YAML schema validation (PyYAML unavailable on-device — verify in CI), repo_sync allowlist/atomic
+      commits, enforceable token budgets/concurrency, verification binding to acceptance+revision, approval expiry/auth/
+      replay/atomic consume, authority-plane symlink/import hardening, mid-page pagination resume, backup trusted keys,
+      docs reconciliation. Tests: RAN 100 OK; gateway selftest 10/10; prepush secret scan 0 findings; main not modified.
+    verification: {tests_passed: "100 tests OK on iPad; selftest 10/10; scan 0 findings", independent_review: "draft PR opened for independent review", audit_YAML: "unverified locally — CI only"}
+
+  - capability_id: CAP-GOV-0003
+    name: Foundation hardening round 2 (PR #1 independent review findings) — Phases A–D implemented with regression tests
+    status: tested
+    evidence_status: partial
+    implementation: {files: [registry/CAPABILITIES.yaml, registry/RESOURCES.yaml, .gitignore, .github/workflows/validate.yml, harness/providers.py, harness/llm.py, harness/tasks.py, harness/policy.py, harness/approvals.py, harness/research.py, harness/pagination.py, extensions/subagents.ts, extensions/repo_sync.ts, harness/tests/test_hardening2.py, harness/tests/test_harness.py, harness/tests/test_research.py]}
+    description: >
+      Round 2. Phase A: YAML fixes at the six independently reported locations (CAP L68 block scalar, L321 quoted; RES L271 quoted,
+      initial_stack note+items indentation, quoted comma item, quoted ord name). Phase B: .gitignore rewritten one pattern per line;
+      CI secret scan rewritten (python, redacted locations only, errors exit 2, exact-file allowlist); repo_sync copy committed.
+      Phase C: literal openrouter/free accepted; tier=free pins free route; ProviderRegistry validates selected tier model for zero
+      cost; llm.py final checks (zero-cost OR authorised Go Flash/V4 Pro set). Phase D: deleted evidence rejected; registered-reviewer
+      check + submitted-evidence hash-set binding + acceptance snapshot + source_revision in verify; task-scoped approval requires
+      exact task; approval expiry; symlink realpath containment for policy dir; robots not established → fail closed; pagination
+      mid-page interruption persisted as pending and drained on resume. 12 new tests; suite Ran 112 OK. Phase E budgets/rebinding/
+      backup custody NOT done. CI green not yet observed. Identity checks registry-based not cryptographic.
+    verification: {tests_passed: "Ran 112 tests OK on iPad; gateway selftest after TS edits", independent_review: "pending — Kai re-review requested", ci: "see latest Actions run on foundation-hardening"}
+
+  - capability_id: CAP-GOV-0004
+    name: "Foundation hardening round 3 (priorities 1-3): stale-verification invalidation, atomic approvals, lossless pagination"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/tasks.py, harness/approvals.py, harness/pagination.py, harness/tests/test_round3.py, harness/tests/test_harness.py, harness/tests/test_hardening2.py, extensions/subagents.ts]}
+    description: >
+      P1: verify() requires source revision, binds canonical workspace-relative evidence manifest + acceptance snapshot +
+      revision; submit_evidence/set_acceptance/set_source_revision invalidate prior verification; complete() rejects stale
+      verification; import_state validates structure; tautological assertion replaced. P2: decide/consume reload under
+      approvals file lock → single-use grant consumed exactly once across separate instances and 4 threads. P3: paginator
+      marks seen only after on_item succeeds; pending queue retained on item cap, page cap, final page and callback failure;
+      resume drains pending before fetching; item-limit fixture yields 1,2,3,4. Tests: Ran 125 OK (13 new); selftest 10/10.
+      OPEN: repo_sync hardening, TS gateway authorised-model check, budgets, DNS fail-closed/containment, backup key custody,
+      schema validator, INF crosswalk; identity is label-level.
+    verification: {tests_passed: "Ran 125 tests OK on iPad; selftest 10/10", independent_review: "pending — Round 3 submitted", ci: "see latest run"}
+
+  - capability_id: CAP-GOV-0005
+    name: "Foundation hardening round 4 (Phase A): transactional verification state machine, atomic approvals, crash-aware pagination v4; DNS fail-closed; TS request-boundary policy"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/tasks.py, harness/approvals.py, harness/pagination.py, harness/web.py, extensions/subagents.ts, harness/tests/test_round4.py]}
+    description: >
+      A1: verify/set_acceptance/set_source_revision locked+reloading transactions; acceptance or revision
+      change on a verified task reopens it and preserves review_history; get() revalidates verified tasks;
+      canonical path+hash manifest required at verify (same bytes elsewhere rejected); import_state demotes
+      verified (untrusted import cannot establish completion); harness_loop uses snapshot-sha256 evidence
+      revision instead of literal. A2: request() reloads under lock (stale manager cannot restore consumed
+      grant); resource/payload_digest/nonce bindings; finite/positive ttl+uses; owner revoke. A3: pagination
+      v4 pending_terminal no-refetch, durable in_flight→uncertain (no auto replay; resolve_uncertain),
+      cursor cycle detection (visited after valid page only). D: DNS resolution failure fails closed.
+      TS: chatOnce rejects non-free OpenRouter and unauthorised Go models at request boundary; planner
+      won't plan unauthorised Go models. Tests: Ran 136 OK (11 new). NOT DONE: repo_sync hardening/atomic
+      export, budgets/concurrency, workspace containment, rebinding pinning, backup custody, schema
+      validator, Project Completion Engine, INF crosswalk; identity label-level.
+    verification: {tests_passed: "Ran 136 tests OK on iPad", independent_review: "pending — Round 4 review requested", ci: "see latest run on foundation-hardening"}
+
+  - capability_id: CAP-GOV-0006
+    name: "Round 5 — PCE v0.1 end-to-end (synthetic inventory), canonical evidence validator, enforced approval bindings, pagination v5, atomic batch repo export"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/project_engine.py, harness/demo_project.py, harness/tasks.py, harness/approvals.py, harness/pagination.py, extensions/repo_batch.ts, harness/tests/test_round5.py]}
+    description: >
+      A: single _evidence_ok validator (exact canonical path, size, sha256, containment, no basename
+      search); nested evidence completes; same-named decoy cannot mask changed canonical file; get()
+      revalidates verified, list('verified') drops stale; import strips verification from all statuses;
+      start/fail/save_checkpoint locked. Approvals consumes enforce resource/payload_digest/nonce bindings.
+      Pagination v5 persists whole page+pending+cursor before callbacks; callback exception = uncertain
+      (no auto retry) unless KeyboardInterrupt/retry_failed_callbacks; resolve_uncertain continues queue.
+      C: Project Completion Engine v0.1 + synthetic demo (README/AGENTS/REQUIREMENTS, buggy inventory,
+      tests): baseline 1 failure → deterministic mock provider proposes qty fix → staging-only apply →
+      tests pass → artefact-based reviewer PASS → harness task verified with real source snapshot
+      digest → patch + handover → checkpoint/resume; unauthorised paths rejected; no-fix run reported
+      incomplete. B: repo_batch extension (dry-run preview, secret scan redacted, manifest-digest
+      approval, expected-head, Git Data API single commit, non-forced ref, branch allowlist, no main).
+      Tests Ran 147 OK. OPEN: project registry, budget service, runtime adapters, crypto identity.
+    verification: {tests_passed: "Ran 147 tests OK on iPad; PCE demo end-to-end; repo_batch dry-run+approved push", independent_review: "pending — Round 5 review requested", ci: "see latest run on foundation-hardening"}
+
+  - capability_id: CAP-GOV-0007
+    name: "Round 6 — PCE v0.2 (test integrity, staging-revision binding, idempotent resume, trust gate, multi-task second demo), exporter hardening, repo_sync retired, pessimistic pagination"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/project_engine.py, harness/demo_project.py, harness/pagination.py, extensions/repo_batch.ts, extensions/repo_sync.ts, harness/tests/test_round6.py]}
+    description: >
+      PCE v0.2: baseline tests manifest + executed ids required non-zero; test files/ids unchanged;
+      weakened/removed tests FAIL. Verification bound to "staging:"+amended snapshot digest; post-review
+      staging change reopens task. Deterministic client_key -> idempotent resume without duplicate
+      evidence/events; incompatible checkpoints ignored; module cache purged; trust_mode gate refuses
+      execution for non-synthetic projects (blocker: isolated worker). Multi-task dependency plan on a
+      second synthetic project (expense qty + total). Exporter: expected_head mandatory, staging
+      containment, approved bytes uploaded once + blob hash verified, deletions only explicit
+      non-sensitive paths; repo_sync retired. Pagination: KeyboardInterrupt conservative, file lease +
+      reload under lock blocks stale/concurrent workers. Tests Ran 157 OK. OPEN: project registry,
+      read-only Pi-Agent assessment, budget service, harness interface, crypto owner auth.
+    verification: {tests_passed: "Ran 157 tests OK on iPad", independent_review: "pending — Round 6 review requested", ci: "see latest run"}
+
+  - capability_id: CAP-GOV-0008
+    name: "Round 7 — multi-project registry, read-only Project Assessment Engine, enforced budget ledger, independent harness interface, Mission Control project view, safety-gate corrections"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/projects.py, harness/assess.py, harness/budgets.py, harness/iface.py, harness/dashboard.py, harness/project_engine.py, harness/pagination.py, extensions/repo_sync.ts, extensions/repo_batch.ts, harness/tests/test_round7.py, docs/IFACE.md, docs/ROUND7_REPORT.md, assessments/pi-agent.json, assessments/pi-agent.md, assessments/demo-inventory.json, assessments/demo-inventory.md]}
+    description: >
+      A: versioned project registry (7 seeded; 6 pending-verification, no invented repos; duplicate-id and
+      stale update/import rejection; export/import; search; independent management). B: read-only static
+      assessment engine (no import/exec/transmit; symlink + sensitive filename rejection; JSON+Markdown;
+      Pi-Agent and synthetic demo reports committed; source digests unchanged). C: enforceable budget
+      ledger (global/project/task/agent, atomic reservations, concurrency cap, reconciliation, conservative
+      unknown consumption, persistence, emergency stop, cooldown, retry limits, mock demonstrations).
+      D: harness-iface/1.0 JSON dispatcher + CLI independent of Pi UI. Mission Control shows persisted
+      projects/assessment/budget. Safety gate: repo_sync.ts (installed+repo identical) registers no tool
+      and has no write path; PCE execution deny-by-default except approved synthetic allowlist; skipped
+      tests, missing staging, changed patch, unknown dependency and stale pagination reconcile handled.
+      Tests Ran 182 OK (157 preserved + 25 new, 0 skipped). OPEN: TS gateway not on budget ledger (live
+      providers disabled), isolated worker, cryptographic owner auth, exporter TS edits unverified here.
+    verification: {tests_passed: "Ran 182 tests OK on iPad (0 skipped)", independent_review: "Round 7 independently accepted as working multi-component prototype", ci: "push + PR validation passed"}
+
+  - capability_id: CAP-GOV-0009
+    name: "Round 8 — unified project/task/budget/evidence workflow, dependency planner, secure assessment, fixture-digest trust, common validation gate, runtime receipt"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/workflow.py, harness/planner.py, harness/validation.py, harness/iface.py, harness/project_engine.py, harness/budgets.py, harness/assess.py, harness/tests/test_round8.py, extensions/subagents.ts, docs/ROUND8_REPORT.md, docs/PROJECT_ONBOARDING.md, reports/round8-workflow.json]}
+    description: >
+      One command-driven workflow now registers, imports an authorised synthetic snapshot, assesses,
+      links findings, topologically plans, creates a task on the shared authoritative TaskBoard,
+      reserves/reconciles mock resources, executes/tests/reviews, retrieves via general task interface,
+      validates patch/handover, renders Mission Control and resumes without duplicate task, charge or
+      evidence. Planner detects cycles/missing deps and supports cross-project refs/readiness. Budget
+      boundary requires registered refs, reports overruns and suspends; TS real transport refuses when
+      the authoritative gate is unavailable. Assessment canonicalises roots, uses one safe hash/scan
+      inventory, confines/redacts reports and recognises INF/CAP/PAT. Synthetic execution is fixture-
+      digest-bound. Common validation gate checks staging/tests/evidence/review/patch. Runtime receipt
+      reports installed/committed digests and reload requirement without claiming loaded-state access.
+    verification: {tests_passed: "Ran 197 tests OK on iPad (0 skipped); gateway mock 10/10", independent_review: "Round 8 synthetic functionality accepted with operational blockers", ci: "push + PR validation and GitGuardian passed"}
+
+  - capability_id: CAP-GOV-0010
+    name: "Round 9 — operational readiness: budget-first recovery, authoritative Python provider gate, pinned staging execution, unified validation, safe planning/assessment, real crosswalk"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/provider_gate.py, harness/workflow.py, harness/llm.py, harness/budgets.py, harness/project_engine.py, harness/validation.py, harness/planner.py, harness/assess.py, harness/iface.py, extensions/subagents.ts, extensions/harness_bridge.ts, harness/tests/test_round9.py, registry/REQUIREMENT_CROSSWALK.json, assessments/pi-agent-round9.json, assessments/pi-agent-round9.md, docs/OPERATIONAL_READINESS.md, docs/ANDROID_COMPANION_INTERFACE.md]}
+    description: >
+      Workflow now checks emergency stop and reserves before execution, reconciles before validation,
+      and durably resumes without free completion. Python model calls require one-use ProviderGate
+      authorisation bound to registered project/task/agent, provider/model, payload, max output, scope
+      and expiry; fabricated/replayed/mismatched requests never reach mocked transport. TypeScript model
+      transports and harness bridge refuse real calls. PCE validates exact pinned fixture plus approved
+      amendments before every execution. Common validation includes staging, tests, evidence, review,
+      patch, handover and budget transaction. Global planner controls cross-project cycles and blocked
+      descendants. Assessment prevents report-symlink writes and redacts multi-word secrets. Static
+      Pi-Agent assessment and a 620-INF crosswalk were generated without claiming unmapped evidence.
+    verification: {tests_passed: "Ran 205 tests OK on iPad (0 skipped); gateway mock 10/10", independent_review: "Round 9 delivery reported; independent acceptance not assumed here", ci: "see Round 9 commit check-runs"}
+
+  - capability_id: CAP-GOV-0011
+    name: "Round 10 — attribution/status vocabulary, iPad project-task app over JSON interface, evidence-bound INF crosswalk mapping, capability reconciliation and Pi-Agent backlog"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/crosswalk.py, harness/iface.py, extensions/aetherius_app.ts, harness/tests/test_round10.py, registry/REQUIREMENT_CROSSWALK.json, registry/PI_AGENT_BACKLOG.json, docs/ATTRIBUTION_AND_STATUS.md, docs/IPAD_USAGE.md, docs/CAPABILITY_RECONCILIATION.md, docs/PORTFOLIO_BACKLOG.md, docs/ROUND10_REPORT.md]}
+    description: >
+      Ordinary Pi-session work is explicitly distinguished from autonomous Aetherius execution;
+      proposed, Pi-assisted, implemented, self-tested, independently verified, integrated and
+      operational layers are documented. A minimal iPad Pi app exposes project selection and shared
+      task management only via authoritative JSON interface operations. Crosswalk maps 13 INF records
+      with paths, tests, limitations, blockers, next actions at a stated reviewed revision; all other
+      records stay unmapped. Historical capability claims are reconciled by superseding notes while
+      retained. Pi-Agent backlog records six proposed bounded tasks with acceptance/scope/evidence/
+      rollback/approval fields.
+    verification: {tests_passed: "Ran 208 tests OK on iPad (0 skipped)", independent_review: "pending — Round 10 review requested", ci: "push + PR validation passed; GitGuardian passed"}
+
+  - capability_id: CAP-GOV-0012
+    name: "Round 11 — Mission Control gate-derived staleness display and CI requirement-crosswalk evidence guard (PI-004, PI-005)"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/dashboard.py, harness/crosswalk.py, .github/workflows/validate.yml, harness/tests/test_round11.py, registry/PI_AGENT_BACKLOG.json, docs/ROUND11_REPORT.md]}
+    description: >
+      Mission Control runs the common validation gate over persisted checkpoints (with shared TaskBoard,
+      budget ledger and workflow record) and shows stale-unverified/L0-stale plus reasons when staging,
+      tests, evidence, patch, handover or budget binding is invalid; adds a Verification gates table.
+      Crosswalk --check mode verifies 620 registry IDs, mapped implementation paths, named test functions,
+      required fields, counts, unmapped status discipline and blocks evidence-free operational claims in
+      CI. Backlog PI-004/PI-005 marked implemented-self-tested; P0 items remain proposed. Tests Ran 211 OK.
+    verification: {tests_passed: "Ran 211 tests OK on iPad (0 skipped)", independent_review: "pending — Round 11 review requested", ci: "not confirmed at report time"}
+
+  - capability_id: CAP-GOV-0013
+    name: "Round 12 — internal self-review fixes for iPad project selection payload, saved-selection restore, task action visibility and interface docs"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/iface.py, extensions/aetherius_app.ts, docs/IFACE.md, harness/tests/test_round12.py, docs/ROUND12_REPORT.md]}
+    description: >
+      Self-review (not independent) found and fixed: project.select returned only an id while the app
+      expected a project object; app did not restore saved selection; Start/Cancel buttons appeared on
+      all tasks; IFACE docs lacked Round 10–12 operations. Added tests for returned project, selected
+      round-trip, narrow app op surface and docs. Installed extension reloaded successfully; UI
+      messaging remains unexercised by automated test. Tests Ran 213 OK. No P0/security claims changed.
+    verification: {tests_passed: "Ran 213 tests OK on iPad (0 skipped)", independent_review: "not performed — self-review only", ci: "pending delivery"}
+
+  - capability_id: CAP-GOV-0014
+    name: "Round 13 (Phase 1 slice) — structural schema validation of registries/backlog/state, stale-verified task-list filtering and honest milestone/release map"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/schema.py, harness/iface.py, .github/workflows/validate.yml, harness/tests/test_round13.py, docs/MILESTONE_STATUS.md, docs/ROUND13_REPORT.md, registry/PI_AGENT_BACKLOG.json]}
+    description: >
+      Stdlib structural validation checks unique well-formed INF/CAP/PAT IDs, INF declared count,
+      CAP names/statuses, crosswalk shape, backlog task uniqueness/project/acceptance/owner_approval,
+      project registry invariants (pending-verification records cannot claim concrete access mode),
+      budget invariants (non-negative limits, global usage >= settled charges) and task state
+      invariants; exposed via CLI and CI step before crosswalk evidence check. task.list(status=verified)
+      now excludes stale verification after gate check. Honest M0-M5/phases/release status map added.
+      Shape/uniqueness only, not truth of claims. Tests Ran 216 OK. No release claimed; Phase 1 blockers
+      (owner/reviewer crypto identity, cross-runtime reservation or formal restriction, isolated worker)
+      remain open.
+    verification: {tests_passed: "Ran 216 tests OK on iPad (0 skipped)", independent_review: "pending — no independent review of Round 13", ci: "pending delivery"}
+
+  - capability_id: CAP-GOV-0015
+    name: "Round 14 — Secure Enclave-compatible P-256 challenge-response identity and one-use signed owner receipts for budget recovery (PI-003/PI-008 partial)"
+    status: tested
+    evidence_status: partial
+    implementation: {files: [harness/identity.py, harness/iface.py, harness/budgets.py, harness/tests/test_round14.py, docs/ROUND14_REPORT.md]}
+    description: >
+      Stdlib P-256 verification accepts a real public Secure Enclave receipt_sign vector; enroll/revoke
+      owner and reviewer keys (owner key required); one-use action-bound expiring challenges refused on
+      replay/expiry/mismatch/tamper/revoked identity. budget.set_limits and budget.clear_stop accept
+      signed one-use owner_receipt bound to action_digest in addition to legacy owner_key. Partial:
+      enrollment/revocation need AETHERIUS_OWNER_KEY with no key-loss recovery; app does not sign yet;
+      reviewer independence needs distinct key and authenticated review UI. Tests Ran 219 OK.
+    verification: {tests_passed: "see Round 14 report", independent_review: "pending — not independently reviewed", ci: "pending delivery"}

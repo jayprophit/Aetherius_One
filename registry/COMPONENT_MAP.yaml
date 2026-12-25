@@ -1,0 +1,59 @@
+# Canonical owner per mechanism — anti-duplication map ("Second Brain" dedupe gate)
+# Rule: before building a mechanism, find it here. If an owner exists: extend that owner.
+# If a second implementation is truly needed: record supersession in CAPABILITIES.yaml; never fork silently.
+schema: 1.0
+updated: 2026-12-19
+status: living_document
+rules:
+  - "One mechanism → one canonical owner (file/repo/registry id)."
+  - "New ideas become registry entries (INF/CAP/RES/PAT) first, code second."
+  - "Link, don't copy. If two docs differ, the registry entry wins."
+  - "Audit existing repos (Genesis, Agent-Bridge, IDE-Workspace, Aetherius-OS, Poietek, MAT) before claiming a new owner."
+owners:
+  identity_continuity: {owner: "Genesis (self-driving identity) — pending audit", ids: [INF-060, INF-131, PAT-001]}
+  task_state_policy_evidence: {owner: "harness/ (this repo)", files: [harness/tasks.py, harness/policy.py, harness/store.py], ids: [INF-176, INF-177, INF-181]}
+  model_gateway_routing: {owner: "extensions/subagents.ts + harness/providers.py", ids: [INF-137, INF-138], cap: CAP-AGT-0003/0007}
+  subagents_teams: {owner: "extensions/subagents.ts + agents/*.md + departments/departments.yaml", ids: [INF-002, INF-146]}
+  provider_registry_free_first: {owner: "harness/providers.py", ids: [INF-025]}
+  encrypted_backup_restore: {owner: "harness/vault.py", ids: [INF-185], cap: CAP-HRN-0003}
+  skills_plugins_capability_engine: {owner: "Universal Capability Engine (specified) — no code yet", ids: [INF-069..100]}
+  memory_knowledge_second_brain: {owner: "second-brain/ + registries + Obsidian-compatible vault (Obsidian viewer; Graphite/Demobase candidates)", ids: [INF-216..240, INF-231..240], cap: CAP-KNW-0002}
+  registries_requirements: {owner: "registry/*.yaml", ids: [INF-176, INF-177]}
+  observability_gods_eye: {owner: "God's Eye (specified, no code) — monitoring belongs there, not in harness", ids: [INF-029..050]}
+  conversation_jarvis: {owner: "JARVIS (specified, no code)", ids: [INF-051..068, INF-546..560]}
+  agent_bridge_interop: {owner: "Agent-Bridge repo (existing) — audit first", ids: [INF-003]}
+  reverse_engineering_rea: {owner: "REA workbench (specified) — note second-brain/notes/REA.md", ids: [INF-018], cap: proposed}
+  craft_anything_reconstruction: {owner: "Craft Anything (specified; hive repo uses craft-anything MCP 0.6.0) — note second-brain/notes/CRAFT-ANYTHING.md", ids: [INF-019], cap: proposed}
+  jev_free_decision_engine: {owner: "harness/decision.py evaluate() — own free JEV-equivalent (11 tests); notes second-brain/notes/JEV.md", ids: [INF-193, INF-212], cap: CAP-HRN-0004}
+  laya_decision_engine: {owner: "harness/decision.py evaluate_laya() — soft-evidence alternative to JEV (6 tests); note second-brain/notes/LAYA.md", ids: [INF-193], cap: CAP-HRN-0005}
+  kb_search_index: {owner: "harness/kbindex.py (SQLite FTS5, pattern from hive build_index/query); searchable second brain", ids: [INF-223, INF-240], cap: CAP-HRN-0006}
+  browser_pagination_contract: {owner: "harness/pagination.py (cursor, dedupe, caps, partial state, error receipt)", ids: [INF-017], cap: CAP-HRN-0007}
+  skills_registry_loader: {owner: "harness/skills.py (Agent Skills-compatible SKILL.md discovery + permission validation)", ids: [INF-070, INF-084], cap: CAP-HRN-0008}
+  brave_search_api: {owner: "harness/search.py brave_search (official Brave API, key BRAVE_API_KEY) — 5 tests", cap: CAP-WEB-0002}
+  research_deep_research_pipeline: {owner: "Research dept + harness: search → robots_allowed → web.fetch_text → evidence note (second-brain/notes/research/) → harness task + reviewer; no new engine", status: planned}
+  robots_crawling_policy: {owner: "harness/search.py robots_allowed (fail-closed) + policy in BRAVE-RESEARCH-MONETISATION.md", status: implemented_policy}
+  earning_paths: {owner: "owner-approved only: sell outcomes/own-data/API-as-service/escrow marketplace/bounties; REJECTED: traffic-sharing apps, deceptive scraping — see note", status: policy}
+  aetherius_mobile_agent_foundation: {owner: "IDE-Workspace repo track (proposal zip 17 Dec 2026 — AETHERIUS_MOBILE_AGENT_V1.md, 20 feature IDs, M0 prototype); registered not absorbed; see second-brain/notes/AETHERIUS-MOBILE-AGENT-FOUNDATION.md", status: owner_other_repo}
+  deep_research_pipeline: {owner: "harness/research.py run_research (search→robots→fetch→note→task) + harness/search.py; 2 tests", cap: CAP-WEB-0003}
+  web_access_readonly: {owner: "harness/web.py (built; untrusted data rule; size cap; injection markers) — 4 tests", cap: CAP-WEB-0001}
+  onion_routing_tor: {owner: "candidate only — Orbot (Android) / Onion Browser (iOS) / SOCKS on host; not possible system-wide on iPadOS; onion URLs fail loudly", status: candidate}
+  containers_docker_kubernetes: {owner: "remote-only via GitHub Actions / future host; repo holds Dockerfile/compose/k8s manifests; never claimed on iPad", status: decision}
+  data_analysis_stack: {owner: "analysis track; on-device: harness/kbindex.py (SQLite FTS5), stdlib, DuckDB candidate; native wheels remote", status: planned}
+  devops_codeops_mlops_aiops: {owner: "GitHub Actions (CI/CD/CodeOps) · MLOps on remote GPU workers · AIOps = God's Eye (OpenTelemetry/Grafana/Prometheus via mission_control + live.py)", status: partial}
+  ordinals_opcodes_research: {owner: "research candidates only (read-only, testnet, legal/prior-art review); ternary VM opcodes = INF-416", status: research}
+  fullstack_web_frameworks: {owner: "future web/ project: Python FastAPI + React/Vite consuming dashboard snapshot JSON; built in Actions; see second-brain/notes/OPS-FULLSTACK.md", status: decision}
+  graph_layer_wikilinks: {owner: "Graphite (= graphify from hive repo, optional; Obsidian graph view native) — reuse, don't rebuild", ids: [INF-223], status: candidate}
+  second_brain_index_search: {owner: "reuse hive-mind-rea-template pattern: SQLite FTS5 knowledge.db + scripts/build_index.py/query.py; do not build a new engine", ids: [INF-223, INF-240], status: planned}
+  gods_eye_dashboards: {owner: "reuse grafana/provisioning + work-matrix dashboard from hive-mind-rea-template when a Grafana host exists", ids: [INF-048], status: planned}
+  polsia_rea_research_corpus: {owner: "hive-mind-rea-template docs/ (42 docs incl. Polsia deep research, REA platforms, finance guardrails) — read before writing new research", ids: [INF-020, INF-018], status: existing}
+  business_org_polsia_like: {owner: "departments/departments.yaml (org) + future org engine", ids: [INF-020, INF-021]}
+  cybersecurity_ucse_ais: {owner: "UCSE/AIS (specified); current controls = SECURITY.md + policy.py", ids: [INF-341..400]}
+  decentralised_nostr_chain: {owner: "future adapters", ids: [INF-009, INF-010]}
+  computational_arch_ternary_quantum_temporal: {owner: "research track only", ids: [INF-401..530]}
+  hermes_reference_procedures: {owner: "research/HERMES_PI_GAP_ANALYSIS.md + docs/SETUP_GUIDE.md", note: "procedures only; no Hermes code"}
+  github_write_path: {owner: "extensions/repo_sync.ts", ids: [INF-004], cap: CAP-INF-0008}
+duplication_watch:
+  - {risk: "two knowledge stores (Graphify/BASE/PAUL/Obsidian/registries)", resolution: "second-brain/ is the index; registries canonical; Obsidian is a viewer over these files"}
+  - {risk: "harness routing vs gateway routing", resolution: "harness/providers.py decides + records; extension gateway executes; single policy in docs/GATEWAY.md"}
+  - {risk: "skills format vs Pi skills", resolution: "UCE spec is superset; Pi skills folder = current runtime; one manifest"}
+  - {risk: "history in task notes vs audit jsonl", resolution: "audit jsonl is canonical event log"}
