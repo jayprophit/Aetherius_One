@@ -27,7 +27,7 @@ class TestDashboard(unittest.TestCase):
         res = dashboard.generate(self.root, self.state, out, usage={"rolling": {"percent": 2}})
         page = open(out).read()
         self.assertIn("AETHERIUS ONE", page); self.assertIn("Mission Control", page)
-        self.assertNotIn("<script", page); self.assertNotIn("http://", page); self.assertNotIn("https://", page.replace("https://github.com/jayprophit/Pi-Agent", ""))
+        self.assertNotIn("<script", page); self.assertNotIn("http://", page); self.assertNotIn("https://", page.replace("https://github.com/jayprophit/Aetherius_One", ""))
         self.assertIn("rolling", page)
         self.assertTrue(os.path.exists(os.path.join(self.root, "dash", "mission.json")))
         j = json.load(open(os.path.join(self.root, "dash", "mission.json")))

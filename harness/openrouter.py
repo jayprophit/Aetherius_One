@@ -59,7 +59,7 @@ def call_with_gate(gate, auth, *, project, task, agent, system, user, max_tokens
     req = build_request(MODEL, system, user, max_tokens=max_tokens)
     def transport(reqid):
         headers = {"Authorization": "Bearer " + api_key, "Content-Type": "application/json", "Accept": "application/json",
-                   "HTTP-Referer": "https://github.com/jayprophit/Pi-Agent", "X-Title": "Aetherius ONE"}
+                   "HTTP-Referer": "https://github.com/jayprophit/Aetherius_One", "X-Title": "Aetherius ONE"}
         status, raw = http_post(ENDPOINT, headers, json.dumps(req, sort_keys=True).encode("utf-8"), timeout)
         if not (200 <= int(status) < 300):
             raise OpenRouterError("OpenRouter HTTP %s" % status)

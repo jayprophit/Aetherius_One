@@ -254,6 +254,39 @@
       "id": "WPK-H",
       "status": "implementer_remediated_pending_ci_and_independent_acceptance",
       "title": "AUDF protocol and fabric security remediation (Stage 21)"
+    },
+    {
+      "acceptance": [
+        "Reproduce AUDF-F029..F041 against Aetherius-OS 43e4b377",
+        "Implement corrections in tools/audf_protocols.py and tools/audf_fabric.py with round-2 regression tests",
+        "Publish to a development branch and verify CI at the exact revision",
+        "Maintain retirement gate register for seven predecessor repositories with durable backups",
+        "Independent review of round-2 findings and retirement gates"
+      ],
+      "evidence": [
+        "Aetherius-OS:docs/security/audf-findings.v1.json",
+        "Aetherius-OS:docs/security/STAGE-22-AUDF-REVIEW-ROUND2.md",
+        "Aetherius-OS:tests/test_audf_security_round2.py",
+        "Aetherius-OS:migrations/retirement/retirement-register.v1.json"
+      ],
+      "findings": [
+        "AUDF-F029",
+        "AUDF-F030",
+        "AUDF-F031",
+        "AUDF-F032",
+        "AUDF-F033",
+        "AUDF-F034",
+        "AUDF-F035",
+        "AUDF-F036",
+        "AUDF-F037",
+        "AUDF-F038",
+        "AUDF-F039",
+        "AUDF-F040",
+        "AUDF-F041"
+      ],
+      "id": "WPK-I",
+      "status": "in_progress_auud_round2_ci_green_retirement_blocked_on_approval_and_merge",
+      "title": "Stage 22 AUDF review remediation, execution fabric preflight and repository retirement"
     }
   ]
 }

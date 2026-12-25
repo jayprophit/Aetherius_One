@@ -216,7 +216,7 @@ async function chatOnce(provider: ProviderId, model: string, key: string, messag
     headers["x-opencode-session"] = SESSION_ID;
     headers["User-Agent"] = process.env.OPENCODE_GO_USER_AGENT || "pi-agent-gateway/1.0";
   } else {
-    headers["HTTP-Referer"] = "https://github.com/jayprophit/Pi-Agent";
+    headers["HTTP-Referer"] = "https://github.com/jayprophit/Aetherius_One";
     headers["X-Title"] = "Pi Agent sub-agents";
   }
   const body: any = {
