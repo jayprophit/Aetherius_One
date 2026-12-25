@@ -1,4 +1,4 @@
-# FULL FILE INDEX — EVERY PATH IN THE 5 CANONICAL REPOSITORIES, 4 RETIRED REPOSITORIES AND REMAINING 5 PREDECESSORS
+# FULL FILE INDEX — every path in the 5 canonical repositories, 4 retired repositories and remaining predecessors
 
 ## Aetherius-OS (11161 paths)
 

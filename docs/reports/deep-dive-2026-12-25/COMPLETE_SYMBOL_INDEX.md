@@ -1,7 +1,7 @@
-# COMPLETE SYMBOL INDEX (classes, methods, functions, exports, routes, hooks, environment variables, CLI arguments, constants)
+# COMPLETE SYMBOL INDEX (classes, methods, functions, exports, routes, hooks, structs, enums, macros, SQL tables, PowerShell functions, environment variables, CLI arguments, constants)
 
 
-## Aetherius-OS — 4593 code files with symbols
+## Aetherius-OS — 4709 code files with symbols
 
 
 ### `.opencode/plugins/graphify.js`
@@ -628,6 +628,9 @@
 ### `apps/aetherius-cloud/cloudflare/workers/ai-gateway/src/index.ts`
 - component-like: MAX_BODY_BYTES
 
+### `apps/aetherius-cloud/d1/0001_sync.sql`
+- SQL tables: sync_heads, sync_changes
+
 ### `apps/aetherius-cloud/src/control-plane.ts`
 - export class: ControlPlaneError, ControlPlaneClient
 - export type/interface/enum: ControlPlaneConfig, ProviderRow, HealthRow, TaskRow, UsageRow
@@ -649,6 +652,12 @@
 - export function: servicesByCategory, byoServices
 - export const: FREE_SERVICES
 - export type/interface/enum: ServiceCategory, FreeService
+
+### `apps/aetherius-cloud/supabase/migrations/0001_cloud_control_plane.sql`
+- SQL tables: cloud_provider, cloud_resource, provider_health, cloud_task, cloud_usage, cloud_deployment
+
+### `apps/aetherius-cloud/supabase/migrations/0003_cloud_worker.sql`
+- SQL tables: cloud_worker
 
 ### `apps/aetherius-cloud/tests/control-plane.test.ts`
 - component-like: CONFIG
@@ -2988,6 +2997,9 @@
 - component-like: PostCreator, SocialPost
 - hooks: useState, useEffect
 
+### `legacy-imports/Aetherial/03 folder/additional_features.sql`
+- SQL tables: external_platforms, user_external_links, business_external_links, product_technical_details, product_files, product_interactive_media, business_profiles, business_members, business_reviews, job_listings, job_applications, platform_settings, user_platform_preferences, user_age_verification, guardian_consents, purchase_approvals
+
 ### `legacy-imports/Aetherial/03 folder/ai-integration.js`
 - default export: AISystem
 
@@ -3014,8 +3026,14 @@
 - component-like: BlockchainAuth
 - hooks: useState
 
+### `legacy-imports/Aetherial/03 folder/blogging.sql`
+- SQL tables: blog_categories, blog_posts, blog_post_categories, blog_tags, blog_post_tags, blog_comments, blog_reactions, blog_bookmarks, blog_series, blog_series_posts, blog_followers, blog_publications, blog_publication_editors, blog_publication_posts
+
 ### `legacy-imports/Aetherial/03 folder/cache-service.ts`
 - export class: CacheService, CacheError, CacheInitializationError, CacheOperationError, CacheStoreNotFoundError
+
+### `legacy-imports/Aetherial/03 folder/chat_communication.sql`
+- SQL tables: chat_rooms, chat_room_members, chat_messages, chat_message_reactions, chat_read_status, call_sessions, call_participants, chatbot_conversations, chatbot_messages, qa_questions, qa_answers, qa_votes
 
 ### `legacy-imports/Aetherial/03 folder/connection-pool.ts`
 - export class: PoolError, PoolInitializationError, ConnectionCreationError, ConnectionValidationError, ConnectionAcquisitionTimeoutError, ConnectionNotInUseError
@@ -3056,6 +3074,12 @@
 - default export: EarlyWarningSystem
 - component-like: EarlyWarningSystem
 
+### `legacy-imports/Aetherial/03 folder/ecommerce.sql`
+- SQL tables: product_categories, products, product_attributes, product_variants, product_reviews, carts, cart_items, wishlists, wishlist_items, orders, order_items, order_tracking, coupons, product_related_courses
+
+### `legacy-imports/Aetherial/03 folder/elearning.sql`
+- SQL tables: course_categories, courses, course_sections, course_lessons, course_enrollments, lesson_progress, course_reviews, quizzes, quiz_questions, quiz_answers, quiz_attempts, quiz_responses, certificates, user_resumes
+
 ### `legacy-imports/Aetherial/03 folder/enhanced-marketplace.tsx`
 - default export: EnhancedMarketplace
 - component-like: EnhancedMarketplace, Header, SearchAndFilters, MainContent, ItemCard, Rating, Cart, CartItem
@@ -3077,6 +3101,9 @@
 - default export: GamificationSystem
 - component-like: GamificationSystem, Icon
 - hooks: useState
+
+### `legacy-imports/Aetherial/03 folder/gamification.sql`
+- SQL tables: achievement_types, achievements, user_achievements, point_types, user_points, point_transactions, levels, user_levels, badges, user_badges, leaderboards, leaderboard_entries, challenges, user_challenges, quests, quest_steps, user_quests, user_quest_steps
 
 ### `legacy-imports/Aetherial/03 folder/index.jsx`
 - component-like: UnifiedPlatformApp, HomePage, SocialPage, ShopPage, LearnPage
@@ -3157,6 +3184,9 @@
 - component-like: SocialFeatures
 - hooks: useState
 
+### `legacy-imports/Aetherial/03 folder/social_media.sql`
+- SQL tables: posts, post_reactions, comments, comment_reactions, groups, group_members, group_posts, events, event_attendees, notifications, messages, message_threads, thread_participants, thread_messages, message_read_status
+
 ### `legacy-imports/Aetherial/03 folder/stream-features.tsx`
 - default export: StreamFeatures
 - component-like: StreamFeatures
@@ -3171,6 +3201,9 @@
 - default export: TechnicalViewer
 - component-like: TechnicalViewer
 - hooks: useState
+
+### `legacy-imports/Aetherial/03 folder/users.sql`
+- SQL tables: users, auth_tokens, user_connections, user_preferences, user_activity
 
 ### `legacy-imports/Aetherial/03 folder/video-conference.tsx`
 - default export: VideoConference
@@ -3525,6 +3558,12 @@
 - component-like: WithKeyboardNavigation, ScreenReaderAnnouncement, SkipLink, AccessibleLabel, AccessibleErrorMessage
 - hooks: useRef, useEffect, useState
 
+### `legacy-imports/Aetherial/04 folder/additional_features.sql`
+- SQL tables: external_platforms, user_external_links, business_external_links, product_technical_details, product_files, product_interactive_media, business_profiles, business_members, business_reviews, job_listings, job_applications, platform_settings, user_platform_preferences, user_age_verification, guardian_consents, purchase_approvals
+
+### `legacy-imports/Aetherial/04 folder/additional_features_1.sql`
+- SQL tables: external_platforms, user_external_links, business_external_links, product_technical_details, product_files, product_interactive_media, business_profiles, business_members, business_reviews, job_listings, job_applications, platform_settings, user_platform_preferences, user_age_verification, guardian_consents, purchase_approvals
+
 ### `legacy-imports/Aetherial/04 folder/ai-assistant.tsx`
 - default export: AIAssistantPage
 - component-like: PageContainer, PageHeader, PageTitle, PageDescription, AIAssistantContainer, ChatHeader, AIAvatar, ChatTitle, MessagesContainer, MessageBubble, ChatInputContainer, ChatInput, AIFeaturesSection, FeaturesGrid, FeatureCard, FeatureIcon, FeatureTitle, FeatureDescription, INITIAL_MESSAGES, AI_FEATURES, SectionTitle
@@ -3587,8 +3626,23 @@
 - component-like: BlockchainAuth
 - hooks: useState
 
+### `legacy-imports/Aetherial/04 folder/blogging.sql`
+- SQL tables: blog_categories, blog_posts, blog_post_categories, blog_tags, blog_post_tags, blog_comments, blog_reactions, blog_bookmarks, blog_series, blog_series_posts, blog_followers, blog_publications, blog_publication_editors, blog_publication_posts
+
+### `legacy-imports/Aetherial/04 folder/blogging_1.sql`
+- SQL tables: blog_categories, blog_posts, blog_post_categories, blog_tags, blog_post_tags, blog_comments, blog_reactions, blog_bookmarks, blog_series, blog_series_posts, blog_followers, blog_publications, blog_publication_editors, blog_publication_posts
+
+### `legacy-imports/Aetherial/04 folder/blogging_2.sql`
+- SQL tables: blog_categories, blog_posts, blog_post_categories, blog_tags, blog_post_tags, blog_comments, blog_reactions, blog_bookmarks, blog_series, blog_series_posts, blog_followers, blog_publications, blog_publication_editors, blog_publication_posts
+
 ### `legacy-imports/Aetherial/04 folder/cache-service.ts`
 - export class: CacheService, CacheError, CacheInitializationError, CacheOperationError, CacheStoreNotFoundError
+
+### `legacy-imports/Aetherial/04 folder/chat_communication.sql`
+- SQL tables: chat_rooms, chat_room_members, chat_messages, chat_message_reactions, chat_read_status, call_sessions, call_participants, chatbot_conversations, chatbot_messages, qa_questions, qa_answers, qa_votes
+
+### `legacy-imports/Aetherial/04 folder/chat_communication_1.sql`
+- SQL tables: chat_rooms, chat_room_members, chat_messages, chat_message_reactions, chat_read_status, call_sessions, call_participants, chatbot_conversations, chatbot_messages, qa_questions, qa_answers, qa_votes
 
 ### `legacy-imports/Aetherial/04 folder/compatibility.js`
 - export const: useDeviceDetection, useCssCompatibility, useJsCompatibility, useTouchInteractions
@@ -3669,10 +3723,28 @@
 - default export: EarlyWarningSystem
 - component-like: EarlyWarningSystem
 
+### `legacy-imports/Aetherial/04 folder/ecommerce.sql`
+- SQL tables: product_categories, products, product_attributes, product_variants, product_reviews, carts, cart_items, wishlists, wishlist_items, orders, order_items, order_tracking, coupons, product_related_courses
+
 ### `legacy-imports/Aetherial/04 folder/ecommerce.tsx`
 - default export: EcommercePage
 - component-like: PageContainer, PageHeader, PageTitle, PageDescription, ProductsGrid, ProductCard, ProductImage, ProductTitle, ProductPrice, ProductDescription, ProductMeta, ProductRating, ProductCategory, FiltersContainer, FilterGroup, FilterLabel, FilterSelect, CartSection, CartTitle, CartEmpty, CartItem, CartItemInfo, CartItemTitle, CartItemPrice, CartItemQuantity, QuantityButton, QuantityValue, CartTotal, ContentGrid, AIRecommendation, AIRecommendationTitle, PRODUCTS
 - hooks: useState, useEffect
+
+### `legacy-imports/Aetherial/04 folder/ecommerce_1.sql`
+- SQL tables: product_categories, products, product_attributes, product_variants, product_reviews, carts, cart_items, wishlists, wishlist_items, orders, order_items, order_tracking, coupons, product_related_courses
+
+### `legacy-imports/Aetherial/04 folder/ecommerce_2.sql`
+- SQL tables: product_categories, products, product_attributes, product_variants, product_reviews, carts, cart_items, wishlists, wishlist_items, orders, order_items, order_tracking, coupons, product_related_courses
+
+### `legacy-imports/Aetherial/04 folder/elearning.sql`
+- SQL tables: course_categories, courses, course_sections, course_lessons, course_enrollments, lesson_progress, course_reviews, quizzes, quiz_questions, quiz_answers, quiz_attempts, quiz_responses, certificates, user_resumes
+
+### `legacy-imports/Aetherial/04 folder/elearning_1.sql`
+- SQL tables: course_categories, courses, course_sections, course_lessons, course_enrollments, lesson_progress, course_reviews, quizzes, quiz_questions, quiz_answers, quiz_attempts, quiz_responses, certificates, user_resumes
+
+### `legacy-imports/Aetherial/04 folder/elearning_2.sql`
+- SQL tables: course_categories, courses, course_sections, course_lessons, course_enrollments, lesson_progress, course_reviews, quizzes, quiz_questions, quiz_answers, quiz_attempts, quiz_responses, certificates, user_resumes
 
 ### `legacy-imports/Aetherial/04 folder/enhanced-marketplace.tsx`
 - default export: EnhancedMarketplace
@@ -3722,6 +3794,15 @@
 - default export: GamificationSystem
 - component-like: GamificationSystem, Icon
 - hooks: useState
+
+### `legacy-imports/Aetherial/04 folder/gamification.sql`
+- SQL tables: achievement_types, achievements, user_achievements, point_types, user_points, point_transactions, levels, user_levels, badges, user_badges, leaderboards, leaderboard_entries, challenges, user_challenges, quests, quest_steps, user_quests, user_quest_steps
+
+### `legacy-imports/Aetherial/04 folder/gamification_1.sql`
+- SQL tables: achievement_types, achievements, user_achievements, point_types, user_points, point_transactions, levels, user_levels, badges, user_badges, leaderboards, leaderboard_entries, challenges, user_challenges, quests, quest_steps, user_quests, user_quest_steps
+
+### `legacy-imports/Aetherial/04 folder/gamification_2.sql`
+- SQL tables: achievement_types, achievements, user_achievements, point_types, user_points, point_transactions, levels, user_levels, badges, user_badges, leaderboards, leaderboard_entries, challenges, user_challenges, quests, quest_steps, user_quests, user_quest_steps
 
 ### `legacy-imports/Aetherial/04 folder/index.jsx`
 - component-like: UnifiedPlatformApp, HomePage, SocialPage, ShopPage, LearnPage
@@ -3917,6 +3998,15 @@
 - component-like: SocialPageContainer, SocialHeader, SocialLayout, MainContent, Sidebar, CreatePostCard, PostForm, PostInput, FeedSection, SectionTitle, LoadingMessage, EmptyMessage, PostsList, PostCard, PostHeader, UserAvatar, UserInfo, UserName, PostTime, PostContent, PostFooter, PostStat, SidebarCard, ProfilePreview, ProfileAvatar, ProfileName, ProfileBio, TrendingList, TrendingItem, TrendingTag, TrendingCount, ConnectionsList, ConnectionItem, ConnectionAvatar, ConnectionInfo, ConnectionName, ConnectionTitle
 - hooks: useState, useEffect
 
+### `legacy-imports/Aetherial/04 folder/social_media.sql`
+- SQL tables: posts, post_reactions, comments, comment_reactions, groups, group_members, group_posts, events, event_attendees, notifications, messages, message_threads, thread_participants, thread_messages, message_read_status
+
+### `legacy-imports/Aetherial/04 folder/social_media_1.sql`
+- SQL tables: posts, post_reactions, comments, comment_reactions, groups, group_members, group_posts, events, event_attendees, notifications, messages, message_threads, thread_participants, thread_messages, message_read_status
+
+### `legacy-imports/Aetherial/04 folder/social_media_2.sql`
+- SQL tables: posts, post_reactions, comments, comment_reactions, groups, group_members, group_posts, events, event_attendees, notifications, messages, message_threads, thread_participants, thread_messages, message_read_status
+
 ### `legacy-imports/Aetherial/04 folder/stream-features.tsx`
 - default export: StreamFeatures
 - component-like: StreamFeatures
@@ -3954,6 +4044,15 @@
 
 ### `legacy-imports/Aetherial/04 folder/transaction-service.js`
 - default export: TransactionService
+
+### `legacy-imports/Aetherial/04 folder/users.sql`
+- SQL tables: users, auth_tokens, user_connections, user_preferences, user_activity
+
+### `legacy-imports/Aetherial/04 folder/users_1.sql`
+- SQL tables: users, auth_tokens, user_connections, user_preferences, user_activity
+
+### `legacy-imports/Aetherial/04 folder/users_2.sql`
+- SQL tables: users, auth_tokens, user_connections, user_preferences, user_activity
 
 ### `legacy-imports/Aetherial/04 folder/video-conference.tsx`
 - default export: VideoConference
@@ -4159,6 +4258,12 @@
 - routes: POST /register, POST /login, GET /me, POST /refresh, POST /logout
 - env: JWT_SECRET
 
+### `legacy-imports/Aetherial/05 folder/blogging_3.sql`
+- SQL tables: blog_categories, blog_posts, blog_post_categories, blog_tags, blog_post_tags, blog_comments, blog_reactions, blog_bookmarks, blog_series, blog_series_posts, blog_followers, blog_publications, blog_publication_editors, blog_publication_posts
+
+### `legacy-imports/Aetherial/05 folder/chat_communication_2.sql`
+- SQL tables: chat_rooms, chat_room_members, chat_messages, chat_message_reactions, chat_read_status, call_sessions, call_participants, chatbot_conversations, chatbot_messages, qa_questions, qa_answers, qa_votes
+
 ### `legacy-imports/Aetherial/05 folder/compatibility_1.js`
 - export const: useDeviceDetection, useCssCompatibility, useJsCompatibility, useTouchInteractions
 - hooks: useState, useEffect, useDeviceDetection, useCallback
@@ -4171,6 +4276,15 @@
 - default export: EcommercePage
 - component-like: PageContainer, PageHeader, PageTitle, PageDescription, ProductsGrid, ProductCard, ProductImage, ProductTitle, ProductPrice, ProductDescription, ProductMeta, ProductRating, ProductCategory, FiltersContainer, FilterGroup, FilterLabel, FilterSelect, CartSection, CartTitle, CartEmpty, CartItem, CartItemInfo, CartItemTitle, CartItemPrice, CartItemQuantity, QuantityButton, QuantityValue, CartTotal, ContentGrid, AIRecommendation, AIRecommendationTitle, PRODUCTS
 - hooks: useState, useEffect
+
+### `legacy-imports/Aetherial/05 folder/ecommerce_3.sql`
+- SQL tables: product_categories, products, product_attributes, product_variants, product_reviews, carts, cart_items, wishlists, wishlist_items, orders, order_items, order_tracking, coupons, product_related_courses
+
+### `legacy-imports/Aetherial/05 folder/elearning_3.sql`
+- SQL tables: course_categories, courses, course_sections, course_lessons, course_enrollments, lesson_progress, course_reviews, quizzes, quiz_questions, quiz_answers, quiz_attempts, quiz_responses, certificates, user_resumes
+
+### `legacy-imports/Aetherial/05 folder/gamification_3.sql`
+- SQL tables: achievement_types, achievements, user_achievements, point_types, user_points, point_transactions, levels, user_levels, badges, user_badges, leaderboards, leaderboard_entries, challenges, user_challenges, quests, quest_steps, user_quests, user_quest_steps
 
 ### `legacy-imports/Aetherial/05 folder/index_2.tsx`
 - export const: getButtonStyles, getCardStyles, StyledButton, StyledCard, Container, Flex, Grid, Text, Heading, Input, Select, Textarea, Badge, Avatar, Divider, Spinner
@@ -4236,6 +4350,12 @@
 - component-like: SocialPageContainer, SocialHeader, SocialLayout, MainContent, Sidebar, CreatePostCard, PostForm, PostInput, FeedSection, SectionTitle, LoadingMessage, EmptyMessage, PostsList, PostCard, PostHeader, UserAvatar, UserInfo, UserName, PostTime, PostContent, PostFooter, PostStat, SidebarCard, ProfilePreview, ProfileAvatar, ProfileName, ProfileBio, TrendingList, TrendingItem, TrendingTag, TrendingCount, ConnectionsList, ConnectionItem, ConnectionAvatar, ConnectionInfo, ConnectionName, ConnectionTitle
 - hooks: useState, useEffect
 
+### `legacy-imports/Aetherial/05 folder/social_media_3.sql`
+- SQL tables: posts, post_reactions, comments, comment_reactions, groups, group_members, group_posts, events, event_attendees, notifications, messages, message_threads, thread_participants, thread_messages, message_read_status
+
+### `legacy-imports/Aetherial/05 folder/social_media_4.sql`
+- SQL tables: posts, post_reactions, comments, comment_reactions, groups, group_members, group_posts, events, event_attendees, notifications, messages, message_threads, thread_participants, thread_messages, message_read_status
+
 ### `legacy-imports/Aetherial/05 folder/styled.d.ts`
 - export type/interface/enum: DefaultTheme
 
@@ -4246,6 +4366,9 @@
 
 ### `legacy-imports/Aetherial/05 folder/theme_2.js`
 - default export: theme
+
+### `legacy-imports/Aetherial/05 folder/users_3.sql`
+- SQL tables: users, auth_tokens, user_connections, user_preferences, user_activity
 
 ### `legacy-imports/Aetherial/06 folder/AIBusinessManagement_1.tsx`
 - default export: AIBusinessManagement
@@ -4929,10 +5052,28 @@
 - component-like: PostCreator, SocialPost
 - hooks: useState, useEffect
 
+### `legacy-imports/Aetherial/12 folder/additional_features.sql`
+- SQL tables: external_platforms, user_external_links, business_external_links, product_technical_details, product_files, product_interactive_media, business_profiles, business_members, business_reviews, job_listings, job_applications, platform_settings, user_platform_preferences, user_age_verification, guardian_consents, purchase_approvals
+
+### `legacy-imports/Aetherial/12 folder/blogging.sql`
+- SQL tables: blog_categories, blog_posts, blog_post_categories, blog_tags, blog_post_tags, blog_comments, blog_reactions, blog_bookmarks, blog_series, blog_series_posts, blog_followers, blog_publications, blog_publication_editors, blog_publication_posts
+
+### `legacy-imports/Aetherial/12 folder/chat_communication.sql`
+- SQL tables: chat_rooms, chat_room_members, chat_messages, chat_message_reactions, chat_read_status, call_sessions, call_participants, chatbot_conversations, chatbot_messages, qa_questions, qa_answers, qa_votes
+
 ### `legacy-imports/Aetherial/12 folder/deviceDetection.js`
 - export function: detectDeviceType, getPlatformConfig, isFeatureSupported
 - export const: DEVICE_TYPES
 - component-like: DEVICE_TYPES
+
+### `legacy-imports/Aetherial/12 folder/ecommerce.sql`
+- SQL tables: product_categories, products, product_attributes, product_variants, product_reviews, carts, cart_items, wishlists, wishlist_items, orders, order_items, order_tracking, coupons, product_related_courses
+
+### `legacy-imports/Aetherial/12 folder/elearning.sql`
+- SQL tables: course_categories, courses, course_sections, course_lessons, course_enrollments, lesson_progress, course_reviews, quizzes, quiz_questions, quiz_answers, quiz_attempts, quiz_responses, certificates, user_resumes
+
+### `legacy-imports/Aetherial/12 folder/gamification.sql`
+- SQL tables: achievement_types, achievements, user_achievements, point_types, user_points, point_transactions, levels, user_levels, badges, user_badges, leaderboards, leaderboard_entries, challenges, user_challenges, quests, quest_steps, user_quests, user_quest_steps
 
 ### `legacy-imports/Aetherial/12 folder/index.jsx`
 - component-like: UnifiedPlatformApp, HomePage, SocialPage, ShopPage, LearnPage
@@ -4946,6 +5087,12 @@
 
 ### `legacy-imports/Aetherial/12 folder/platformTheme.js`
 - export function: getPlatformTheme, generateThemeVariables, createPlatformStyles
+
+### `legacy-imports/Aetherial/12 folder/social_media.sql`
+- SQL tables: posts, post_reactions, comments, comment_reactions, groups, group_members, group_posts, events, event_attendees, notifications, messages, message_threads, thread_participants, thread_messages, message_read_status
+
+### `legacy-imports/Aetherial/12 folder/users.sql`
+- SQL tables: users, auth_tokens, user_connections, user_preferences, user_activity
 
 ### `legacy-imports/Aetherial/13 folder/AI.jsx`
 - default export: AI
@@ -5382,12 +5529,36 @@
 ### `legacy-imports/Aetherial/Other/voice-interaction.py`
 - classes: VoiceInteractionService[__init__, listen, _transcribe_audio]
 
+### `legacy-imports/Niche_platform/database/additional_features.sql`
+- SQL tables: external_platforms, user_external_links, business_external_links, product_technical_details, product_files, product_interactive_media, business_profiles, business_members, business_reviews, job_listings, job_applications, platform_settings, user_platform_preferences, user_age_verification, guardian_consents, purchase_approvals
+
+### `legacy-imports/Niche_platform/database/blogging.sql`
+- SQL tables: blog_categories, blog_posts, blog_post_categories, blog_tags, blog_post_tags, blog_comments, blog_reactions, blog_bookmarks, blog_series, blog_series_posts, blog_followers, blog_publications, blog_publication_editors, blog_publication_posts
+
+### `legacy-imports/Niche_platform/database/chat_communication.sql`
+- SQL tables: chat_rooms, chat_room_members, chat_messages, chat_message_reactions, chat_read_status, call_sessions, call_participants, chatbot_conversations, chatbot_messages, qa_questions, qa_answers, qa_votes
+
 ### `legacy-imports/Niche_platform/database/database-service.ts`
 - export class: DatabaseService
 
 ### `legacy-imports/Niche_platform/database/database.ts`
 - export class: DatabaseService
 - export type/interface/enum: DatabaseConfig, QueryOptions, ConnectionPool
+
+### `legacy-imports/Niche_platform/database/ecommerce.sql`
+- SQL tables: product_categories, products, product_attributes, product_variants, product_reviews, carts, cart_items, wishlists, wishlist_items, orders, order_items, order_tracking, coupons, product_related_courses
+
+### `legacy-imports/Niche_platform/database/elearning.sql`
+- SQL tables: course_categories, courses, course_sections, course_lessons, course_enrollments, lesson_progress, course_reviews, quizzes, quiz_questions, quiz_answers, quiz_attempts, quiz_responses, certificates, user_resumes
+
+### `legacy-imports/Niche_platform/database/gamification.sql`
+- SQL tables: achievement_types, achievements, user_achievements, point_types, user_points, point_transactions, levels, user_levels, badges, user_badges, leaderboards, leaderboard_entries, challenges, user_challenges, quests, quest_steps, user_quests, user_quest_steps
+
+### `legacy-imports/Niche_platform/database/social_media.sql`
+- SQL tables: posts, post_reactions, comments, comment_reactions, groups, group_members, group_posts, events, event_attendees, notifications, messages, message_threads, thread_participants, thread_messages, message_read_status
+
+### `legacy-imports/Niche_platform/database/users.sql`
+- SQL tables: users, auth_tokens, user_connections, user_preferences, user_activity
 
 ### `legacy-imports/Niche_platform/src/app/api/social/feed/route.ts`
 - export function: GET
@@ -6491,7 +6662,7 @@
 
 ### `legacy-imports/Veyra/services/api-gateway/app/ai/visual_learning.py`
 - doc: Visual Learning AI - Revolutionary Trading Intelligence
-- classes: VideoInsight; ChartPatternMemory; VisualLearningAI[__init__, analyze_youtube_video, learn_from_cnbc_segment, _analyze_cramer_segment, analyze_earnings_call, match_current_chart, start_live_stream_learning, generate_trading_idea_from_video_memory, _extract_key_frames, _has_chart_like_features, _detect_charts_in_frames, _extract_technical_data, _extract_prices_from_text, _detect_candlestick_patterns, _extract_volume_bars, _detect_technical_indicators, _extract_indicator_values, _transcribe_video, _identify_speaker, _extract_trading_signals, _extract_key_quotes, _learn_patterns, _extract_chart_features, _generate_visual_signature, _find_similar_pattern, _update_pattern, _create_new_pattern, _extract_signal_features, _create_signal_pattern, _update_pattern_cache, _persist_patterns, _calculate_pattern_statistics, _extract_stock_mentions, _get_cramer_history, _analyze_voice_stability, _analyze_eye_contact, _analyze_body_language, _detect_evasive_answers, _identify_red_flags, …]; PatternMatcher[calculate_similarity]; SentimentAnalyzer[analyze]
+- classes: VideoInsight; ChartPatternMemory; VisualLearningAI[__init__, analyze_youtube_video, learn_from_cnbc_segment, _analyze_cramer_segment, analyze_earnings_call, match_current_chart, start_live_stream_learning, generate_trading_idea_from_video_memory, _extract_key_frames, _has_chart_like_features, _detect_charts_in_frames, _extract_technical_data, _extract_prices_from_text, _detect_candlestick_patterns, _extract_volume_bars, _detect_technical_indicators, _extract_indicator_values, _transcribe_video, _identify_speaker, _extract_trading_signals, _extract_key_quotes, _learn_patterns, _extract_chart_features, _generate_visual_signature, _find_similar_pattern, _update_pattern, _create_new_pattern, _extract_signal_features, _create_signal_pattern, _update_pattern_cache, _persist_patterns, _calculate_pattern_statistics, _extract_stock_mentions, _get_cramer_history, _analyze_voice_stability, _analyze_eye_contact, _analyze_body_language, _detect_evasive_answers, _identify_red_flags, _predict_outcome]; PatternMatcher[calculate_similarity]; SentimentAnalyzer[analyze]
 
 ### `legacy-imports/Veyra/services/api-gateway/app/ai/visual_learning_live.py`
 - doc: Visual Learning AI 2.0 - Live Market Data Learning System
@@ -10864,7 +11035,7 @@
 
 ### `legacy-imports/Veyra/services/api-gateway/app/tests/comprehensive_validation_suite.py`
 - doc: Comprehensive Validation Suite for Veyra Platform
-- classes: ComprehensiveValidator[__init__, run_comprehensive_validation, validate_authentication_system, _test_user_registration, _test_login_authentication, _test_password_security, _test_token_validation, _test_session_management, _test_security_headers, _test_rate_limiting, _test_sql_injection_protection, validate_ai_ml_components, _test_predictive_engine, _test_autonomous_agent, _test_visual_learning, _test_enhanced_visual_learning, _test_model_accuracy, _test_feature_engineering, _test_risk_management, _test_pattern_recognition, validate_trading_engine, _test_order_execution, _test_vwap_algorithm, _test_iceberg_orders, _test_order_matching, _test_risk_limits, _test_market_data_processing, _test_portfolio_management, _test_compliance_checks, validate_visual_learning, _test_chart_detection, _test_ocr_functionality, _test_pattern_matching, _test_feature_extraction, _test_video_processing, _test_sentiment_analysis, _test_learning_algorithms, validate_enhanced_visual_learning, _test_live_stream_processing, …]
+- classes: ComprehensiveValidator[__init__, run_comprehensive_validation, validate_authentication_system, _test_user_registration, _test_login_authentication, _test_password_security, _test_token_validation, _test_session_management, _test_security_headers, _test_rate_limiting, _test_sql_injection_protection, validate_ai_ml_components, _test_predictive_engine, _test_autonomous_agent, _test_visual_learning, _test_enhanced_visual_learning, _test_model_accuracy, _test_feature_engineering, _test_risk_management, _test_pattern_recognition, validate_trading_engine, _test_order_execution, _test_vwap_algorithm, _test_iceberg_orders, _test_order_matching, _test_risk_limits, _test_market_data_processing, _test_portfolio_management, _test_compliance_checks, validate_visual_learning, _test_chart_detection, _test_ocr_functionality, _test_pattern_matching, _test_feature_extraction, _test_video_processing, _test_sentiment_analysis, _test_learning_algorithms, validate_enhanced_visual_learning, _test_live_stream_processing, _test_face_emotion_detection]
 - functions: run_comprehensive_validation
 
 ### `legacy-imports/Veyra/services/api-gateway/app/theoretical_models/__init__.py`
@@ -11483,7 +11654,7 @@
 
 ### `legacy-imports/Veyra/services/api-gateway/integrations/inspired/risk_compliance.py`
 - doc: Risk Management and Compliance Module - Inspired by FactSet Recipes
-- classes: RiskMetric; ComplianceAlert; SanctionCheck; RiskComplianceModule[__init__, calculate_multi_asset_class_risk, uncover_sanctioned_entities, automate_qa_checks, derive_analytics_for_corporate_bonds, ensure_quality_benchmark_data, implement_single_sign_on, implement_byok_encryption, _calculate_asset_class_risk, _calculate_portfolio_level_risk, _calculate_risk_contributions, _generate_correlation_matrix, _calculate_portfolio_risk_attribution, _check_sanction_lists, _generate_compliance_alerts, _check_data_completeness, _check_data_consistency, _check_data_accuracy, _check_data_validity, _check_performance_reasonableness, _generate_qa_recommendations, _calculate_bond_portfolio_metrics, _calculate_individual_bond_analytics, _calculate_bond_risk_metrics, _calculate_bond_yield_analysis, _calculate_bond_duration_analysis, _get_benchmark_data, _check_data_integrity, _check_data_timeliness, _generate_benchmark_recommendations, _configure_saml_sso, _configure_oauth_sso, _configure_oidc_sso, _configure_user_mapping, _configure_access_policies, _test_sso_implementation, _configure_key_management, _configure_encryption_policies, _configure_data_classification, …]
+- classes: RiskMetric; ComplianceAlert; SanctionCheck; RiskComplianceModule[__init__, calculate_multi_asset_class_risk, uncover_sanctioned_entities, automate_qa_checks, derive_analytics_for_corporate_bonds, ensure_quality_benchmark_data, implement_single_sign_on, implement_byok_encryption, _calculate_asset_class_risk, _calculate_portfolio_level_risk, _calculate_risk_contributions, _generate_correlation_matrix, _calculate_portfolio_risk_attribution, _check_sanction_lists, _generate_compliance_alerts, _check_data_completeness, _check_data_consistency, _check_data_accuracy, _check_data_validity, _check_performance_reasonableness, _generate_qa_recommendations, _calculate_bond_portfolio_metrics, _calculate_individual_bond_analytics, _calculate_bond_risk_metrics, _calculate_bond_yield_analysis, _calculate_bond_duration_analysis, _get_benchmark_data, _check_data_integrity, _check_data_timeliness, _generate_benchmark_recommendations, _configure_saml_sso, _configure_oauth_sso, _configure_oidc_sso, _configure_user_mapping, _configure_access_policies, _test_sso_implementation, _configure_key_management, _configure_encryption_policies, _configure_data_classification, _configure_compliance_standards]
 - functions: get_risk_compliance_module
 
 ### `legacy-imports/Veyra/services/api-gateway/integrations/inspired/visualization_integrations.py`
@@ -11637,7 +11808,7 @@
 
 ### `legacy-imports/Veyra/tests/integration/tests/integration/full_system_integration_test.py`
 - doc: Full System Integration Test
-- classes: TestResult; IntegrationTestSuite; FullSystemIntegrationTest[__init__, _generate_test_data, run_full_integration_test, _run_all_tests, _run_test_category, _test_system_health, _test_api_health, _test_frontend_health, _test_database_connectivity, _test_redis_connectivity, _test_external_api_connectivity, _test_authentication, _test_user_registration, _test_user_login, _test_token_refresh, _test_logout, _test_biometric_auth, _test_api_integration, _test_portfolio_api, _test_trading_api, _test_market_data_api, _test_analytics_api, _test_websocket_api, _test_database_integration, _test_database_transactions, _test_data_consistency, _test_backup_restore, _test_mobile_integration, _test_mobile_api_connectivity, _test_push_notifications, _test_offline_sync, _test_mobile_biometric, _test_visual_learning_ai, _test_predictive_analytics, _test_compliance, _test_security, _test_performance, _test_api_response_time, _test_load_testing, …]
+- classes: TestResult; IntegrationTestSuite; FullSystemIntegrationTest[__init__, _generate_test_data, run_full_integration_test, _run_all_tests, _run_test_category, _test_system_health, _test_api_health, _test_frontend_health, _test_database_connectivity, _test_redis_connectivity, _test_external_api_connectivity, _test_authentication, _test_user_registration, _test_user_login, _test_token_refresh, _test_logout, _test_biometric_auth, _test_api_integration, _test_portfolio_api, _test_trading_api, _test_market_data_api, _test_analytics_api, _test_websocket_api, _test_database_integration, _test_database_transactions, _test_data_consistency, _test_backup_restore, _test_mobile_integration, _test_mobile_api_connectivity, _test_push_notifications, _test_offline_sync, _test_mobile_biometric, _test_visual_learning_ai, _test_predictive_analytics, _test_compliance, _test_security, _test_performance, _test_api_response_time, _test_load_testing, _test_memory_usage]
 - functions: run_full_system_integration_test
 
 ### `legacy-imports/Veyra/tests/integration/tests/integration/test_api_endpoints.py`
@@ -11762,6 +11933,19 @@
 - classes: TestUserModel[test_create_user, test_user_uniqueness, test_user_timestamps]; TestPortfolioModel[test_create_portfolio, test_portfolio_user_relationship]; TestPositionModel[test_create_position]; TestTransactionModel[test_create_transaction]; TestOrderModel[test_create_order, test_order_status_update]
 - functions: db_engine, db_session
 
+### `legacy-imports/Veyra/tools/scripts/START_HERE.ps1`
+- functions: elseif
+- PowerShell functions: Show-Banner, Show-Help
+
+### `legacy-imports/Veyra/tools/scripts/automate_infrastructure.ps1`
+- functions: foreach, param, elseif
+- PowerShell functions: Write-Status, Test-DockerRunning, Start-DockerDesktop, Test-WSLAvailable, Test-UbuntuRunning, Start-UbuntuWSL, Install-WSLDependencies, Test-OllamaRunning, Test-OllamaInWSL, Start-OllamaWindows, Start-OllamaWSL, Get-OllamaModels, Start-FinancialMasterStack, Stop-AllServices, Get-InfrastructureStatus, Show-Help
+
+### `legacy-imports/Veyra/tools/scripts/complete_setup.ps1`
+- functions: param, keys, foreach, elseif
+- PowerShell functions: Write-Status, Test-Command, Install-IfNotPresent
+- env: PATH, ALLUSERSPROFILE, VIRTUAL_ENV
+
 ### `legacy-imports/Veyra/tools/scripts/deployment/deploy_cloud_infrastructure.py`
 - doc: Cloud Infrastructure Deployment Script
 - classes: CloudDeployer[__init__, load_cloud_configs, create_aws_infrastructure, create_azure_infrastructure, create_gcp_infrastructure, create_migration_scripts, compare_providers, run_deployment]
@@ -11797,6 +11981,17 @@
 - classes: ZeroCostMultiCloudDeployer[__init__, create_zero_cost_structure, create_cloudflare_config, create_render_config, create_neon_config, create_github_config, create_open_source_config, create_free_apis_config, create_mobile_config, create_monitoring_config, create_security_config, create_deployment_templates, create_deployment_scripts, create_documentation, show_zero_cost_summary, run_zero_cost_setup]
 - functions: main
 
+### `legacy-imports/Veyra/tools/scripts/finalize_project.ps1`
+- functions: foreach
+
+### `legacy-imports/Veyra/tools/scripts/go_live.ps1`
+- functions: foreach
+- PowerShell functions: Test-Prerequisites, Initialize-Environment, Install-Dependencies, Invoke-Tests, Start-Services
+
+### `legacy-imports/Veyra/tools/scripts/health_check.ps1`
+- functions: foreach, elseif
+- PowerShell functions: Write-Status
+
 ### `legacy-imports/Veyra/tools/scripts/maintenance/comprehensive_veyra_audit.py`
 - doc: Comprehensive Veyra Platform Audit
 - classes: VeyraAudit[__init__, scan_modules, scan_api_endpoints, scan_services, scan_integrations, analyze_capabilities, print_report, run]
@@ -11817,10 +12012,25 @@
 - doc: Database Migration Setup Script for Veyra
 - functions: create_alembic_structure, setup_alembic
 
+### `legacy-imports/Veyra/tools/scripts/manage_python.ps1`
+- functions: foreach, param
+- PowerShell functions: Show-Menu, Install-LatestPython, Switch-Python, Create-Venv, Check-PythonDetails, Upgrade-PipTools
+
+### `legacy-imports/Veyra/tools/scripts/merge_finos_database.sql`
+- SQL tables: vehicles, mileage_log, fuel_log, subscriptions, bills, dust_conversions, tax_submissions
+
 ### `legacy-imports/Veyra/tools/scripts/setup/zero_cost_setup.py`
 - doc: Zero-Cost Setup Scripts Generator - Fixed Version
 - classes: ZeroCostSetupScripts[__init__, create_setup_scripts, create_account_setup_script, create_local_setup_script, create_github_setup_script, create_cloud_setup_script, create_deployment_script, create_verification_script, create_update_workflow_script, create_master_script, run_setup_script_generation]
 - functions: main
+
+### `legacy-imports/Veyra/tools/scripts/setup_ollama_models.ps1`
+- functions: param, foreach
+- PowerShell functions: Write-Status, Test-OllamaRunning, Get-OllamaModels, Invoke-OllamaAPI, Install-OllamaModel
+
+### `legacy-imports/Veyra/tools/scripts/start_local.ps1`
+- functions: foreach
+- PowerShell functions: Write-Status
 
 ### `legacy-imports/Veyra/tools/scripts/tools/audit/analyze_endpoints.py`
 - doc: Analyze actual vs regex-counted endpoints in the API directory.
@@ -12007,6 +12217,9 @@
 
 ### `legacy-imports/Web-platform-with-E-commerce-E-learning-social-media-job-hunting-post-articles-blockchain-ai/wp-integration.js`
 - default export: IntegratedWordPressSystem
+
+### `legacy-imports/aetherial-platform/cleanup.ps1`
+- functions: foreach
 
 ### `legacy-imports/aetherial-platform/client/src/App.tsx`
 - default export: App
@@ -13858,6 +14071,9 @@
 ### `legacy-imports/aetherial-platform/db/migrate.ts`
 - env: DB_USER, DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, NODE_ENV
 
+### `legacy-imports/aetherial-platform/db/migrations/0001_initial_auth_schema.sql`
+- SQL tables: users, social_accounts, refresh_tokens, email_verification_tokens, password_reset_tokens, two_factor_auth, user_sessions, audit_logs
+
 ### `legacy-imports/aetherial-platform/db/schema.ts`
 - export const: users, auditLogs, roles, permissions, rolePermissions, userRoles, user_points, badges, user_badges, quests, quest_objectives, user_quests, wallets, transactions, categories, listings, reviews, games, game_players, npcs, chat_messages, authenticators, liveStreams, cloudGamingSessions, digitalTwins, bciDevices, quantumAlgorithms, swarms, studentModels, crowdsourcingProjects, crowdsourcingData, feedback, forum_posts, forum_replies, knowledge_base_articles, api_keys, bug_reports, cvs, dropshippingSuppliers, dropshippingProducts, dropshippingOrders, subscriptions, usageTracking
 
@@ -13888,6 +14104,12 @@
 - default export: defineConfig
 - env: DATABASE_URL
 
+### `legacy-imports/aetherial-platform/drizzle/0000_unknown_loners.sql`
+- SQL tables: users
+
+### `legacy-imports/aetherial-platform/drizzle/migrations/0000_initial_schema.sql`
+- SQL tables: users, sessions, refresh_tokens, roles, permissions, role_permissions, user_roles, audit_logs
+
 ### `legacy-imports/aetherial-platform/drizzle/schema.ts`
 - export const: users, sessions, posts, comments, likes, friendships, groups, groupMembers, messages, products, productOrders, reviews, courses, lessons, quizzes, enrollments, certificates, jobs, applications, aiAgents, agentTransactions, transactions, inheritanceNFTs, stakes, proposals, votes, notifications, analytics, tradingPairs, orders, trades, portfolios, nfts, nftCollections, nftSales, nftAuctions, nftBids, iotDevices, iotRooms, iotSensorData, iotAutomations, robots, robotTasks, robotFleets, robotFleetMembers, robotPrograms, robotMaintenanceLogs, userCVs, cvCertificates, cvExperience, cvEducation, cvSkills, learningPoints, pointTransactions, courseUnlocks, barterOffers, barterMatches, skillEquivalencies, internationalWageStandards, productCourseLinks, aiConversations, aiMessages, aiFeedback, aiTrainingData, aiModelBenchmarks, aiModelUsage, cartItems, featureToggles, systemSettings, cloudSettings, businessRegistrations, platformSections
 - export type/interface/enum: User, InsertUser, Post, Product, Course, Job, AIAgent, TradingPair, ProductOrder, TradingOrder, Trade, Portfolio, NFT, NFTCollection, NFTSale, NFTAuction, NFTBid, IoTDevice, IoTRoom, IoTSensorData, IoTAutomation, Robot, RobotTask, RobotFleet, RobotProgram, RobotMaintenanceLog, UserCV, CVCertificate, CVExperience, CVEducation, CVSkill, LearningPoints, PointTransaction, CourseUnlock, BarterOffer, BarterMatch, SkillEquivalency, InternationalWageStandard, ProductCourseLink
@@ -13902,19 +14124,41 @@
 ### `legacy-imports/aetherial-platform/hardhat.config.ts`
 - default export: config
 
+### `legacy-imports/aetherial-platform/init-db.sql`
+- SQL tables: users, posts, courses, products
+
 ### `legacy-imports/aetherial-platform/jest.config.ts`
 - default export: config
+
+### `legacy-imports/aetherial-platform/scripts/cleanup.ps1`
+- functions: param
+- PowerShell functions: Ensure-Directory, Move-ItemWithMerge
 
 ### `legacy-imports/aetherial-platform/scripts/cleanup_missing_and_needed.py`
 - doc: Aetherial Platform - Cleanup Script for whats_missing_and_needed
 - functions: ensure_directory, move_item, main
 - constants: ROOT_DIR, SRC_DIR, MAPPING
 
+### `legacy-imports/aetherial-platform/scripts/cleanup_repo.ps1`
+- functions: foreach, param
+- PowerShell functions: Move-FileWithBackup
+
 ### `legacy-imports/aetherial-platform/scripts/deploy.ts`
 - component-like: Aetherial
 
 ### `legacy-imports/aetherial-platform/scripts/init-db.ts`
 - env: DB_HOST, DB_USER, DB_PASSWORD, DB_PORT, DB_NAME
+
+### `legacy-imports/aetherial-platform/scripts/move_docs.ps1`
+- functions: param
+- PowerShell functions: Move-DocFile
+
+### `legacy-imports/aetherial-platform/scripts/organize_docs.ps1`
+- functions: foreach
+
+### `legacy-imports/aetherial-platform/scripts/organize_root.ps1`
+- functions: foreach, param
+- PowerShell functions: Move-FileWithBackup
 
 ### `legacy-imports/aetherial-platform/scripts/reorganize_platform.py`
 - doc: Aetherial Platform Reorganization Script
@@ -15751,7 +15995,7 @@
 
 ### `legacy-imports/aetherium/aetherium/platform/backend/ai_productivity_suite/services/automation_service.py`
 - doc: Aetherium AI Productivity Suite - Automation & AI Agents Service
-- classes: AgentType; TaskPriority; WorkflowTrigger; AutomationStatus; AutomationAgentsService[__init__, create_ai_agent, task_automator, workflow_orchestrator, download_automation, manage_project, optimize_schedule, setup_data_pipeline, manage_notifications, _generate_agent_configuration, _initialize_agent_capabilities, _setup_agent_scheduling, _create_agent_monitoring, _get_agent_specializations, _process_automation_steps, _validate_step, _setup_task_triggers, _create_task_execution_plan, _setup_task_monitoring, _calculate_next_execution, _estimate_execution_time, _calculate_resource_requirements, _orchestrate_workflow_steps, _setup_workflow_integrations, _setup_workflow_notifications, _create_workflow_timeline, _calculate_workflow_complexity, _estimate_workflow_duration, _analyze_download_sources, _setup_download_scheduling, _setup_download_processing, _configure_download_storage, _estimate_download_completion, _analyze_project_requirements, _create_project_structure, _setup_project_tracking, _generate_project_plan, _setup_team_coordination, _analyze_current_schedule, …]
+- classes: AgentType; TaskPriority; WorkflowTrigger; AutomationStatus; AutomationAgentsService[__init__, create_ai_agent, task_automator, workflow_orchestrator, download_automation, manage_project, optimize_schedule, setup_data_pipeline, manage_notifications, _generate_agent_configuration, _initialize_agent_capabilities, _setup_agent_scheduling, _create_agent_monitoring, _get_agent_specializations, _process_automation_steps, _validate_step, _setup_task_triggers, _create_task_execution_plan, _setup_task_monitoring, _calculate_next_execution, _estimate_execution_time, _calculate_resource_requirements, _orchestrate_workflow_steps, _setup_workflow_integrations, _setup_workflow_notifications, _create_workflow_timeline, _calculate_workflow_complexity, _estimate_workflow_duration, _analyze_download_sources, _setup_download_scheduling, _setup_download_processing, _configure_download_storage, _estimate_download_completion, _analyze_project_requirements, _create_project_structure, _setup_project_tracking, _generate_project_plan, _setup_team_coordination, _analyze_current_schedule, _identify_schedule_optimizations]
 
 ### `legacy-imports/aetherium/aetherium/platform/backend/ai_productivity_suite/services/base_service.py`
 - doc: Base AI Service - Foundation class for all AI productivity suite services
@@ -15767,7 +16011,7 @@
 
 ### `legacy-imports/aetherium/aetherium/platform/backend/ai_productivity_suite/services/content_service.py`
 - doc: Aetherium AI Productivity Suite - Content Creation & Writing Service
-- classes: ContentType; WritingStyle; LanguageCode; ContentCreationService[__init__, document_generator, email_writer, essay_outline_generator, resume_builder, translator, _load_content_templates, _load_style_guides, _initialize_translation_models, _generate_document_outline, _generate_section_content, _generate_email_subject, _generate_email_greeting, _generate_email_body, _generate_email_closing, _generate_email_signature, _generate_essay_structure, _generate_key_points, _generate_research_suggestions, _estimate_writing_timeline, _get_source_requirements, _optimize_experience_for_role, _optimize_skills_for_role, _generate_professional_summary, _format_experience_section, _format_education_section, _organize_skills_section, _suggest_additional_sections, _calculate_ats_score, _analyze_keywords, _generate_content_suggestions, _get_formatting_recommendations, _get_template_style, _get_color_scheme, _get_layout_options, _detect_language, _generate_translation, _generate_translation_alternatives, _calculate_translation_confidence, …]
+- classes: ContentType; WritingStyle; LanguageCode; ContentCreationService[__init__, document_generator, email_writer, essay_outline_generator, resume_builder, translator, _load_content_templates, _load_style_guides, _initialize_translation_models, _generate_document_outline, _generate_section_content, _generate_email_subject, _generate_email_greeting, _generate_email_body, _generate_email_closing, _generate_email_signature, _generate_essay_structure, _generate_key_points, _generate_research_suggestions, _estimate_writing_timeline, _get_source_requirements, _optimize_experience_for_role, _optimize_skills_for_role, _generate_professional_summary, _format_experience_section, _format_education_section, _organize_skills_section, _suggest_additional_sections, _calculate_ats_score, _analyze_keywords, _generate_content_suggestions, _get_formatting_recommendations, _get_template_style, _get_color_scheme, _get_layout_options, _detect_language, _generate_translation, _generate_translation_alternatives, _calculate_translation_confidence, _get_language_name]
 
 ### `legacy-imports/aetherium/aetherium/platform/backend/ai_productivity_suite/services/creative_service.py`
 - doc: Creative Service - AI-powered creative and design tools
@@ -15783,7 +16027,7 @@
 
 ### `legacy-imports/aetherium/aetherium/platform/backend/ai_productivity_suite/services/shopping_service.py`
 - doc: Aetherium AI Productivity Suite - Shopping & Comparison Service
-- classes: ComparisonCategory; CouponType; ShoppingComparisonService[__init__, coupon_finder, item_comparator, market_researcher, influencer_finder, track_price_changes, analyze_deals_and_offers, scout_products, optimize_shopping_budget, _search_coupon_databases, _validate_coupon_codes, _rank_coupons_by_value, _calculate_average_discount, _calculate_max_discount, _calculate_max_savings, _identify_seasonal_deals, _categorize_coupons, _search_products_across_platforms, _compare_product_prices, _analyze_product_features, _analyze_product_reviews, _calculate_comparison_scores, _find_budget_option, _generate_timing_advice, _gather_market_data, _analyze_market_trends, _conduct_competitive_analysis, _analyze_consumer_behavior, _search_influencers_across_platforms, _analyze_influencer_engagement, _score_and_rank_influencers, _extract_product_details, _get_price_history, _analyze_price_trends, _fetch_category_deals, _evaluate_deal_quality, _generate_deal_recommendations, _calculate_deal_savings, _get_category_trends, …]
+- classes: ComparisonCategory; CouponType; ShoppingComparisonService[__init__, coupon_finder, item_comparator, market_researcher, influencer_finder, track_price_changes, analyze_deals_and_offers, scout_products, optimize_shopping_budget, _search_coupon_databases, _validate_coupon_codes, _rank_coupons_by_value, _calculate_average_discount, _calculate_max_discount, _calculate_max_savings, _identify_seasonal_deals, _categorize_coupons, _search_products_across_platforms, _compare_product_prices, _analyze_product_features, _analyze_product_reviews, _calculate_comparison_scores, _find_budget_option, _generate_timing_advice, _gather_market_data, _analyze_market_trends, _conduct_competitive_analysis, _analyze_consumer_behavior, _search_influencers_across_platforms, _analyze_influencer_engagement, _score_and_rank_influencers, _extract_product_details, _get_price_history, _analyze_price_trends, _fetch_category_deals, _evaluate_deal_quality, _generate_deal_recommendations, _calculate_deal_savings, _get_category_trends, _parse_scouting_criteria]
 
 ### `legacy-imports/aetherium/aetherium/platform/backend/ai_productivity_suite/suite_manager.py`
 - doc: Aetherium AI Productivity Suite Manager
@@ -15866,6 +16110,9 @@
 ### `legacy-imports/aetherium/aetherium/platform/backend/time_crystals/time_crystal_engine.py`
 - doc: Time Crystal Engine for Quantum AI Platform
 - classes: TimeCrystalState; TimeCrystalConfig; TimeCrystalPhysics[__init__, floquet_hamiltonian, calculate_berry_phase, thermal_fluctuations, many_body_interactions]; TimeCrystalEngine[__init__, _initialize_crystals, _establish_entanglement_network, synchronize_crystals, _update_crystal_dynamics, _calculate_potential_energy, _update_crystal_coherence, _synchronize_phases, _apply_quantum_synchronization, _update_global_coherence, enhance_quantum_coherence, _apply_dynamical_decoupling, _optimize_crystal_positions, _adjust_coupling_strengths, get_crystal_network_state, set_crystal_parameters, add_crystal, remove_crystal, health_check, _calculate_phase_sync_quality, _analyze_coherence_trend]
+
+### `legacy-imports/aetherium/aetherium/platform/docker/postgres-init.sql`
+- SQL tables: security.users, security.api_keys, security.sessions, quantum_circuits.circuits, quantum_circuits.executions, time_crystals.crystals, time_crystals.synchronization_events, neuromorphic.networks, neuromorphic.neurons, neuromorphic.spike_events, iot_devices.devices, iot_devices.device_metrics, iot_devices.device_events, ai_models.models, ai_models.training_sessions, quantum_ai.system_configs, quantum_ai.audit_logs, quantum_ai.db_initialization
 
 ### `legacy-imports/aetherium/aetherium/platform/frontend/src/App.tsx`
 - default export: App
@@ -17342,6 +17589,158 @@
 - doc: Verify a Git object-store backup and restore every branch into an isolated directory.
 - functions: sha1_blob, safe_join, load, main
 
+### `native/aether-boot-logic/src/appreg.rs`
+- functions: new, register, get, list, set_health
+- Rust traits: AppInfo, AppRegistry
+
+### `native/aether-boot-logic/src/comms.rs`
+- functions: new, open, post, thread_messages, set_presence, presence
+- Rust traits: Participant, Attachment, Message, Conversation, CommsCore
+
+### `native/aether-boot-logic/src/fb.rs`
+- functions: pixel_offset, frame_bytes
+- Rust traits: FramebufferMode
+
+### `native/aether-boot-logic/src/frames.rs`
+- functions: empty, adopt, alloc, free, total_frames, free_frames
+- structs: Region
+- enums: AllocError
+- Rust traits: Frame, FrameAllocator
+
+### `native/aether-boot-logic/src/gdt.rs`
+- functions: segment_descriptor, star_value, tss_descriptor
+
+### `native/aether-boot-logic/src/identity.rs`
+- functions: new, genesis, system, anonymous, new, with_avatar, with_metadata, new, create_identity, get_profile, update_profile, add_credential, verify_credential, list_identities
+- enums: AuthError, IdentityError
+- Rust traits: IdentityId, Profile, CredentialId, AuthProvider, IdentityRegistry
+
+### `native/aether-boot-logic/src/int.rs`
+- functions: new, offset, is_present, irq_vector, pit_divisor, pit_bytes, ticks_to_ms
+- Rust traits: GateDesc, PicRemap
+
+### `native/aether-boot-logic/src/mat_genesis.rs`
+- functions: new, query_by_symbol, query_by_mat_id, search, query_property
+- enums: MatPropertyValueInner, MatGenesisError
+- Rust traits: MatGenesisConnector, MatGenesisResponse, MatPropertyResult, MatPropertyValue, MatGenesisSearchResult, MatProvenance
+
+### `native/aether-boot-logic/src/mat_query.rs`
+- functions: as_str, new, query, read_property, search
+- enums: EvidenceClass, MatQueryError
+- Rust traits: MatPropertyDatum, MatRecord, MatQueryRequest, MatProvenanceInfo, MatQueryResponse, MatSearchResult, MatQueryService
+
+### `native/aether-boot-logic/src/media.rs`
+- functions: new, put, get, list_by_kind
+- enums: MediaKind
+- Rust traits: MediaAsset, MediaRegistry
+
+### `native/aether-boot-logic/src/memmap.rs`
+- functions: summarize
+- enums: MemoryKind
+- Rust traits: Descriptor, MapSummary
+
+### `native/aether-boot-logic/src/notifications.rs`
+- functions: new, send, list_for, unread_count, mark_read, purge_expired
+- enums: Priority
+- Rust traits: Notification, NotificationService
+
+### `native/aether-boot-logic/src/plugins.rs`
+- functions: new, register, activate_as, get, list, set_health
+- enums: PluginError
+- Rust traits: AdapterManifest, PluginRegistry
+
+### `native/aether-boot-logic/src/policy.rs`
+- functions: new, new, set_default_decision, add_grant, revoke_grant, add_role, assign_role, revoke_role, evaluate
+- enums: Subject, Condition, Decision
+- Rust traits: PermissionId, RoleId, ResourceId, Grant, Role, EvalContext, PolicyEngine
+
+### `native/aether-boot-logic/src/provider.rs`
+- functions: new, register, initialize_all, start_all, stop_all, get, get_mut, list_ids, list_info, health
+- enums: ProviderState, ProviderError, ProviderRegistryState
+- Rust traits: Capability, ProviderInfo, Provider, ProviderStats, ProviderRegistry
+
+### `native/aether-boot-logic/src/sched.rs`
+- functions: new, spawn, finish, remaining, pick_next, yield_back
+- enums: TaskState
+- Rust traits: Task, Scheduler
+
+### `native/aether-boot-logic/src/search.rs`
+- functions: new, register_adapter, index_applications, search_as
+- Rust traits: SearchResult, SearchAdapter, SearchProvider
+
+### `native/aether-boot-logic/src/settings.rs`
+- functions: new, version, migrate, set_user, set_app, set_env, get, reset_user, reset_all_user
+- enums: SettingValue, SettingsError
+- Rust traits: SettingStore
+
+### `native/aether-boot-logic/src/storage.rs`
+- functions: new, audit_log, canonicalize, create_dir_as, write_as, read_as, metadata_as, list_as, delete_as, copy_as, move_as, set_read_only
+- enums: StorageError, Entry
+- Rust traits: StorageRoot, StorageMetadata, StorageAuditRecord, StorageProvider
+
+### `native/aether-boot/src/gdt.rs`
+- functions: syscall_count, syscall_last_nr
+- structs: DescriptorTablePointer, TssArea
+
+### `native/aether-boot/src/idt.rs`
+- functions: ticks, serial_emit, serial_emit_u32, poll_event
+- structs: IdtPointer, PendingEvent
+
+### `native/aether-boot/src/main.rs`
+- structs: SerialOut
+
+### `native/aether-boot/src/sched.rs`
+- functions: sched_yield, run_demo, switches, task_done
+- structs: AlignedStack, FxArea
+
+### `native/kernel/arch/x86_64/gdt.c`
+- functions: aether_segment_descriptor, aether_star_value, aether_tss_descriptor, aether_tss_descriptor_base
+
+### `native/kernel/arch/x86_64/idt.c`
+- functions: aether_gate_new, aether_gate_offset, aether_gate_is_present, aether_pic_irq_vector, aether_pit_divisor, aether_pit_bytes, aether_ticks_to_ms
+
+### `native/kernel/build.ps1`
+- functions: param
+- PowerShell functions: Invoke-Checked
+
+### `native/kernel/include/aether/gdt.h`
+- C macros: AETHER_GDT_H, AETHER_SEL_KCODE, AETHER_SEL_KDATA, AETHER_SEL_UDATA, AETHER_SEL_UCODE, AETHER_SEL_TSS, AETHER_TSS_RSP0_OFFSET, AETHER_TSS_SIZE
+
+### `native/kernel/include/aether/idt.h`
+- structs: aether_gate_desc, aether_pic_remap
+- C macros: AETHER_IDT_H, AETHER_IDT_ENTRY_COUNT, AETHER_GATE_INTERRUPT, AETHER_GATE_TRAP
+
+### `native/kernel/include/aether/kernel.h`
+- C macros: AETHER_KERNEL_H
+
+### `native/kernel/include/aether/print.h`
+- C macros: AETHER_PRINT_H
+
+### `native/kernel/include/aether/sched.h`
+- constants: AETHER_TASK_READY, AETHER_TASK_RUNNING, AETHER_TASK_FINISHED
+- structs: aether_task, aether_scheduler
+- enums: aether_task_state
+- C macros: AETHER_SCHED_H, AETHER_MAX_TASKS
+
+### `native/kernel/include/aether/syscall.h`
+- functions: aether_syscall6, aether_syscall
+- structs: aether_memmap_request, aether_message_header, aether_workspace_request, aether_kv_request, aether_event
+- C macros: AETHER_SYSCALL_H, AETHER_ABI_VERSION, AETHER_SYSCALL_INSTRUCTION, AETHER_SYS_WRITE, AETHER_SYS_READ, AETHER_SYS_EXIT, AETHER_SYS_YIELD, AETHER_SYS_CLOCK_MONOTONIC, AETHER_SYS_THREAD_SELF, AETHER_SYS_MEMORY_MAP, AETHER_SYS_MEMORY_UNMAP, AETHER_SYS_CAPABILITY_CHECK, AETHER_SYS_CAPABILITY_LIST, AETHER_SYS_MESSAGE_SEND, AETHER_SYS_MESSAGE_RECV, AETHER_SYS_WORKSPACE_OPEN, AETHER_SYS_WORKSPACE_READ, AETHER_SYS_WORKSPACE_WRITE, AETHER_SYS_WORKSPACE_LIST, AETHER_SYS_KV_GET, AETHER_SYS_KV_SET, AETHER_SYS_EVENT_POST, AETHER_SYS_EVENT_WAIT, AETHER_SYS_MAX, AETHER_EPERM, AETHER_ENOENT, AETHER_EINVAL, AETHER_ENOSYS, AETHER_EAGAIN, AETHER_ENOMEM, AETHER_EFAULT, AETHER_EIO, AETHER_EBUSY, AETHER_ENOTSUP, AETHER_EOVERFLOW, AETHER_EPROTO, AETHER_EDENIED, AETHER_ENOSPC, AETHER_CAP_NONE, AETHER_CAP_FS_READ, AETHER_CAP_FS_WRITE, AETHER_CAP_NET, AETHER_CAP_PROC_SPAWN, AETHER_CAP_MESSAGE, AETHER_CAP_KV, AETHER_CAP_BROWSER, AETHER_CAP_MODEL, AETHER_CAP_MAX, AETHER_STRUCT_HEADER, AETHER_PROT_READ, AETHER_PROT_WRITE, AETHER_PROT_EXEC, AETHER_INTENT_TASK, AETHER_INTENT_EVIDENCE, AETHER_INTENT_HYPOTHESIS, AETHER_INTENT_DECISION, AETHER_INTENT_STATUS, AETHER_INTENT_REQUEST, AETHER_INTENT_QUESTION, AETHER_WORKSPACE_READ, AETHER_WORKSPACE_WRITE, AETHER_WORKSPACE_CREATE, AETHER_GRANT_GRANTED, AETHER_GRANT_DENIED, AETHER_GRANT_UNKNOWN, AETHER_GRANT_PENDING, AETHER_GRANT_REASON_SHIFT, AETHER_SYSCALL_CLOBBERS
+
+### `native/kernel/include/aether/types.h`
+- C macros: AETHER_TYPES_H, AETHER_NORETURN, AETHER_MUST_USE, AETHER_EXPORT, AETHER_USED, AETHER_PACKED, AETHER_PACKED_STRUCT_BEGIN, AETHER_ARRAY_LEN, AETHER_OFFSET_OF, AETHER_ALIGN_UP, AETHER_PAGE_SIZE, AETHER_PAGE_SHIFT, AETHER_PAGE_ALIGN_DOWN, AETHER_PAGE_ALIGN_UP, AETHER_BYTES_PER_PAGE, AETHER_FRAMES_PER_PAGE
+
+### `native/kernel/kernel/sched.c`
+- functions: aether_scheduler_init, aether_scheduler_spawn, aether_scheduler_finish, aether_scheduler_remaining, aether_scheduler_pick_next, aether_scheduler_yield_back, aether_scheduler_state
+
+### `native/kernel/kernel/syscall.c`
+- functions: aether_syscall_set_capabilities, aether_syscall_capabilities, aether_syscall_has_capability, aether_syscall_register, aether_syscall_dispatch, aether_syscall_registered_count, aether_syscall_max
+- C macros: AETHER_MAX_SYSCALL_ARGS
+
+### `native/kernel/tests/test_kernel.c`
+- functions: test_kernel_code_descriptor, test_kernel_data_descriptor, test_user_code_descriptor, test_user_data_descriptor, test_star_routes_syscall_and_sysret, test_tss_descriptor_round_trips_base, test_gate_is_16_bytes, test_gate_byte_layout_matches_x86, test_gate_round_trips_offset, test_absent_gate_is_not_present, test_pic_remap_vectors, test_pit_100hz_divisor, test_tick_conversion, test_round_robins_two_tasks, test_finished_tasks_are_skipped, test_empty_scheduler_picks_nothing, test_capacity_is_bounded, handler_echo, handler_needs_cap, handler_needs_read, test_dispatch_runs_the_handler, test_dispatch_refuses_an_unregistered_number, test_a_duplicate_registration_is_refused, test_capability_gating_refuses_without_the_grant, test_capability_gating_allows_with_the_grant, test_the_abi_version_and_max_are_stable, test_every_syscall_number_is_unique, test_structures_carry_their_size, main
+- C macros: CHECK, CHECK_EQ_U64
+
 ### `native/scripts/check_esp.py`
 - doc: Inspect the FAT16 ESP image: list dirs, extract BOOTX64.EFI, compare.
 - functions: read_dir, cluster_chain, read_file, main
@@ -17682,6 +18081,11 @@
 ### `scripts/smoke-windows-runtime.mjs`
 - component-like: ROOT
 
+### `scripts/start-ide-stack.ps1`
+- functions: param, foreach
+- PowerShell functions: Say, Port-Listening, Wait-For, Wait-ForModels, Find-GenesisKernel
+- env: LOCALAPPDATA
+
 ### `scripts/sync-app-tsconfig.mjs`
 - component-like: APPS, TSCONFIG, APPLY
 
@@ -17709,6 +18113,9 @@
 ### `services/RigService.ts`
 - export const: componentDatabase, rigService
 - export type/interface/enum: RigState, HardwareComponent, ComponentType
+
+### `src-tauri/src/lib.rs`
+- functions: run
 
 ### `src/ai/localClient.ts`
 - export function: listLocalModels, chooseLocalModel, chatWithLocalModel
@@ -19343,7 +19750,7 @@
 - component-like: CACHE
 - env: AETHERIUS_BUILD_ID, AETHERIUS_WEB_BASE
 
-## Aetherius_One — 305 code files with symbols
+## Aetherius_One — 310 code files with symbols
 
 
 ### `extensions/aetherius_app.ts`
@@ -19978,7 +20385,7 @@
 
 ### `harness/tests/test_requirement_package_validator.py`
 - doc: Self-contained negative/positive fixtures for requirement package integrity.
-- classes: TestRequirementPackageValidator[setUpClass, _build_fixture, _pkg, _wrap, test_self_contained_fixture_passes, test_rpk001_002_scope_substitution_rejected, test_rpk004_invented_test_class_rejected, test_rpk003_wrong_method_count_rejected, test_rpk005_missing_criterion_mapping_rejected, test_missing_assertion_mapping_rejected, test_rpk006_missing_execution_revision_rejected, test_missing_artifact_in_manifest_rejected, test_incorrect_manifest_digest_rejected, test_unauthorised_approval_rejected, test_unsupported_verified_verdict_rejected, test_invented_requirement_id_rejected, test_historical_revision_substitution_rejected, test_ast_rejects_symbol_only_in_comment_string_or_nested_scope, test_ast_rejects_test_identity_only_in_comment_or_string, test_duplicate_package_requirement_id_rejected, test_duplicate_criterion_id_rejected, test_duplicate_assertion_mapping_rejected, test_unsafe_path_traversal_rejected, test_manifest_completeness_rejects_missing_referenced_log, test_manifest_unsafe_path_rejected, test_duplicate_manifest_artifact_rejected, test_execution_revision_must_match_payload_revision, test_expected_revision_binding_checked, test_strict_schema_rejects_unknown_fields_and_bad_shapes_without_raising, _qualification_pkg, test_test_outcomes_require_bound_execution_record_and_revision, test_qualification_package_requires_outcomes_and_pass_status, test_draft_outcomes_must_bind_execution_record, test_authoritative_criteria_registry_controls_ids_and_count, test_actual_git_head_and_missing_provenance_binding, test_approval_provenance_requires_structured_owner_record, test_independent_reviewer_claim_requires_structured_evidence, test_malformed_nested_values_do_not_escape_validation_boundary, test_resource_bounds_reject_unbounded_counts, …]
+- classes: TestRequirementPackageValidator[setUpClass, _build_fixture, _pkg, _wrap, test_self_contained_fixture_passes, test_rpk001_002_scope_substitution_rejected, test_rpk004_invented_test_class_rejected, test_rpk003_wrong_method_count_rejected, test_rpk005_missing_criterion_mapping_rejected, test_missing_assertion_mapping_rejected, test_rpk006_missing_execution_revision_rejected, test_missing_artifact_in_manifest_rejected, test_incorrect_manifest_digest_rejected, test_unauthorised_approval_rejected, test_unsupported_verified_verdict_rejected, test_invented_requirement_id_rejected, test_historical_revision_substitution_rejected, test_ast_rejects_symbol_only_in_comment_string_or_nested_scope, test_ast_rejects_test_identity_only_in_comment_or_string, test_duplicate_package_requirement_id_rejected, test_duplicate_criterion_id_rejected, test_duplicate_assertion_mapping_rejected, test_unsafe_path_traversal_rejected, test_manifest_completeness_rejects_missing_referenced_log, test_manifest_unsafe_path_rejected, test_duplicate_manifest_artifact_rejected, test_execution_revision_must_match_payload_revision, test_expected_revision_binding_checked, test_strict_schema_rejects_unknown_fields_and_bad_shapes_without_raising, _qualification_pkg, test_test_outcomes_require_bound_execution_record_and_revision, test_qualification_package_requires_outcomes_and_pass_status, test_draft_outcomes_must_bind_execution_record, test_authoritative_criteria_registry_controls_ids_and_count, test_actual_git_head_and_missing_provenance_binding, test_approval_provenance_requires_structured_owner_record, test_independent_reviewer_claim_requires_structured_evidence, test_malformed_nested_values_do_not_escape_validation_boundary, test_resource_bounds_reject_unbounded_counts, test_manifest_completeness_includes_oracle_and_outcome_files]
 - functions: _write, _sha, _oracle_source, _symbol_source
 - constants: EXECUTION_REVISION, REVIEWED_REVISIONS, NAMES, CRITERIA_COUNTS, T_ORACLE, L_ORACLE, C_ORACLE, R_ORACLE, SYNTHETIC_FIXTURE
 
@@ -20356,6 +20763,10 @@
 
 ### `ide/valid_ws_test.py`
 - doc: Real valid external workspace acceptance test.
+
+### `ide/workspace/Inventory/Inventory.h`
+- functions: Item
+- structs: Item
 
 ### `ide/workspace/app/scripts/verify-shell.mjs`
 - component-like: PREVIEW_PORT, URL, CHROME
@@ -20737,8 +21148,21 @@
 - functions: _default_bridge_root, _free_port, _require_bridge, make_proposal
 - constants: TERMINAL
 
+### `ide/workspace/src/inventory.h`
+- C macros: INVENTORY_H
+
+### `ide/workspace/test.cpp`
+- functions: main
+
 ### `ide/workspace/test_bridge_fix.py`
 - doc: Test the fixed Agent Bridge workspace configuration.
+
+### `ide/workspace/toolchain_check.ps1`
+- functions: foreach
+
+### `ide/workspace/toolchain_detect.ps1`
+- functions: foreach
+- env: PATH
 
 ### `migrations/consolidated/ide-workspace/verify_migration.py`
 - doc: Verify IDE-Workspace archive chunks and integrated source parity (MIG-018/019 style).
@@ -21386,7 +21810,7 @@
 ### `tests/test_world_sim.py`
 - classes: WorldTests[make, test_movement_collision_pickup_and_persistence, test_checkpoint_tamper_and_restore, test_replay_and_counterfactual, test_bounds_and_unknown_action_rejected]
 
-## Agent-Bridge — 498 code files with symbols
+## Agent-Bridge — 508 code files with symbols
 
 
 ### `actions.py`
@@ -21543,14 +21967,23 @@
 - functions: find_browser, stop_all, vision_provider
 - constants: _BROWSERS
 
+### `build_normalized_registry.ps1`
+- functions: foreach, elseif
+
 ### `build_pipeline.py`
 - doc: Reusable build / artifact pipeline (v0.9.0 continuous build).
 - classes: Readiness; ArtifactEvidence; PipelineResult[to_dict]; BuildPipeline[__init__, execute, assess_readiness]
 - functions: benchmark
 
+### `build_registry.ps1`
+- functions: foreach, elseif
+
 ### `cache.py`
 - doc: Lightweight local cache (v0.3, same contract as v0.2).
 - classes: BridgeCache[__init__, bind, get_read, put_read, invalidate, clear, stats]
+
+### `candidate_map.ps1`
+- functions: foreach
 
 ### `capability_api.py`
 - doc: Capability public API (v0.9.0 Phase 1).
@@ -21573,6 +22006,12 @@
 - functions: _input_path, norm, load_inventory, parse_gaps, classify_item_comprehensive, classify_gap_comprehensive, own_project, main
 - constants: SRC, INV, OUTDIR, EQUIV, STANDARD_HINTS, DATASET_HINTS, BENCH_HINTS, RESEARCH_HINTS, DOMAIN_PROJECT, REJECTED_LICENSE_PATTERNS, REJECTED_SECURITY_PATTERNS, REJECTED_OBSOLETE_PATTERNS
 - env: AGENT_BRIDGE_GOVERNANCE_OUTDIR
+
+### `classify_repos.ps1`
+- functions: foreach
+
+### `classify_simple.ps1`
+- functions: foreach
 
 ### `cli.py`
 - doc: CLI as API client (v0.6). All commands go through AgentRuntime/Session —
@@ -21821,6 +22260,10 @@
 ### `debug_bridge2.py`
 - doc: Debug Bridge execution more carefully.
 
+### `deduplicate_candidates.ps1`
+- functions: NormalizeForComparison, foreach, elseif
+- PowerShell functions: NormalizeForComparison
+
 ### `delegation_test_fixtures/add_function.py`
 - doc: Delegation Certification Test 2 - Add Function Bug Fix.
 - functions: add, test_add
@@ -21903,7 +22346,7 @@
 
 ### `executor.py`
 - doc: Sandboxed executor v0.3 (stdlib only). Migrated from v0.2, same API.
-- classes: SandboxViolation; Sandbox[__init__, resolve]; WorkspaceLock[__init__, __enter__, _close, __exit__]; Executor[__init__, _check_policy, _resolve, _rel, _audit, close_browsers, _ensure_bridge_dirs, _internal, _cache_invalidate, _record, _admin_gate, _atomic_write_text, do_list, do_read, do_write, _write_lock_for, _content_hash, do_edit, _locate, _plan_patch, do_patch, do_mkdir, do_delete, do_restore, do_move, do_copy, do_search, do_exists, do_stat, _unified, do_diff, do_capabilities, do_status, _shell_allowed, do_shell, _do_shell_owner, do_test, _effect_assertion, _verify_effect, …]
+- classes: SandboxViolation; Sandbox[__init__, resolve]; WorkspaceLock[__init__, __enter__, _close, __exit__]; Executor[__init__, _check_policy, _resolve, _rel, _audit, close_browsers, _ensure_bridge_dirs, _internal, _cache_invalidate, _record, _admin_gate, _atomic_write_text, do_list, do_read, do_write, _write_lock_for, _content_hash, do_edit, _locate, _plan_patch, do_patch, do_mkdir, do_delete, do_restore, do_move, do_copy, do_search, do_exists, do_stat, _unified, do_diff, do_capabilities, do_status, _shell_allowed, do_shell, _do_shell_owner, do_test, _effect_assertion, _verify_effect, dispatch]
 - functions: _safe_name, _decode_traversal, _is_protected_rel, _exe_base, _utcnow, _commit_replace, atomic_write_text
 - constants: BRIDGE_DIR, PROTECTED_PREFIXES, ALLOWED_BINARIES_STRICT, ALLOWED_BINARIES_DEV, BLOCKED_SHELL_TOKENS, ALLOWED_BINARIES
 
@@ -21911,6 +22354,10 @@
 - doc: Bounded delta extraction from DAT text corpus. Read-only source.
 - functions: _input_path, main
 - constants: SRC, MANIFEST, OUT, TODO_PAT, DEC_PAT, ASSISTANT_OPEN
+
+### `finalize_candidates.ps1`
+- functions: foreach
+- PowerShell functions: Test-RepositoryThreshold, Get-CanonicalName, Test-NameCollision
 
 ### `freecad_adapter.py`
 - doc: FreeCAD application adapter: the smallest reusable seam between Agent Bridge
@@ -21998,6 +22445,12 @@
 - doc: Capability-based IDE routing with explicit headless fallback.
 - classes: IDERoutingDecision; IDERouter[__init__, route]
 
+### `import_canonical.ps1`
+- functions: foreach
+
+### `ingest_research.ps1`
+- functions: foreach
+
 ### `installs.py`
 - doc: Software installation support (OWNER_FULL_ACCESS only).
 - functions: probe, run_install, pip_download
@@ -22006,6 +22459,9 @@
 - doc: Read-only inventory of ChatGPT DAT corpus. No writes to source.
 - functions: _input_path, sniff, main
 - constants: SRC, OUT, SIGS
+
+### `inventory_repos.ps1`
+- functions: foreach
 
 ### `inventory_runnable_apps.py`
 - doc: Inventory runnable first-party apps with executable UI/runtime entrypoints.
@@ -23819,7 +24275,7 @@
 - functions: _sha256_str, audit_world, read_filesystem
 - constants: VERIFIED, FAILED, INCONCLUSIVE, CHECK_EXPECTED, CHECK_UNCHANGED, CHECK_PROHIBITED, CHECK_POLICY, CHECK_READBACK
 
-## MAT — 110 code files with symbols
+## MAT — 112 code files with symbols
 
 
 ### `book/archive/one-off-passes/fix-pass7.mjs`
@@ -24050,6 +24506,9 @@
 - constants: ROOT, RECEIPT_PATH
 - CLI args: --elements
 
+### `scripts/preserve-archive-bytes.ps1`
+- functions: foreach
+
 ### `scripts/preserve-frequency-sources.py`
 - doc: Verify exact source copies and inventory page coverage without rewriting originals.
 - constants: ROOT, OUT
@@ -24067,6 +24526,9 @@
 
 ### `scripts/reference-metrics.mjs`
 - export function: compareQuantity
+
+### `scripts/remove-verified-archive-duplicates.ps1`
+- functions: param, foreach
 
 ### `scripts/scientific-catalogue-intake.mjs`
 - export function: privateIntakePath, abstractCatalogue
@@ -24531,7 +24993,7 @@
 ### `tests/test_world_sim.py`
 - classes: WorldTests[make, test_movement_collision_pickup_and_persistence, test_checkpoint_tamper_and_restore, test_replay_and_counterfactual, test_bounds_and_unknown_action_rejected]
 
-## IDE-Workspace — 114 code files with symbols
+## IDE-Workspace — 119 code files with symbols
 
 
 ### `invalid_ws_test.py`
@@ -24681,6 +25143,10 @@
 
 ### `valid_ws_test.py`
 - doc: Real valid external workspace acceptance test.
+
+### `workspace/Inventory/Inventory.h`
+- functions: Item
+- structs: Item
 
 ### `workspace/app/scripts/verify-shell.mjs`
 - component-like: PREVIEW_PORT, URL, CHROME
@@ -25062,8 +25528,21 @@
 - functions: _default_bridge_root, _free_port, _require_bridge, make_proposal
 - constants: TERMINAL
 
+### `workspace/src/inventory.h`
+- C macros: INVENTORY_H
+
+### `workspace/test.cpp`
+- functions: main
+
 ### `workspace/test_bridge_fix.py`
 - doc: Test the fixed Agent Bridge workspace configuration.
+
+### `workspace/toolchain_check.ps1`
+- functions: foreach
+
+### `workspace/toolchain_detect.ps1`
+- functions: foreach
+- env: PATH
 
 ## Pi-Agent — 179 code files with symbols
 
@@ -25669,7 +26148,7 @@
 
 ### `harness/tests/test_requirement_package_validator.py`
 - doc: Self-contained negative/positive fixtures for requirement package integrity.
-- classes: TestRequirementPackageValidator[setUpClass, _build_fixture, _pkg, _wrap, test_self_contained_fixture_passes, test_rpk001_002_scope_substitution_rejected, test_rpk004_invented_test_class_rejected, test_rpk003_wrong_method_count_rejected, test_rpk005_missing_criterion_mapping_rejected, test_missing_assertion_mapping_rejected, test_rpk006_missing_execution_revision_rejected, test_missing_artifact_in_manifest_rejected, test_incorrect_manifest_digest_rejected, test_unauthorised_approval_rejected, test_unsupported_verified_verdict_rejected, test_invented_requirement_id_rejected, test_historical_revision_substitution_rejected, test_ast_rejects_symbol_only_in_comment_string_or_nested_scope, test_ast_rejects_test_identity_only_in_comment_or_string, test_duplicate_package_requirement_id_rejected, test_duplicate_criterion_id_rejected, test_duplicate_assertion_mapping_rejected, test_unsafe_path_traversal_rejected, test_manifest_completeness_rejects_missing_referenced_log, test_manifest_unsafe_path_rejected, test_duplicate_manifest_artifact_rejected, test_execution_revision_must_match_payload_revision, test_expected_revision_binding_checked, test_strict_schema_rejects_unknown_fields_and_bad_shapes_without_raising, _qualification_pkg, test_test_outcomes_require_bound_execution_record_and_revision, test_qualification_package_requires_outcomes_and_pass_status, test_draft_outcomes_must_bind_execution_record, test_authoritative_criteria_registry_controls_ids_and_count, test_actual_git_head_and_missing_provenance_binding, test_approval_provenance_requires_structured_owner_record, test_independent_reviewer_claim_requires_structured_evidence, test_malformed_nested_values_do_not_escape_validation_boundary, test_resource_bounds_reject_unbounded_counts, …]
+- classes: TestRequirementPackageValidator[setUpClass, _build_fixture, _pkg, _wrap, test_self_contained_fixture_passes, test_rpk001_002_scope_substitution_rejected, test_rpk004_invented_test_class_rejected, test_rpk003_wrong_method_count_rejected, test_rpk005_missing_criterion_mapping_rejected, test_missing_assertion_mapping_rejected, test_rpk006_missing_execution_revision_rejected, test_missing_artifact_in_manifest_rejected, test_incorrect_manifest_digest_rejected, test_unauthorised_approval_rejected, test_unsupported_verified_verdict_rejected, test_invented_requirement_id_rejected, test_historical_revision_substitution_rejected, test_ast_rejects_symbol_only_in_comment_string_or_nested_scope, test_ast_rejects_test_identity_only_in_comment_or_string, test_duplicate_package_requirement_id_rejected, test_duplicate_criterion_id_rejected, test_duplicate_assertion_mapping_rejected, test_unsafe_path_traversal_rejected, test_manifest_completeness_rejects_missing_referenced_log, test_manifest_unsafe_path_rejected, test_duplicate_manifest_artifact_rejected, test_execution_revision_must_match_payload_revision, test_expected_revision_binding_checked, test_strict_schema_rejects_unknown_fields_and_bad_shapes_without_raising, _qualification_pkg, test_test_outcomes_require_bound_execution_record_and_revision, test_qualification_package_requires_outcomes_and_pass_status, test_draft_outcomes_must_bind_execution_record, test_authoritative_criteria_registry_controls_ids_and_count, test_actual_git_head_and_missing_provenance_binding, test_approval_provenance_requires_structured_owner_record, test_independent_reviewer_claim_requires_structured_evidence, test_malformed_nested_values_do_not_escape_validation_boundary, test_resource_bounds_reject_unbounded_counts, test_manifest_completeness_includes_oracle_and_outcome_files]
 - functions: _write, _sha, _oracle_source, _symbol_source
 - constants: EXECUTION_REVISION, REVIEWED_REVISIONS, NAMES, CRITERIA_COUNTS, T_ORACLE, L_ORACLE, C_ORACLE, R_ORACLE, SYNTHETIC_FIXTURE
 
@@ -26567,7 +27046,7 @@
 ## Universal-Bridge — 0 code files with symbols
 
 
-## hive-mind-rea-template — 18 code files with symbols
+## hive-mind-rea-template — 23 code files with symbols
 
 
 ### `.opencode/plugins/graphify.js`
@@ -26671,3 +27150,27 @@
 - functions: load_rows, series, esc, svg_bar, svg_line, svg_pie, html_wrap, mermaid_flowchart, mermaid_mindmap, main
 - constants: PALETTE
 - CLI args: --from, --chart, --mermaid, --x, --y, --title, --width, --height, --html, -o
+
+### `tools/agent-preflight.ps1`
+- functions: param, foreach
+- PowerShell functions: Add-Result, Get-Prop, Invoke-McpProbe
+- env: LOCALAPPDATA, USERPROFILE
+
+### `tools/install_windows.ps1`
+- functions: param, foreach
+- PowerShell functions: Check-Command
+
+### `tools/repair-windows-admin.ps1`
+- functions: param, foreach
+- PowerShell functions: Write-Section, Write-Ok, Write-Info, Write-Warn, Write-Bad, Write-Step, Get-SafeCim, Get-SafeDrive, Get-CommitStatus
+- env: LOCALAPPDATA
+
+### `tools/trim-services.ps1`
+- functions: sandbox, foreach, elseif
+- PowerShell functions: Write-Section, Write-Ok, Write-Info, Write-Warn, Get-CommitGB
+- env: USERPROFILE
+
+### `tools/wire-craft-anything.ps1`
+- functions: all
+- PowerShell functions: Say
+- env: LOCALAPPDATA, USERPROFILE
