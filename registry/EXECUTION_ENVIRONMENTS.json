@@ -1,0 +1,653 @@
+{
+  "counts": {
+    "discovered_not_probed": 6,
+    "not_configured_or_available": 4,
+    "operational": 3,
+    "paid_resources_activated": 0,
+    "total": 14
+  },
+  "environments": [
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "GitHub token via Actions; API dispatch uses owner token in app session",
+      "availability": "unknown",
+      "communication": [
+        "GitHub REST API workflow_dispatch",
+        "checkout action"
+      ],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "GitHub-hosted",
+      "dependencies_and_blockers": [],
+      "environment_type": "ci_runner",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [
+        "python3",
+        "node",
+        "npm",
+        "git"
+      ],
+      "integration_status": "operational_qualified_for_workflows_run",
+      "isolation": "GitHub-hosted ephemeral VM",
+      "known_limitations": [
+        "No billed/private runner usage in this stage",
+        "Dispatch requires workflow present and workflow_dispatch trigger"
+      ],
+      "languages": [
+        "python",
+        "javascript",
+        "typescript"
+      ],
+      "last_successful_execution": {
+        "commit": "f92b8083d60a6569309efb894a798baa834f98ae",
+        "conclusion": "success",
+        "repository": "jayprophit/Aetherius-OS",
+        "run_id": 51767529238
+      },
+      "licence_usage_restrictions": "GitHub Terms; public repository standard runners",
+      "memory_storage": "",
+      "network_permissions": "internet in job",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "GitHub Actions",
+      "provider_id": "github-actions-ubuntu-latest-x64",
+      "qualification_evidence": [
+        "Aetherius-OS CI run 51756104815 (43e4b377): 7/7 jobs success",
+        "Aetherius-OS CI run 51767529238 (f92b808): 7/7 jobs success incl round-2 tests and fork multiprocess test"
+      ],
+      "workloads": [
+        "unit_tests",
+        "build",
+        "security_scan",
+        "ci"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "arm64"
+      ],
+      "authentication_requirements": "GitHub Actions job",
+      "availability": "unknown",
+      "communication": [
+        "GitHub Actions"
+      ],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [],
+      "environment_type": "ci_runner",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [
+        "python3",
+        "pytest",
+        "numpy"
+      ],
+      "integration_status": "operational_qualified_for_workflows_run",
+      "isolation": "GitHub-hosted ephemeral VM",
+      "known_limitations": [],
+      "languages": [
+        "python"
+      ],
+      "last_successful_execution": {
+        "conclusion": "success",
+        "job": "kernel tests (arm64)",
+        "repository": "jayprophit/Aetherius-OS",
+        "run_id": 51767529238
+      },
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "GitHub Actions",
+      "provider_id": "github-actions-ubuntu-24.04-arm",
+      "qualification_evidence": [
+        "Aetherius-OS CI run 51756104815: kernel tests (arm64) success",
+        "run 51767529238: kernel tests (arm64) success"
+      ],
+      "workloads": [
+        "kernel_compute_tests",
+        "arm64_regression"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "arm64"
+      ],
+      "authentication_requirements": "app session / Keychain; GitHub token not exposed to shell",
+      "availability": "unknown",
+      "communication": [
+        "pi shell tool",
+        "extension tools"
+      ],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [],
+      "environment_type": "local_controller",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [
+        "python3",
+        "dash shell",
+        "lg2 git (limited commands)",
+        "curl",
+        "tar",
+        "git fetch over https"
+      ],
+      "integration_status": "operational_qualified",
+      "isolation": "app sandbox",
+      "known_limitations": [
+        "No node/npm/compiler/package manager",
+        "No subprocess in Python (fork denied)",
+        "One model session sequentially role-playing Hive Mind; not parallel agents",
+        "Obsidian/Graphify apps not accessible to this session"
+      ],
+      "languages": [
+        "python",
+        "shell"
+      ],
+      "last_successful_execution": {
+        "conclusion": "success",
+        "task": "Stage 22 local test and backup execution"
+      },
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "outbound HTTPS",
+      "operating_systems": [
+        "ios",
+        "ipados"
+      ],
+      "potential_charges": "unknown",
+      "provider": "Pi on iPad",
+      "provider_id": "ipad-local-pi-shell",
+      "qualification_evidence": [
+        "Local AUDF tests: protocols 5, fabric 11, security 28, round2 13 (12 passed, 1 fork-skip on iOS)",
+        "Native git fetch completed for 7 predecessor repositories",
+        "Headless knowledge generator produced 53 notes/52 nodes/48 edges with pending sync queue"
+      ],
+      "workloads": [
+        "stdlib_tests",
+        "registry_generation",
+        "git_native_mirror_fetch",
+        "file_backup",
+        "github_api_via_extension"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "authentication_requirements": "GitHub account session",
+      "availability": "unknown",
+      "communication": [
+        "Safari/browser",
+        "gh CLI on remote"
+      ],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [
+        "No Codespaces provisioning executed; paid/usage allowances not verified under zero-add-spend policy"
+      ],
+      "environment_type": "cloud_dev_environment",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [
+        "devcontainer-defined"
+      ],
+      "integration_status": "discovered_not_probed",
+      "isolation": "unknown",
+      "known_limitations": [],
+      "languages": [],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "GitHub Codespaces",
+      "provider_id": "github-codespaces",
+      "qualification_evidence": [],
+      "workloads": [
+        "interactive_dev",
+        "builds",
+        "tests"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "User connects machine in Settings to Crabbox",
+      "availability": "unknown",
+      "communication": [
+        "Settings to Crabbox broker; commands via shell after connecting"
+      ],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [
+        "Crabbox not enabled/connected in this session; platform preflight not executed"
+      ],
+      "environment_type": "remote_linux_worker",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [
+        "node",
+        "npm",
+        "compilers",
+        "docker",
+        "package managers"
+      ],
+      "integration_status": "discovered_not_configured",
+      "isolation": "unknown",
+      "known_limitations": [],
+      "languages": [],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "Crabbox",
+      "provider_id": "crabbox-broker",
+      "qualification_evidence": [],
+      "workloads": [
+        "native_builds",
+        "test_suites",
+        "docker",
+        "package_installation"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "GitHub Actions",
+      "availability": "unknown",
+      "communication": [
+        "workflow native-kernel-boot.yml"
+      ],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [],
+      "environment_type": "emulator_qemu",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [
+        "QEMU",
+        "OVMF"
+      ],
+      "integration_status": "qualified_prior_evidence_not_rerun_this_stage",
+      "isolation": "unknown",
+      "known_limitations": [],
+      "languages": [],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "GitHub Actions",
+      "provider_id": "github-actions-native-kernel-boot",
+      "qualification_evidence": [
+        "Prior stage summary records QEMU/OVMF early boot qualified; retained as prior evidence pending re-run"
+      ],
+      "workloads": [
+        "native_kernel_boot"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "Google account",
+      "availability": "unknown",
+      "communication": [],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [
+        "No automated ingestion/remote-shell mechanism verified; no provisioning performed"
+      ],
+      "environment_type": "notebook_gpu_tpu",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [],
+      "integration_status": "discovered_not_probed",
+      "isolation": "unknown",
+      "known_limitations": [
+        "Free managed runtimes restrict remote shells/distributed workers; not verified for Pi automation"
+      ],
+      "languages": [
+        "python"
+      ],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "Google Colab",
+      "provider_id": "google-colab",
+      "qualification_evidence": [],
+      "workloads": [
+        "notebook_experiments",
+        "ml_research"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "Kaggle account/API token",
+      "availability": "unknown",
+      "communication": [],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [
+        "No credentials/probe; quota terms not verified this stage"
+      ],
+      "environment_type": "notebook_compute",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [],
+      "integration_status": "discovered_not_probed",
+      "isolation": "unknown",
+      "known_limitations": [],
+      "languages": [
+        "python"
+      ],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "Kaggle Notebooks",
+      "provider_id": "kaggle-notebooks",
+      "qualification_evidence": [],
+      "workloads": [
+        "ml_research",
+        "datasets"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "Hugging Face account",
+      "availability": "unknown",
+      "communication": [],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [
+        "Usage terms and remote execution mechanism not verified"
+      ],
+      "environment_type": "hosted_demo_compute",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [],
+      "integration_status": "discovered_not_probed",
+      "isolation": "unknown",
+      "known_limitations": [],
+      "languages": [
+        "python"
+      ],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "Hugging Face",
+      "provider_id": "huggingface-spaces",
+      "qualification_evidence": [],
+      "workloads": [
+        "demos",
+        "cpu_inference"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64",
+        "arm64",
+        "riscv"
+      ],
+      "authentication_requirements": "",
+      "availability": "unknown",
+      "communication": [],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [
+        "QEMU binary not present in iPad session; use GitHub Actions Linux runner or future remote worker"
+      ],
+      "environment_type": "emulator",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [],
+      "integration_status": "not_available_in_ipad_session",
+      "isolation": "unknown",
+      "known_limitations": [],
+      "languages": [],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "guest x86_64/arm64"
+      ],
+      "potential_charges": "unknown",
+      "provider": "QEMU (local emulator)",
+      "provider_id": "qemu-local",
+      "qualification_evidence": [],
+      "workloads": [
+        "kernel_boot",
+        "firmware_simulation"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "authentication_requirements": "",
+      "availability": "unknown",
+      "communication": [],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [
+        "No container runtime on iPad session; Linux CI runner or connected worker required"
+      ],
+      "environment_type": "isolated_container",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [],
+      "integration_status": "not_available_in_ipad_session",
+      "isolation": "unknown",
+      "known_limitations": [],
+      "languages": [],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "Docker/Podman",
+      "provider_id": "docker-containers",
+      "qualification_evidence": [],
+      "workloads": [
+        "isolated_builds",
+        "services"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "",
+      "availability": "unknown",
+      "communication": [],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [
+        "Playwright browser installation not executed in this session; npm not available locally"
+      ],
+      "environment_type": "browser_test_runner",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [],
+      "integration_status": "discovered_not_probed",
+      "isolation": "unknown",
+      "known_limitations": [],
+      "languages": [],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "Playwright",
+      "provider_id": "playwright-browsers",
+      "qualification_evidence": [],
+      "workloads": [
+        "e2e_browser",
+        "accessibility"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [
+        "x86_64"
+      ],
+      "authentication_requirements": "",
+      "availability": "unknown",
+      "communication": [],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [
+        "No tool installation or proof workload executed; Linux CI job would be required"
+      ],
+      "environment_type": "verification_tools",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [],
+      "integration_status": "discovered_not_probed",
+      "isolation": "unknown",
+      "known_limitations": [],
+      "languages": [],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [
+        "linux"
+      ],
+      "potential_charges": "unknown",
+      "provider": "Z3/Lean/SPIN/CBMC",
+      "provider_id": "formal-verification-z3-lean-spin",
+      "qualification_evidence": [],
+      "workloads": [
+        "formal_verification",
+        "smt",
+        "model_checking"
+      ],
+      "zero_additional_spend_required": true
+    },
+    {
+      "architectures": [],
+      "authentication_requirements": "",
+      "availability": "unknown",
+      "communication": [],
+      "cost_incurred": false,
+      "cpu_gpu_tpu_npu": "",
+      "data_residency_privacy": "unknown",
+      "dependencies_and_blockers": [],
+      "environment_type": "governance_boundary",
+      "execution_time_limits": "unknown",
+      "free_allowance": "not verified",
+      "installed_tools": [],
+      "integration_status": "blocked_by_policy",
+      "isolation": "unknown",
+      "known_limitations": [
+        "Protected-branch release merges require owner approval; no merges to master/main performed"
+      ],
+      "languages": [],
+      "last_successful_execution": null,
+      "licence_usage_restrictions": "",
+      "memory_storage": "",
+      "network_permissions": "unknown",
+      "operating_systems": [],
+      "potential_charges": "unknown",
+      "provider": "GitHub branch protection / merge authority",
+      "provider_id": "branch-protection-approval",
+      "qualification_evidence": [],
+      "workloads": [],
+      "zero_additional_spend_required": true
+    }
+  ],
+  "generated_at": "2026-12-25T10:07:32Z",
+  "lifecycle": [
+    "DISCOVER",
+    "REGISTER",
+    "AUTHENTICATE",
+    "PROBE",
+    "QUALIFY",
+    "SELECT",
+    "RESERVE",
+    "DISPATCH",
+    "EXECUTE",
+    "MONITOR",
+    "COLLECT",
+    "VERIFY",
+    "RELEASE",
+    "CHECKPOINT"
+  ],
+  "schema": "aetherius.execution-environments/v1",
+  "scope_note": "Discovered/registered records only. No provider provisioned, no paid resource activated, no cost incurred. 'operational_qualified_for_workflows_run' means real workflow execution evidence exists for the listed runs only.",
+  "stage": "Stage 22 Universal Execution Fabric preflight"
+}
