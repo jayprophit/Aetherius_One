@@ -1,0 +1,97 @@
+{
+ "schema": "aetherius.continuation-state/v1",
+ "generated_at": "2026-12-26T14:34:45Z",
+ "session": "38848 stage 54 (context exhausted; resume from this file)",
+ "repository_heads": {
+  "Aetherius_One": "6eab7ad6f894f11fa60de806f3e7d2a0316f3e57c83ecd6c77a4898190bc2ca9 (Stage 53 merge)",
+  "Genesis": "afe45f43f323 (last observed)",
+  "Aetherius-OS": "4139a4d53b5f (last observed)",
+  "Agent-Bridge": "5c700d658454 (last observed)",
+  "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
+  "Genesis-Model": "b5a66df26582",
+  "IDE-Workspace": "f6ae5725defb",
+  "note": "re-verify remote heads before acting; other agents move branches"
+ },
+ "acceptance": {
+  "accepted": [
+   "INF-022",
+   "INF-032",
+   "INF-047",
+   "INF-064",
+   "INF-176",
+   "INF-296",
+   "INF-411",
+   "INF-412",
+   "INF-413",
+   "INF-414"
+  ],
+  "returned": [
+   "INF-023"
+  ],
+  "awaiting_total": 24,
+  "awaiting_flag_clean": [
+   "INF-001",
+   "INF-002",
+   "INF-003",
+   "INF-005",
+   "INF-008",
+   "INF-025",
+   "INF-026",
+   "INF-028",
+   "INF-081",
+   "INF-133",
+   "INF-138",
+   "INF-140",
+   "INF-149",
+   "INF-161",
+   "INF-202",
+   "INF-357"
+  ],
+  "awaiting_flagged": [
+   "INF-017",
+   "INF-024",
+   "INF-049",
+   "INF-067",
+   "INF-142",
+   "INF-147"
+  ],
+  "awaiting_no_tests": [
+   "INF-004",
+   "INF-027"
+  ],
+  "register": "programme/verification/ACCEPTANCE_DECISIONS.v1.json",
+  "packets": "programme/verification/REVIEW_PACKETS.v1.json",
+  "latest_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json (58/58; commit f31b25d9)",
+  "reports_count": 3
+ },
+ "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
+ "next_commands": [
+  "cd Aetherius_One; python3 tools/acceptance_review.py --check",
+  "python3 tools/evidence_audit.py  # static defects: 9 implementation_symbol_missing, 16 bare-method citations, INF-004 path missing",
+  "review next batch from awaiting_flag_clean (target 4-8 parcels per session; write decisions like programme/verification/decisions/INF-032.json)",
+  "worker-batch.yml: add manifest input (list of distinct scopes) -> matrix per scope; dispatch workers=4 with 4 test modules",
+  "AI adapter: add step in worker-batch.yml guarded by OPENROUTER_API_KEY secret (free-model allowlist, token/retry caps); currently fail-closed deterministically",
+  "remediate flagged: INF-017,024,049,067,142,147 (missing symbols/module link) + INF-004,023,027",
+  "functional workstreams: TASK-GEN-001/002; Aetherius-OS kernel-side ISA v2 integration; AUDF F001-F046; TASK-SYNC-005/007; Polsia"
+ ],
+ "blockers": {
+  "ai_workers": "OPENROUTER_API_KEY secret not provisioned (Codespaces + Actions) and AI adapter branch not implemented",
+  "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
+  "device_limits": "iOS python cannot spawn subprocesses; shell serialises '&' jobs; shell commands sometimes time out when device is busy"
+ },
+ "resources": {
+  "paid_spend_gbp": 0,
+  "free_runner": "GitHub Actions ubuntu-latest (validate ~70s per push)",
+  "worker_run_evidence": "51959705319 (4 deterministic workers, overlapping intervals)"
+ },
+ "evidence_index": [
+  "programme/verification/decisions/ (11 files)",
+  "programme/verification/criteria/approvals/ (10 files)",
+  "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+  "..._51946976564.json",
+  "..._51956486753.json",
+  "programme/reconciliation/atomic-scope/ATOMIC_SCOPE_CANDIDATES.v2.json (2,422 atoms; unresolved 1,366)",
+  "programme/reconciliation/STAGE4x receipt files",
+  "programme/control-state/programme-control.json (rev 222, 14/173 completed)"
+ ]
+}
