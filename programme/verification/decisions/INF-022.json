@@ -1,0 +1,67 @@
+{
+ "schema": "aetherius.acceptance-decision/v1",
+ "requirement_id": "INF-022",
+ "decided_at": "2026-12-26T13:27:29Z",
+ "decision": "accepted",
+ "outstanding_conditions": [],
+ "reviewer": {
+  "identity": "pi-review-38848-stage47",
+  "kind": "automated-agent-reviewer",
+  "human": false,
+  "session": "38848 Stage 47 (separate from implementing sessions)",
+  "independence_statement": "Separate session; reviewer read the cited tests and implementation, re-executed the cited test node in-process, and ran reviewer-owned probes. Same AI system as implementer (not human). Evidence bound to commit and file digests.",
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ]
+ },
+ "criteria_evaluation": {
+  "INF-022-batch1-AC1": {
+   "verdict": "pass",
+   "basis": "cited test test_defaults_pending_verification_and_no_invented_repos exercises ProjectRegistry.seed_defaults/list: 7 defaults, only PROJ-PI-AGENT non-pending with a repo, all others pending with repo=None; plus registry CAPABILITIES.yaml and REQUIREMENT_CROSSWALK.json present"
+  },
+  "INF-022-batch1-AC2": {
+   "verdict": "pass",
+   "basis": "cited node passes in clean runner (report 51946976564) and passed reviewer in-process re-execution on a separate runtime"
+  },
+  "INF-022-batch1-AC3": {
+   "verdict": "pass",
+   "basis": "recorded limitation (most requirements evidence-unmapped; historical/superseded claims kept) accepted as scope exclusion; reviewer probes confirm no invented repositories and bad-prefix ids rejected"
+  }
+ },
+ "evidence": {
+  "assurance_level": "L3",
+  "assurance_basis": "L2 clean-runner reproduction (report below) + L3 separate-session reviewer with in-process re-execution and reviewer probes; L4/L5 not performed",
+  "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+  "clean_runner_report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+  "test_run_id": 51946976564,
+  "implementation_files": {
+   "harness/tests/test_round7.py": "9b2dc4deeed9c5f6d76460034efa43162ae6e6a7a911815a503aeac7ecc1bf19"
+  },
+  "criteria_binding": {
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
+   "approval_record": "programme/verification/criteria/approvals/INF-022.approval.json",
+   "approval_record_sha256": "835009eb3ae89bf2a6442afe33e78a0fe3ca4986e68ac8ef5e7d6e1acd7eafc7",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:bfc25561c6851d505580032081deae2d220da3d25f86e4cfb9e1fc2afbac4761"
+  },
+  "reviewer_reruns": [
+   {
+    "test": "harness.tests.test_round7.TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos",
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+   }
+  ],
+  "reviewer_probes": {
+   "seed_defaults_count_7": true,
+   "only_pi_agent_has_repo": true,
+   "pending_projects_have_no_repo": true,
+   "register_rejects_bad_prefix": true
+  }
+ },
+ "findings": [],
+ "remediation": []
+}

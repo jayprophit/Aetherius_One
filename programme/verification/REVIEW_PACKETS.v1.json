@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-review-packets/v1",
- "generated_at": "2026-12-26T12:27:33Z",
+ "generated_at": "2026-12-26T13:28:05Z",
  "reports_registry": [
   {
    "file": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -604,7 +604,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-022.approval.json",
+    "sha256": "835009eb3ae89bf2a6442afe33e78a0fe3ca4986e68ac8ef5e7d6e1acd7eafc7",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:bfc25561c6851d505580032081deae2d220da3d25f86e4cfb9e1fc2afbac4761",
+    "approved_at": "2026-12-26T13:27:29Z",
+    "approved_by": "pi-38848-stage47"
+   },
    "implementation_refs": [
     {
      "ref": "harness/projects.py:ProjectRegistry",
@@ -1204,7 +1211,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-047.approval.json",
+    "sha256": "c48b05fb10fedc7f615a32f080f5ed91b1aedce9b01915dbca2242a1d0e6ca4f",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:055340016142f6c8a1e29efab6f69b7b9822ad77f5e788536a84da526a18e304",
+    "approved_at": "2026-12-26T13:27:29Z",
+    "approved_by": "pi-38848-stage47"
+   },
    "implementation_refs": [
     {
      "ref": "harness/evidence.py:verify_record",
