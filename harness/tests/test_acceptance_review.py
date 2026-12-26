@@ -112,7 +112,8 @@ class AcceptanceEvidenceInfrastructureTests(unittest.TestCase):
                 "assurance_level": "L3", "commit": "1" * 40, "test_run_id": 1,
                 "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_1.json",
                 "clean_runner_report_sha256": "a" * 64,
-                "criteria_binding": {"document": self.doc, "sha256": self.doc_sha},
+                "criteria_binding": {"document": self.doc, "sha256": self.doc_sha,
+                                     "criteria_digest": "sha256:" + "0" * 64},
                 "implementation_files": {"harness/ternary.py": self.ar.sha256_file(ROOT / "harness/ternary.py")},
             },
         }

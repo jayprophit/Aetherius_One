@@ -20,6 +20,7 @@ import uuid
 from .workspace import (IsolationUnavailable, Workspace, WorkspaceDenied, WorkspaceRegistry,
                         require_isolated_worker)
 from . import evidence as _evidence
+from . import worker_results as _worker_results
 
 WORKER_SCHEMA = "worker-job/v1"
 RESULT_SCHEMA = "worker-result/v1"
@@ -438,7 +439,7 @@ class WorkerRegistry:
 
 class AgentBridge:
     """Controlled delegation bridge between durable workflows/tasks and worker job contracts."""
-    def __init__(self, workspace, state_root, budget=None, approvals=None, actor="bridge", task_actor="genesis", clock=None):
+    def __init__(self, workspace, state_root, budget=None, approvals=None, actor="bridge", task_actor="genesis", clock=None, result_store=None):
         import time as _time
         if clock is not None and not callable(clock):
             raise WorkerDisabled("bridge clock must be callable when explicitly supplied")
@@ -451,6 +452,7 @@ class AgentBridge:
         self.actor = actor
         self.task_actor = task_actor
         self.workspaces = WorkspaceRegistry(self.st)
+        self.result_store = result_store
 
     def _authorised_project(self, project_id):
         from .projects import ProjectRegistry
@@ -631,6 +633,49 @@ class AgentBridge:
     def start_job(self, job_id, lease_id, actor="worker"):
         return self.registry.start(job_id, lease_id, actor=actor)
 
+
+    def _persist_worker_result(self, job, result, worker_id, validation_status="validated"):
+        """Persist a completed worker response through the durable go_task_save component."""
+        if not self.result_store:
+            return None
+        revision = str(job.get("revision") or "")
+        if re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", revision):
+            base_commit = revision
+        else:
+            base_commit = hashlib.sha256(revision.encode("utf-8")).hexdigest()
+        now = time.time()
+        stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now))
+        task_id = job.get("task_id") or job["id"]
+        deliverable = {
+            "job_id": job["id"],
+            "status": result.get("status"),
+            "exit_code": result.get("exit_code"),
+            "tests": result.get("tests"),
+            "evidence": [{"path": e.get("path"), "sha256": e.get("sha256")}
+                         for e in (result.get("evidence") or []) if isinstance(e, dict)],
+        }
+        return _worker_results.go_task_save(
+            self.result_store,
+            worker_id=worker_id,
+            task_id=task_id,
+            parent_task_id=job.get("parent_task_id"),
+            batch_id=job.get("batch_id") or job.get("workflow_id") or "agent-bridge",
+            repository=(job.get("spec") or {}).get("repo") or job.get("project_id") or "unknown",
+            base_commit=base_commit,
+            input_digest=_digest(job.get("spec") or job),
+            raw_response=result,
+            structured_deliverable=deliverable,
+            provider="agent-bridge",
+            model="worker",
+            started_at=stamp,
+            completed_at=stamp,
+            validation_status=validation_status,
+            evidence_references=[{"kind": "worker_evidence", "path": e.get("path"), "sha256": e.get("sha256")}
+                                 for e in (result.get("evidence") or []) if isinstance(e, dict)],
+            resource_consumption={"attempts": job.get("attempts"), "exit_code": result.get("exit_code")},
+            retry_state={"attempts": job.get("attempts"), "status": job.get("status")},
+        )
+
     def _validate_result(self, job, result, worker_id):
         if not isinstance(result, dict) or result.get("schema") != RESULT_SCHEMA:
             raise WorkerContractError("invalid worker result schema")
@@ -761,6 +806,10 @@ class AgentBridge:
             updated = self.registry.transition(job_id, to, actor, reason="worker reported %s" % validated["status"],
                                                result=result, result_digest=_digest(result), evidence=validated["records"],
                                                failure_class=validated["status"], settlement=settlement)
+            durable = self._persist_worker_result(updated, result, worker_id,
+                                                  "validated" if validated["status"] == "ok" else "failed")
+            if durable is not None:
+                updated["durable_result"] = durable
             return updated
         # Accounting MUST settle successfully before a job is marked completed. If settlement
         # fails, no successful final verification or task/workflow evidence attachment occurs.
@@ -783,6 +832,9 @@ class AgentBridge:
                                            settlement=settlement)
         self._attach_task_evidence(updated)
         self._attach_workflow_evidence(updated)
+        durable = self._persist_worker_result(updated, result, worker_id, "validated")
+        if durable is not None:
+            updated["durable_result"] = durable
         return updated
 
     def _settle_budget(self, job, conservative=False, result=None):

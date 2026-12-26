@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-review-packets/v1",
- "generated_at": "2026-12-26T13:50:03Z",
+ "generated_at": "2026-12-26T15:30:18Z",
  "reports_registry": [
   {
    "file": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -1200,7 +1200,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-032.approval.json",
+    "sha256": "72d38d4dc6d9d0ee0127a09d3deeacf330a29b5fc531cbced5117f1f7911721d",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:9de5d1a3c57a6645853cd32c36797e7d4b473ca097bfbbdb96749f5ea36e8833",
+    "approved_at": "2026-12-26T14:28:33Z",
+    "approved_by": "pi-38848-stage53"
+   },
    "implementation_refs": [
     {
      "ref": "harness/observability.py:Tracer",
@@ -2501,7 +2508,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-296.approval.json",
+    "sha256": "8e655d456cd1f75c19103acc7ea60581f42d139af8249c1f77e1e046ad5d1d28",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:b0a462ab966200e70e15d89a6537df0463a6e93059f2948c1c0f6ea51e7bb18f",
+    "approved_at": "2026-12-26T14:28:33Z",
+    "approved_by": "pi-38848-stage53"
+   },
    "implementation_refs": [
     {
      "ref": "harness/approvals.py:Approvals",

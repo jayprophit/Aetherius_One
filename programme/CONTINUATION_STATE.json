@@ -1,9 +1,9 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-26T14:34:45Z",
- "session": "38848 stage 54 (context exhausted; resume from this file)",
+ "generated_at": "2026-12-26T15:38:46Z",
+ "session": "Stage 62 \u2014 security remediation, acceptance validation and durable worker persistence (continue from here)",
  "repository_heads": {
-  "Aetherius_One": "6eab7ad6f894f11fa60de806f3e7d2a0316f3e57c83ecd6c77a4898190bc2ca9 (Stage 53 merge)",
+  "Aetherius_One": "Stage 62 remediation commit on top of Stage 61 merge becb3e05 (primary main; re-verify remote head)",
   "Genesis": "afe45f43f323 (last observed)",
   "Aetherius-OS": "4139a4d53b5f (last observed)",
   "Agent-Bridge": "5c700d658454 (last observed)",
@@ -62,20 +62,25 @@
   "register": "programme/verification/ACCEPTANCE_DECISIONS.v1.json",
   "packets": "programme/verification/REVIEW_PACKETS.v1.json",
   "latest_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json (58/58; commit f31b25d9)",
-  "reports_count": 3
+  "reports_count": 3,
+  "validator": "Stage 62 strengthened validator (F004-F006); baseline recalculated: 10 current accepted of 11 decisions, 0 stale/superseded/invalid, 24 awaiting",
+  "active_accepted": 10,
+  "decision_states": {
+   "current": 10,
+   "returned_for_remediation": 1
+  },
+  "next_batch_note": "16 flag-clean awaiting requirements remain; corrected validation now required before new acceptances"
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
-  "cd Aetherius_One; python3 tools/acceptance_review.py --check",
-  "python3 tools/evidence_audit.py  # static defects: 9 implementation_symbol_missing, 16 bare-method citations, INF-004 path missing",
-  "review next batch from awaiting_flag_clean (target 4-8 parcels per session; write decisions like programme/verification/decisions/INF-032.json)",
-  "worker-batch.yml: add manifest input (list of distinct scopes) -> matrix per scope; dispatch workers=4 with 4 test modules",
-  "AI adapter: add step in worker-batch.yml guarded by OPENROUTER_API_KEY secret (free-model allowlist, token/retry caps); currently fail-closed deterministically",
-  "remediate flagged: INF-017,024,049,067,142,147 (missing symbols/module link) + INF-004,023,027",
-  "functional workstreams: TASK-GEN-001/002; Aetherius-OS kernel-side ISA v2 integration; AUDF F001-F046; TASK-SYNC-005/007; Polsia"
+  "cd Aetherius_One; python3 tools/acceptance_review.py --check  # read-only validation",
+  "python3 -m unittest harness.tests.test_stage62_security_and_workers harness.tests.test_stage62_acceptance_validation harness.tests.test_acceptance_review",
+  "dispatch worker-batch.yml with manifest of 4 distinct harness.tests.test_* scopes and inspect batch-summary overlap/evidence",
+  "review next acceptance parcels with strengthened criteria/evidence bindings",
+  "continue functional workstreams after P0 remediation CI passes"
  ],
  "blockers": {
-  "ai_workers": "OPENROUTER_API_KEY secret not provisioned (Codespaces + Actions) and AI adapter branch not implemented",
+  "ai_workers": "OPENROUTER_API_KEY secret not provisioned in this device environment; Actions workflow remains fail-closed deterministic",
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
   "device_limits": "iOS python cannot spawn subprocesses; shell serialises '&' jobs; shell commands sometimes time out when device is busy"
  },
@@ -93,5 +98,33 @@
   "programme/reconciliation/atomic-scope/ATOMIC_SCOPE_CANDIDATES.v2.json (2,422 atoms; unresolved 1,366)",
   "programme/reconciliation/STAGE4x receipt files",
   "programme/control-state/programme-control.json (rev 222, 14/173 completed)"
- ]
+ ],
+ "stage62_remediation": {
+  "verified_baseline_ci": {
+   "commit": "becb3e050104e26004e96be896c117a621df860badc46c7dfaf3e0659d0e4bb1",
+   "run_id": 51967102253,
+   "workflow": "validate",
+   "conclusion": "success"
+  },
+  "resolved_in_code": {
+   "S60-F002": "worker-batch.yml inputs pass only through env vars; harness/worker_batch.py validates strict allowlists/lengths/negative inputs; no shell interpolation of inputs/matrix",
+   "S60-F003": "validated distinct-task manifest assigns unique task_id/scope per matrix entry; duplicates and multi-worker duplicate scopes rejected; worker evidence attribution + aggregate overlap summary",
+   "S60-F004": "acceptance_review.py requires every authoritative criterion evaluated exactly once with valid verdict and basis; duplicate/missing/unknown/below-pass rejected for acceptance",
+   "S60-F005": "accepted decisions require implementation commit, report sha256, test_run_id, criteria digest, non-empty related implementation_files digests; validated for format/existence/consistency",
+   "S60-F006": "stale/superseded/invalid decisions preserved but excluded from active accepted totals in register; decision state classification added",
+   "S60-F007": "acceptance_review.py --check is read-only; artifact generation only in non---check mode; regression test snapshots verification tree",
+   "S60-F008": "harness/worker_results.py go_task_save: atomic durable records + restricted raw store, full provenance, digest/idempotency/conflict handling, secret/PII/reasoning redaction, validated-only publication, fresh-session recovery; wired into AgentBridge.complete_job via optional result_store"
+  },
+  "tests_added": [
+   "harness/tests/test_stage62_security_and_workers.py",
+   "harness/tests/test_stage62_acceptance_validation.py"
+  ],
+  "still_open": [
+   "S60-F008 activation of long-running production worker execution and interrupted-session recovery demonstration in live worker batch",
+   "INF-149 distributed leasing/heartbeats/fencing",
+   "acceptance batch review of 16 candidates",
+   "functional product workstreams (Genesis, Aetherius OS ISA v2, AUDF, Tri-Compute, etc.)"
+  ],
+  "spend_gbp": 0
+ }
 }

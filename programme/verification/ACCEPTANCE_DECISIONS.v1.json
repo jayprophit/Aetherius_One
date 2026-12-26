@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-decisions/v1",
- "generated_at": "2026-12-26T14:28:35Z",
+ "generated_at": "2026-12-26T15:30:18Z",
  "packets_schema": "aetherius.acceptance-review-packets/v1",
  "reports_registry": [
   {
@@ -67,148 +67,6 @@
    }
   }
  ],
- "criteria_documents": {
-  "INF-001": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-002": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-003": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-004": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-005": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-008": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-017": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-022": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-023": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-024": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-025": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-026": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-027": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-028": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-032": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-047": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-049": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-064": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-067": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-081": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-133": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-138": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-140": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-142": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-147": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-149": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-161": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-176": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-202": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-296": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-357": {
-   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
-   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
-  },
-  "INF-411": {
-   "document": "registry/REQUIREMENT_CRITERIA.json",
-   "sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109"
-  },
-  "INF-412": {
-   "document": "registry/REQUIREMENT_CRITERIA.json",
-   "sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109"
-  },
-  "INF-413": {
-   "document": "registry/REQUIREMENT_CRITERIA.json",
-   "sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109"
-  },
-  "INF-414": {
-   "document": "registry/REQUIREMENT_CRITERIA.json",
-   "sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109"
-  }
- },
  "summary": {
   "requirements_with_criteria": 35,
   "decisions_recorded": 11,
@@ -218,12 +76,22 @@
   "rejected": 0,
   "awaiting_reviewer": 24,
   "stale_decisions": 0,
+  "superseded_decisions": 0,
+  "invalid_decisions": 0,
+  "active_accepted": 10,
+  "historical_accepted_decisions": 10,
+  "decision_states": {
+   "current": 10,
+   "returned_for_remediation": 1
+  },
   "requirements_total_population": 620
  },
  "decisions": [
   {
    "requirement_id": "INF-022",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage47",
    "report": "ACCEPTANCE_CHECKS_51946976564.json",
@@ -233,6 +101,8 @@
   {
    "requirement_id": "INF-023",
    "decision": "returned_for_remediation",
+   "state": "returned_for_remediation",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage47",
    "report": "ACCEPTANCE_CHECKS_51946976564.json",
@@ -242,6 +112,8 @@
   {
    "requirement_id": "INF-032",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage53",
    "report": "ACCEPTANCE_CHECKS_51956486753.json",
@@ -251,6 +123,8 @@
   {
    "requirement_id": "INF-047",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage47",
    "report": "ACCEPTANCE_CHECKS_51946976564.json",
@@ -260,6 +134,8 @@
   {
    "requirement_id": "INF-064",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage49",
    "report": "ACCEPTANCE_CHECKS_51956486753.json",
@@ -269,6 +145,8 @@
   {
    "requirement_id": "INF-176",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage49",
    "report": "ACCEPTANCE_CHECKS_51956486753.json",
@@ -278,6 +156,8 @@
   {
    "requirement_id": "INF-296",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage53",
    "report": "ACCEPTANCE_CHECKS_51956486753.json",
@@ -287,6 +167,8 @@
   {
    "requirement_id": "INF-411",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage42",
    "report": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -296,6 +178,8 @@
   {
    "requirement_id": "INF-412",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage42",
    "report": "ACCEPTANCE_CHECKS_51946976564.json",
@@ -305,6 +189,8 @@
   {
    "requirement_id": "INF-413",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage42",
    "report": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -314,6 +200,8 @@
   {
    "requirement_id": "INF-414",
    "decision": "accepted",
+   "state": "current",
+   "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage42",
    "report": "ACCEPTANCE_CHECKS_51942915696.json",

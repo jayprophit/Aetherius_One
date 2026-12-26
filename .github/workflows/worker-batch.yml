@@ -1,7 +1,9 @@
-# Stage 51: manually dispatchable, bounded, parallel worker batch (fail-closed without credentials).
-# Deterministic path: each matrix worker runs a scoped unittest target and uploads an evidence record.
-# AI path: only runs when the OPENROUTER_API_KEY secret is configured; otherwise it reports
-# AI_WORKER_UNAVAILABLE and the job still completes deterministically. No paid fallback is permitted.
+# Stage 51/62: manually dispatchable, bounded, parallel worker batch (fail-closed without credentials).
+# Stage 62 (S60-F002/F003): all dispatch inputs pass through environment variables and strict
+# allowlist validation (harness.worker_batch); they are never interpolated into shell text.
+# Distinct task manifests assign unique task identities and scopes to matrix entries; duplicate
+# workloads and malformed manifests are rejected. Deterministic path runs one scoped unittest
+# target per worker and uploads evidence. AI path only reports credential posture; no paid fallback.
 name: worker-batch
 on:
   workflow_dispatch:
@@ -11,13 +13,17 @@ on:
         required: true
         default: "1"
       batch_id:
-        description: "Batch identifier"
+        description: "Batch identifier (^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$)"
         required: true
         default: "batch-000"
       scope:
-        description: "Scoped unittest target (deterministic path), e.g. harness.tests.test_tri_compute_vm"
-        required: true
+        description: "Single-worker scoped unittest target, e.g. harness.tests.test_tri_compute_vm"
+        required: false
         default: "harness.tests.test_tri_compute_vm"
+      manifest:
+        description: 'Optional JSON array of distinct tasks: [{"task_id":"t1","scope":"harness.tests.test_x"}] (workers>1 requires this)'
+        required: false
+        default: ""
 permissions:
   contents: read
 concurrency:
@@ -28,16 +34,26 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
+      batch_id: ${{ steps.m.outputs.batch_id }}
+      workers: ${{ steps.m.outputs.workers }}
     steps:
-      - id: m
+      - name: Materialize exact-commit archive
         run: |
-          set -eu
-          case "${{ inputs.workers }}" in 1|2|4|8) ;; *) echo "workers must be 1, 2, 4 or 8"; exit 1;; esac
-          python3 - "${{ inputs.workers }}" <<'PY' >> "$GITHUB_OUTPUT"
-          import json, sys
-          n = int(sys.argv[1])
-          print("matrix=" + json.dumps({"worker": list(range(1, n + 1))}))
-          PY
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          tar -xzf repo.tar.gz --strip-components=1 && rm -f repo.tar.gz
+      - name: Validate dispatch inputs and build distinct-task matrix
+        id: m
+        shell: bash
+        env:
+          WORKERS: ${{ inputs.workers }}
+          BATCH_ID: ${{ inputs.batch_id }}
+          SCOPE: ${{ inputs.scope }}
+          MANIFEST: ${{ inputs.manifest }}
+        run: |
+          set -euo pipefail
+          python3 -m harness.worker_batch plan
   worker:
     needs: prepare
     runs-on: ubuntu-latest
@@ -48,21 +64,51 @@ jobs:
     steps:
       - name: Materialize exact-commit archive
         run: |
-          set -eu
+          set -euo pipefail
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
           tar -xzf repo.tar.gz --strip-components=1 && rm -f repo.tar.gz
+      - name: Validate worker assignment
+        id: assignment
+        shell: bash
+        env:
+          BATCH_ID: ${{ needs.prepare.outputs.batch_id }}
+          WORKER_ID: ${{ matrix.worker_id }}
+          WORKER_INDEX: ${{ matrix.worker_index }}
+          TASK_ID: ${{ matrix.task_id }}
+          SCOPE: ${{ matrix.scope }}
+        run: |
+          set -euo pipefail
+          python3 -m harness.worker_batch check-worker
       - name: Worker identity and credential posture (fail-closed)
         id: posture
+        shell: bash
         env:
+          BATCH_ID: ${{ needs.prepare.outputs.batch_id }}
+          WORKER_ID: ${{ matrix.worker_id }}
+          WORKER_INDEX: ${{ matrix.worker_index }}
+          TASK_ID: ${{ matrix.task_id }}
+          SCOPE: ${{ matrix.scope }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          set -eu
-          python3 - "${{ inputs.batch_id }}" "${{ matrix.worker }}" <<'PY' > worker-id.json
-          import json, os, sys, time, platform
-          print(json.dumps({"batch_id": sys.argv[1], "worker_id": "W-" + sys.argv[2], "pid": os.getpid(),
-                            "started_at": time.time(), "host": platform.node(),
-                            "mode": "deterministic"}))
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, platform, time
+          doc = {
+              "batch_id": os.environ["BATCH_ID"],
+              "worker_id": os.environ["WORKER_ID"],
+              "worker_index": int(os.environ["WORKER_INDEX"]),
+              "task_id": os.environ["TASK_ID"],
+              "scope": os.environ["SCOPE"],
+              "pid": os.getpid(),
+              "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "started_at_epoch": time.time(),
+              "host": platform.node(),
+              "mode": "deterministic",
+          }
+          with open("worker-id.json", "w", encoding="utf-8") as fh:
+              json.dump(doc, fh, indent=1, sort_keys=True)
+          print(json.dumps(doc, sort_keys=True))
           PY
           if [ -z "${OPENROUTER_API_KEY:-}" ]; then
             echo "ai_worker=unavailable reason=OPENROUTER_API_KEY secret not configured" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -72,13 +118,112 @@ jobs:
             echo "ai=1" >> "$GITHUB_OUTPUT"
           fi
       - name: Deterministic scoped test run
+        shell: bash
+        env:
+          BATCH_ID: ${{ needs.prepare.outputs.batch_id }}
+          WORKER_ID: ${{ matrix.worker_id }}
+          WORKER_INDEX: ${{ matrix.worker_index }}
+          TASK_ID: ${{ matrix.task_id }}
+          SCOPE: ${{ matrix.scope }}
         run: |
           set -euo pipefail
-          python3 -m unittest "${{ inputs.scope }}" 2>&1 | tail -40 | tee scope-result.txt
+          python3 -m harness.worker_batch check-worker
+          set +e
+          python3 -m unittest "$SCOPE" 2>&1 | tail -40 | tee scope-result.txt
+          rc=${PIPESTATUS[0]}
+          set -e
+          python3 - "$rc" <<'PY'
+          import json, os, sys, time
+          with open("worker-id.json", encoding="utf-8") as fh:
+              ident = json.load(fh)
+          completed = time.time()
+          result = {
+              "batch_id": os.environ["BATCH_ID"],
+              "worker_id": os.environ["WORKER_ID"],
+              "worker_index": int(os.environ["WORKER_INDEX"]),
+              "task_id": os.environ["TASK_ID"],
+              "scope": os.environ["SCOPE"],
+              "started_at_epoch": ident["started_at_epoch"],
+              "completed_at_epoch": completed,
+              "returncode": int(sys.argv[1]),
+              "passed": int(sys.argv[1]) == 0,
+              "evidence": ["worker-id.json", "scope-result.txt"],
+          }
+          with open("worker-result.json", "w", encoding="utf-8") as fh:
+              json.dump(result, fh, indent=1, sort_keys=True)
+          print(json.dumps(result, sort_keys=True))
+          PY
+          exit "$rc"
       - name: Upload worker evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: worker-${{ inputs.batch_id }}-${{ matrix.worker }}
+          name: worker-${{ needs.prepare.outputs.batch_id }}-${{ matrix.worker_id }}
           path: |
             worker-id.json
+            worker-result.json
             scope-result.txt
+  aggregate:
+    needs: [prepare, worker]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download worker evidence
+        uses: actions/download-artifact@v4
+        with:
+          pattern: worker-${{ needs.prepare.outputs.batch_id }}-*
+          path: artifacts
+      - name: Verify attribution, distinct workloads and execution overlap
+        shell: bash
+        env:
+          BATCH_ID: ${{ needs.prepare.outputs.batch_id }}
+          EXPECTED_WORKERS: ${{ needs.prepare.outputs.workers }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, json, os, sys
+          files = sorted(glob.glob("artifacts/**/worker-result.json", recursive=True))
+          results = []
+          for path in files:
+              with open(path, encoding="utf-8") as fh:
+                  results.append(json.load(fh))
+          problems = []
+          task_ids = [r["task_id"] for r in results]
+          scopes = [r["scope"] for r in results]
+          worker_ids = [r["worker_id"] for r in results]
+          if len(results) != int(os.environ["EXPECTED_WORKERS"]):
+              problems.append("result count mismatch")
+          for name, values in (("task_id", task_ids), ("scope", scopes), ("worker_id", worker_ids)):
+              if len(values) != len(set(values)):
+                  problems.append("duplicate " + name)
+          overlaps = []
+          for i in range(len(results)):
+              for j in range(i + 1, len(results)):
+                  a, b = results[i], results[j]
+                  ov = min(a["completed_at_epoch"], b["completed_at_epoch"]) - max(a["started_at_epoch"], b["started_at_epoch"])
+                  if ov > 0:
+                      overlaps.append({"workers": [a["worker_id"], b["worker_id"]], "seconds": round(ov, 3)})
+          summary = {
+              "batch_id": os.environ["BATCH_ID"],
+              "workers_expected": int(os.environ["EXPECTED_WORKERS"]),
+              "workers_observed": len(results),
+              "distinct_task_ids": sorted(set(task_ids)),
+              "distinct_scopes": sorted(set(scopes)),
+              "all_passed": all(r["passed"] for r in results),
+              "overlapping_pairs": overlaps,
+              "measured_overlap": bool(overlaps),
+              "problems": problems,
+              "results": sorted(results, key=lambda r: r["worker_index"]),
+          }
+          with open("batch-summary.json", "w", encoding="utf-8") as fh:
+              json.dump(summary, fh, indent=1, sort_keys=True)
+          print(json.dumps(summary, indent=1, sort_keys=True))
+          if problems or not summary["all_passed"]:
+              sys.exit(1)
+          PY
+      - name: Upload batch summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-batch-summary-${{ needs.prepare.outputs.batch_id }}
+          path: batch-summary.json
