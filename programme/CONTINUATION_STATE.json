@@ -1,10 +1,10 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-26T16:13:38Z",
- "session": "Stage 63 \u2014 live OpenCode Go production workers + durable recovery; continue from here",
+ "generated_at": "2026-12-26T16:26:45Z",
+ "session": "Stage 64 \u2014 GLM 5.3 Flash default routing, closed-loop implementation executor, abrupt-exit recovery and Genesis TASK-GEN-001/002 change; continue from here",
  "repository_heads": {
-  "Aetherius_One": "Stage 63 live production worker activation on top of verified Stage 62 main da0ed19af38bfa49ee92e872062eadf8d912f2e2d6c0061384f779af61f44379 (re-verify remote head; this state update follows code push)",
-  "Genesis": "afe45f43f323 (last observed)",
+  "Aetherius_One": "Stage 64 implementation on top of Stage 63 main f64ebb2ab824a7b25d3b51411365f56e8f8dc8cbde0651680025af6beded263f (re-verify remote head)",
+  "Genesis": "50a35c3d4f295f79227221596fe8f7ad917e2e75 (Stage 64 TASK-GEN-001/002 canonical-direction docs + smoke test)",
   "Aetherius-OS": "4139a4d53b5f (last observed)",
   "Agent-Bridge": "5c700d658454 (last observed)",
   "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
@@ -73,13 +73,13 @@
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
-  "cd Aetherius_One; python3 tools/production_worker.py recover .harness-state/worker-results-prod",
-  "python3 -m unittest harness.tests.test_stage63_live_workers harness.tests.test_stage62_security_and_workers harness.tests.test_acceptance_review",
+  "cd Aetherius_One; python3 -m unittest harness.tests.test_stage64_closed_loop harness.tests.test_stage63_live_workers",
+  "python3 tools/production_worker.py metrics .harness-state/worker-results-prod --out .harness-state/metrics-stage64.json",
+  "python3 tools/production_worker.py recover .harness-state/worker-results-prod",
   "python3 tools/acceptance_review.py --check",
-  "review Batch A 16 candidates under strengthened validators using durable persisted worker outputs",
-  "implement dynamic cross-process replenishment and hierarchical lead subdelegation over existing AgentBridge/ProgrammeControlStore",
-  "INF-149 distributed multi-host leases/heartbeats/fencing using separate environments",
-  "begin functional product workstreams (Genesis runtime, Aetherius OS ISA v2, AUDF, Tri-Compute, Agent Bridge, IDE Workspace, MAT, Ergynth/Polsia, TASK-SYNC-005/007)"
+  "execute Wave A review of 16 Batch A candidates with durable outputs",
+  "implement actual Aetherius OS ISA v2 integration and further Genesis/Genesis-Model runtime work",
+  "qualify INF-149 in genuinely separate execution environments"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -274,6 +274,95 @@
    "bounded hierarchical lead delegation runtime (lead IDs accepted on production tasks; dynamic subdelegation pending)",
    "Batch A 16 requirement review decisions",
    "functional product workstreams Genesis/Aetherius OS/AUDF/Tri-Compute/Agent Bridge/IDE/MAT/Ergynth/TASK-SYNC-005/007"
+  ]
+ },
+ "stage64_delivery": {
+  "model_routing": {
+   "default": "glm-5.3-flash",
+   "routing_order": [
+    "glm-5.3-flash",
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro"
+   ],
+   "fallback": "run_structured_task_with_fallback persists rejected attempt then routes to eligible alternative model with child task id <task>-retryN bounded by max_attempts; no silent overwrite",
+   "diagnostics": "finish_reason and reasoning/completion/total tokens recorded; empty reasoning-only output reason identifies reasoning_tokens_exhausted",
+   "evidence": {
+    "live_batch": "stage64-glm-001",
+    "tasks": 4,
+    "max_active": 4,
+    "span_ms": 3554,
+    "validated_published": 4,
+    "all_four_validated": true,
+    "models": [
+     "glm-5.3-flash"
+    ],
+    "tokens_per_task": "425-496",
+    "reasoning_tokens_per_task": "0-17"
+   },
+   "productivity": {
+    "store_records": 17,
+    "validated_published": 10,
+    "rejected_withheld": 7,
+    "valid_rate": 0.5882,
+    "total_tokens": 20653,
+    "valid_per_1k_tokens": 0.4842,
+    "validated_per_minute": 4.2254,
+    "glm-5.3-flash": {
+     "records": 5,
+     "validated_published": 5,
+     "valid_rate": 1.0,
+     "total_tokens": 2414,
+     "valid_per_1k_tokens": 2.0713,
+     "validated_per_minute": 20.0013
+    }
+   }
+  },
+  "abrupt_process_termination": {
+   "qualified": true,
+   "mechanism": "tools/production_worker.py abrupt-save-response calls save_response_payload (atomic fsync+rename go_task_save) then os._exit(23) before printing summary; live OpenCode Go GLM call stage64-abrupt-001",
+   "result": "extension tool run interrupted; no summary returned; fresh-process recover found stage64-abrupt-001 validated/published, model glm-5.3-flash, output digest sha256:0b4005ee05fadecb369a9c61c0f86ad36a34f818cc3b82c77ce9230522d7d3fc",
+   "report": "reports/stage64-glm-routing-and-abrupt-recovery.json"
+  },
+  "closed_loop_executor": {
+   "module": "harness/implementation_executor.py",
+   "lifecycle": "TASK->CONTEXT->PLAN->AUTHORISED TOOL REQUEST->EXECUTE->OBSERVE->IMPLEMENT->TEST->CORRECT->RETEST->EVIDENCE->INDEPENDENT REVIEW",
+   "tools": [
+    "list_dir",
+    "read_file",
+    "search_text",
+    "propose_patch",
+    "apply_patch",
+    "write_file",
+    "run_tests",
+    "request_review"
+   ],
+   "controls": "identity/worker/task binding, allowed tool permissions, authorised_paths scope, argument allowlists, patch/write size limits, max_steps/max_tool_calls, no shell tool, fail-closed rejection, atomic 0600 checkpoint journal (intent+result per op), final go_task_save with independent_review_required=true and auto_merge=false",
+   "tests": "9 Stage64 tests on iOS (8 pass, 1 subprocess abrupt test skipped locally; same test runs on Linux CI)"
+  },
+  "functional_wave": {
+   "TASK-GEN-001": {
+    "status": "implemented and pushed",
+    "repo": "jayprophit/Genesis",
+    "commit": "50a35c3d4f295f79227221596fe8f7ad917e2e75",
+    "change": "TODO_AI_HANDOFF corrected to Genesis canonical; superseded notice preserved in docs/historical/TODO_AI_HANDOFF_SUPERSEDED_2026-12-23.md; canonical-direction test"
+   },
+   "TASK-GEN-002": {
+    "status": "smoke integration verified",
+    "repo": "jayprophit/Genesis",
+    "commit": "50a35c3d4f295f79227221596fe8f7ad917e2e75",
+    "change": "migrated genesis_model runtime smoke import + demo test added and CI step runs tests.test_canonical_direction tests.test_runtime_integration"
+   },
+   "Ergynth": {
+    "repo": "jayprophit/Ergynth",
+    "identity": "README already canonical Ergynth with Polsia legacy and Engynth interim retired; no duplicate rename made"
+   }
+  },
+  "outstanding": [
+   "Batch A 16 acceptance candidates require substantive individual review/decisions; accepted remains 10/620",
+   "Aetherius OS ISA v2 actual integration wave not yet implemented",
+   "AUDF/Tri-Compute/AgentBridge/IDE/MAT/TASK-SYNC functional waves pending",
+   "INF-149 distributed multi-host leasing/heartbeats/fencing remains unaccepted",
+   "cross-process long-running replenishment controller still pending; in-process bounded replenisher verified"
   ]
  }
 }

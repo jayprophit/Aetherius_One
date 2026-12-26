@@ -8,13 +8,14 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 
 const ENDPOINT = "https://opencode.ai/inference/go/openai/v1/chat/completions";
-const ALLOWED_MODELS = new Set(["deepseek-v4.1-flash", "deepseek-v4-pro"]);
+const ALLOWED_MODELS = new Set(["glm-5.3-flash", "glm-5.3", "glm-5.3-fast", "deepseek-v4.1-flash", "deepseek-v4-pro"]);
+const DEFAULT_MODEL = "glm-5.3-flash";
 const REQUIRED_TASK = [
   "worker_id", "task_id", "parent_task_id", "batch_id", "repository", "base_commit",
   "scope", "instruction", "context", "acceptance_criteria", "tool_permissions",
-  "resource_budget", "evidence_requirements", "provider", "model",
+  "resource_budget", "evidence_requirements", "provider",
 ];
-const ALLOWED_TASK = new Set([...REQUIRED_TASK, "session_id", "lead_id"]);
+const ALLOWED_TASK = new Set([...REQUIRED_TASK, "session_id", "lead_id", "model"]);
 
 function buildPrompt(t: any): string {
   const criteria = (t.acceptance_criteria || []).map((c: string) => `- ${c}`).join("\n");
@@ -38,6 +39,7 @@ function prevalidate(tasks: any[]) {
     if (!t || typeof t !== "object" || Array.isArray(t)) throw new Error("task must be object");
     for (const key of Object.keys(t)) if (!ALLOWED_TASK.has(key)) throw new Error("unexpected task field " + key);
     for (const key of REQUIRED_TASK) if (!(key in t)) throw new Error("missing task field " + key);
+    if (!t.model || t.model === "auto") t.model = DEFAULT_MODEL;
     for (const key of ["worker_id", "task_id", "parent_task_id", "batch_id"]) {
       if (typeof t[key] !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(t[key])) throw new Error("invalid " + key);
     }
@@ -68,6 +70,7 @@ export default function (pi: any) {
       store_dir: Type.String({ description: "Durable result store directory (relative to repo or workspace; must stay inside workspace)" }),
       concurrency: Type.Optional(Type.Number({ description: "Bounded concurrent tasks 1..4 (default 4)" })),
       interrupt_after_first_persist: Type.Optional(Type.Boolean({ description: "Qualification only: abort the session immediately after the first real response is durably persisted (recover from a fresh process)" })),
+      abrupt_exit_after_first_persist: Type.Optional(Type.Boolean({ description: "Qualification only: persist the first real response in a child that calls os._exit(23) before returning any summary; recover from a fresh process" })),
       tasks: Type.Array(Type.Any(), { description: "Production task assignments (max 8, distinct worker/task IDs)" }),
     }),
     async execute(_id: string, params: any, signal: AbortSignal, _u: any, ctx: any) {
@@ -96,6 +99,8 @@ export default function (pi: any) {
       }
       let firstPersisted = false;
       let interrupted = false;
+      let abruptExit = false;
+      let abruptTriggered = false;
       const persisted: any[] = [];
       const errors: any[] = [];
       const concurrencyWindow = { started_ms: Date.now(), max_active: 0, active: 0 };
@@ -139,14 +144,21 @@ export default function (pi: any) {
         };
         fs.writeFileSync(payloadPath, JSON.stringify(payload), { mode: 0o600 });
         try { fs.chmodSync(payloadPath, 0o600); } catch {}
+        const useAbrupt = !!params.abrupt_exit_after_first_persist && !abruptTriggered;
+        if (useAbrupt) abruptTriggered = true;
         try {
-          const r: any = await pi.exec("python3", [script, "save-response", payloadPath], { signal: abort.signal });
+          const verb = useAbrupt ? "abrupt-save-response" : "save-response";
+          const r: any = await pi.exec("python3", [script, verb, payloadPath], { signal: abort.signal });
+          if (useAbrupt) throw new Error("ABRUPT_PROCESS_EXIT: child did not terminate abruptly");
           const stdout = typeof r === "string" ? r : (r && (r.stdout ?? r.output ?? r.text)) || "";
           const lines = String(stdout).trim().split("\n").filter(Boolean);
           let out: any = null;
           try { out = JSON.parse(lines[lines.length - 1]); } catch { out = { ok: false, error: "unparseable persistence output: " + String(stdout).slice(0, 200) }; }
           if (!out.ok) throw new Error(out.error || "go_task_save failed");
           return out.summary;
+        } catch (e: any) {
+          if (useAbrupt) throw new Error("ABRUPT_PROCESS_EXIT: " + String(e?.message || e).slice(0, 180));
+          throw e;
         } finally {
           try { fs.rmSync(payloadPath, { force: true }); } catch {}
         }
@@ -169,6 +181,12 @@ export default function (pi: any) {
             }
           } catch (e: any) {
             const msg = String(e?.message || e);
+            if (msg.includes("ABRUPT_PROCESS_EXIT")) {
+              abruptExit = true;
+              interrupted = true;
+              abort.abort();
+              return;
+            }
             if (e?.name === "AbortError" || abort.signal.aborted) {
               if (!interrupted) errors.push({ task_id: task.task_id, error: "aborted: " + msg.slice(0, 200) });
             } else {
@@ -185,7 +203,15 @@ export default function (pi: any) {
         return {
           content: [{
             type: "text",
-            text: JSON.stringify({
+            text: JSON.stringify(abruptExit ? {
+              ok: false,
+              abrupt_process_exit: true,
+              exit_code: 23,
+              note: "Persistence child saved the completed response then called os._exit(23) before returning any summary. Recover from a fresh process with tools/production_worker.py recover; do not treat absence of summary as absence of persistence.",
+              store_dir: storeDir,
+              task_id_attempted: tasks[0].task_id,
+              summary_returned: false,
+            } : {
               ok: false,
               interrupted: true,
               note: "Simulated production session interruption after durable persistence; no final worker summary returned. Recover from a fresh process with tools/production_worker.py recover.",
