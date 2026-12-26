@@ -79,3 +79,81 @@ class AcceptanceReviewTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AcceptanceEvidenceInfrastructureTests(unittest.TestCase):
+    """Stage 43: multi-report evidence, tamper detection, staleness and criteria binding."""
+
+    def setUp(self):
+        from tools import acceptance_review as ar
+        self.ar = ar
+        self.rid = "INF-999"
+        self.packet = {"requirement_id": self.rid, "automated_flags": [], "clean_runner": {"automated_checks": "pass"}}
+        self.packets = [self.packet]
+        self.doc = "registry/REQUIREMENT_CRITERIA.json"
+        self.doc_sha = ar.sha256_file(ROOT / self.doc)
+        self.reports = {
+            "ACCEPTANCE_CHECKS_1.json": {"file": "ACCEPTANCE_CHECKS_1.json", "sha256": "a" * 64, "commit": "1" * 40, "run_id": 1},
+            "ACCEPTANCE_CHECKS_2.json": {"file": "ACCEPTANCE_CHECKS_2.json", "sha256": "b" * 64, "commit": "2" * 40, "run_id": 2},
+        }
+        self.decision = {
+            "schema": ar.DECISION_SCHEMA, "requirement_id": self.rid, "decision": "accepted",
+            "decided_at": "2026-12-26T00:00:00Z", "criteria_evaluation": {"X-AC01": {"verdict": "pass", "basis": "b"}},
+            "outstanding_conditions": [],
+            "reviewer": {"identity": "r", "kind": "automated-agent-reviewer", "independence_statement": "s", "human": False},
+            "evidence": {
+                "assurance_level": "L3", "commit": "1" * 40, "test_run_id": 1,
+                "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_1.json",
+                "clean_runner_report_sha256": "a" * 64,
+                "criteria_binding": {"document": self.doc, "sha256": self.doc_sha},
+                "implementation_files": {"harness/ternary.py": self.ar.sha256_file(ROOT / "harness/ternary.py")},
+            },
+        }
+
+    def test_multi_report_older_report_remains_valid(self):
+        problems, stale = self.ar.validate_decisions([self.decision], self.packets, self.reports)
+        self.assertEqual(problems, [])
+        self.assertEqual(stale, [])
+
+    def test_tampered_report_detected(self):
+        self.reports["ACCEPTANCE_CHECKS_1.json"]["sha256"] = "c" * 64
+        problems, _ = self.ar.validate_decisions([self.decision], self.packets, self.reports)
+        self.assertTrue(any("digest does not match" in p or "tampered" in p for p in problems))
+
+    def test_missing_bound_report_detected(self):
+        del self.reports["ACCEPTANCE_CHECKS_1.json"]
+        problems, _ = self.ar.validate_decisions([self.decision], self.packets, self.reports)
+        self.assertTrue(any("not present" in p for p in problems))
+
+    def test_stale_implementation_digest_detected(self):
+        self.decision["evidence"]["implementation_files"]["harness/ternary.py"] = "0" * 64
+        problems, stale = self.ar.validate_decisions([self.decision], self.packets, self.reports)
+        self.assertTrue(any("changed since review" in s for s in stale))
+
+    def test_changed_criteria_detected(self):
+        self.decision["evidence"]["criteria_binding"]["sha256"] = "0" * 64
+        problems, _ = self.ar.validate_decisions([self.decision], self.packets, self.reports)
+        self.assertTrue(any("criteria document digest mismatch" in p for p in problems))
+
+    def test_assurance_level_required_and_enforced(self):
+        del self.decision["evidence"]["assurance_level"]
+        problems, _ = self.ar.validate_decisions([self.decision], self.packets, self.reports)
+        self.assertTrue(any("assurance_level" in p for p in problems))
+        self.decision["evidence"]["assurance_level"] = "L2"
+        problems, _ = self.ar.validate_decisions([self.decision], self.packets, self.reports)
+        self.assertTrue(any("below assurance level L3" in p for p in problems))
+
+    def test_accepted_with_outstanding_conditions_rejected(self):
+        self.decision["outstanding_conditions"] = ["owner sign-off"]
+        problems, _ = self.ar.validate_decisions([self.decision], self.packets, self.reports)
+        self.assertTrue(any("outstanding conditions" in p for p in problems))
+
+    def test_returned_requires_remediation(self):
+        d = json.loads(json.dumps(self.decision))
+        d["decision"] = "returned_for_remediation"
+        d["remediation"] = []
+        problems, _ = self.ar.validate_decisions([d], self.packets, self.reports)
+        self.assertTrue(any("missing remediation" in p for p in problems))
+        d["remediation"] = ["extend oracle"]
+        problems, _ = self.ar.validate_decisions([d], self.packets, self.reports)
+        self.assertEqual(problems, [])

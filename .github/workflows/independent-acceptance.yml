@@ -14,6 +14,9 @@ on:
     paths:
       - registry/REQUIREMENT_CROSSWALK.json
       - tools/independent_acceptance.py
+      - harness/tests/**
+      - harness/ternary.py
+      - harness/compute_reference.py
       - .github/workflows/independent-acceptance.yml
 jobs:
   acceptance-checks:

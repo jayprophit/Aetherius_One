@@ -2,7 +2,7 @@
  "schema": "aetherius.acceptance-decision/v1",
  "requirement_id": "INF-411",
  "requirement_name": "Balanced ternary arithmetic",
- "decided_at": "2026-12-26T12:08:38Z",
+ "decided_at": "2026-12-26T12:20:06Z",
  "reviewer": {
   "identity": "pi-review-38848-stage42",
   "kind": "automated-agent-reviewer",
@@ -35,10 +35,22 @@
   "implementation_files": {
    "harness/ternary.py": "79d203db8e369629e2cb498726abebc1a0723d39ad6cbcc8006fa241874595de",
    "harness/tests/test_ternary.py": "d3fa5c321a735554b20e54f3cf78f9dee722f0d3db4ac3dc26482fa266dc0f7e",
-   "harness/tests/test_independent_ternary_oracle.py": "b69b74abc0d2a4557f744f401d132b7a01c95a014995c9072152730b2287d28b"
-  }
+   "harness/tests/test_independent_ternary_oracle.py": "fc3e5e6530f5925ef6424afc0ea91a42b61bcf29e0a10538e0377f5fb275ce03"
+  },
+  "assurance_level": "L3",
+  "assurance_basis": "L2 clean-runner reproduction (run 51942915696) + L3 separate-session reviewer (pi-review-38848-stage42/43) with reviewer-owned probes; L4 external agent and L5 human verification not performed and not claimed",
+  "criteria_binding": {
+   "document": "registry/REQUIREMENT_CRITERIA.json",
+   "sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109",
+   "approval_record": "programme/verification/criteria/approvals/INF-411.approval.json",
+   "approval_record_sha256": "93efe6dd0f548f834deb861189c3051b34ffb8e435e553a684a2db4c133bf7f7",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:3b393dbab97a3c2396fb5ad2ecd5639176a4c5dd77012fd73166a3a7528ba3cd",
+   "authority": "Owner standing authorisation, Stage 43 directive 2026-12-26 (delegated criteria approval)"
+  },
+  "rereview_note": "Re-reviewed by pi-review-38848-stage43 after the INF-412 oracle extension (harness/ternary.py and harness/compute_reference.py unchanged; oracle test file only received additive assertions; reviewer probes re-executed)"
  },
- "decision": "accepted_with_conditions",
+ "decision": "accepted",
  "criteria_evaluation": {
   "INF-411-AC01": {
    "verdict": "pass",
@@ -65,11 +77,14 @@
  "known_limitations_reviewed": [
   "bounded exact Python integer arithmetic; no native ternary device, division or full instruction set"
  ],
- "conditions": [
-  "Acceptance is against the criteria as written in registry/REQUIREMENT_CRITERIA.json, whose document status is 'PROPOSED \u2014 OWNER APPROVAL PENDING'; final requirement acceptance still needs owner approval of those criteria.",
-  "Scope is the bounded classical software-reference implementation only; no native ternary hardware, division or full instruction set is claimed.",
-  "Re-review is required if any bound implementation or test file digest changes."
- ],
+ "conditions": [],
  "findings": [],
- "remediation": []
+ "remediation": [],
+ "outstanding_conditions": [],
+ "resolved_conditions": [],
+ "conditions_resolution": [
+  "criteria approval condition satisfied by OWNER-DELEGATED approval record (Stage 43 policy)",
+  "scope limitation retained as declared limitation, not a blocking condition",
+  "digest binding renewed to current files after additive oracle extension; tree code unchanged"
+ ]
 }

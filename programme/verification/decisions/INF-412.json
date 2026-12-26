@@ -2,7 +2,7 @@
  "schema": "aetherius.acceptance-decision/v1",
  "requirement_id": "INF-412",
  "requirement_name": "Unbalanced ternary arithmetic",
- "decided_at": "2026-12-26T12:08:38Z",
+ "decided_at": "2026-12-26T12:20:06Z",
  "reviewer": {
   "identity": "pi-review-38848-stage42",
   "kind": "automated-agent-reviewer",
@@ -35,7 +35,18 @@
   "implementation_files": {
    "harness/ternary.py": "79d203db8e369629e2cb498726abebc1a0723d39ad6cbcc8006fa241874595de",
    "harness/tests/test_ternary.py": "d3fa5c321a735554b20e54f3cf78f9dee722f0d3db4ac3dc26482fa266dc0f7e",
-   "harness/tests/test_independent_ternary_oracle.py": "b69b74abc0d2a4557f744f401d132b7a01c95a014995c9072152730b2287d28b"
+   "harness/tests/test_independent_ternary_oracle.py": "fc3e5e6530f5925ef6424afc0ea91a42b61bcf29e0a10538e0377f5fb275ce03"
+  },
+  "assurance_level": "L3",
+  "assurance_basis": "L2 clean-runner reproduction + L3 separate-session reviewer; L4/L5 not performed",
+  "criteria_binding": {
+   "document": "registry/REQUIREMENT_CRITERIA.json",
+   "sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109",
+   "approval_record": "programme/verification/criteria/approvals/INF-412.approval.json",
+   "approval_record_sha256": "025a76093d9fef6c9a6d7cc3b6779fa975eea4ba5e131ca96725393fb0c11cef",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:44836f9ccdce91774f08c4773b53b3a1ed57c6b030c3d172cb4d9c249b7454ee",
+   "authority": "Owner standing authorisation, Stage 43 directive 2026-12-26 (delegated criteria approval)"
   }
  },
  "decision": "returned_for_remediation",
@@ -72,5 +83,6 @@
  "remediation": [
   "Extend test_independent_ternary_oracle.py: exhaustive roundtrip over range(0, 729) against the independent encoder, plus canonical-output and immutability assertions for add_unbalanced/multiply_unbalanced.",
   "Re-run the independent-acceptance-checks workflow at the new commit, then re-submit INF-412 for review."
- ]
+ ],
+ "remediation_status": "remediation tests committed in Stage 43 (exhaustive 0..728 oracle, canonical/immutability/invalid-input assertions); clean-runner re-execution pending; decision remains returned_for_remediation until a new clean-runner report at the remediation commit is bound"
 }

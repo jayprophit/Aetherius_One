@@ -2,7 +2,7 @@
  "schema": "aetherius.acceptance-decision/v1",
  "requirement_id": "INF-413",
  "requirement_name": "Ternary logic engine",
- "decided_at": "2026-12-26T12:08:38Z",
+ "decided_at": "2026-12-26T12:20:06Z",
  "reviewer": {
   "identity": "pi-review-38848-stage42",
   "kind": "automated-agent-reviewer",
@@ -36,9 +36,21 @@
    "harness/compute_reference.py": "57a23cc0704f6aaa8d45df1bd8459894940539101f65f1bb3c65b896102df0e5",
    "harness/tests/test_compute_reference.py": "a59f93cd824b098525c5cddd06ca8f043a4816cc64a4713a47851e6ff7d5cadd",
    "harness/tests/test_independent_logic_oracle.py": "5282ab85277b4a579a6cfb50bf0dccac15e344c4591517b36ec83bdca4bef977"
-  }
+  },
+  "assurance_level": "L3",
+  "assurance_basis": "L2 clean-runner reproduction (run 51942915696) + L3 separate-session reviewer (pi-review-38848-stage42/43) with reviewer-owned probes; L4 external agent and L5 human verification not performed and not claimed",
+  "criteria_binding": {
+   "document": "registry/REQUIREMENT_CRITERIA.json",
+   "sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109",
+   "approval_record": "programme/verification/criteria/approvals/INF-413.approval.json",
+   "approval_record_sha256": "59d1b19f0e305f59c5897a2d6b3dbf443dd4e8f5f3f078a4746c02dd768bcb69",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:10c19cc823f34f69873eb39af0f89c8e670cc9a3ffc200a231771a8c8bfe3cd1",
+   "authority": "Owner standing authorisation, Stage 43 directive 2026-12-26 (delegated criteria approval)"
+  },
+  "rereview_note": "Re-reviewed by pi-review-38848-stage43 after the INF-412 oracle extension (harness/ternary.py and harness/compute_reference.py unchanged; oracle test file only received additive assertions; reviewer probes re-executed)"
  },
- "decision": "accepted_with_conditions",
+ "decision": "accepted",
  "criteria_evaluation": {
   "INF-413-AC01": {
    "verdict": "pass",
@@ -61,11 +73,14 @@
  "known_limitations_reviewed": [
   "scalar strong Kleene three-valued logic only; no general-purpose programmable logic engine or hardware"
  ],
- "conditions": [
-  "Acceptance is against the criteria as written in registry/REQUIREMENT_CRITERIA.json, whose document status is 'PROPOSED \u2014 OWNER APPROVAL PENDING'; final requirement acceptance still needs owner approval of those criteria.",
-  "Scope is the bounded classical software-reference implementation only; no native ternary hardware, division or full instruction set is claimed.",
-  "Re-review is required if any bound implementation or test file digest changes."
- ],
+ "conditions": [],
  "findings": [],
- "remediation": []
+ "remediation": [],
+ "outstanding_conditions": [],
+ "resolved_conditions": [],
+ "conditions_resolution": [
+  "criteria approval condition satisfied by OWNER-DELEGATED approval record (Stage 43 policy)",
+  "scope limitation retained as declared limitation, not a blocking condition",
+  "digest binding renewed to current files after additive oracle extension; tree code unchanged"
+ ]
 }

@@ -1,0 +1,13 @@
+{
+ "schema": "aetherius.criteria-approval-index/v1",
+ "generated_at": "2026-12-26T12:19:03Z",
+ "approval_type": "OWNER-DELEGATED",
+ "authority": "Owner standing authorisation \u2014 Stage 43 directive, 2026-12-26: qualified engineering and verification agents may elaborate, reconcile, validate and approve technical acceptance criteria on the owner's behalf within the established programme scope, recorded as OWNER-DELEGATED.",
+ "records": [
+  "INF-411.approval.json",
+  "INF-412.approval.json",
+  "INF-413.approval.json",
+  "INF-414.approval.json"
+ ],
+ "policy_checks_all_ok": true
+}
