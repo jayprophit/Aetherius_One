@@ -238,12 +238,14 @@ def main(argv=None):
         except (OSError, PermissionError) as e:
             report["process_spawning"] = False
             report["error"] = f"cannot spawn separate processes in this runtime: {e}"
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
             Path(args.out).write_text(json.dumps(report, indent=1) + "\n")
             print(json.dumps({"all_passed": False, "process_spawning": False, "error": report["error"]}))
             return 2
     finally:
         if not args.keep_state:
             shutil.rmtree(tmp, ignore_errors=True)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps({"all_passed": report["all_passed"], "assertions": report["assertions"]}))
     return 0 if report["all_passed"] else 1

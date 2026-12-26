@@ -116,9 +116,9 @@ def main(argv=None):
                                   "returncode": 126, "passed": False, "seconds": 0.0,
                                   "output_tail": ["citation could not be resolved to an executable test node"]}
                 else:
-                    r = run_node(mod, resolved, args.timeout)
-                    r.update({"cited_as": t["test"], "resolved_node": resolved, "citation_resolution": resolution})
-                    cache[key] = r
+                    res = run_node(mod, resolved, args.timeout)
+                    res.update({"cited_as": t["test"], "resolved_node": resolved, "citation_resolution": resolution})
+                    cache[key] = res
             per_req.append(dict(cache[key], path=t["path"]))
         passed = sum(1 for x in per_req if x["passed"])
         failed = len(per_req) - passed
