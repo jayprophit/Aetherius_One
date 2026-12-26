@@ -498,23 +498,42 @@ class ProgrammeControlStore:
         return {"security_critical": security, "verification": verification,
                 "administrative": administrative, "functional_integration": functional}
 
-    def scheduling_report(self, *, now=None, environment=None, limit=None):
+    def scheduling_report(self, *, now=None, environment=None, limit=None, registry_tasks=None):
         """Analyse the existing dependency graph without creating another task authority.
 
         Returns ready, blocked, independent, unblocking, critical-path,
         resource-compatible, security, verification, functional and
         administrative classifications plus a deterministic suggested order.
         Classification is keyword/field based and is advisory, not a verdict.
+        If ``registry_tasks`` is supplied it is analysed read-only (for example
+        programme/TASKS.json); otherwise the authoritative control state is used.
         """
         at = _now(now)
-        with self._lock:
-            state = self._read()
-        tasks = state["tasks"]
-        effective = {}
-        for tid in sorted(tasks):
-            rec = tasks[tid]
-            lease = state["leases"].get(tid)
-            effective[tid] = self._effective_status(rec, lease, at)
+        if registry_tasks is not None:
+            if not isinstance(registry_tasks, list):
+                raise ProgrammeControlError("registry_tasks must be list")
+            tasks = {}
+            effective = {}
+            for item in registry_tasks:
+                self._validate_task(item)
+                tid = item["task_id"]
+                if tid in tasks:
+                    raise ProgrammeControlError("duplicate task_id in registry_tasks: " + tid)
+                body = copy.deepcopy(item)
+                status = body.get("status", "queued")
+                if status not in STATUSES:
+                    raise ProgrammeControlError("invalid task status: " + str(status))
+                tasks[tid] = {"body": body, "revision": 0}
+                effective[tid] = status
+        else:
+            with self._lock:
+                state = self._read()
+            tasks = state["tasks"]
+            effective = {}
+            for tid in sorted(tasks):
+                rec = tasks[tid]
+                lease = state["leases"].get(tid)
+                effective[tid] = self._effective_status(rec, lease, at)
         completed = {tid for tid in tasks if effective[tid] == "completed"}
         cancelled = {tid for tid in tasks if effective[tid] == "cancelled"}
         dependents = {tid: [] for tid in tasks}

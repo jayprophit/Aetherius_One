@@ -11,3 +11,7 @@ Base canonical commit: `cadfc4efd92ca762318a31e4334b539f2bd7c1a735995091e0ae0a49
 ## Boundaries
 
 No independent acceptance verdict is claimed. Cross-repo ledger wiring with OS bridge remains outstanding; no claimed replacement for authoritative task/budget stores.
+
+## Follow-up: read-only registry planning
+
+`scheduling_report(registry_tasks=...)` and `harness/schedule_registry.py` analyse `programme/TASKS.json` without mutating authoritative control state. Applied to the canonical 161-task registry on the iPad worker it reported 151 queued tasks ready, 10 completed, 0 blocked/dependency-blocked, with security/verification AUDF review tasks ranked first. No task status was changed.
