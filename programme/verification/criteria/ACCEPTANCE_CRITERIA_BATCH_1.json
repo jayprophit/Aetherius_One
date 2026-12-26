@@ -1,0 +1,535 @@
+{
+ "schema": "requirements/acceptance-criteria-batch-1/v1",
+ "date": "2026-12-23",
+ "scope": "35 elaborated INF requirements (the only ones with any evidence)",
+ "approval_basis": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+ "caveat": "Criteria were generated as the concrete batch after that delegation; owner may amend. Criteria are met only at self-test level; acceptance stays PENDING_INDEPENDENT_VERIFICATION.",
+ "count": 35,
+ "criteria": [
+  {
+   "requirement_id": "INF-001",
+   "name": "Pi orchestration",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Pi orchestration') is exercised by the cited test(s): TestIntegratedWorkflow.test_end_to_end_workflow_shared_state.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-002",
+   "name": "Multi-agent teams",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Multi-agent teams') is exercised by the cited test(s): R9.test_global_cycles_blocked_descendants_and_cancelled_not_done.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-003",
+   "name": "Agent Bridge",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Agent Bridge') is exercised by the cited test(s): TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle, TestCancellationRecoveryAndControl.test_interrupted_worker_recovery_and_explicit_requeue, TestAdapterContracts.test_bridge_dispatch_requires_valid_proof_and_owner_authorisation.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 3,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-004",
+   "name": "GitHub",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('GitHub') is exercised by the cited test(s): NONE CITED.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+    "AC-4: At least one test exercising this requirement is cited and passes — NOT MET (no test cited)."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 0,
+   "all_cited_tests_pass": false,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-005",
+   "name": "Centralised infrastructure",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Centralised infrastructure') is exercised by the cited test(s): TestIntegratedWorkflow.test_end_to_end_workflow_shared_state.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-008",
+   "name": "Local-first computing",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Local-first computing') is exercised by the cited test(s): TestProjectRegistry.test_export_import_roundtrip_and_stale_import_rejected.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-017",
+   "name": "Browser automation and pagination",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Browser automation and pagination') is exercised by the cited test(s): TestPaginationRound6.test_stale_second_paginator_instance_cannot_reprocess, TestPaginationRound6.test_concurrent_worker_lock_blocks_second.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-022",
+   "name": "Knowledge and capability registry",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Knowledge and capability registry') is exercised by the cited test(s): TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-023",
+   "name": "Continuous improvement",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Continuous improvement') is exercised by the cited test(s): R9.test_recovery_reservation_before_execution_and_no_free_completion.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-024",
+   "name": "Independent verification",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Independent verification') is exercised by the cited test(s): TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-025",
+   "name": "Free-paid-hybrid routing",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Free-paid-hybrid routing') is exercised by the cited test(s): TestLLM.test_quota_falls_back_to_free_only, TestLLM.test_unknown_cost_openrouter_model_rejected.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-026",
+   "name": "Security and governance",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Security and governance') is exercised by the cited test(s): TestBudgetAuthority.test_overrun_reported_and_suspends, R9.test_python_transport_requires_real_bound_one_use_authorisation.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-027",
+   "name": "Cross-device communication",
+   "acceptance_criteria": [
+    "AC-1: A working implementation exists and is demonstrated — NOT MET (recorded as not_implemented / design only).",
+    "AC-4: At least one test exercising this requirement is cited and passes — NOT MET (no test cited)."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 0,
+   "all_cited_tests_pass": false,
+   "evidence_status": "not_implemented",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-028",
+   "name": "Backup and disaster recovery",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Backup and disaster recovery') is exercised by the cited test(s): TestBackupRestore.test_restore_roundtrip_hashes_match, TestBackupRestore.test_tampered_archive_rejected.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "experimental",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-032",
+   "name": "System observability",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('System observability') is exercised by the cited test(s): TestMemoryObservabilityQueueSDK.test_tracer_metrics_alerts_and_export.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-047",
+   "name": "Evidence and provenance tracking",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Evidence and provenance tracking') is exercised by the cited test(s): test_invalid_or_mismatched_evidence_rejection.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-049",
+   "name": "Resource and budget monitoring",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Resource and budget monitoring') is exercised by the cited test(s): test_over_budget_reservation_fails, test_unified_round21_accounting_remains_authoritative, test_enforces_aggregate_request_token_and_session_limits, test_standing_policy_uses_canonical_execution_store_and_authority.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 4,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-064",
+   "name": "Universal command interface",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Universal command interface') is exercised by the cited test(s): test_req_status_and_evidence.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-067",
+   "name": "Emergency stop mechanism",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Emergency stop mechanism') is exercised by the cited test(s): test_cancellation_and_emergency_stop_enforcement, TestContinuousControllerControls.test_stop_between_packages_is_persisted, TestContinuousControllerControls.test_stop_during_selection_prevents_dispatch.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 3,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-081",
+   "name": "MCP integration",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('MCP integration') is exercised by the cited test(s): TestMCPContracts.test_mcp_tools_convert_to_safe_plugin_manifest, TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-133",
+   "name": "Agent execution loop",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Agent execution loop') is exercised by the cited test(s): TestAgentRuntime.test_tool_loop_handoff_and_guardrails.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-138",
+   "name": "Provider failover",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Provider failover') is exercised by the cited test(s): TestLLM.test_quota_falls_back_to_free_only, TestLLM.test_no_keys_reports_errors_never_invents.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-140",
+   "name": "Durable workflow execution",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Durable workflow execution') is exercised by the cited test(s): test_workflow_recovery_after_interruption_and_reinitialisation.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-142",
+   "name": "Execution checkpointing",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Execution checkpointing') is exercised by the cited test(s): TestContinuousControllerControls.test_normal_batch_and_pause_preserve_checkpoint, test_save_load_resume_after_disconnect, test_checkpoint_sequence_increments.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 3,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-147",
+   "name": "Concurrency management",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Concurrency management') is exercised by the cited test(s): TestContinuousControllerControls.test_concurrent_runner_lock_fails_closed, TestContinuousControllerControls.test_runner_lock_released_on_exception, test_concurrent_workflow_attempts_no_duplicate_charge.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 3,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-149",
+   "name": "Distributed task leasing",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Distributed task leasing') is exercised by the cited test(s): TestMemoryObservabilityQueueSDK.test_queue_lease_ack_nack_idempotent, TestDelegationLifecycle.test_duplicate_job_dispatch_and_concurrent_lease_rejection.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-161",
+   "name": "Integrated development environment",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Integrated development environment') is exercised by the cited test(s): TestIDESurface.test_tree_read_search_and_private_filter, TestIDESurface.test_web_routes_functional_and_read_only.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-176",
+   "name": "Requirements traceability",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Requirements traceability') is exercised by the cited test(s): TestRequirementsEngine.test_ingest_all_620_preserves_ids_and_dependency_graph, TestRequirementCommands.test_req_status_and_evidence.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-202",
+   "name": "Memory consolidation engine",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Memory consolidation engine') is exercised by the cited test(s): TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 1,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-296",
+   "name": "Approval inbox",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Approval inbox') is exercised by the cited test(s): test_approval_binding_and_expiry_enforcement, test_approval_expiry.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-357",
+   "name": "Tool execution security",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Tool execution security') is exercised by the cited test(s): test_path_confinement_and_operations, test_sandbox_permissions_and_output_limit, test_tool_bridge_runs_real_unittest_inprocess.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 3,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-411",
+   "name": "Balanced ternary arithmetic",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Balanced ternary arithmetic') is exercised by the cited test(s): T.test_roundtrip_and_ops, T.test_unbalanced_and_errors, T.test_public_validation_bound.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 3,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-412",
+   "name": "Unbalanced ternary arithmetic",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Unbalanced ternary arithmetic') is exercised by the cited test(s): T.test_unsigned_arithmetic_and_roundtrip, T.test_public_validation_bound.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-413",
+   "name": "Ternary logic engine",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Ternary logic engine') is exercised by the cited test(s): TestComputeReference.test_complete_kleene_truth_tables, TestComputeReference.test_strict_shape_and_unsupported_backends.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 2,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  },
+  {
+   "requirement_id": "INF-414",
+   "name": "Binary-ternary conversion",
+   "acceptance_criteria": [
+    "AC-1: The behaviour named by this requirement ('Binary-ternary conversion') is exercised by the cited test(s): T.test_roundtrip_and_ops, T.test_unsigned_arithmetic_and_roundtrip, TestComputeReference.test_binary_known_vectors_and_range, TestComputeReference.test_explicit_cross_format_conversion.",
+    "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+    "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+   ],
+   "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+   "criteria_met_now": "NO — pending independent verification (G19); tests pass (self) where cited",
+   "cited_tests": 4,
+   "all_cited_tests_pass": true,
+   "evidence_status": "partial",
+   "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+  }
+ ]
+}

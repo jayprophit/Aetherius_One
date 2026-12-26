@@ -64,6 +64,8 @@ jobs:
         with:
           name: coordination-report
           path: dist/coordination-report.json
+      - name: Acceptance review register check
+        run: python3 tools/acceptance_review.py --check
       - name: Registry and crosswalk schema validation
         run: python3 harness/schema.py .
       - name: Requirement crosswalk evidence check

@@ -1,0 +1,55 @@
+{
+ "schema": "aetherius.acceptance-decisions/v1",
+ "generated_at": "2026-12-26T12:09:44Z",
+ "packets_schema": "aetherius.acceptance-review-packets/v1",
+ "clean_runner_report": {
+  "file": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+  "sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+  "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+  "run_id": 51942915696
+ },
+ "summary": {
+  "requirements_with_criteria": 35,
+  "decisions_recorded": 4,
+  "accepted": 0,
+  "accepted_with_conditions": 3,
+  "returned_for_remediation": 1,
+  "rejected": 0,
+  "awaiting_reviewer": 31,
+  "requirements_total_population": 620
+ },
+ "decisions": [
+  {
+   "requirement_id": "INF-411",
+   "decision": "accepted_with_conditions",
+   "reviewer": "pi-review-38848-stage42",
+   "decided_at": "2026-12-26T12:08:38Z",
+   "file": "programme/verification/decisions/INF-411.json"
+  },
+  {
+   "requirement_id": "INF-412",
+   "decision": "returned_for_remediation",
+   "reviewer": "pi-review-38848-stage42",
+   "decided_at": "2026-12-26T12:08:38Z",
+   "file": "programme/verification/decisions/INF-412.json"
+  },
+  {
+   "requirement_id": "INF-413",
+   "decision": "accepted_with_conditions",
+   "reviewer": "pi-review-38848-stage42",
+   "decided_at": "2026-12-26T12:08:38Z",
+   "file": "programme/verification/decisions/INF-413.json"
+  },
+  {
+   "requirement_id": "INF-414",
+   "decision": "accepted_with_conditions",
+   "reviewer": "pi-review-38848-stage42",
+   "decided_at": "2026-12-26T12:08:38Z",
+   "file": "programme/verification/decisions/INF-414.json"
+  }
+ ],
+ "validation": {
+  "problems": [],
+  "valid": true
+ }
+}
