@@ -1,9 +1,9 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-26T15:51:18Z",
- "session": "Stage 62 \u2014 security remediation, acceptance validation and durable worker persistence (continue from here)",
+ "generated_at": "2026-12-26T16:13:38Z",
+ "session": "Stage 63 \u2014 live OpenCode Go production workers + durable recovery; continue from here",
  "repository_heads": {
-  "Aetherius_One": "verified Stage 62 remediation commit 594315e11c6697ee6946757f7582db7e41711f427f69cc1e0f235309ace8da4c on top of Stage 61 merge becb3e05 (re-verify remote head; this state update follows it)",
+  "Aetherius_One": "Stage 63 live production worker activation on top of verified Stage 62 main da0ed19af38bfa49ee92e872062eadf8d912f2e2d6c0061384f779af61f44379 (re-verify remote head; this state update follows code push)",
   "Genesis": "afe45f43f323 (last observed)",
   "Aetherius-OS": "4139a4d53b5f (last observed)",
   "Agent-Bridge": "5c700d658454 (last observed)",
@@ -73,16 +73,18 @@
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
-  "cd Aetherius_One; python3 tools/acceptance_review.py --check  # read-only validation",
-  "python3 -m unittest harness.tests.test_stage62_security_and_workers harness.tests.test_stage62_acceptance_validation harness.tests.test_acceptance_review",
-  "dispatch worker-batch.yml with manifest of 4 distinct harness.tests.test_* scopes and inspect batch-summary overlap/evidence",
-  "review next acceptance parcels with strengthened criteria/evidence bindings",
-  "continue functional workstreams after P0 remediation CI passes"
+  "cd Aetherius_One; python3 tools/production_worker.py recover .harness-state/worker-results-prod",
+  "python3 -m unittest harness.tests.test_stage63_live_workers harness.tests.test_stage62_security_and_workers harness.tests.test_acceptance_review",
+  "python3 tools/acceptance_review.py --check",
+  "review Batch A 16 candidates under strengthened validators using durable persisted worker outputs",
+  "implement dynamic cross-process replenishment and hierarchical lead subdelegation over existing AgentBridge/ProgrammeControlStore",
+  "INF-149 distributed multi-host leases/heartbeats/fencing using separate environments",
+  "begin functional product workstreams (Genesis runtime, Aetherius OS ISA v2, AUDF, Tri-Compute, Agent Bridge, IDE Workspace, MAT, Ergynth/Polsia, TASK-SYNC-005/007)"
  ],
  "blockers": {
-  "ai_workers": "OPENROUTER_API_KEY secret not provisioned in this device environment; Actions workflow remains fail-closed deterministic",
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
-  "device_limits": "iOS python cannot spawn subprocesses; shell serialises '&' jobs; shell commands sometimes time out when device is busy"
+  "device_limits": "iOS python cannot spawn subprocesses; shell serialises '&' jobs; shell commands sometimes time out when device is busy",
+  "ai_workers": "OpenCode Go pathway is available and used for Stage 63 live workers. GitHub Actions worker-batch remains deterministic/fail-closed without provider secret in Actions; OpenRouter is optional, not a blocker."
  },
  "resources": {
   "paid_spend_gbp": 0,
@@ -188,5 +190,90 @@
    "run_id": 51970160656,
    "note": "initial batch-001 failed its own env assumption in test_cli_plan_uses_github_output_without_shell (TASK_ID set by worker env); fixed in c53df8c and batch-002/003 green"
   }
+ },
+ "provider_posture": {
+  "primary_and_used": "opencode-go (OPENCODE_GO_API_KEY available in Pi extension environment; live HTTP 200 calls succeeded)",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1/chat/completions",
+  "model_used": "deepseek-v4.1-flash",
+  "key_exposed": false,
+  "key_persisted": false,
+  "openrouter": "optional alternative only; not required and not used for Stage 63 worker activation",
+  "paid_fallback": false,
+  "go_usage_after": {
+   "rolling_percent": 7,
+   "weekly_percent": 68,
+   "monthly_percent": 41
+  }
+ },
+ "stage63_production_worker_activation": {
+  "components": [
+   "harness/production_worker.py",
+   "tools/production_worker.py",
+   "extensions/live_workers.ts",
+   "harness/tests/test_stage63_live_workers.py"
+  ],
+  "mandatory_persistence": "Every completed provider response is validated as untrusted and persisted via go_task_save BEFORE summaries return; persistence failure raises and returns no summary.",
+  "live_batches": [
+   {
+    "batch_id": "stage63-live-001",
+    "workers": 4,
+    "max_active": 4,
+    "http_200": 4,
+    "persisted": 4,
+    "validated_published": 0,
+    "note": "reasoning-token exhaustion produced empty content; rejected outputs persisted withheld"
+   },
+   {
+    "batch_id": "stage63-live-002",
+    "workers": 4,
+    "max_active": 4,
+    "persisted": 3,
+    "validated_published": 1,
+    "note": "Ergynth identity deliverable validated; 2 empty rejected; reused task id conflict rejected"
+   },
+   {
+    "batch_id": "stage63-live-003",
+    "workers": 3,
+    "max_active": 3,
+    "persisted": 3,
+    "validated_published": 2,
+    "note": "requirements remediation and Aetherius OS ISA v2 deliverables validated"
+   },
+   {
+    "batch_id": "stage63-live-interrupt-001",
+    "workers": 1,
+    "note": "interrupted immediately after durable persist with no final summary returned"
+   },
+   {
+    "batch_id": "stage63-live-004",
+    "workers": 1,
+    "persisted": 1,
+    "validated_published": 1,
+    "note": "Genesis Model runtime integration proposal validated"
+   }
+  ],
+  "recovery_verification": {
+   "fresh_process_cli": "python3 tools/production_worker.py recover .harness-state/worker-results-prod --out .harness-state/recovery-final.json",
+   "recovered_count": 12,
+   "validated_published": 5,
+   "rejected_withheld": 7,
+   "interrupted_task_recovered": "stage63-interrupted-001",
+   "interrupted_task_validation": "validated",
+   "interrupted_task_published": true,
+   "store_permissions": {
+    "dirs": "0700",
+    "records_files": "0600",
+    "raw_files": "0600"
+   },
+   "report": "reports/stage63-live-production-worker-qualification.json"
+  },
+  "f008_status": "Production activation implemented and live-qualified on device: 4 concurrent OpenCode Go calls, sanitisation, rejection, idempotency/conflict, and fresh-process recovery demonstrated. Independent review sign-off pending; generated deliverables remain untrusted proposals.",
+  "untouched_or_pending": [
+   "INF-149 distributed multi-host leasing factors",
+   "automatic task replenishment across production queue (in-process bounded pool + persistent store landed; long-running controller pending)",
+   "bounded hierarchical lead delegation runtime (lead IDs accepted on production tasks; dynamic subdelegation pending)",
+   "Batch A 16 requirement review decisions",
+   "functional product workstreams Genesis/Aetherius OS/AUDF/Tri-Compute/Agent Bridge/IDE/MAT/Ergynth/TASK-SYNC-005/007"
+  ]
  }
 }
