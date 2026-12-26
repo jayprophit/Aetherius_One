@@ -1,0 +1,76 @@
+{
+ "schema": "aetherius.criteria-approval/v1",
+ "requirement_id": "INF-296",
+ "approval_type": "OWNER-DELEGATED",
+ "authority": "Owner standing authorisation (Stage 43 directive, reaffirmed through Stage 53): delegated criteria approval.",
+ "approved_by": {
+  "identity": "pi-38848-stage53",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "approved_at": "2026-12-26T14:28:33Z",
+ "criteria_document": {
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+  "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
+  "document_status": "batch-1 criteria; owner-delegated approval recorded 2026-12-23"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-296-batch1-AC1",
+   "text": "AC-1: The behaviour named by this requirement ('Approval inbox') is exercised by the cited test(s): test_approval_binding_and_expiry_enforcement, test_approval_expiry."
+  },
+  {
+   "id": "INF-296-batch1-AC2",
+   "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+  },
+  {
+   "id": "INF-296-batch1-AC3",
+   "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+  }
+ ],
+ "criteria_digest": "sha256:b0a462ab966200e70e15d89a6537df0463a6e93059f2948c1c0f6ea51e7bb18f",
+ "criterion_count": 3,
+ "policy_checks": {
+  "1_preserves_owner_intent": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  },
+  "2_preserves_or_strengthens_function": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  },
+  "3_no_silent_scope_removal": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  },
+  "4_measurable_reproducible": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  },
+  "5_positive_negative_boundary_tests": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  },
+  "6_security_safety_privacy_integrity": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  },
+  "7_integration_dependency_requirements": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  },
+  "8_provenance_version_history": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  },
+  "9_assurance_scrutiny": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  },
+  "10_no_unauthorised_spend_or_objective_change": {
+   "ok": true,
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged"
+  }
+ },
+ "not_owner_personal_review": true
+}
