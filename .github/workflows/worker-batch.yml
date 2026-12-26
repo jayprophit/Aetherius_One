@@ -1,0 +1,84 @@
+# Stage 51: manually dispatchable, bounded, parallel worker batch (fail-closed without credentials).
+# Deterministic path: each matrix worker runs a scoped unittest target and uploads an evidence record.
+# AI path: only runs when the OPENROUTER_API_KEY secret is configured; otherwise it reports
+# AI_WORKER_UNAVAILABLE and the job still completes deterministically. No paid fallback is permitted.
+name: worker-batch
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: "Concurrent workers (allowed: 1,2,4,8)"
+        required: true
+        default: "1"
+      batch_id:
+        description: "Batch identifier"
+        required: true
+        default: "batch-000"
+      scope:
+        description: "Scoped unittest target (deterministic path), e.g. harness.tests.test_tri_compute_vm"
+        required: true
+        default: "harness.tests.test_tri_compute_vm"
+permissions:
+  contents: read
+concurrency:
+  group: worker-batch-${{ inputs.batch_id }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          set -eu
+          case "${{ inputs.workers }}" in 1|2|4|8) ;; *) echo "workers must be 1, 2, 4 or 8"; exit 1;; esac
+          python3 - "${{ inputs.workers }}" <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sys
+          n = int(sys.argv[1])
+          print("matrix=" + json.dumps({"worker": list(range(1, n + 1))}))
+          PY
+  worker:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Materialize exact-commit archive
+        run: |
+          set -eu
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          tar -xzf repo.tar.gz --strip-components=1 && rm -f repo.tar.gz
+      - name: Worker identity and credential posture (fail-closed)
+        id: posture
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set -eu
+          python3 - "${{ inputs.batch_id }}" "${{ matrix.worker }}" <<'PY' > worker-id.json
+          import json, os, sys, time, platform
+          print(json.dumps({"batch_id": sys.argv[1], "worker_id": "W-" + sys.argv[2], "pid": os.getpid(),
+                            "started_at": time.time(), "host": platform.node(),
+                            "mode": "deterministic"}))
+          PY
+          if [ -z "${OPENROUTER_API_KEY:-}" ]; then
+            echo "ai_worker=unavailable reason=OPENROUTER_API_KEY secret not configured" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "ai=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "ai_worker=credential_present_not_dispatched_in_this_stage" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "ai=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deterministic scoped test run
+        run: |
+          set -eu
+          python3 -m unittest "${{ inputs.scope }}" 2>&1 | tail -40 | tee scope-result.txt
+      - name: Upload worker evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-${{ inputs.batch_id }}-${{ matrix.worker }}
+          path: |
+            worker-id.json
+            scope-result.txt
