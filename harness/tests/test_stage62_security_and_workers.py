@@ -133,7 +133,9 @@ class WorkerBatchValidationTests(unittest.TestCase):
                 os.environ["MANIFEST"] = ""
                 os.environ["BATCH_ID"] = "batch-cli"
                 self.assertEqual(wb.main(["plan"]), 2)
-                self.assertEqual(os.environ.get("TASK_ID", ""), "")
+                # Host workflow may legitimately set TASK_ID for the running worker; the CLI
+                # must not mutate it while rejecting hostile input.
+                self.assertEqual(os.environ.get("TASK_ID"), old.get("TASK_ID"))
             finally:
                 os.environ.clear()
                 os.environ.update(old)
