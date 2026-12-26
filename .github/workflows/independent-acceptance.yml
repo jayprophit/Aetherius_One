@@ -1,0 +1,57 @@
+# Clean-runner acceptance checks for requirements that already carry cited tests (BLK-001 groundwork).
+# Executes the cited test nodes on a fresh GitHub-hosted runner at an exact commit and publishes a
+# machine-readable report. This is automated re-execution in a separate environment — NOT human or
+# second-agent review sign-off (independent_reviewer_signoff is always false; accepted is always 0).
+name: independent-acceptance-checks
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Exact commit SHA to assess (defaults to the dispatched ref)"
+        required: false
+        default: ""
+  push:
+    paths:
+      - registry/REQUIREMENT_CROSSWALK.json
+      - tools/independent_acceptance.py
+      - .github/workflows/independent-acceptance.yml
+jobs:
+  acceptance-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Materialize exact-commit archive
+        run: |
+          set -eu
+          SHA="${{ inputs.commit }}"
+          if [ -z "$SHA" ]; then SHA="${{ github.sha }}"; fi
+          echo "ASSESSED_COMMIT=$SHA" >> "$GITHUB_ENV"
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/$SHA" -o repo.tar.gz
+          echo "ARCHIVE_SHA=$(sha256sum repo.tar.gz | awk '{print $1}')" >> "$GITHUB_ENV"
+          tar -xzf repo.tar.gz --strip-components=1
+          rm -f repo.tar.gz
+      - name: Run cited-test acceptance checks
+        run: |
+          set +e
+          python3 tools/independent_acceptance.py --commit "$ASSESSED_COMMIT" --out dist/independent-acceptance-report.json | tee dist/acceptance-summary.txt
+          RC=${PIPESTATUS[0]}
+          echo "ACCEPTANCE_RC=$RC" >> "$GITHUB_ENV"
+          {
+            echo "### Acceptance checks (automated, clean runner)"
+            echo ""
+            echo "- commit: \`$ASSESSED_COMMIT\`"
+            echo "- archive sha256: \`$ARCHIVE_SHA\`"
+            echo "- acceptance exit code: $RC (0 = every cited test passed)"
+            echo ""
+            echo '```'
+            cat dist/acceptance-summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $RC
+      - name: Upload acceptance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-acceptance-report
+          path: dist/independent-acceptance-report.json

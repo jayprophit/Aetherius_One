@@ -57,6 +57,13 @@ jobs:
         run: test -f AGENTS.md && test -f SECURITY.md && test -f docs/MASTER_SPEC.md && test -f README.md
       - name: Harness tests (stdlib only)
         run: python3 -m unittest discover -s harness/tests -p 'test_*.py' -v
+      - name: Cross-process coordination evidence
+        run: python3 tools/coordination_demo.py --out dist/coordination-report.json
+      - name: Upload coordination evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: coordination-report
+          path: dist/coordination-report.json
       - name: Registry and crosswalk schema validation
         run: python3 harness/schema.py .
       - name: Requirement crosswalk evidence check
