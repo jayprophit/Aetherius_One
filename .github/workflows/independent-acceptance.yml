@@ -34,6 +34,7 @@ jobs:
       - name: Run cited-test acceptance checks
         run: |
           set +e
+          mkdir -p dist
           python3 tools/independent_acceptance.py --commit "$ASSESSED_COMMIT" --out dist/independent-acceptance-report.json | tee dist/acceptance-summary.txt
           RC=${PIPESTATUS[0]}
           echo "ACCEPTANCE_RC=$RC" >> "$GITHUB_ENV"
