@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-decisions/v1",
- "generated_at": "2026-12-26T12:21:03Z",
+ "generated_at": "2026-12-26T12:27:33Z",
  "packets_schema": "aetherius.acceptance-review-packets/v1",
  "reports_registry": [
   {
@@ -9,6 +9,27 @@
    "sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
    "run_id": 51942915696,
    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_51946976564.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+   "sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+   "run_id": 51946976564,
+   "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
    "runtime": {
     "python": "3.14.4",
     "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
@@ -170,9 +191,9 @@
  "summary": {
   "requirements_with_criteria": 35,
   "decisions_recorded": 4,
-  "accepted": 3,
+  "accepted": 4,
   "accepted_with_conditions": 0,
-  "returned_for_remediation": 1,
+  "returned_for_remediation": 0,
   "rejected": 0,
   "awaiting_reviewer": 31,
   "stale_decisions": 0,
@@ -190,11 +211,11 @@
   },
   {
    "requirement_id": "INF-412",
-   "decision": "returned_for_remediation",
+   "decision": "accepted",
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage42",
-   "report": "ACCEPTANCE_CHECKS_51942915696.json",
-   "decided_at": "2026-12-26T12:20:06Z",
+   "report": "ACCEPTANCE_CHECKS_51946976564.json",
+   "decided_at": "2026-12-26T12:24:10Z",
    "file": "programme/verification/decisions/INF-412.json"
   },
   {

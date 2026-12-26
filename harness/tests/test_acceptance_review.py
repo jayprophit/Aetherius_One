@@ -60,10 +60,13 @@ class AcceptanceReviewTests(unittest.TestCase):
 
     def test_returned_requirement_has_remediation(self):
         returned = [d for d in self.decisions if d["decision"] == "returned_for_remediation"]
-        self.assertTrue(returned)
+        # A returned requirement must carry remediation; zero returned is a valid state once remediated.
         for d in returned:
             self.assertTrue(d["remediation"])
             self.assertTrue(any(v["verdict"] != "pass" for v in d["criteria_evaluation"].values()))
+        for d in self.decisions:
+            if d["decision"].startswith("accepted"):
+                self.assertEqual(d.get("outstanding_conditions", []), [])
 
     def test_register_summary_matches_decisions(self):
         s = self.register["summary"]
