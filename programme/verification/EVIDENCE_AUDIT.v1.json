@@ -1,0 +1,7426 @@
+{
+ "schema": "aetherius.evidence-audit/v1",
+ "generated_at": "2026-12-26T13:35:14Z",
+ "population": 620,
+ "crosswalk_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+ "note": "Static evidence-binding audit only. A missing citation is not proof of missing functionality; a valid citation is not proof of satisfaction. Dynamic verification is the clean-runner report + reviewer decision.",
+ "summary": {
+  "requirements": 620,
+  "with_implementation_mapping": 35,
+  "with_test_citations": 33,
+  "with_acceptance_criteria": 35,
+  "without_implementation_mapping": 585,
+  "without_test_citation": 587,
+  "without_acceptance_criteria": 585,
+  "fully_static_clean": 26,
+  "static_defect_codes": 5,
+  "requirements_with_any_static_defect": 594
+ },
+ "defect_counts": {
+  "no_test_citation": {
+   "count": 587,
+   "examples": [
+    "INF-004",
+    "INF-006",
+    "INF-007",
+    "INF-009",
+    "INF-010",
+    "INF-011",
+    "INF-012",
+    "INF-013"
+   ]
+  },
+  "bare_method_test_citation": {
+   "count": 16,
+   "examples": [
+    "INF-047",
+    "INF-049",
+    "INF-049",
+    "INF-049",
+    "INF-049",
+    "INF-064",
+    "INF-067",
+    "INF-140"
+   ]
+  },
+  "implementation_symbol_missing": {
+   "count": 9,
+   "examples": [
+    "INF-017",
+    "INF-017",
+    "INF-024",
+    "INF-067",
+    "INF-067",
+    "INF-142",
+    "INF-142",
+    "INF-147"
+   ]
+  },
+  "no_negative_assertions_in_cited_tests": {
+   "count": 2,
+   "examples": [
+    "INF-064",
+    "INF-176"
+   ]
+  },
+  "implementation_path_missing_or_unparsable": {
+   "count": 1,
+   "examples": [
+    "INF-004"
+   ]
+  }
+ },
+ "statically_clean_requirement_ids": [
+  "INF-001",
+  "INF-002",
+  "INF-003",
+  "INF-005",
+  "INF-008",
+  "INF-022",
+  "INF-023",
+  "INF-025",
+  "INF-026",
+  "INF-028",
+  "INF-032",
+  "INF-047",
+  "INF-049",
+  "INF-081",
+  "INF-133",
+  "INF-138",
+  "INF-140",
+  "INF-149",
+  "INF-161",
+  "INF-202",
+  "INF-296",
+  "INF-357",
+  "INF-411",
+  "INF-412",
+  "INF-413",
+  "INF-414"
+ ],
+ "records": [
+  {
+   "requirement_id": "INF-001",
+   "name": "Pi orchestration",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-002",
+   "name": "Multi-agent teams",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-003",
+   "name": "Agent Bridge",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 3,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-004",
+   "name": "GitHub",
+   "criteria": true,
+   "impl_refs": 1,
+   "test_citations": 0,
+   "static_defects": [
+    "implementation_path_missing_or_unparsable",
+    "no_test_citation"
+   ]
+  },
+  {
+   "requirement_id": "INF-005",
+   "name": "Centralised infrastructure",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-006",
+   "name": "Decentralised infrastructure",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-007",
+   "name": "Distributed computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-008",
+   "name": "Local-first computing",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-009",
+   "name": "Nostr",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-010",
+   "name": "Blockchain and Web3",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-011",
+   "name": "Universal chat application",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-012",
+   "name": "VoIP and telephony",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-013",
+   "name": "Offline mesh networking",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-014",
+   "name": "Digital humans",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-015",
+   "name": "Multimodal generation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-016",
+   "name": "Computer-use automation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-017",
+   "name": "Browser automation and pagination",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 2,
+   "static_defects": [
+    "implementation_symbol_missing:harness/pagination.py:Paginator.run",
+    "implementation_symbol_missing:harness/pagination.py:Paginator.resolve_uncertain"
+   ]
+  },
+  {
+   "requirement_id": "INF-018",
+   "name": "Reverse Engineer Anything",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-019",
+   "name": "Craft Anything",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-020",
+   "name": "Polsia-inspired business mechanisms",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-021",
+   "name": "Autonomous AI organisations",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-022",
+   "name": "Knowledge and capability registry",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-023",
+   "name": "Continuous improvement",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-024",
+   "name": "Independent verification",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 1,
+   "static_defects": [
+    "implementation_symbol_missing:harness/tasks.py:TaskBoard.verify"
+   ]
+  },
+  {
+   "requirement_id": "INF-025",
+   "name": "Free-paid-hybrid routing",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-026",
+   "name": "Security and governance",
+   "criteria": true,
+   "impl_refs": 4,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-027",
+   "name": "Cross-device communication",
+   "criteria": true,
+   "impl_refs": 1,
+   "test_citations": 0,
+   "static_defects": [
+    "no_test_citation"
+   ]
+  },
+  {
+   "requirement_id": "INF-028",
+   "name": "Backup and disaster recovery",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-029",
+   "name": "God's Eye unified intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-030",
+   "name": "Global public intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-031",
+   "name": "Geospatial intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-032",
+   "name": "System observability",
+   "criteria": true,
+   "impl_refs": 1,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-033",
+   "name": "Agent performance monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-034",
+   "name": "Device and sensor intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-035",
+   "name": "Authorised computer vision",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-036",
+   "name": "Security intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-037",
+   "name": "Blockchain intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-038",
+   "name": "Nostr intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-039",
+   "name": "Knowledge graphs",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-040",
+   "name": "Predictive analytics",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-041",
+   "name": "Digital twins",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-042",
+   "name": "Anomaly detection",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-043",
+   "name": "Early warning system",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-044",
+   "name": "Opportunity detection",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-045",
+   "name": "Automated incident management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-046",
+   "name": "Controlled self-repair",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-047",
+   "name": "Evidence and provenance tracking",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-048",
+   "name": "Unified command centre",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-049",
+   "name": "Resource and budget monitoring",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 4,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-050",
+   "name": "Privacy and data governance",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-051",
+   "name": "JARVIS universal personal assistant",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-052",
+   "name": "Natural conversational intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-053",
+   "name": "Wake-word activation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-054",
+   "name": "Voice recognition",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-055",
+   "name": "Real-time speech synthesis",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-056",
+   "name": "Contextual awareness",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-057",
+   "name": "Screen awareness",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-058",
+   "name": "Proactive personal assistance",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-059",
+   "name": "Executive command processing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-060",
+   "name": "Cross-device task continuity",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-061",
+   "name": "Configurable operating modes",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-062",
+   "name": "Smart home and IoT integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-063",
+   "name": "Gesture recognition",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-064",
+   "name": "Universal command interface",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": [
+    "no_negative_assertions_in_cited_tests"
+   ]
+  },
+  {
+   "requirement_id": "INF-065",
+   "name": "Personalisation engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-066",
+   "name": "Energy-efficient execution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-067",
+   "name": "Emergency stop mechanism",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 3,
+   "static_defects": [
+    "implementation_symbol_missing:harness/budgets.py:BudgetService.emergency_stop",
+    "implementation_symbol_missing:harness/continuous_controller.py:ContinuousController.stop"
+   ]
+  },
+  {
+   "requirement_id": "INF-068",
+   "name": "Unified human-AI interaction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-069",
+   "name": "Universal Capability Engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-070",
+   "name": "Universal Skill Format",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-071",
+   "name": "Universal Plugin Format",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-072",
+   "name": "Universal Agent Format",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-073",
+   "name": "Universal Workflow Format",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-074",
+   "name": "Universal Package Format",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-075",
+   "name": "Claude Skills compatibility",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-076",
+   "name": "Hermes Skills compatibility",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-077",
+   "name": "Pi extension compatibility",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-078",
+   "name": "OpenClaw compatibility",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-079",
+   "name": "OpenCode compatibility",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-080",
+   "name": "Codex skills compatibility",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-081",
+   "name": "MCP integration",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-082",
+   "name": "A2A interoperability",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-083",
+   "name": "Universal API adapters",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-084",
+   "name": "Intelligent capability discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-085",
+   "name": "Dynamic skill loading",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-086",
+   "name": "Automated skill generation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-087",
+   "name": "Automated plugin generation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-088",
+   "name": "Capability evaluation engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-089",
+   "name": "Capability package manager",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-090",
+   "name": "Dependency management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-091",
+   "name": "Universal capability marketplace",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-092",
+   "name": "Decentralised package distribution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-093",
+   "name": "Capability licensing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-094",
+   "name": "Publisher verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-095",
+   "name": "Package signing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-096",
+   "name": "Plugin sandboxing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-097",
+   "name": "Capability version management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-098",
+   "name": "Capability rollback",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-099",
+   "name": "Capability performance monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-100",
+   "name": "Continuous capability improvement",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-101",
+   "name": "Universal Access and Permission Engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-102",
+   "name": "Authorised camera access",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-103",
+   "name": "Authorised microphone access",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-104",
+   "name": "Live multimodal perception",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-105",
+   "name": "Audio intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-106",
+   "name": "Screen capture and analysis",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-107",
+   "name": "Universal Financial Engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-108",
+   "name": "Open Banking integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-109",
+   "name": "Financial account monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-110",
+   "name": "Payment processing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-111",
+   "name": "Accounting integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-112",
+   "name": "Agent financial mandates",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-113",
+   "name": "Autonomous budget management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-114",
+   "name": "Authorised trading integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-115",
+   "name": "Cryptocurrency wallet integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-116",
+   "name": "DeFi integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-117",
+   "name": "Financial fraud monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-118",
+   "name": "Secure credential vault",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-119",
+   "name": "Temporary credential delegation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-120",
+   "name": "Granular resource permissions",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-121",
+   "name": "Standing authorisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-122",
+   "name": "Permission revocation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-123",
+   "name": "Device permission adapters",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-124",
+   "name": "Financial transaction auditing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-125",
+   "name": "Financial emergency stop",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-126",
+   "name": "Privacy and recording controls",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-127",
+   "name": "Hardware-backed authentication",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-128",
+   "name": "Transaction simulation and validation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-129",
+   "name": "Merchant and recipient authorisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-130",
+   "name": "Unified permission management interface",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-131",
+   "name": "Independent universal AI harness",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-132",
+   "name": "Native agent runtime",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-133",
+   "name": "Agent execution loop",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-134",
+   "name": "Context management engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-135",
+   "name": "Context compression",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-136",
+   "name": "Context isolation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-137",
+   "name": "Universal model routing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-138",
+   "name": "Provider failover",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-139",
+   "name": "Model capability negotiation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-140",
+   "name": "Durable workflow execution",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-141",
+   "name": "Persistent session management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-142",
+   "name": "Execution checkpointing",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 3,
+   "static_defects": [
+    "implementation_symbol_missing:harness/requirements_engine.py:RequirementsEngine.export_checkpoint",
+    "implementation_symbol_missing:harness/continuous_controller.py:ContinuousController._record_batch"
+   ]
+  },
+  {
+   "requirement_id": "INF-143",
+   "name": "Task scheduling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-144",
+   "name": "Event-driven execution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-145",
+   "name": "Distributed task management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-146",
+   "name": "Agent lifecycle management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-147",
+   "name": "Concurrency management",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 3,
+   "static_defects": [
+    "implementation_symbol_missing:harness/store.py:JsonStore.lock",
+    "implementation_symbol_missing:harness/continuous_controller.py:ContinuousController.run"
+   ]
+  },
+  {
+   "requirement_id": "INF-148",
+   "name": "Task idempotency",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-149",
+   "name": "Distributed task leasing",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-150",
+   "name": "Agent heartbeat monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-151",
+   "name": "Execution replay",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-152",
+   "name": "Native Aetherius ONE application",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-153",
+   "name": "Universal UI/UX design system",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-154",
+   "name": "Configurable workspaces",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-155",
+   "name": "Native iPadOS interface",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-156",
+   "name": "Native Android interface",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-157",
+   "name": "Progressive web application",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-158",
+   "name": "Universal command-line interface",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-159",
+   "name": "Developer SDK",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-160",
+   "name": "Universal harness API",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-161",
+   "name": "Integrated development environment",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-162",
+   "name": "Visual workflow builder",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-163",
+   "name": "Visual agent organisation builder",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-164",
+   "name": "Customisable interface themes",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-165",
+   "name": "Accessibility engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-166",
+   "name": "Internationalisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-167",
+   "name": "Offline synchronisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-168",
+   "name": "Cross-device conflict resolution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-169",
+   "name": "Harness benchmarking",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-170",
+   "name": "Independent runtime verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-171",
+   "name": "Backward compatibility",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-172",
+   "name": "Automated data migrations",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-173",
+   "name": "Graceful degradation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-174",
+   "name": "Pi compatibility adapter",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-175",
+   "name": "Pi-independent execution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-176",
+   "name": "Requirements traceability",
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 2,
+   "static_defects": [
+    "no_negative_assertions_in_cited_tests"
+   ]
+  },
+  {
+   "requirement_id": "INF-177",
+   "name": "Single source of truth",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-178",
+   "name": "Capability dependency graph",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-179",
+   "name": "Zero-trust architecture",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-180",
+   "name": "System-wide identity management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-181",
+   "name": "External policy enforcement",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-182",
+   "name": "Hardware abstraction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-183",
+   "name": "Software supply-chain security",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-184",
+   "name": "Data portability",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-185",
+   "name": "Disaster recovery verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-186",
+   "name": "Neuro-symbolic reasoning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-187",
+   "name": "Causal reasoning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-188",
+   "name": "Bayesian reasoning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-189",
+   "name": "Constraint solving",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-190",
+   "name": "Formal verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-191",
+   "name": "Evolutionary optimisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-192",
+   "name": "Swarm intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-193",
+   "name": "Metacognition",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-194",
+   "name": "Counterfactual reasoning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-195",
+   "name": "Spatial intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-196",
+   "name": "Temporal intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-197",
+   "name": "Scientific reasoning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-198",
+   "name": "Analogical reasoning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-199",
+   "name": "World modelling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-200",
+   "name": "Collective intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-201",
+   "name": "Artificial subconscious",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-202",
+   "name": "Memory consolidation engine",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-203",
+   "name": "Parallel future simulator",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-204",
+   "name": "Digital capability genome",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-205",
+   "name": "Artificial immune system",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-206",
+   "name": "Emergent agent organisations",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-207",
+   "name": "Cross-disciplinary invention engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-208",
+   "name": "Digital continuity passport",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-209",
+   "name": "Computational metabolism",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-210",
+   "name": "Artificial scientific laboratory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-211",
+   "name": "Digital reflexes",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-212",
+   "name": "Artificial curiosity",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-213",
+   "name": "Artificial imagination",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-214",
+   "name": "Digital homeostasis",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-215",
+   "name": "Serendipity engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-216",
+   "name": "Full-duplex conversation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-217",
+   "name": "Interruption handling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-218",
+   "name": "Turn-taking intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-219",
+   "name": "Conversational patience",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-220",
+   "name": "Speaker diarisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-221",
+   "name": "Personalised pronunciation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-222",
+   "name": "Conversational state migration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-223",
+   "name": "Shared visual attention",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-224",
+   "name": "Multi-agent discussions",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-225",
+   "name": "Independent agent debate",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-226",
+   "name": "Proactive conversation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-227",
+   "name": "Private conversation mode",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-228",
+   "name": "Conversation replay",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-229",
+   "name": "Action extraction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-230",
+   "name": "Persistent conversational identity",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-231",
+   "name": "Episodic memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-232",
+   "name": "Procedural memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-233",
+   "name": "Spatial memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-234",
+   "name": "Temporal memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-235",
+   "name": "Experimental memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-236",
+   "name": "Failure memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-237",
+   "name": "Prospective memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-238",
+   "name": "Counterfactual memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-239",
+   "name": "Evidence-bound memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-240",
+   "name": "Superseded memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-241",
+   "name": "Patent intelligence engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-242",
+   "name": "Prior-art discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-243",
+   "name": "Patent family mapping",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-244",
+   "name": "Patent claim analysis",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-245",
+   "name": "Preliminary freedom-to-operate assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-246",
+   "name": "Confidential invention registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-247",
+   "name": "Inventorship records",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-248",
+   "name": "Patent provenance",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-249",
+   "name": "Intellectual property portfolio",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-250",
+   "name": "Patent monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-251",
+   "name": "Licensing management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-252",
+   "name": "Invention genealogy",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-253",
+   "name": "Trade-secret protection",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-254",
+   "name": "Trademark management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-255",
+   "name": "Intellectual property commercialisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-256",
+   "name": "Confidential computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-257",
+   "name": "Remote attestation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-258",
+   "name": "Selective disclosure",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-259",
+   "name": "Zero-knowledge proofs",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-260",
+   "name": "Federated learning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-261",
+   "name": "Differential privacy",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-262",
+   "name": "Secure multiparty computation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-263",
+   "name": "Post-quantum cryptographic readiness",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-264",
+   "name": "Information-flow control",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-265",
+   "name": "Cryptographic agility",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-266",
+   "name": "Robotics integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-267",
+   "name": "CAD/CAM integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-268",
+   "name": "Industrial automation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-269",
+   "name": "Laboratory automation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-270",
+   "name": "Environmental intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-271",
+   "name": "Extended reality",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-272",
+   "name": "Haptic interfaces",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-273",
+   "name": "Neuromorphic computing research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-274",
+   "name": "Quantum computing adapters",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-275",
+   "name": "Ternary computing research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-276",
+   "name": "Product commercialisation engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-277",
+   "name": "Product lifecycle management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-278",
+   "name": "Customer feedback intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-279",
+   "name": "Regulatory compliance",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-280",
+   "name": "Market validation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-281",
+   "name": "Product profitability assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-282",
+   "name": "Sustainable computing engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-283",
+   "name": "Energy-aware inference",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-284",
+   "name": "Thermal-aware scheduling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-285",
+   "name": "Carbon-aware scheduling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-286",
+   "name": "Adaptive numerical precision",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-287",
+   "name": "Semantic caching",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-288",
+   "name": "Model distillation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-289",
+   "name": "Energy benchmarking",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-290",
+   "name": "Hardware lifecycle management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-291",
+   "name": "Adaptive workspaces",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-292",
+   "name": "Universal command palette",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-293",
+   "name": "Infinite research canvas",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-294",
+   "name": "Visual knowledge graph",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-295",
+   "name": "Execution replay interface",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-296",
+   "name": "Approval inbox",
+   "criteria": true,
+   "impl_refs": 1,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-297",
+   "name": "Custom interface builder",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-298",
+   "name": "Plugin-generated interfaces",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-299",
+   "name": "Universal evidence viewer",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-300",
+   "name": "Cross-system search",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-301",
+   "name": "Universal Open Resource Engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-302",
+   "name": "GitHub discovery adapter",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-303",
+   "name": "Hugging Face discovery adapter",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-304",
+   "name": "GitLab discovery adapter",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-305",
+   "name": "Alternative repository discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-306",
+   "name": "Universal package registry integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-307",
+   "name": "Open AI model registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-308",
+   "name": "Open dataset registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-309",
+   "name": "Scientific research registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-310",
+   "name": "Open hardware registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-311",
+   "name": "Open-source technology radar",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-312",
+   "name": "Repository DNA analyser",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-313",
+   "name": "Technology genealogy engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-314",
+   "name": "Abandoned technology recovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-315",
+   "name": "Expired patent opportunity discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-316",
+   "name": "Cross-disciplinary mechanism discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-317",
+   "name": "Automated capability acquisition",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-318",
+   "name": "Open-source digital twin",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-319",
+   "name": "Negative-result discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-320",
+   "name": "Technology forecasting",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-321",
+   "name": "Licence intelligence engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-322",
+   "name": "Commercial-use compatibility assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-323",
+   "name": "Resource provenance registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-324",
+   "name": "Resource assessment engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-325",
+   "name": "Dependency health monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-326",
+   "name": "Automatic alternative discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-327",
+   "name": "Repository security assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-328",
+   "name": "Software preservation engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-329",
+   "name": "Reproducibility engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-330",
+   "name": "Resource benchmark registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-331",
+   "name": "Universal resource acquisition lifecycle",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-332",
+   "name": "Automated dependency deduplication",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-333",
+   "name": "Open-resource compatibility testing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-334",
+   "name": "Open-resource adaptation engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-335",
+   "name": "Model licence assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-336",
+   "name": "Dataset provenance assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-337",
+   "name": "Hardware design provenance",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-338",
+   "name": "Offline resource library",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-339",
+   "name": "Free compute resource discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-340",
+   "name": "Open technology continuous improvement",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-341",
+   "name": "Universal Cybersecurity Engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-342",
+   "name": "Security Operations Centre",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-343",
+   "name": "Cybersecurity agent organisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-344",
+   "name": "Red Team",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-345",
+   "name": "Blue Team",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-346",
+   "name": "Purple Team",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-347",
+   "name": "Network security",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-348",
+   "name": "Endpoint security",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-349",
+   "name": "Application security",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-350",
+   "name": "Mobile security",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-351",
+   "name": "Prompt injection defence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-352",
+   "name": "Model security assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-353",
+   "name": "Memory poisoning protection",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-354",
+   "name": "Agent identity verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-355",
+   "name": "Agent behavioural monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-356",
+   "name": "Agent circuit breakers",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-357",
+   "name": "Tool execution security",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 3,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-358",
+   "name": "MCP security assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-359",
+   "name": "AI adversarial evaluation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-360",
+   "name": "Agent resource abuse prevention",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-361",
+   "name": "Digital antibodies",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-362",
+   "name": "Digital immune memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-363",
+   "name": "Adaptive threat containment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-364",
+   "name": "Automated quarantine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-365",
+   "name": "Verified security recovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-366",
+   "name": "Security digital twin",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-367",
+   "name": "Moving target defence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-368",
+   "name": "Cybernetic defensive reflexes",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-369",
+   "name": "Predictive vulnerability analysis",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-370",
+   "name": "Adaptive trust engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-371",
+   "name": "Threat intelligence aggregation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-372",
+   "name": "Vulnerability intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-373",
+   "name": "Security knowledge graph",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-374",
+   "name": "Digital forensic engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-375",
+   "name": "Evidence chain of custody",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-376",
+   "name": "Incident investigation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-377",
+   "name": "Security timeline reconstruction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-378",
+   "name": "Malware detection research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-379",
+   "name": "Incident response orchestration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-380",
+   "name": "Defensive threat simulation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-381",
+   "name": "Financial immune system",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-382",
+   "name": "Wallet security monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-383",
+   "name": "Smart contract security assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-384",
+   "name": "Transaction anomaly detection",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-385",
+   "name": "Cryptographic identity management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-386",
+   "name": "Post-quantum migration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-387",
+   "name": "Threshold cryptography",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-388",
+   "name": "Secure signing infrastructure",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-389",
+   "name": "Credential exposure detection",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-390",
+   "name": "Cryptographic policy enforcement",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-391",
+   "name": "Cybersecurity laboratory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-392",
+   "name": "Authorised security testing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-393",
+   "name": "Security regression testing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-394",
+   "name": "Security compliance registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-395",
+   "name": "Security control verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-396",
+   "name": "Software supply-chain attestation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-397",
+   "name": "Security benchmark registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-398",
+   "name": "Mobile security adapters",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-399",
+   "name": "Cybersecurity research and patent registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-400",
+   "name": "Continuous cybersecurity improvement",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-401",
+   "name": "Universal Computational Architecture Engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-402",
+   "name": "Computational architecture discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-403",
+   "name": "Universal computational router",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-404",
+   "name": "Hardware abstraction layer",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-405",
+   "name": "Cross-architecture execution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-406",
+   "name": "Universal intermediate representation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-407",
+   "name": "Computational state migration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-408",
+   "name": "Architecture compatibility testing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-409",
+   "name": "Computational resource estimation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-410",
+   "name": "Architecture-independent verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-411",
+   "name": "Balanced ternary arithmetic",
+   "criteria": true,
+   "impl_refs": 5,
+   "test_citations": 3,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-412",
+   "name": "Unbalanced ternary arithmetic",
+   "criteria": true,
+   "impl_refs": 4,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-413",
+   "name": "Ternary logic engine",
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 2,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-414",
+   "name": "Binary-ternary conversion",
+   "criteria": true,
+   "impl_refs": 7,
+   "test_citations": 4,
+   "static_defects": []
+  },
+  {
+   "requirement_id": "INF-415",
+   "name": "Ternary virtual machine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-416",
+   "name": "Ternary instruction set",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-417",
+   "name": "Ternary assembler",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-418",
+   "name": "Ternary compiler",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-419",
+   "name": "Ternary memory abstraction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-420",
+   "name": "Ternary neural networks",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-421",
+   "name": "Ternary tensor engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-422",
+   "name": "Ternary compression research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-423",
+   "name": "Ternary FPGA research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-424",
+   "name": "Ternary processor research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-425",
+   "name": "Ternary operating environment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-426",
+   "name": "Quantum Computing Engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-427",
+   "name": "Quantum circuit construction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-428",
+   "name": "Quantum simulation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-429",
+   "name": "Quantum optimisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-430",
+   "name": "Quantum machine learning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-431",
+   "name": "Quantum chemistry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-432",
+   "name": "Quantum annealing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-433",
+   "name": "Quantum error correction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-434",
+   "name": "Quantum error mitigation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-435",
+   "name": "Quantum circuit compilation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-436",
+   "name": "Quantum resource estimation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-437",
+   "name": "Quantum provider adapters",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-438",
+   "name": "Quantum networking research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-439",
+   "name": "Quantum sensing integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-440",
+   "name": "Quantum benchmarking",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-441",
+   "name": "Binary-ternary hybrid execution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-442",
+   "name": "Binary-quantum hybrid execution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-443",
+   "name": "Ternary-quantum hybrid research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-444",
+   "name": "Qutrit computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-445",
+   "name": "Qudit computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-446",
+   "name": "Quantum-inspired optimisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-447",
+   "name": "Cross-architecture workload partitioning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-448",
+   "name": "Heterogeneous computational metabolism",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-449",
+   "name": "Hybrid execution recovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-450",
+   "name": "Hybrid computational verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-451",
+   "name": "Multi-valued logic research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-452",
+   "name": "Neuromorphic computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-453",
+   "name": "Photonic computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-454",
+   "name": "Analog computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-455",
+   "name": "Reversible computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-456",
+   "name": "Stochastic computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-457",
+   "name": "Probabilistic computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-458",
+   "name": "Memristive computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-459",
+   "name": "In-memory computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-460",
+   "name": "Molecular computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-461",
+   "name": "Spintronic computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-462",
+   "name": "Magnonic computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-463",
+   "name": "Reservoir computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-464",
+   "name": "Hyperdimensional computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-465",
+   "name": "Approximate computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-466",
+   "name": "Quantum threat modelling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-467",
+   "name": "Post-quantum identity research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-468",
+   "name": "Quantum-resistant communications research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-469",
+   "name": "Quantum-resistant storage",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-470",
+   "name": "Quantum blockchain migration research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-471",
+   "name": "Quantum provider isolation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-472",
+   "name": "Quantum workload verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-473",
+   "name": "Ternary energy benchmarking",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-474",
+   "name": "Quantum energy benchmarking",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-475",
+   "name": "Computational architecture research laboratory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-476",
+   "name": "Cross-architecture patent research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-477",
+   "name": "Computational hardware registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-478",
+   "name": "Quantum and ternary experiment registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-479",
+   "name": "Computational advantage verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-480",
+   "name": "Continuous computational evolution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-481",
+   "name": "Temporal Computing and Time Crystal Engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-482",
+   "name": "Temporal architecture abstraction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-483",
+   "name": "Temporal computational routing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-484",
+   "name": "Temporal information representation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-485",
+   "name": "Temporal logic engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-486",
+   "name": "Temporal state management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-487",
+   "name": "Temporal signal processing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-488",
+   "name": "Temporal pattern recognition",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-489",
+   "name": "Temporal simulation engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-490",
+   "name": "Temporal computational verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-491",
+   "name": "Discrete time crystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-492",
+   "name": "Continuous time crystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-493",
+   "name": "Prethermal time crystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-494",
+   "name": "Topological time crystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-495",
+   "name": "Dissipative time crystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-496",
+   "name": "Magnon time crystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-497",
+   "name": "Coupled time crystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-498",
+   "name": "Floquet engineering",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-499",
+   "name": "Many-body localisation research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-500",
+   "name": "Temporal symmetry-breaking analysis",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-501",
+   "name": "Binary-temporal integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-502",
+   "name": "Ternary-temporal integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-503",
+   "name": "Quantum-temporal integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-504",
+   "name": "Qutrit-temporal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-505",
+   "name": "Photonic-temporal integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-506",
+   "name": "Temporal neural networks",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-507",
+   "name": "Temporal reservoir computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-508",
+   "name": "Temporal quantum memory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-509",
+   "name": "Temporal information encoding",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-510",
+   "name": "Temporal error resistance",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-511",
+   "name": "Time quasicrystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-512",
+   "name": "Space-time crystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-513",
+   "name": "Photonic time crystal research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-514",
+   "name": "Temporal metamaterials",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-515",
+   "name": "Oscillatory neural computation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-516",
+   "name": "Phase-based computation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-517",
+   "name": "Temporal synchronisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-518",
+   "name": "Temporal quantum sensing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-519",
+   "name": "Temporal digital twins",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-520",
+   "name": "Temporal cybersecurity",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-521",
+   "name": "Time crystal scientific laboratory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-522",
+   "name": "Temporal experiment registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-523",
+   "name": "Temporal computational benchmarking",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-524",
+   "name": "Temporal energy efficiency research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-525",
+   "name": "Temporal computational metabolism",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-526",
+   "name": "Temporal hardware registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-527",
+   "name": "Temporal patent research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-528",
+   "name": "Temporal scientific evidence registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-529",
+   "name": "Temporal computational advantage verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-530",
+   "name": "Continuous temporal technology discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-531",
+   "name": "Neuro-symbolic reasoning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-532",
+   "name": "Causal intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-533",
+   "name": "Counterfactual reasoning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-534",
+   "name": "World modelling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-535",
+   "name": "Spatial intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-536",
+   "name": "Temporal intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-537",
+   "name": "Embodied intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-538",
+   "name": "Metacognitive monitoring",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-539",
+   "name": "Collective intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-540",
+   "name": "Swarm intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-541",
+   "name": "Active learning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-542",
+   "name": "Continual learning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-543",
+   "name": "Federated learning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-544",
+   "name": "Formal reasoning",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-545",
+   "name": "Epistemic intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-546",
+   "name": "Full-duplex conversation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-547",
+   "name": "Conversational turn prediction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-548",
+   "name": "Barge-in handling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-549",
+   "name": "Conversational backchanneling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-550",
+   "name": "Contextual voice modulation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-551",
+   "name": "Multi-person conversations",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-552",
+   "name": "Multi-agent meetings",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-553",
+   "name": "Real-time translation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-554",
+   "name": "Screen-aware conversation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-555",
+   "name": "Camera-aware conversation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-556",
+   "name": "Collaborative whiteboards",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-557",
+   "name": "Conversation branching",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-558",
+   "name": "Conversational programming",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-559",
+   "name": "Conversation privacy management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-560",
+   "name": "Conversation-to-execution pipeline",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-561",
+   "name": "Universal Scientific Discovery Engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-562",
+   "name": "Automated hypothesis generation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-563",
+   "name": "Experimental design engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-564",
+   "name": "Scientific reproducibility engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-565",
+   "name": "Automated literature analysis",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-566",
+   "name": "Scientific scepticism engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-567",
+   "name": "Scientific evidence weighting",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-568",
+   "name": "Experiment provenance",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-569",
+   "name": "Cross-disciplinary discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-570",
+   "name": "Scientific contradiction detection",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-571",
+   "name": "Assumption registry",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-572",
+   "name": "Failure intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-573",
+   "name": "Serendipity engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-574",
+   "name": "Idea recombination",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-575",
+   "name": "Scientific opportunity discovery",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-576",
+   "name": "Computational homeostasis",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-577",
+   "name": "Digital circadian rhythms",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-578",
+   "name": "Artificial life research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-579",
+   "name": "Digital evolution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-580",
+   "name": "Morphogenetic computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-581",
+   "name": "Biomimetic network research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-582",
+   "name": "Biological computing research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-583",
+   "name": "Programmable matter research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-584",
+   "name": "Oscillatory intelligence",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-585",
+   "name": "Thermodynamic computing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-586",
+   "name": "Artificial ecosystems",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-587",
+   "name": "Computational developmental systems",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-588",
+   "name": "Adaptive agent specialisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-589",
+   "name": "Evolutionary hardware research",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-590",
+   "name": "Idle-time memory consolidation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-591",
+   "name": "Autonomous engineering laboratory",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-592",
+   "name": "Generative design",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-593",
+   "name": "Topology optimisation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-594",
+   "name": "Universal CAD interoperability",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-595",
+   "name": "Multiphysics simulation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-596",
+   "name": "Electronics design automation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-597",
+   "name": "Manufacturing simulation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-598",
+   "name": "Robotics integration",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-599",
+   "name": "Hardware-in-the-loop testing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-600",
+   "name": "Software-in-the-loop testing",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-601",
+   "name": "Physical safety interlocks",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-602",
+   "name": "Universal sensor adapters",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-603",
+   "name": "Environmental lifecycle assessment",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-604",
+   "name": "Design for repair",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-605",
+   "name": "Design for recycling",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-606",
+   "name": "Universal scenario simulation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-607",
+   "name": "Multi-objective scenario evaluation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-608",
+   "name": "Simulation-before-execution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-609",
+   "name": "Technology substitution engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-610",
+   "name": "Capability retirement engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-611",
+   "name": "Knowledge decay management",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-612",
+   "name": "Digital legacy preservation",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-613",
+   "name": "Controlled self-reconstruction",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-614",
+   "name": "Portable execution state",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-615",
+   "name": "Universal data interoperability",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-616",
+   "name": "Automated migration verification",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-617",
+   "name": "Computational curiosity engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-618",
+   "name": "Intellectual diversity engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-619",
+   "name": "Consensus and dissent engine",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  },
+  {
+   "requirement_id": "INF-620",
+   "name": "Long-term technological evolution",
+   "criteria": false,
+   "impl_refs": 0,
+   "test_citations": 0,
+   "static_defects": [
+    "no_implementation_mapping",
+    "no_test_citation",
+    "no_acceptance_criteria"
+   ]
+  }
+ ]
+}
