@@ -1,10 +1,10 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-26T23:36:51Z",
- "session": "Stage 65 \u2014 live AI-driven closed-loop implementation qualified (review branch), security hardening, hierarchical delegation runtime and live two-subtask qualification; continue from here",
+ "generated_at": "2026-12-26T23:52:25Z",
+ "session": "Stage 66 \u2014 Genesis review branch independently reviewed and merged; F008 disposition resolved; universal capability registry, safe filesystem, pagination and terminal backend adapters added; continue from here",
  "repository_heads": {
-  "Aetherius_One": "Stage 65 implementation on top of Stage 64 main 4e0a5c53b79b936dd47fb8f9dfbb00fe663f4e9511dbe538fc4ad8bfd4bdb305 (re-verify remote head)",
-  "Genesis": "main 50a35c3d4f295f79227221596fe8f7ad917e2e75; review branch stage65/genesis-bridge-optional at 67024e23dfd293a044f4923ee7a0878955cbee31 (NOT merged)",
+  "Aetherius_One": "Stage 66 implementation on top of Stage 65 main 12678ad031af0f825b4f0b67f8cf0ef4fdc574c4cfd1fbfa6eedb09424a3bd0e (re-verify remote head)",
+  "Genesis": "a35fd5bbd44aea83e0ee458968e981ca48bfc22c (merge of reviewed stage65/genesis-bridge-optional commit 7cba3066; post-merge CI 52027224212 success)",
   "Aetherius-OS": "4139a4d53b5f (last observed)",
   "Agent-Bridge": "5c700d658454 (last observed)",
   "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
@@ -73,13 +73,14 @@
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
-  "cd Aetherius_One; python3 -m unittest harness.tests.test_stage65_delegation harness.tests.test_stage64_closed_loop harness.tests.test_stage63_live_workers",
+  "cd Aetherius_One; python3 -m unittest harness.tests.test_stage66_universal harness.tests.test_stage65_delegation harness.tests.test_stage64_closed_loop harness.tests.test_stage63_live_workers",
   "python3 tools/acceptance_review.py --check",
-  "review Genesis branch stage65/genesis-bridge-optional commit 67024e23 independently before merge; do not auto-merge",
-  "process Batch A 16 acceptance candidates under strengthened validators",
-  "continue Aetherius OS ISA v2 integration; Genesis model loading/inference/Hive Mind qualification; AUDF/Tri-Compute/AgentBridge/IDE/MAT/TASK-SYNC waves",
-  "qualify INF-149 distributed multi-host coordination in genuinely separate environments",
-  "implement resumable cross-process continuous worker queue over durable worker_results/delegation state"
+  "configure qualified remote isolated runner for arbitrary terminal/browser/computer tasks; keep iOS unsupported explicit",
+  "process Batch A 16 acceptance candidates (LEAD-A)",
+  "Genesis model loading/inference/Hive Mind qualification (LEAD-B)",
+  "Aetherius OS ISA v2 compute-worker integration + AUDF/Tri-Compute (LEAD-C)",
+  "ecosystem integration: Agent Bridge/Aetherius ONE/IDE/MAT/Ergynth standalone+integrated (LEAD-D)",
+  "INF-149 distributed multi-host coordination qualification"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -451,6 +452,46 @@
   "productivity": {
    "store_records": "see reports/stage65-live-implementation-and-delegation.json"
   },
+  "additional_spend_gbp": 0
+ },
+ "stage66_delivery": {
+  "genesis_review_merge": {
+   "reviewed_commit": "7cba30668396e0af11bb5b8198b4483bf5ae243a",
+   "merged_commit": "a35fd5bbd44aea83e0ee458968e981ca48bfc22c",
+   "branch_ci": {
+    "run_id": 52027146930,
+    "conclusion": "success"
+   },
+   "post_merge_ci": {
+    "run_id": 52027224212,
+    "conclusion": "success"
+   },
+   "review_report": "reports/stage66-genesis-independent-review.json",
+   "finding_fixed": "initial test lacked RuntimeError assertion for unavailable AgentBridge; branch remediated and CI now runs tests.test_aetherius_bridge_optional (5/5 pass)",
+   "verdict": "accepted under owner-delegated automated review (non-human); merged to main"
+  },
+  "f008_disposition": {
+   "report": "reports/stage66-f008-disposition.json",
+   "verdict": "resolved",
+   "basis": "mandatory persistence, atomic restricted store, sanitisation, invalid rejection, idempotency/conflict, abrupt-exit recovery and live OpenCode Go activation evidence; automated non-human review"
+  },
+  "universal_capability_foundation": {
+   "capability_registry": "harness/capability_registry.py dynamic descriptors/discovery/permission/environment/security gate; 26 descriptors (23 available, 2 requires_remote, 1 pending)",
+   "inventory": "registry/UNIVERSAL_CAPABILITY_INVENTORY.json",
+   "filesystem": "harness/universal_filesystem.py scoped copy/move/delete/hash/glob/archive create/extract with symlink and zip-slip rejection",
+   "pagination": "harness/http_pagination.py offset/cursor/next-link/HTML pagination with dedup, loop/budget detection, completion and provenance",
+   "terminal_backend": "harness/command_executor.py POSIX isolated host command + background process with env credential stripping, cwd confinement, timeouts, output cap, resource limits; explicit environment_unsupported on iOS and remote routing required",
+   "browser_computer": "descriptor/interface status requires_remote; no iOS native browser/computer backend claimed; use app browser tools or qualified remote Playwright/browser-use backend",
+   "tests": "harness/tests/test_stage66_universal.py (8 tests)"
+  },
+  "still_not_available": [
+   "kernel/container/network isolation for untrusted tests on iOS; remote isolated execution environment required",
+   "full Playwright/browser-use/computer-use remote backend configuration",
+   "distributed multi-host leasing INF-149 qualification",
+   "Batch A 16 acceptance decisions still pending; accepted remains 10/620",
+   "AUDF F001-F046, Tri-Compute, TASK-SYNC and broad functional waves pending",
+   "Genesis actual model loading/inference/Hive Mind runtime qualification pending"
+  ],
   "additional_spend_gbp": 0
  }
 }

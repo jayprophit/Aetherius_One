@@ -1,0 +1,830 @@
+{
+ "capabilities": [
+  "ai.chat",
+  "ai.concurrent",
+  "ai.discovery",
+  "ai.usage",
+  "browser.automation",
+  "browser.fetch",
+  "computer.browser",
+  "computer.use",
+  "distributed.fencing",
+  "distributed.heartbeat",
+  "distributed.lease",
+  "evidence.collect",
+  "filesystem.archive.create",
+  "filesystem.archive.extract",
+  "filesystem.copy",
+  "filesystem.create",
+  "filesystem.delete",
+  "filesystem.glob",
+  "filesystem.hash",
+  "filesystem.inspect",
+  "filesystem.list",
+  "filesystem.move",
+  "filesystem.patch",
+  "filesystem.patch.preview",
+  "filesystem.read",
+  "filesystem.regex",
+  "filesystem.rename",
+  "filesystem.search",
+  "filesystem.traverse",
+  "filesystem.write",
+  "git.branch",
+  "git.clone",
+  "git.commit",
+  "git.merge",
+  "git.worktree",
+  "github.actions",
+  "github.issues",
+  "github.pull_requests",
+  "github.releases",
+  "github.repos",
+  "input.keyboard",
+  "input.mouse",
+  "mcp.discover",
+  "mcp.invoke",
+  "orchestration.delegate",
+  "orchestration.integrate",
+  "pagination.http",
+  "process.execute",
+  "process.manage",
+  "review.request",
+  "screen.capture",
+  "shell",
+  "terminal.background",
+  "terminal.exec",
+  "testing.execute",
+  "testing.unittest",
+  "web.research"
+ ],
+ "generated_at": "2026-12-26T23:51:55Z",
+ "note": "Conservative inventory; requires_remote/pending items are not claimed implemented on iOS.",
+ "schema": "aetherius.capability-registry/v1",
+ "stage": "66",
+ "status_counts": {
+  "available": 23,
+  "pending": 1,
+  "requires_remote": 2
+ },
+ "tool_count": 26,
+ "tools": [
+  {
+   "backend": "implementation_executor.WorkspaceTools",
+   "capabilities": [
+    "filesystem.write",
+    "filesystem.patch"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "atomic_executor_journal",
+    "output_digest"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "apply_patch",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "inspect_repository"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "harness.universal_filesystem",
+   "capabilities": [
+    "filesystem.archive.create"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "scope_check",
+    "output_digest"
+   ],
+   "input_schema": {
+    "required": [
+     "paths",
+     "archive"
+    ],
+    "type": "object"
+   },
+   "name": "archive_create",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "filesystem.write"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "harness.universal_filesystem",
+   "capabilities": [
+    "filesystem.archive.extract"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "zip_slip_checks",
+    "scope_check"
+   ],
+   "input_schema": {
+    "required": [
+     "archive",
+     "destination"
+    ],
+    "type": "object"
+   },
+   "name": "archive_extract",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "filesystem.write"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "remote Playwright/browser-use adapter (not configured on iOS)",
+   "capabilities": [
+    "browser.automation",
+    "computer.browser"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_remote_browser"
+   ],
+   "evidence_requirements": [
+    "screenshot",
+    "dom_or_accessibility_snapshot",
+    "action_log"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "browser_automation",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "browser.control"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "remote_isolated",
+   "status": "requires_remote"
+  },
+  {
+   "backend": "harness.http_pagination",
+   "capabilities": [
+    "browser.fetch",
+    "pagination.http",
+    "web.research"
+   ],
+   "description": "",
+   "environments": [
+    "any"
+   ],
+   "evidence_requirements": [
+    "completion_condition",
+    "record_ids",
+    "provenance"
+   ],
+   "input_schema": {
+    "required": [
+     "source"
+    ],
+    "type": "object"
+   },
+   "name": "browser_http_paginate",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "network.read"
+   ],
+   "resource_requirements": {
+    "max_pages": 100,
+    "max_records": 5000
+   },
+   "result_format": "json",
+   "security_classification": "read_only_external",
+   "status": "available"
+  },
+  {
+   "backend": "native/remote computer-use adapter (pending qualification)",
+   "capabilities": [
+    "computer.use",
+    "input.mouse",
+    "input.keyboard",
+    "screen.capture"
+   ],
+   "description": "",
+   "environments": [
+    "authorised_remote_desktop_or_mobile"
+   ],
+   "evidence_requirements": [
+    "screen_capture",
+    "action_log"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "computer_use",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "computer.control"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "remote_isolated",
+   "status": "requires_remote"
+  },
+  {
+   "backend": "harness.universal_filesystem",
+   "capabilities": [
+    "filesystem.copy"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "scope_check",
+    "output_digest"
+   ],
+   "input_schema": {
+    "required": [
+     "source",
+     "destination"
+    ],
+    "type": "object"
+   },
+   "name": "copy_path",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "filesystem.write"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "harness.delegation",
+   "capabilities": [
+    "orchestration.delegate",
+    "orchestration.integrate"
+   ],
+   "description": "",
+   "environments": [
+    "any"
+   ],
+   "evidence_requirements": [
+    "child_digests",
+    "parent_integration",
+    "depth_limit"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "delegation",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "orchestration.lead"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "trusted_local",
+   "status": "available"
+  },
+  {
+   "backend": "harness.universal_filesystem",
+   "capabilities": [
+    "filesystem.delete"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "scope_check",
+    "audit_record"
+   ],
+   "input_schema": {
+    "required": [
+     "path"
+    ],
+    "type": "object"
+   },
+   "name": "delete_path",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "filesystem.delete"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "AgentBridge/ProgrammeControlStore extension (pending multi-host qualification)",
+   "capabilities": [
+    "distributed.lease",
+    "distributed.heartbeat",
+    "distributed.fencing"
+   ],
+   "description": "",
+   "environments": [
+    "multi_host_authoritative_store"
+   ],
+   "evidence_requirements": [
+    "multi_host_test"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "distributed_lease",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "distributed.coordinate"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "remote_isolated",
+   "status": "pending"
+  },
+  {
+   "backend": "git smart HTTP / GitHub API adapters",
+   "capabilities": [
+    "git.clone",
+    "git.commit",
+    "git.branch",
+    "git.merge",
+    "git.worktree"
+   ],
+   "description": "",
+   "environments": [
+    "any"
+   ],
+   "evidence_requirements": [
+    "commit_sha",
+    "remote_verification"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "git_operations",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "repository.write"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "trusted_local",
+   "status": "available"
+  },
+  {
+   "backend": "GitHub REST API adapters",
+   "capabilities": [
+    "github.repos",
+    "github.issues",
+    "github.pull_requests",
+    "github.actions",
+    "github.releases"
+   ],
+   "description": "",
+   "environments": [
+    "any"
+   ],
+   "evidence_requirements": [
+    "api_operation_receipt"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "github_operations",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "github.authorised"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "trusted_local",
+   "status": "available"
+  },
+  {
+   "backend": "harness.universal_filesystem",
+   "capabilities": [
+    "filesystem.glob",
+    "filesystem.traverse",
+    "filesystem.search"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "scope_check"
+   ],
+   "input_schema": {
+    "required": [
+     "pattern"
+    ],
+    "type": "object"
+   },
+   "name": "glob_search",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "inspect_repository"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "read_only_external",
+   "status": "available"
+  },
+  {
+   "backend": "harness.universal_filesystem",
+   "capabilities": [
+    "filesystem.hash",
+    "filesystem.inspect"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "sha256"
+   ],
+   "input_schema": {
+    "required": [
+     "path"
+    ],
+    "type": "object"
+   },
+   "name": "hash_file",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "inspect_repository"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "read_only_external",
+   "status": "available"
+  },
+  {
+   "backend": "implementation_executor.WorkspaceTools",
+   "capabilities": [
+    "filesystem.list",
+    "filesystem.traverse"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "atomic_executor_journal",
+    "output_digest"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "list_dir",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "inspect_repository"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "harness.mcp / app MCP bridge",
+   "capabilities": [
+    "mcp.discover",
+    "mcp.invoke"
+   ],
+   "description": "",
+   "environments": [
+    "any"
+   ],
+   "evidence_requirements": [
+    "server_permission",
+    "tool_result"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "mcp_tools",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "mcp.authorised"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "read_only_external",
+   "status": "available"
+  },
+  {
+   "backend": "harness.universal_filesystem",
+   "capabilities": [
+    "filesystem.move",
+    "filesystem.rename"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "scope_check",
+    "output_digest"
+   ],
+   "input_schema": {
+    "required": [
+     "source",
+     "destination"
+    ],
+    "type": "object"
+   },
+   "name": "move_path",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "filesystem.write"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "implementation_executor.WorkspaceTools",
+   "capabilities": [
+    "filesystem.patch.preview"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "atomic_executor_journal",
+    "output_digest"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "propose_patch",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "inspect_repository"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "OpenCode Go (primary), OpenRouter free (optional)",
+   "capabilities": [
+    "ai.chat",
+    "ai.discovery",
+    "ai.usage",
+    "ai.concurrent"
+   ],
+   "description": "",
+   "environments": [
+    "any"
+   ],
+   "evidence_requirements": [
+    "provider_receipt",
+    "usage_meter"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "provider_inference",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "ai.provider.authorised"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "trusted_local",
+   "status": "available"
+  },
+  {
+   "backend": "implementation_executor.WorkspaceTools",
+   "capabilities": [
+    "filesystem.read",
+    "filesystem.inspect"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "atomic_executor_journal",
+    "output_digest"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "read_file",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "inspect_repository"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "harness.implementation_executor",
+   "capabilities": [
+    "review.request",
+    "evidence.collect"
+   ],
+   "description": "",
+   "environments": [
+    "any"
+   ],
+   "evidence_requirements": [
+    "independent_review_required"
+   ],
+   "input_schema": {
+    "required": [
+     "summary"
+    ],
+    "type": "object"
+   },
+   "name": "request_review",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "request_review"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "trusted_local",
+   "status": "available"
+  },
+  {
+   "backend": "harness.command_executor",
+   "capabilities": [
+    "terminal.exec",
+    "process.execute",
+    "shell"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_remote_or_posix_host"
+   ],
+   "evidence_requirements": [
+    "stdout_stderr_digest",
+    "exit_code",
+    "timeout_policy"
+   ],
+   "input_schema": {
+    "required": [
+     "command"
+    ],
+    "type": "object"
+   },
+   "name": "run_terminal_command",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "terminal.execute"
+   ],
+   "resource_requirements": {
+    "max_output_bytes": 200000,
+    "timeout_seconds": 60
+   },
+   "result_format": "json",
+   "security_classification": "remote_isolated",
+   "status": "available"
+  },
+  {
+   "backend": "tools/live_implementation_cli.py:run-test",
+   "capabilities": [
+    "testing.unittest",
+    "testing.execute",
+    "evidence.collect"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "test_result_bound_to_workroot",
+    "credential_stripped_env"
+   ],
+   "input_schema": {
+    "required": [
+     "target"
+    ],
+    "type": "object"
+   },
+   "name": "run_tests",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "run_tests"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "implementation_executor.WorkspaceTools",
+   "capabilities": [
+    "filesystem.search",
+    "filesystem.regex"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "atomic_executor_journal",
+    "output_digest"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "search_text",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "inspect_repository"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  },
+  {
+   "backend": "harness.command_executor",
+   "capabilities": [
+    "terminal.background",
+    "process.manage"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_remote_or_posix_host"
+   ],
+   "evidence_requirements": [
+    "process_id",
+    "signal_policy"
+   ],
+   "input_schema": {
+    "required": [
+     "command"
+    ],
+    "type": "object"
+   },
+   "name": "start_background_process",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "terminal.execute"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "remote_isolated",
+   "status": "available"
+  },
+  {
+   "backend": "implementation_executor.WorkspaceTools",
+   "capabilities": [
+    "filesystem.write",
+    "filesystem.create"
+   ],
+   "description": "",
+   "environments": [
+    "isolated_worktree"
+   ],
+   "evidence_requirements": [
+    "atomic_executor_journal",
+    "output_digest"
+   ],
+   "input_schema": {
+    "type": "object"
+   },
+   "name": "write_file",
+   "registered_at": "2026-12-26T23:51:55Z",
+   "required_permissions": [
+    "inspect_repository"
+   ],
+   "resource_requirements": {},
+   "result_format": "json",
+   "security_classification": "untrusted_generated",
+   "status": "available"
+  }
+ ]
+}
