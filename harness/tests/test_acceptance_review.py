@@ -33,7 +33,11 @@ class AcceptanceReviewTests(unittest.TestCase):
             self.assertEqual(len(ev["clean_runner_report_sha256"]), 64)
             self.assertIn(len(ev["commit"]), (40, 64))  # Aetherius_One uses SHA-256 object names (64 hex)
             self.assertTrue(ev["implementation_files"])
-            self.assertGreaterEqual(len(ev["reviewer_probe"]["sha256"]), 64)
+            if "reviewer_probe" in ev:
+                self.assertGreaterEqual(len(ev["reviewer_probe"]["sha256"]), 64)
+            else:
+                # Stage 47 decision form: in-process re-execution results and/or boolean probe results
+                self.assertTrue(ev.get("reviewer_reruns") or ev.get("reviewer_probes"), d["requirement_id"])
             self.assertIn(d["decision"], ("accepted", "accepted_with_conditions", "returned_for_remediation", "rejected"))
 
     def test_reviewer_identity_is_honest(self):

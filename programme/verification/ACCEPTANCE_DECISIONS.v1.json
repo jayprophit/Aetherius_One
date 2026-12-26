@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-decisions/v1",
- "generated_at": "2026-12-26T12:27:33Z",
+ "generated_at": "2026-12-26T13:28:05Z",
  "packets_schema": "aetherius.acceptance-review-packets/v1",
  "reports_registry": [
   {
@@ -190,16 +190,43 @@
  },
  "summary": {
   "requirements_with_criteria": 35,
-  "decisions_recorded": 4,
-  "accepted": 4,
+  "decisions_recorded": 7,
+  "accepted": 6,
   "accepted_with_conditions": 0,
-  "returned_for_remediation": 0,
+  "returned_for_remediation": 1,
   "rejected": 0,
-  "awaiting_reviewer": 31,
+  "awaiting_reviewer": 28,
   "stale_decisions": 0,
   "requirements_total_population": 620
  },
  "decisions": [
+  {
+   "requirement_id": "INF-022",
+   "decision": "accepted",
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage47",
+   "report": "ACCEPTANCE_CHECKS_51946976564.json",
+   "decided_at": "2026-12-26T13:27:29Z",
+   "file": "programme/verification/decisions/INF-022.json"
+  },
+  {
+   "requirement_id": "INF-023",
+   "decision": "returned_for_remediation",
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage47",
+   "report": "ACCEPTANCE_CHECKS_51946976564.json",
+   "decided_at": "2026-12-26T13:27:29Z",
+   "file": "programme/verification/decisions/INF-023.json"
+  },
+  {
+   "requirement_id": "INF-047",
+   "decision": "accepted",
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage47",
+   "report": "ACCEPTANCE_CHECKS_51946976564.json",
+   "decided_at": "2026-12-26T13:27:29Z",
+   "file": "programme/verification/decisions/INF-047.json"
+  },
   {
    "requirement_id": "INF-411",
    "decision": "accepted",

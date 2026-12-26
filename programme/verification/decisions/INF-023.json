@@ -1,0 +1,64 @@
+{
+ "schema": "aetherius.acceptance-decision/v1",
+ "requirement_id": "INF-023",
+ "decided_at": "2026-12-26T13:27:29Z",
+ "decision": "returned_for_remediation",
+ "outstanding_conditions": [],
+ "reviewer": {
+  "identity": "pi-review-38848-stage47",
+  "kind": "automated-agent-reviewer",
+  "human": false,
+  "session": "38848 Stage 47 (separate from implementing sessions)",
+  "independence_statement": "Separate session; reviewer read the cited tests and implementation, re-executed the cited test node in-process, and ran reviewer-owned probes. Same AI system as implementer (not human). Evidence bound to commit and file digests.",
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ]
+ },
+ "criteria_evaluation": {
+  "INF-023-batch1-AC1": {
+   "verdict": "fail",
+   "basis": "the cited test R9.test_recovery_reservation_before_execution_and_no_free_completion exercises workflow reservation/budget recovery, not harness.validation.validate_checkpoint (the requirement's cited implementation evidence) nor a continuous-improvement mechanism. The criterion 'behaviour named by this requirement is exercised by the cited test' is therefore not satisfied."
+  },
+  "INF-023-batch1-AC2": {
+   "verdict": "pass",
+   "basis": "the cited node does pass in the clean runner, but it tests unrelated behaviour"
+  },
+  "INF-023-batch1-AC3": {
+   "verdict": "partial",
+   "basis": "recorded limitation (human/reviewer-driven improvement) is acceptable in scope, but cannot be evaluated as satisfied for a requirement whose cited evidence does not exercise it"
+  }
+ },
+ "evidence": {
+  "assurance_level": "L3",
+  "assurance_basis": "L2 clean-runner reproduction (report below) + L3 separate-session reviewer with in-process re-execution and reviewer probes; L4/L5 not performed",
+  "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+  "clean_runner_report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+  "test_run_id": 51946976564,
+  "implementation_files": {
+   "harness/tests/test_round9.py": "f0af764f40f98e8c10f68fb3770b09638c6e28b922de4fcc57b75f0e2535c6cd"
+  },
+  "criteria_binding": {
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "reviewer_reruns": [
+   {
+    "test": "harness.tests.test_round9.R9.test_recovery_reservation_before_execution_and_no_free_completion",
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+   }
+  ],
+  "reviewer_probes": null
+ },
+ "findings": [
+  "Citation relevance defect: cited test exercises budget reservation recovery, not validate_checkpoint/continuous improvement.",
+  "Implementation evidence lists harness/validation.py:validate_checkpoint and docs/FOUNDATION_HARDENING_REPORT.md; no cited test covers validate_checkpoint."
+ ],
+ "remediation": [
+  "Cite (or add) a test that exercises harness/validation.py:validate_checkpoint, or re-elaborate the requirement against the actually-tested recovery/reservation behaviour via the crosswalk owner process.",
+  "Re-submit after the clean runner re-executes with the corrected citation; crosswalk digest changes must be rebound by the register owner (not silently edited)."
+ ]
+}

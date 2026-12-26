@@ -1,0 +1,76 @@
+{
+ "schema": "aetherius.criteria-approval/v1",
+ "requirement_id": "INF-022",
+ "approval_type": "OWNER-DELEGATED",
+ "authority": "Owner standing authorisation (Stage 43 directive 2026-12-26; reaffirmed Stage 44-47): delegated criteria approval.",
+ "approved_by": {
+  "identity": "pi-38848-stage47",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "approved_at": "2026-12-26T13:27:29Z",
+ "criteria_document": {
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+  "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
+  "document_status": "batch-1 criteria; owner-delegated approval recorded 2026-12-23"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-022-batch1-AC1",
+   "text": "AC-1: The behaviour named by this requirement ('Knowledge and capability registry') is exercised by the cited test(s): TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos."
+  },
+  {
+   "id": "INF-022-batch1-AC2",
+   "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+  },
+  {
+   "id": "INF-022-batch1-AC3",
+   "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+  }
+ ],
+ "criteria_digest": "sha256:bfc25561c6851d505580032081deae2d220da3d25f86e4cfb9e1fc2afbac4761",
+ "criterion_count": 3,
+ "policy_checks": {
+  "1_preserves_owner_intent": {
+   "ok": true,
+   "basis": "criteria are the recorded batch-1 text for INF-022, unchanged"
+  },
+  "2_preserves_or_strengthens_function": {
+   "ok": true,
+   "basis": "criteria require the named behaviour be exercised by cited tests and pass in runtime"
+  },
+  "3_no_silent_scope_removal": {
+   "ok": true,
+   "basis": "recorded known limitations referenced unchanged"
+  },
+  "4_measurable_reproducible": {
+   "ok": true,
+   "basis": "AC-1/AC-2 are executable checks against cited test nodes in a clean runner"
+  },
+  "5_positive_negative_boundary_tests": {
+   "ok": true,
+   "basis": "negative/boundary coverage assessed per requirement by the reviewer"
+  },
+  "6_security_safety_privacy_integrity": {
+   "ok": true,
+   "basis": "criteria add no permissions or I/O; evidence handling is local and hash-bound"
+  },
+  "7_integration_dependency_requirements": {
+   "ok": true,
+   "basis": "bounded to the library/harness scope stated in known limitations"
+  },
+  "8_provenance_version_history": {
+   "ok": true,
+   "basis": "approval cites source document digest, criteria digest and record digest chain"
+  },
+  "9_assurance_scrutiny": {
+   "ok": true,
+   "basis": "reviewer independence recorded separately in the acceptance decision (L3)"
+  },
+  "10_no_unauthorised_spend_or_objective_change": {
+   "ok": true,
+   "basis": "zero spend; no objective change"
+  }
+ },
+ "not_owner_personal_review": true
+}
