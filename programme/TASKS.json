@@ -1,21 +1,21 @@
 {
   "counts": {
     "by_priority": {
-      "P0": 15,
-      "P1": 112,
-      "P2": 34
+      "P0": 16,
+      "P1": 119,
+      "P2": 35
     },
     "by_project": {
-      "Aetherius-OS": 53,
-      "Aetherius_One": 90,
-      "Agent-Bridge": 5,
-      "Genesis": 5,
-      "MAT": 8
+      "Aetherius-OS": 56,
+      "Aetherius_One": 92,
+      "Agent-Bridge": 7,
+      "Genesis": 6,
+      "MAT": 9
     },
     "completed": 10,
-    "total": 161
+    "total": 170
   },
-  "generated_at": "2026-12-25T10:36:23Z",
+  "generated_at": "2026-12-26T10:11:52.722507Z",
   "note": "Tasks are queued obligations generated from authoritative records; none are marked complete. Tasks can be registered into harness/programme_control.ProgrammeControlStore for leasing and evidence. Research candidates are not auto-converted into mandatory requirements.",
   "schema": "aetherius.programme-tasks/v1",
   "source_revision": "Aetherius_One b4dc669 + recovered 38848/29745/38543 records",
@@ -4358,6 +4358,276 @@
       ],
       "task_id": "TASK-OS-BRIDGE-003",
       "title": "Remediate residual Tri-Compute review findings (Stage 35 v3)"
+    },
+    {
+      "acceptance_criteria": [
+        "Verify owner-controlled backup and restore; review project-level licence and dependency notices",
+        "Inspect knowledge.db and JSON read-only in a private workspace, classify approved fields, detect secrets and private data",
+        "Record exclusions for competitor captures, generated builds, dependencies, logs and private evidence; do not publish raw database or delete source"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "private read-only schema/rights review",
+        "backup/restore digest",
+        "sanitised disposition report"
+      ],
+      "execution_environment": "owner-private-workspace",
+      "priority": "P0",
+      "project": "Aetherius_One",
+      "source_refs": [
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/knowledge_fabric/evidence/polsia-component-intake.v1.json",
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/docs/migrations/POLSIA-INTAKE-2026-12-26.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "polsia",
+        "migration",
+        "provenance"
+      ],
+      "task_id": "TASK-POLSIA-PRESERVATION",
+      "title": "Audit Polsia preservation, rights and sensitive artifacts"
+    },
+    {
+      "acceptance_criteria": [
+        "Verify pinned manifest source and destination refs; run adapter + full applicable CI",
+        "Review metadata-only scope, FTS5 fallback, privacy, provenance, bounded input and non-execution",
+        "Independent review and canonical integration only after applicable standing checks pass"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "pinned commit",
+        "CI runs",
+        "review verdict"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Agent-Bridge",
+      "source_refs": [
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/knowledge_fabric/evidence/polsia-component-intake.v1.json",
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/docs/migrations/POLSIA-INTAKE-2026-12-26.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "polsia",
+        "migration",
+        "provenance"
+      ],
+      "task_id": "TASK-POLSIA-QUALIFICATION",
+      "title": "Qualify and integrate pinned Polsia metadata intake"
+    },
+    {
+      "acceptance_criteria": [
+        "Map role/task/approval/retry/REA mechanisms to existing Hive Mind and ProgrammeControlStore; no second scheduler or budget authority",
+        "Run scoped end-to-end task with evidence, approval and recovery"
+      ],
+      "dependencies": [
+        "TASK-POLSIA-QUALIFICATION",
+        "TASK-POLSIA-PRESERVATION"
+      ],
+      "evidence_required": [
+        "existing task crosswalk",
+        "integration tests",
+        "review"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Aetherius_One",
+      "source_refs": [
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/knowledge_fabric/evidence/polsia-component-intake.v1.json",
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/docs/migrations/POLSIA-INTAKE-2026-12-26.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "polsia",
+        "migration",
+        "provenance"
+      ],
+      "task_id": "TASK-POLSIA-ONE",
+      "title": "Reconcile Polsia business team and REA workflow with programme control"
+    },
+    {
+      "acceptance_criteria": [
+        "Use existing ContextBroker, ToolRegistry and providers for approved documents and authenticated tools",
+        "Reject unsafe network input, redirects/private hosts, unapproved actions and replay; bound body sizes and use transactional idempotency",
+        "Test denial paths, local search quality and sandbox-only connector execution"
+      ],
+      "dependencies": [
+        "TASK-POLSIA-QUALIFICATION",
+        "TASK-POLSIA-PRESERVATION"
+      ],
+      "evidence_required": [
+        "security regressions",
+        "benchmark and provenance",
+        "integration CI"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Agent-Bridge",
+      "source_refs": [
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/knowledge_fabric/evidence/polsia-component-intake.v1.json",
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/docs/migrations/POLSIA-INTAKE-2026-12-26.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "polsia",
+        "migration",
+        "provenance"
+      ],
+      "task_id": "TASK-POLSIA-AB",
+      "title": "Qualify Polsia-inspired ranked search and connectors within Agent Bridge"
+    },
+    {
+      "acceptance_criteria": [
+        "Validate SQLite schema, approved-field export and Graphify namespaces; ingest into existing KnowledgeGraphStore, not a second store",
+        "Reconcile role and consent-aware speech/camera/memory interaction with native Genesis identity; no raw private or third-party content transfer",
+        "Prove deterministic replay, dedupe and policy checks"
+      ],
+      "dependencies": [
+        "TASK-POLSIA-QUALIFICATION",
+        "TASK-POLSIA-PRESERVATION"
+      ],
+      "evidence_required": [
+        "approved export manifest",
+        "graph import/replay tests",
+        "privacy review"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Genesis",
+      "source_refs": [
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/knowledge_fabric/evidence/polsia-component-intake.v1.json",
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/docs/migrations/POLSIA-INTAKE-2026-12-26.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "polsia",
+        "migration",
+        "provenance"
+      ],
+      "task_id": "TASK-POLSIA-GENESIS",
+      "title": "Map approved Hive data into Genesis knowledge and assistant interaction"
+    },
+    {
+      "acceptance_criteria": [
+        "Map company/role/order/complaint/contract notice workflows onto existing app services",
+        "Original accessible responsive UI, settings, tenant isolation, no competitor visual assets",
+        "Demonstrate create order through fulfilment with audit and rollback or failure handling"
+      ],
+      "dependencies": [
+        "TASK-POLSIA-QUALIFICATION",
+        "TASK-POLSIA-PRESERVATION"
+      ],
+      "evidence_required": [
+        "app capability crosswalk",
+        "browser and state tests",
+        "security and UI review"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Aetherius-OS",
+      "source_refs": [
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/knowledge_fabric/evidence/polsia-component-intake.v1.json",
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/docs/migrations/POLSIA-INTAKE-2026-12-26.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "polsia",
+        "migration",
+        "provenance"
+      ],
+      "task_id": "TASK-POLSIA-OS-BUSINESS",
+      "title": "Integrate original business workspace, procurement and operations"
+    },
+    {
+      "acceptance_criteria": [
+        "Reuse existing CommerceService and FinanceService; local invoice/receipt/refund and deterministic paper-only backtest",
+        "Keep real settlement, payments or trades disabled; validate arithmetic, risk controls and explicit human approvals",
+        "No financial performance claims without independent evidence"
+      ],
+      "dependencies": [
+        "TASK-POLSIA-QUALIFICATION",
+        "TASK-POLSIA-PRESERVATION"
+      ],
+      "evidence_required": [
+        "test ledger",
+        "independent arithmetic oracles",
+        "security review"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Aetherius-OS",
+      "source_refs": [
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/knowledge_fabric/evidence/polsia-component-intake.v1.json",
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/docs/migrations/POLSIA-INTAKE-2026-12-26.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "polsia",
+        "migration",
+        "provenance"
+      ],
+      "task_id": "TASK-POLSIA-OS-FINANCE",
+      "title": "Qualify commerce and treasury prototypes in test mode"
+    },
+    {
+      "acceptance_criteria": [
+        "Map source cloud policy, ownership and export concepts to existing Aetherius cloud control plane and AUDF",
+        "Test quota exhaustion, failover, data routing, backup/restore, revocation and zero-spend budget denial"
+      ],
+      "dependencies": [
+        "TASK-POLSIA-QUALIFICATION",
+        "TASK-POLSIA-PRESERVATION"
+      ],
+      "evidence_required": [
+        "quota and fault-injection evidence",
+        "policy tests",
+        "CI"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P1",
+      "project": "Aetherius-OS",
+      "source_refs": [
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/knowledge_fabric/evidence/polsia-component-intake.v1.json",
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/docs/migrations/POLSIA-INTAKE-2026-12-26.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "polsia",
+        "migration",
+        "provenance"
+      ],
+      "task_id": "TASK-POLSIA-OS-CLOUD",
+      "title": "Reconcile free-first cloud, privacy and governance mechanisms"
+    },
+    {
+      "acceptance_criteria": [
+        "Link applicable source-deduplication and review/report workflows to the existing MAT evidence contracts and TASK-MAT-003; do not duplicate scientific registries",
+        "Verify provenance and evidence-class boundaries; do not import business data or unsupported material claims"
+      ],
+      "dependencies": [
+        "TASK-POLSIA-QUALIFICATION",
+        "TASK-POLSIA-PRESERVATION"
+      ],
+      "evidence_required": [
+        "typed crosswalk",
+        "science evidence regression",
+        "review"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P2",
+      "project": "MAT",
+      "source_refs": [
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/knowledge_fabric/evidence/polsia-component-intake.v1.json",
+        "https://github.com/jayprophit/Agent-Bridge/blob/a25446a68ad87107b17647d6f6fb7607a2fab281/docs/migrations/POLSIA-INTAKE-2026-12-26.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "polsia",
+        "migration",
+        "provenance"
+      ],
+      "task_id": "TASK-POLSIA-MAT",
+      "title": "Evaluate Polsia workflow patterns for MAT research and provenance"
     }
   ]
 }

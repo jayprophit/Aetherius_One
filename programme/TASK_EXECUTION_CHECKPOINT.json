@@ -72,9 +72,9 @@
     }
   ],
   "completed_count": 10,
-  "generated_at": "2026-12-25T14:23:59Z",
+  "generated_at": "2026-12-26T10:11:52.722507Z",
   "journal_all_digests_verified": true,
-  "journal_events": 40,
+  "journal_events": 49,
   "lifecycle": [
     "register_task",
     "acquire_lease",
@@ -84,8 +84,8 @@
     "complete_task(evidence_digest)"
   ],
   "mechanism": "harness/programme_control.py (ProgrammeControlStore)",
-  "note": "Tasks executed on the iPad local worker; independent acceptance is a separate gate and remains 0.",
+  "note": "Tasks executed on the iPad local worker; independent acceptance is a separate gate and remains 0. Polsia intake follow-up: nine queued tasks registered (not completed), using the existing store; 151 earlier queued tasks remain outside the live store.",
   "schema": "aetherius.task-execution-checkpoint/v1",
-  "state_revision": 40,
+  "state_revision": 49,
   "worker": "session-32772-local-worker (iPad Pi shell/Python)"
 }
