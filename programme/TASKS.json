@@ -12,10 +12,10 @@
    "Genesis": 7,
    "MAT": 9
   },
-  "completed": 13,
+  "completed": 14,
   "total": 173
  },
- "generated_at": "2026-12-26T10:53:17.213615+00:00",
+ "generated_at": "2026-12-26T11:47:00.105013+00:00",
  "note": "Existing authoritative task registry reconciled with live ProgrammeControlStore. Completed means task-local evidence, not independent requirement acceptance.",
  "schema": "aetherius.programme-tasks/v1",
  "source_revision": "Aetherius_One b4dc669 + recovered 38848/29745/38543 records",
@@ -63,12 +63,17 @@
    "source_refs": [
     "SYNC-F002"
    ],
-   "status": "queued",
+   "status": "completed",
    "tags": [
     "programme-control"
    ],
    "task_id": "TASK-SYNC-002",
-   "title": "Demonstrate live cross-session task coordination via programme control store"
+   "title": "Demonstrate live cross-session task coordination via programme control store",
+   "completion_evidence": {
+    "completed_at": "2026-12-26T11:47:00.105013+00:00",
+    "evidence_digest": "sha256:2f6446ba3a44dd831dd0c48c911727f40a523250ede41f03f76501c73a8d5828",
+    "independent_verification": false
+   }
   },
   {
    "acceptance_criteria": [
