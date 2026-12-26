@@ -1,9 +1,9 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-26T15:38:46Z",
+ "generated_at": "2026-12-26T15:51:18Z",
  "session": "Stage 62 \u2014 security remediation, acceptance validation and durable worker persistence (continue from here)",
  "repository_heads": {
-  "Aetherius_One": "Stage 62 remediation commit on top of Stage 61 merge becb3e05 (primary main; re-verify remote head)",
+  "Aetherius_One": "verified Stage 62 remediation commit 594315e11c6697ee6946757f7582db7e41711f427f69cc1e0f235309ace8da4c on top of Stage 61 merge becb3e05 (re-verify remote head; this state update follows it)",
   "Genesis": "afe45f43f323 (last observed)",
   "Aetherius-OS": "4139a4d53b5f (last observed)",
   "Agent-Bridge": "5c700d658454 (last observed)",
@@ -120,11 +120,73 @@
    "harness/tests/test_stage62_acceptance_validation.py"
   ],
   "still_open": [
-   "S60-F008 activation of long-running production worker execution and interrupted-session recovery demonstration in live worker batch",
-   "INF-149 distributed leasing/heartbeats/fencing",
-   "acceptance batch review of 16 candidates",
-   "functional product workstreams (Genesis, Aetherius OS ISA v2, AUDF, Tri-Compute, etc.)"
+   "S60-F008 production activation of sustained worker execution through a connected provider adapter (component + AgentBridge persistence wiring and recovery tests landed; OPENROUTER_API_KEY secret absent)",
+   "INF-149 actual distributed multi-host leasing/heartbeat/fencing/crash recovery qualification",
+   "acceptance batch of 16 flag-clean awaiting requirements under strengthened validators",
+   "functional product workstreams: Genesis/Genesis Model TASK-GEN-001/002, Aetherius OS ISA v2, AUDF F001-F046, Tri-Compute, Agent Bridge, Aetherius ONE, IDE Workspace, MAT, Ergynth/Polsia, TASK-SYNC-005/007"
   ],
-  "spend_gbp": 0
+  "spend_gbp": 0,
+  "verified_ci": {
+   "commit": "594315e11c6697ee6946757f7582db7e41711f427f69cc1e0f235309ace8da4c",
+   "validate_run_id": 51970695252,
+   "validate_conclusion": "success",
+   "independent_acceptance_conclusion": "success"
+  },
+  "worker_batch_execution_evidence": {
+   "run_id": 51970705037,
+   "batch_id": "stage62-batch-003",
+   "workflow": "worker-batch",
+   "conclusion": "success",
+   "workers_expected": 4,
+   "workers_observed": 4,
+   "all_passed": true,
+   "distinct_task_ids": [
+    "t1-ternary",
+    "t2-compute",
+    "t3-acceptance",
+    "t4-stage62"
+   ],
+   "distinct_scopes": [
+    "harness.tests.test_ternary",
+    "harness.tests.test_compute_reference",
+    "harness.tests.test_acceptance_review",
+    "harness.tests.test_stage62_security_and_workers"
+   ],
+   "measured_overlap": true,
+   "overlapping_pairs": [
+    {
+     "workers": [
+      "W-1",
+      "W-3"
+     ],
+     "seconds": 1.167
+    },
+    {
+     "workers": [
+      "W-1",
+      "W-4"
+     ],
+     "seconds": 1.2
+    },
+    {
+     "workers": [
+      "W-3",
+      "W-4"
+     ],
+     "seconds": 2.563
+    }
+   ],
+   "artifact_names": [
+    "worker-stage62-batch-003-W-1",
+    "worker-stage62-batch-003-W-2",
+    "worker-stage62-batch-003-W-3",
+    "worker-stage62-batch-003-W-4",
+    "worker-batch-summary-stage62-batch-003"
+   ]
+  },
+  "negative_test_run": {
+   "run_id": 51970160656,
+   "note": "initial batch-001 failed its own env assumption in test_cli_plan_uses_github_output_without_shell (TASK_ID set by worker env); fixed in c53df8c and batch-002/003 green"
+  }
  }
 }
