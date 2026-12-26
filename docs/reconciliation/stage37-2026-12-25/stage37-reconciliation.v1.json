@@ -1,0 +1,794 @@
+{
+  "baseline": {
+    "artefacts_downloaded": [
+      "symbol_summary.json",
+      "symbol_catalog.json.gz",
+      "FULL_FILE_INDEX.md"
+    ],
+    "artifact_bytes": {
+      "FULL_FILE_INDEX.md": 1460279,
+      "symbol_catalog.json.gz": 520015,
+      "symbol_summary.json": 4793
+    },
+    "commit": "cadfc4efd92ca762318a31e4334b539f2bd7c1a735995091e0ae0a493c1ef965",
+    "directory": "docs/reports/deep-dive-2026-12-25/",
+    "repository": "jayprophit/Aetherius_One",
+    "workflow_run": {
+      "conclusion": "success",
+      "event": "push",
+      "head_sha": "cadfc4efd92ca762318a31e4334b539f2bd7c1a735995091e0ae0a493c1ef965",
+      "id": 51802464410,
+      "name": "validate",
+      "url": "https://github.com/jayprophit/Aetherius_One/actions/runs/51802464410"
+    }
+  },
+  "class_method_cap_recount": {
+    "ast_recount_completed": 9,
+    "classes_exactly_at_40": 10,
+    "max_actual_methods": 113,
+    "max_listed_methods_any_class": 40,
+    "records": [
+      {
+        "ast_actual": 52,
+        "class": "FullSystemIntegrationTest",
+        "listed": 40,
+        "path": "legacy-imports/Veyra/tests/integration/tests/integration/full_system_integration_test.py",
+        "repo": "Aetherius-OS"
+      },
+      {
+        "ast_actual": 113,
+        "class": "ComprehensiveValidator",
+        "listed": 40,
+        "path": "legacy-imports/Veyra/services/api-gateway/app/tests/comprehensive_validation_suite.py",
+        "repo": "Aetherius-OS"
+      },
+      {
+        "ast_actual": 54,
+        "class": "VisualLearningAI",
+        "listed": 40,
+        "path": "legacy-imports/Veyra/services/api-gateway/app/ai/visual_learning.py",
+        "repo": "Aetherius-OS"
+      },
+      {
+        "ast_actual": 41,
+        "class": "RiskComplianceModule",
+        "listed": 40,
+        "path": "legacy-imports/Veyra/services/api-gateway/integrations/inspired/risk_compliance.py",
+        "repo": "Aetherius-OS"
+      },
+      {
+        "ast_actual": 48,
+        "class": "ShoppingComparisonService",
+        "listed": 40,
+        "path": "legacy-imports/aetherium/aetherium/platform/backend/ai_productivity_suite/services/shopping_service.py",
+        "repo": "Aetherius-OS"
+      },
+      {
+        "ast_actual": 53,
+        "class": "AutomationAgentsService",
+        "listed": 40,
+        "path": "legacy-imports/aetherium/aetherium/platform/backend/ai_productivity_suite/services/automation_service.py",
+        "repo": "Aetherius-OS"
+      },
+      {
+        "ast_actual": 40,
+        "class": "ContentCreationService",
+        "listed": 40,
+        "path": "legacy-imports/aetherium/aetherium/platform/backend/ai_productivity_suite/services/content_service.py",
+        "repo": "Aetherius-OS"
+      },
+      {
+        "ast_actual": 41,
+        "class": "TestRequirementPackageValidator",
+        "listed": 40,
+        "path": "harness/tests/test_requirement_package_validator.py",
+        "repo": "Aetherius_One"
+      },
+      {
+        "ast_actual": 47,
+        "class": "Executor",
+        "listed": 40,
+        "path": "executor.py",
+        "repo": "Agent-Bridge"
+      },
+      {
+        "ast_actual": null,
+        "class": "TestRequirementPackageValidator",
+        "listed": 40,
+        "note": "repository returned HTTP 404 at review time; actual count unavailable",
+        "path": "harness/tests/test_requirement_package_validator.py",
+        "repo": "Pi-Agent"
+      }
+    ],
+    "unlisted_methods_in_recounted_classes": 129
+  },
+  "duplication_and_history": {
+    "Aetherius-OS": {
+      "estimated_current_symbol_paths": 1181,
+      "historical_consolidated_migrations": 152,
+      "historical_legacy_imports": 3376,
+      "legacy_by_project": {
+        "Aetherial": 635,
+        "Niche_platform": 120,
+        "QVA-merged": 20,
+        "Veyra": 1471,
+        "Web-platform-with-E-commerce-E-learning-social-media-job-hunting-post-articles-blockchain-ai": 40,
+        "aetherial-platform": 688,
+        "aetherium": 390,
+        "self-building-ai": 12
+      },
+      "migrations_by_project": {
+        "football-card-game": 84,
+        "ledgerlands": 68
+      },
+      "symbol_paths": 4709
+    },
+    "Genesis-Model": {
+      "only_in_Genesis-Model": [],
+      "shared_exact_paths_with_Genesis": 64,
+      "symbol_paths": 64
+    },
+    "Pi-Agent": {
+      "only_in_Pi-Agent": [
+        "verification/migrations/2026-12-25/history/restore_verify.py"
+      ],
+      "repo_http_status": 404,
+      "shared_exact_paths_with_Aetherius_One": 178,
+      "symbol_paths": 179
+    },
+    "cross_repo_basename_collisions": {
+      "count": 500,
+      "sample": [
+        "3d-game-interface.tsx",
+        "AIRecommendations.tsx",
+        "ActiveResearchProjects.tsx",
+        "AgentSidePanel.tsx",
+        "App.tsx",
+        "AvatarHologram.tsx",
+        "AvatarPicker.tsx",
+        "AvatarStage.tsx",
+        "BrowserSurface.tsx",
+        "ChatPanel.tsx",
+        "CodeEditor.tsx",
+        "CommandPaletteModal.tsx",
+        "ControlPanel.js",
+        "DetachedView.tsx",
+        "FileExplorer.tsx",
+        "FootballChessGame.js",
+        "GameBoard.js",
+        "GameBoard.tsx",
+        "GameStateInfo.tsx",
+        "GenesisShell.test.tsx",
+        "GenesisShell.tsx",
+        "GenesisTaskBar.test.tsx",
+        "GenesisTaskBar.tsx",
+        "Header.tsx",
+        "InteractivePreview.tsx"
+      ]
+    },
+    "cross_repo_class_name_collisions": {
+      "count": 446,
+      "note": "same class name in >1 repo is a duplicate-review candidate, not proof of duplication",
+      "sample": [
+        "A2AAdapter",
+        "ATSMAdapter",
+        "AdaptNoAuthoritySmuggling",
+        "AdaptRefusals",
+        "AdaptValid",
+        "AdapterTests",
+        "AdvancedSimTests",
+        "AetheriusBackend",
+        "AetheriusSDK",
+        "AgentApprovalHook",
+        "AgentApprovalTests",
+        "AgentBridge",
+        "AgentBridgeToolExecutor",
+        "AgentCard",
+        "AgentEvent",
+        "AgentIdentity",
+        "AgentMessage",
+        "AgentResult",
+        "AgentRuntime",
+        "AgentRuntimeError",
+        "AgentSession",
+        "AgentSpeakAdapter",
+        "AnthropicProvider",
+        "ApprovalError",
+        "ApprovalRequest"
+      ]
+    }
+  },
+  "generated_at_utc": "2026-12-25T15:10:00Z",
+  "genesis_reconciliation": {
+    "canonical_excluding_migrations_dir": {
+      "classes": 123,
+      "constants": 84,
+      "functions": 167,
+      "symbol_files": 66
+    },
+    "catalog_all": {
+      "classes": 231,
+      "constants": 171,
+      "functions": 346,
+      "symbol_files": 133
+    },
+    "indexed_symbol_paths": 36,
+    "migration_overlay": {
+      "classes": 108,
+      "constants": 87,
+      "functions": 179,
+      "symbol_files": 67
+    },
+    "overlay_symbol_paths_not_in_index": 97,
+    "root_cause": "Symbol extraction merged two roots (canonical Genesis worktree + migration/stage/GEN_SCOPE), so the 64 migrations/consolidated/genesis-model files and 3 restore files are counted as Genesis symbols. FULL_FILE_INDEX lists 127 canonical paths; 97 of the 133 symbol paths are outside that list. Independently, the pinned GitHub tree 5dfa029e has 307 blobs+38 trees and differs from the 127-path index (188 blobs not indexed, 8 index entries not in that tree), indicating mixed snapshot provenance.",
+    "summary_paths": 127,
+    "summary_symbol_files": 133
+  },
+  "issues": [
+    {
+      "authoritative_value": "symbol_summary.json",
+      "id": "F037-001",
+      "observation": "Report table lists exports 9,102 and env_vars 286; summing symbol_summary.json yields 9112 and 290 ({\"env_vars\": {\"published\": 286, \"summary_json\": 290}, \"exports\": {\"published\": 9102, \"summary_json\": 9112}}).",
+      "severity": "medium",
+      "status": "resolved_in_report",
+      "title": "Published summary table disagrees with published symbol_summary.json"
+    },
+    {
+      "id": "F037-002",
+      "observation": "Pinned tarballs: Poietek 1106 paths = 955 files + 151 directories; Universal-Bridge 196 paths = 157 files + 39 directories. FULL_FILE_INDEX counts match these totals exactly.",
+      "severity": "low",
+      "status": "resolved_in_report",
+      "title": "Path counts include directories, not only files"
+    },
+    {
+      "id": "F037-003",
+      "observation": "Both repositories absent from symbol_catalog.json.gz (summary had 0 symbols each). New pinned extraction: Poietek 849 symbol-bearing files, Universal-Bridge 132; see summary/detail artefacts and tools/stage37/extract_symbols.py.",
+      "severity": "high",
+      "status": "mitigated_with_new_evidence",
+      "title": "Poietek and Universal-Bridge had zero extraction in the catalog"
+    },
+    {
+      "authoritative_value": "canonical excluding migrations: 66 symbol files, 123 classes, 167 functions, 84 constants; migration overlay contributes 67/108/179/87 and must be classified historical duplicates",
+      "id": "F037-004",
+      "observation": "{\"canonical_excluding_migrations_dir\": {\"classes\": 123, \"constants\": 84, \"functions\": 167, \"symbol_files\": 66}, \"catalog_all\": {\"classes\": 231, \"constants\": 171, \"functions\": 346, \"symbol_files\": 133}, \"indexed_symbol_paths\": 36, \"migration_overlay\": {\"classes\": 108, \"constants\": 87, \"functions\": 179, \"symbol_files\": 67}, \"overlay_symbol_paths_not_in_index\": 97, \"root_cause\": \"Symbol extraction merged two roots (canonical Genesis worktree + migration/stage/GEN_SCOPE), so the 64 migrations/consolidated/genesis-model files and 3 restore files are counted as Genesis symbols. FULL_FILE_INDEX lists 127 canonical paths; 97 of the 133 symbol paths are outside that list. Independently, the pinned GitHub tree 5dfa029e has 307 blobs+38 trees and differs from the 127-path index (188 blobs not indexed, 8 index entries not in that tree), indicating mixed snapshot provenance.\", \"summary_paths\": 127, \"summary_symbol_files\": 133}",
+      "severity": "high",
+      "status": "resolved_root_cause",
+      "title": "Genesis 127 paths vs 133 symbol-bearing files"
+    },
+    {
+      "id": "F037-005",
+      "observation": "Aetherius-OS: tools/knowledge_headless.py; Agent-Bridge: test_json_registry_validation.py; Genesis: 97 overlay paths.",
+      "recommendation": "Regenerate extractor with an explicit revision-locked manifest and include all roots/paths in FULL_FILE_INDEX, or tag overlay provenance on every record.",
+      "severity": "medium",
+      "status": "open",
+      "title": "Symbol catalog includes paths missing from FULL_FILE_INDEX (overlay leakage)"
+    },
+    {
+      "id": "F037-006",
+      "observation": "{\"classes_at_40\": 10, \"max_actual_methods\": 113, \"max_listed_methods_any_class\": 40, \"unlisted_methods_in_recounted_classes\": 129}",
+      "recommendation": "Remove the per-class cap in the extractor and re-extract; Pi-Agent source is currently 404 so its test class could not be recounted.",
+      "severity": "high",
+      "status": "reproduced_and_quantified",
+      "title": "Class method lists are capped at 40"
+    },
+    {
+      "breakdown": {
+        "estimated_current_symbol_paths": 1181,
+        "historical_consolidated_migrations": 152,
+        "historical_legacy_imports": 3376,
+        "legacy_by_project": {
+          "Aetherial": 635,
+          "Niche_platform": 120,
+          "QVA-merged": 20,
+          "Veyra": 1471,
+          "Web-platform-with-E-commerce-E-learning-social-media-job-hunting-post-articles-blockchain-ai": 40,
+          "aetherial-platform": 688,
+          "aetherium": 390,
+          "self-building-ai": 12
+        },
+        "migrations_by_project": {
+          "football-card-game": 84,
+          "ledgerlands": 68
+        },
+        "symbol_paths": 4709
+      },
+      "id": "F037-007",
+      "observation": "Aetherius-OS 4,709 symbol paths: legacy-imports 3376 (71.7%), migrations/consolidated 152, estimated current 1181 (25.1%).",
+      "severity": "high",
+      "status": "quantified",
+      "title": "Aetherius-OS symbol counts are dominated by historical imports"
+    },
+    {
+      "breakdown": {
+        "Aetherius-OS": {
+          "estimated_current_symbol_paths": 1181,
+          "historical_consolidated_migrations": 152,
+          "historical_legacy_imports": 3376,
+          "legacy_by_project": {
+            "Aetherial": 635,
+            "Niche_platform": 120,
+            "QVA-merged": 20,
+            "Veyra": 1471,
+            "Web-platform-with-E-commerce-E-learning-social-media-job-hunting-post-articles-blockchain-ai": 40,
+            "aetherial-platform": 688,
+            "aetherium": 390,
+            "self-building-ai": 12
+          },
+          "migrations_by_project": {
+            "football-card-game": 84,
+            "ledgerlands": 68
+          },
+          "symbol_paths": 4709
+        },
+        "Genesis-Model": {
+          "only_in_Genesis-Model": [],
+          "shared_exact_paths_with_Genesis": 64,
+          "symbol_paths": 64
+        },
+        "Pi-Agent": {
+          "only_in_Pi-Agent": [
+            "verification/migrations/2026-12-25/history/restore_verify.py"
+          ],
+          "repo_http_status": 404,
+          "shared_exact_paths_with_Aetherius_One": 178,
+          "symbol_paths": 179
+        },
+        "cross_repo_basename_collisions": {
+          "count": 500,
+          "sample": [
+            "3d-game-interface.tsx",
+            "AIRecommendations.tsx",
+            "ActiveResearchProjects.tsx",
+            "AgentSidePanel.tsx",
+            "App.tsx",
+            "AvatarHologram.tsx",
+            "AvatarPicker.tsx",
+            "AvatarStage.tsx",
+            "BrowserSurface.tsx",
+            "ChatPanel.tsx",
+            "CodeEditor.tsx",
+            "CommandPaletteModal.tsx",
+            "ControlPanel.js",
+            "DetachedView.tsx",
+            "FileExplorer.tsx",
+            "FootballChessGame.js",
+            "GameBoard.js",
+            "GameBoard.tsx",
+            "GameStateInfo.tsx",
+            "GenesisShell.test.tsx",
+            "GenesisShell.tsx",
+            "GenesisTaskBar.test.tsx",
+            "GenesisTaskBar.tsx",
+            "Header.tsx",
+            "InteractivePreview.tsx"
+          ]
+        },
+        "cross_repo_class_name_collisions": {
+          "count": 446,
+          "note": "same class name in >1 repo is a duplicate-review candidate, not proof of duplication",
+          "sample": [
+            "A2AAdapter",
+            "ATSMAdapter",
+            "AdaptNoAuthoritySmuggling",
+            "AdaptRefusals",
+            "AdaptValid",
+            "AdapterTests",
+            "AdvancedSimTests",
+            "AetheriusBackend",
+            "AetheriusSDK",
+            "AgentApprovalHook",
+            "AgentApprovalTests",
+            "AgentBridge",
+            "AgentBridgeToolExecutor",
+            "AgentCard",
+            "AgentEvent",
+            "AgentIdentity",
+            "AgentMessage",
+            "AgentResult",
+            "AgentRuntime",
+            "AgentRuntimeError",
+            "AgentSession",
+            "AgentSpeakAdapter",
+            "AnthropicProvider",
+            "ApprovalError",
+            "ApprovalRequest"
+          ]
+        }
+      },
+      "id": "F037-008",
+      "observation": "Pi-Agent shares 178 of 179 symbol paths exactly with Aetherius_One (only unique: verification/migrations/2026-12-25/history/restore_verify.py) and now returns HTTP 404. Genesis-Model 64/64 symbol paths duplicate Genesis paths. 446 class names and 500 basenames occur in >1 repository (review candidates only).",
+      "severity": "high",
+      "status": "quantified",
+      "title": "Predecessor duplicate candidates and inaccessible Pi-Agent repository"
+    },
+    {
+      "id": "F037-009",
+      "observation": "symbol_catalog.json.gz records no raw-content SHA-256 or Git object identity. New extraction records both separately (sha256:<hex> and git-sha1:git blob hash) for Poietek and Universal-Bridge.",
+      "severity": "medium",
+      "status": "open",
+      "title": "Catalog lacks per-file Git blob and raw-content digests"
+    },
+    {
+      "id": "F037-010",
+      "observation": "New extraction uses Python ast (exact) and line/regex extractors for TS/JS/C++/Rust/SQL/Solidity, with imports/uses/calls captured where available; no full AST call graph, type resolution or runtime connectivity for the 12 catalog repositories.",
+      "severity": "medium",
+      "status": "partially_mitigated",
+      "title": "Static extraction only; no compiler/AST semantics for C++/TS/Rust"
+    },
+    {
+      "id": "F037-011",
+      "observation": "16 mechanism candidates mapped to source evidence and existing requirement IDs provisionally. Lifecycle level 1 (Registered/Discovered) only; none executed, connected or independently accepted.",
+      "severity": "info",
+      "status": "recorded",
+      "title": "Mechanism candidates exist statically; no runtime qualification"
+    }
+  ],
+  "mechanism_candidates": {
+    "count": 17,
+    "executed": 0,
+    "independently_verified": 0,
+    "lifecycle_level": 1
+  },
+  "poietek_universal_bridge_extraction": {
+    "detail_artefact": "poietek-universal-bridge-symbols.detail.json.gz",
+    "extractor": "tools/stage37/extract_symbols.py",
+    "method": "Python ast for .py; exhaustive line/regex language-aware extractors for C/C++/TS/JS/Rust/Solidity/SQL; no per-class/per-file caps; raw sha256 and git blob sha1 recorded separately",
+    "repositories": {
+      "Poietek": {
+        "extensions_present": 30,
+        "revision": "6917206379a47740cc9559a349006b0d12a52b35",
+        "top_extensions": {
+          "": 37,
+          ".bundle": 1,
+          ".cmd": 1,
+          ".cpp": 7,
+          ".css": 10,
+          ".csv": 14,
+          ".docx": 1,
+          ".h": 3,
+          ".html": 1,
+          ".ico": 1,
+          ".js": 49,
+          ".json": 56
+        },
+        "totals": {
+          "arrow": 351,
+          "calls": 8,
+          "class": 71,
+          "components": 36,
+          "const": 0,
+          "contract": 4,
+          "decorators": 0,
+          "dirs_total": 151,
+          "enum": 0,
+          "env": 24,
+          "env_vars": 21,
+          "event": 3,
+          "export_const": 62,
+          "field": 74,
+          "files_total": 955,
+          "fn": 29,
+          "function": 952,
+          "hooks": 5,
+          "impl": 0,
+          "import": 776,
+          "interface": 792,
+          "macro": 5,
+          "mod": 6,
+          "modifier": 0,
+          "namespace": 1,
+          "paths_total": 1106,
+          "route_express": 0,
+          "route_path": 47,
+          "struct": 9,
+          "symbol_files": 849,
+          "tables": 44,
+          "test": 390,
+          "trait": 0,
+          "type": 322,
+          "typedef": 0,
+          "use": 14
+        }
+      },
+      "Universal-Bridge": {
+        "extensions_present": 18,
+        "revision": "c7be53bfbd03206daaac39194fe0c44e24032519",
+        "top_extensions": {
+          "": 5,
+          ".cpp": 22,
+          ".hpp": 19,
+          ".json": 35,
+          ".jsonl": 1,
+          ".md": 44,
+          ".mid": 1,
+          ".ps1": 1,
+          ".py": 4,
+          ".rtf": 1,
+          ".sql": 1,
+          ".svg": 2
+        },
+        "totals": {
+          "calls": 288,
+          "class": 132,
+          "classes": 0,
+          "constants": 18,
+          "decorators": 0,
+          "dirs_total": 39,
+          "enum": 32,
+          "env": 21,
+          "env_vars": 20,
+          "field": 1132,
+          "files_total": 157,
+          "function": 267,
+          "functions": 15,
+          "imports": 22,
+          "macro": 2,
+          "namespace": 38,
+          "paths_total": 196,
+          "symbol_files": 132,
+          "tables": 4,
+          "test": 0,
+          "typedef": 1
+        }
+      }
+    },
+    "summary_artefact": "poietek-universal-bridge-symbols.summary.json"
+  },
+  "published_table_comparison": {
+    "env_vars": {
+      "published": 286,
+      "summary_json": 290
+    },
+    "exports": {
+      "published": 9102,
+      "summary_json": 9112
+    }
+  },
+  "repository_reconciliation": [
+    {
+      "catalog_file_count_sum_over_roots": 11318,
+      "catalog_present": true,
+      "catalog_roots": [
+        "work/osx/jayprophit-Aetherius-OS-537bfd1",
+        "migration/stage/OS",
+        "migration/stage/OS_KERNEL"
+      ],
+      "catalog_symbol_files": 4709,
+      "full_file_index_declared_paths": 11161,
+      "full_file_index_parsed_paths": 11161,
+      "repo": "Aetherius-OS",
+      "summary_paths": 11161,
+      "summary_symbol_files": 4709,
+      "symbol_paths_not_in_file_index": 1,
+      "symbol_paths_not_in_file_index_sample": [
+        "tools/knowledge_headless.py"
+      ]
+    },
+    {
+      "catalog_file_count_sum_over_roots": 758,
+      "catalog_present": true,
+      "catalog_roots": [
+        "work/a1x/jayprophit-Aetherius_One-f0538ab",
+        "migration/stage/A1S"
+      ],
+      "catalog_symbol_files": 310,
+      "full_file_index_declared_paths": 786,
+      "full_file_index_parsed_paths": 786,
+      "repo": "Aetherius_One",
+      "summary_paths": 786,
+      "summary_symbol_files": 310,
+      "symbol_paths_not_in_file_index": 0,
+      "symbol_paths_not_in_file_index_sample": []
+    },
+    {
+      "catalog_file_count_sum_over_roots": 802,
+      "catalog_present": true,
+      "catalog_roots": [
+        "work/abx/jayprophit-Agent-Bridge-70f2c22",
+        "migration/stage/AB2",
+        "migration/stage/ABR"
+      ],
+      "catalog_symbol_files": 508,
+      "full_file_index_declared_paths": 803,
+      "full_file_index_parsed_paths": 803,
+      "repo": "Agent-Bridge",
+      "summary_paths": 803,
+      "summary_symbol_files": 508,
+      "symbol_paths_not_in_file_index": 1,
+      "symbol_paths_not_in_file_index_sample": [
+        "test_json_registry_validation.py"
+      ]
+    },
+    {
+      "catalog_file_count_sum_over_roots": 2,
+      "catalog_present": true,
+      "catalog_roots": [
+        "migration/src/CryptoMonopoly"
+      ],
+      "catalog_symbol_files": 0,
+      "full_file_index_declared_paths": 2,
+      "full_file_index_parsed_paths": 2,
+      "repo": "CryptoMonopoly",
+      "summary_paths": 2,
+      "summary_symbol_files": 0,
+      "symbol_paths_not_in_file_index": 0,
+      "symbol_paths_not_in_file_index_sample": []
+    },
+    {
+      "catalog_file_count_sum_over_roots": 315,
+      "catalog_present": true,
+      "catalog_roots": [
+        "work/genx/jayprophit-Genesis-5dfa029",
+        "migration/stage/GEN_SCOPE"
+      ],
+      "catalog_symbol_files": 133,
+      "full_file_index_declared_paths": 127,
+      "full_file_index_parsed_paths": 127,
+      "repo": "Genesis",
+      "summary_paths": 127,
+      "summary_symbol_files": 133,
+      "symbol_paths_not_in_file_index": 97,
+      "symbol_paths_not_in_file_index_sample": [
+        "genesis_model/advanced_sim.py",
+        "genesis_model/agent_approval.py",
+        "genesis_model/communication_bridge.py",
+        "genesis_model/coordination.py",
+        "genesis_model/hive_knowledge.py",
+        "genesis_model/hybrid_memory.py",
+        "genesis_model/identity.py",
+        "genesis_model/lowbit_codec.py"
+      ]
+    },
+    {
+      "catalog_file_count_sum_over_roots": 139,
+      "catalog_present": true,
+      "catalog_roots": [
+        "migration/src/Genesis-Model"
+      ],
+      "catalog_symbol_files": 64,
+      "full_file_index_declared_paths": 139,
+      "full_file_index_parsed_paths": 139,
+      "repo": "Genesis-Model",
+      "summary_paths": 139,
+      "summary_symbol_files": 64,
+      "symbol_paths_not_in_file_index": 0,
+      "symbol_paths_not_in_file_index_sample": []
+    },
+    {
+      "catalog_file_count_sum_over_roots": 289,
+      "catalog_present": true,
+      "catalog_roots": [
+        "migration/src/IDE-Workspace-master"
+      ],
+      "catalog_symbol_files": 119,
+      "full_file_index_declared_paths": 289,
+      "full_file_index_parsed_paths": 289,
+      "repo": "IDE-Workspace",
+      "summary_paths": 289,
+      "summary_symbol_files": 119,
+      "symbol_paths_not_in_file_index": 0,
+      "symbol_paths_not_in_file_index_sample": []
+    },
+    {
+      "catalog_file_count_sum_over_roots": 184,
+      "catalog_present": true,
+      "catalog_roots": [
+        "migration/src/LedgerLands"
+      ],
+      "catalog_symbol_files": 68,
+      "full_file_index_declared_paths": 184,
+      "full_file_index_parsed_paths": 184,
+      "repo": "LedgerLands",
+      "summary_paths": 184,
+      "summary_symbol_files": 68,
+      "symbol_paths_not_in_file_index": 0,
+      "symbol_paths_not_in_file_index_sample": []
+    },
+    {
+      "catalog_file_count_sum_over_roots": 7245,
+      "catalog_present": true,
+      "catalog_roots": [
+        "work/matx/jayprophit-Materials-Atlas-Table-Codex---MAT-14b01e5"
+      ],
+      "catalog_symbol_files": 112,
+      "full_file_index_declared_paths": 7263,
+      "full_file_index_parsed_paths": 7263,
+      "repo": "MAT",
+      "summary_paths": 7263,
+      "summary_symbol_files": 112,
+      "symbol_paths_not_in_file_index": 0,
+      "symbol_paths_not_in_file_index_sample": []
+    },
+    {
+      "catalog_file_count_sum_over_roots": 568,
+      "catalog_present": true,
+      "catalog_roots": [
+        "migration/src/Pi-Agent-9e64c8e"
+      ],
+      "catalog_symbol_files": 179,
+      "full_file_index_declared_paths": 568,
+      "full_file_index_parsed_paths": 568,
+      "repo": "Pi-Agent",
+      "summary_paths": 568,
+      "summary_symbol_files": 179,
+      "symbol_paths_not_in_file_index": 0,
+      "symbol_paths_not_in_file_index_sample": []
+    },
+    {
+      "catalog_file_count_sum_over_roots": null,
+      "catalog_present": false,
+      "catalog_roots": [],
+      "catalog_symbol_files": null,
+      "full_file_index_declared_paths": 1106,
+      "full_file_index_parsed_paths": 1106,
+      "repo": "Poietek",
+      "summary_paths": 1106,
+      "summary_symbol_files": 0
+    },
+    {
+      "catalog_file_count_sum_over_roots": null,
+      "catalog_present": false,
+      "catalog_roots": [],
+      "catalog_symbol_files": null,
+      "full_file_index_declared_paths": 196,
+      "full_file_index_parsed_paths": 196,
+      "repo": "Universal-Bridge",
+      "summary_paths": 196,
+      "summary_symbol_files": 0
+    },
+    {
+      "catalog_file_count_sum_over_roots": 230,
+      "catalog_present": true,
+      "catalog_roots": [
+        "migration/src/football-card-game"
+      ],
+      "catalog_symbol_files": 84,
+      "full_file_index_declared_paths": 230,
+      "full_file_index_parsed_paths": 230,
+      "repo": "football-card-game",
+      "summary_paths": 230,
+      "summary_symbol_files": 84,
+      "symbol_paths_not_in_file_index": 0,
+      "symbol_paths_not_in_file_index_sample": []
+    },
+    {
+      "catalog_file_count_sum_over_roots": 239,
+      "catalog_present": true,
+      "catalog_roots": [
+        "migration/src/hive-mind-rea"
+      ],
+      "catalog_symbol_files": 23,
+      "full_file_index_declared_paths": 239,
+      "full_file_index_parsed_paths": 239,
+      "repo": "hive-mind-rea-template",
+      "summary_paths": 239,
+      "summary_symbol_files": 23,
+      "symbol_paths_not_in_file_index": 0,
+      "symbol_paths_not_in_file_index_sample": []
+    }
+  ],
+  "requirement_acceptance": {
+    "accepted_requirements": 0,
+    "baseline_claimed": 620,
+    "binding_status": "620-record baseline not located in accessible repositories"
+  },
+  "reviewer": "Pi (independent technical review)",
+  "schema": "aetherius.stage37.reconciliation/v1",
+  "summary_totals_from_symbol_summary_json": {
+    "classes": 6345,
+    "enums": 23,
+    "env_vars": 290,
+    "exports": 9112,
+    "functions": 7628,
+    "hooks": 2219,
+    "macros": 105,
+    "methods": 22413,
+    "paths": 23093,
+    "ps_cmdlets": 73,
+    "routes": 532,
+    "rust_traits": 60,
+    "sql_tables": 782,
+    "structs": 19,
+    "symbol_files": 6309
+  }
+}
