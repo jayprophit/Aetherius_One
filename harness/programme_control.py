@@ -168,7 +168,8 @@ class ProgrammeControlStore:
     def capabilities(self):
         return {"schema": STATE_SCHEMA, "cross_process_lock": fcntl is not None,
                 "atomic_replace": True, "journal": True, "optimistic_revisions": True,
-                "leases": True, "heartbeats": True}
+                "leases": True, "heartbeats": True, "dependency_scheduling": True,
+                "critical_path_analysis": True, "classification": True}
 
     def _initial(self):
         return {"schema": STATE_SCHEMA, "revision": 0, "tasks": {}, "leases": {}, "blockers": {}, "updated_at": _now()}
@@ -467,6 +468,181 @@ class ProgrammeControlStore:
         priority_order = {p: i for i, p in enumerate(PRIORITIES)}
         ready.sort(key=lambda t: (priority_order[t["priority"]], t["task_id"]))
         return ready
+
+    # ----- dependency-aware scheduling (Stage 36) -----
+
+    _SECURITY_HINTS = ("security", "tcb", "audf", "vulnerab", "exploit", "hardening", "fence")
+    _VERIFY_HINTS = ("verification", "verify", "review", "qualification", "acceptance", "audit")
+    _FUNCTIONAL_HINTS = ("integration", "runtime", "kernel", "accelerator", "low-bit", "lowbit",
+                         "virtual hal", "virtual cloud", "cloud", "agent bridge", "agent-bridge",
+                         "ide", "materials", "embodied", "compute", "genesis", "hal", "device")
+    _ADMIN_HINTS = ("administrative", "documentation", "inventory", "registry maintenance",
+                    "checkpoint report", "housekeeping")
+
+    @classmethod
+    def _task_classification(cls, body):
+        tags = []
+        for key in ("tags", "labels", "workstream", "category", "task_type", "kind"):
+            value = body.get(key)
+            if isinstance(value, str):
+                tags.append(value)
+            elif isinstance(value, list):
+                tags.extend(str(x) for x in value if isinstance(x, str))
+        refs = [str(x) for x in body.get("source_refs", []) if isinstance(x, str)]
+        title = str(body.get("title", ""))
+        text = " ".join([title, str(body.get("project", ""))] + tags + refs).lower()
+        security = any(r.upper().startswith(("TCB-", "AUDF-", "SEC-", "THREAT-")) for r in refs) or any(h in text for h in cls._SECURITY_HINTS)
+        verification = any(h in text for h in cls._VERIFY_HINTS)
+        administrative = any(h in text for h in cls._ADMIN_HINTS)
+        functional = any(h in text for h in cls._FUNCTIONAL_HINTS) and not administrative
+        return {"security_critical": security, "verification": verification,
+                "administrative": administrative, "functional_integration": functional}
+
+    def scheduling_report(self, *, now=None, environment=None, limit=None):
+        """Analyse the existing dependency graph without creating another task authority.
+
+        Returns ready, blocked, independent, unblocking, critical-path,
+        resource-compatible, security, verification, functional and
+        administrative classifications plus a deterministic suggested order.
+        Classification is keyword/field based and is advisory, not a verdict.
+        """
+        at = _now(now)
+        with self._lock:
+            state = self._read()
+        tasks = state["tasks"]
+        effective = {}
+        for tid in sorted(tasks):
+            rec = tasks[tid]
+            lease = state["leases"].get(tid)
+            effective[tid] = self._effective_status(rec, lease, at)
+        completed = {tid for tid in tasks if effective[tid] == "completed"}
+        cancelled = {tid for tid in tasks if effective[tid] == "cancelled"}
+        dependents = {tid: [] for tid in tasks}
+        for tid, rec in tasks.items():
+            for dep in rec["body"].get("dependencies", []):
+                if dep in dependents:
+                    dependents[dep].append(tid)
+        for dep in dependents:
+            dependents[dep].sort()
+
+        def incomplete_descendants(tid):
+            seen, frontier = set(), list(dependents.get(tid, []))
+            while frontier:
+                cur = frontier.pop()
+                if cur in seen:
+                    continue
+                seen.add(cur)
+                frontier.extend(dependents.get(cur, []))
+            return sorted(x for x in seen if x not in completed and x not in cancelled)
+
+        ready, blocked = [], []
+        for tid in sorted(tasks):
+            rec = tasks[tid]
+            status = effective[tid]
+            if status == "queued":
+                missing = [d for d in rec["body"].get("dependencies", []) if d not in completed]
+                if missing:
+                    blocked.append({"task_id": tid, "reason": "dependencies_incomplete", "missing_dependencies": missing})
+                else:
+                    ready.append(tid)
+            elif status == "blocked":
+                missing = [d for d in rec["body"].get("dependencies", []) if d not in completed]
+                blocked.append({"task_id": tid, "reason": "task_status_blocked", "missing_dependencies": missing})
+
+        # Longest chain over incomplete tasks in dependency order (cycle-safe).
+        memo = {}
+        def depth_from(tid, stack):
+            if tid in memo:
+                return memo[tid]
+            if tid in stack:
+                return [tid]
+            stack = stack | {tid}
+            best = [tid]
+            for child in dependents.get(tid, []):
+                if child in completed or child in cancelled:
+                    continue
+                candidate = [tid] + [x for x in depth_from(child, stack) if x != tid]
+                if len(candidate) > len(best):
+                    best = candidate
+            memo[tid] = best
+            return best
+        all_chains = [depth_from(tid, set()) for tid in sorted(tasks)
+                      if tid not in completed and tid not in cancelled]
+        critical_chain = max(all_chains, key=lambda c: (len(c), [-ord(ch) for ch in c[0]])) if all_chains else []
+        critical_set = set(critical_chain)
+
+        ordered = []
+        priority_order = {p: i for i, p in enumerate(PRIORITIES)}
+        for tid in ready:
+            body = tasks[tid]["body"]
+            cls = self._task_classification(body)
+            unlocks = incomplete_descendants(tid)
+            chain = depth_from(tid, set())
+            env_ok = environment is None or body.get("execution_environment") == environment
+            reasons = []
+            if cls["security_critical"]:
+                reasons.append("security_critical")
+            if unlocks:
+                reasons.append("dependency_unblocking")
+            if tid in critical_set:
+                reasons.append("critical_path")
+            if cls["verification"]:
+                reasons.append("verification")
+            if cls["functional_integration"]:
+                reasons.append("functional_integration")
+            if cls["administrative"]:
+                reasons.append("administrative")
+            ordered.append({
+                "task_id": tid, "title": body.get("title"), "project": body.get("project"),
+                "priority": body.get("priority"), "execution_environment": body.get("execution_environment"),
+                "dependencies": list(body.get("dependencies", [])),
+                "classification": cls, "unlocks_count": len(unlocks),
+                "unlocks": unlocks[:20], "critical_depth": len(chain),
+                "critical_chain_from_task": chain[:20], "on_critical_path": tid in critical_set,
+                "resource_compatible": env_ok, "reasons": reasons,
+            })
+        ordered.sort(key=lambda x: (
+            x["priority"] not in ("P0", "P1"),
+            not x["classification"]["security_critical"],
+            x["priority"],
+            -x["unlocks_count"],
+            -x["critical_depth"],
+            not x["on_critical_path"],
+            x["task_id"],
+        ))
+        # deterministic sort: priority string order first, then P0/P1 flag is redundant but harmless
+        ordered.sort(key=lambda x: (
+            not x["resource_compatible"],
+            priority_order[x["priority"]],
+            not x["classification"]["security_critical"],
+            -x["unlocks_count"],
+            -x["critical_depth"],
+            not x["on_critical_path"],
+            x["task_id"],
+        ))
+        if limit is not None:
+            ordered = ordered[:max(0, int(limit))]
+        ready_ids = {x["task_id"] for x in ordered}
+        report = {
+            "schema": "aetherius.scheduling-report/v1", "at": at,
+            "counts": {"total": len(tasks), "ready": len(ready), "blocked": len(blocked),
+                       "completed": len(completed), "cancelled": len(cancelled)},
+            "ready": ordered,
+            "blocked": blocked,
+            "independent_ready": [x["task_id"] for x in ordered if x["unlocks_count"] == 0],
+            "unblocking_ready": [x["task_id"] for x in ordered if x["unlocks_count"] > 0],
+            "critical_path": critical_chain,
+            "critical_ready": [x["task_id"] for x in ordered if x["on_critical_path"]],
+            "resource_compatible_ready": [x["task_id"] for x in ordered if x["resource_compatible"]],
+            "security_critical_ready": [x["task_id"] for x in ordered if x["classification"]["security_critical"]],
+            "verification_ready": [x["task_id"] for x in ordered if x["classification"]["verification"]],
+            "functional_integration_ready": [x["task_id"] for x in ordered if x["classification"]["functional_integration"]],
+            "administrative_ready": [x["task_id"] for x in ordered if x["classification"]["administrative"]],
+            "suggested_order": [x["task_id"] for x in ordered],
+            "environment_filter": environment,
+            "note": "Advisory deterministic ranking over ProgrammeControlStore tasks; does not grant leases or authority.",
+        }
+        return report
 
 # ----- blocker-resolution registry (Stage 32) -----
 
