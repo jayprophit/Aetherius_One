@@ -1,0 +1,87 @@
+{
+  "additional_paid_expenditure_gbp": 0,
+  "codespaces": {
+    "evidence": "gh auth status: no GitHub accounts logged in; connected GitHub app supports repository CI but no Codespaces/billing endpoints. No Codespace launched or paid quota consumed.",
+    "existing_task": "TASK-ENV-INTERACTIVE",
+    "status": "unavailable_in_current_connector"
+  },
+  "device_matrix_candidate": {
+    "commit": "a8ec4c45e273a68419dd5420612d409f1937f8b4",
+    "local_bridge_tests": {
+      "passed": 37,
+      "skipped": 1
+    },
+    "pr": 14,
+    "status": "published_qualification_pending",
+    "targets": [
+      "Linux",
+      "Windows",
+      "macOS",
+      "Chromium",
+      "Firefox",
+      "WebKit",
+      "mobile/tablet/TV viewport emulation"
+    ]
+  },
+  "free_first": true,
+  "independent_accepted": 0,
+  "language_coverage_complete": false,
+  "new_tasks": [
+    "TASK-OS-BRIDGE-004",
+    "TASK-OS-DEVICE-MATRIX",
+    "TASK-OS-PHYSICAL-DEVICE-QUALIFICATION",
+    "TASK-ONE-DEVICE-IDE-QUALIFICATION",
+    "TASK-AB-MULTI-PLATFORM-QUALIFICATION",
+    "TASK-GEN-PLATFORM-RUNTIME-QUALIFICATION",
+    "TASK-MAT-DEVICE-STUDIO-QUALIFICATION",
+    "TASK-LANGUAGE-TOOLCHAIN-COVERAGE"
+  ],
+  "physical_device_acceptance": false,
+  "qualified_so_far": {
+    "Aetherius-OS": {
+      "bounded_worker": "Linux fixed built-ins only",
+      "ci_success": [
+        51936956878,
+        51936956876,
+        51936956905,
+        51936956823
+      ],
+      "commit": "4139a4d53b5f52483386f42f0eafb41bc0f8316f",
+      "linux_x64_arm64": true,
+      "native_boot": "QEMU/OVMF only"
+    },
+    "Aetherius_One": {
+      "ci_success": [
+        51935496809,
+        51937466571
+      ],
+      "commit": "a19a4b9e741e177a36c7f9cfdd31b7224caeaefbd842cf3da10b2b88ac5cadd9",
+      "scope": "existing validate"
+    },
+    "Agent-Bridge": {
+      "ci_success": [
+        51936570453
+      ],
+      "commit": "5c700d658454f9717194afa52e45087152e6766b",
+      "scope": "branch scope reference + existing CI; canonical push not yet observed"
+    },
+    "Genesis": {
+      "ci_success": [
+        51936577394,
+        51936951023
+      ],
+      "commit": "0f96ffccbbe0150c3f7effd747b5df3b0a6c7336",
+      "scope": "historical source reference integrity only"
+    },
+    "MAT": {
+      "ci_success": [
+        51936573738,
+        51936953241
+      ],
+      "commit": "9fe22a75b11ebf0a19560d42a3957661fd851d09",
+      "scope": "5-job validation including Windows and Ubuntu Studio"
+    }
+  },
+  "schema": "aetherius.stage40-device-qualification/v1",
+  "scope": "Cross-device and cross-language owner directive; no completion on mere emulation or inventory."
+}

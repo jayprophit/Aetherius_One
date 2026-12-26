@@ -1,0 +1,31 @@
+{
+  "branch": "master",
+  "ci_canonical_runs_success": [
+    51936956878,
+    51936956876,
+    51936956905,
+    51936956823
+  ],
+  "ci_pull_request_runs_success": [
+    51936490812,
+    51936490791,
+    51936490836
+  ],
+  "commit_sha": "4139a4d53b5f52483386f42f0eafb41bc0f8316f",
+  "independent_verification": false,
+  "local_test_results": {
+    "bridge_tests_passed": 37,
+    "failures": 0
+  },
+  "qualified_scope": "Fixed trusted built-in binary/ternary/quantum local compute child; Linux RLIMIT_AS/CPU/FSIZE and wall time process-group termination/reaping; strict JSON digest-bound exchange",
+  "readback_files_matching": 6,
+  "recorded_at": "2026-12-26T11:01:00.747042+00:00",
+  "repository": "jayprophit/Aetherius-OS",
+  "residuals": [
+    "TCB-F015/F024 remain partially remediated outside fixed bounded Linux workers",
+    "No generic third-party sandbox, physical QPU or privileged native-kernel execution",
+    "TCB-F022 shared ledger adapter still open",
+    "Independent acceptance pending"
+  ],
+  "task_id": "TASK-OS-BRIDGE-004"
+}

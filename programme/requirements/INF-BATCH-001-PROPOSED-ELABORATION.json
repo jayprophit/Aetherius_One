@@ -1,0 +1,686 @@
+{
+  "baseline_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+  "records": [
+    {
+      "baseline_title": "Decentralised infrastructure",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Queue offline events durably, reject bad signatures and conflicting identities, retry with bounds; report partition state.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "AUDF service descriptor, capability grant, signed event envelope, relay/service directory adapter.",
+      "performance_measurement": "Measure propagation p50/p95, convergence time, offline queue size, bandwidth and retry rate against workload and hardware.",
+      "proposed_acceptance_criteria": [
+        "Three authorised nodes exchange real events without a central mandatory runtime.",
+        "Partition/reconnect converges with no lost authorised event and rejects revoked or forged updates."
+      ],
+      "proposed_owner": "Aetherius-OS",
+      "purpose": "Support owner-controlled services without a mandatory central provider.",
+      "required_behaviour": "Discover peers, negotiate version/capabilities, sync authorised state across independent nodes and reconcile partitions deterministically.",
+      "requirement_id": "INF-006",
+      "security_privacy": "Verify identity, scoped grants, expiry and revocation; minimise disclosure; no unverified peer becomes trusted.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:58",
+          "master:101"
+        ]
+      },
+      "test_plan": "Use three independent local processes; partition two, create permitted events, reconnect and assert deterministic convergence; revoke peer and reject replay."
+    },
+    {
+      "baseline_title": "Distributed computing",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "On worker loss, fence stale result, recover once, retry only according to task idempotence and preserve failure evidence.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Versioned worker descriptor, execution request, lease/heartbeat, result receipt and cancellation API.",
+      "performance_measurement": "Measure queue latency, execution throughput, failure recovery and cost under identical tasks; report worker type.",
+      "proposed_acceptance_criteria": [
+        "Two workers execute real jobs and return verified results.",
+        "Worker loss is recovered without duplicate accepted result or uncontrolled resource use."
+      ],
+      "proposed_owner": "Agent-Bridge",
+      "purpose": "Allocate distributed jobs across real local or remote workers.",
+      "required_behaviour": "Advertise capabilities, select eligible worker within budget, lease job, authenticate progress/receipt and recover failed leases.",
+      "requirement_id": "INF-007",
+      "security_privacy": "Use authenticated workload identity, scoped credentials, job isolation, resource caps and result integrity; no automatic paid execution.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:101",
+          "low-bit:9",
+          "low-bit:13",
+          "low-bit:28"
+        ]
+      },
+      "test_plan": "Two separately running workers claim concurrent tasks; terminate one, recover its idempotent job and verify single accepted result."
+    },
+    {
+      "baseline_title": "Nostr",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Reject malformed/forged events; use bounded retry and alternate configured relays; retain offline draft without declaring delivery.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Nostr adapter with connect, subscribe, publish and cancel; event IDs, provenance and capability-scoped signer.",
+      "performance_measurement": "Measure relay round-trip, subscription throughput, reconnect recovery and memory per subscription.",
+      "proposed_acceptance_criteria": [
+        "A genuine relay exchanges a valid signed event with an independent client.",
+        "Bad signatures, duplicates, unauthorised publication and failed delivery are correctly distinguished."
+      ],
+      "proposed_owner": "Agent-Bridge",
+      "purpose": "Allow optional interoperable Nostr messaging without making the OS depend on a relay.",
+      "required_behaviour": "Publish, subscribe, deduplicate and validate events through configured relays; preserve local drafts and explicit identity selection.",
+      "requirement_id": "INF-009",
+      "security_privacy": "Use qualified signature verification, protect private keys, constrain relay addresses, require approval for public posting and avoid putting private material in public events.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:43",
+          "master:58"
+        ]
+      },
+      "test_plan": "Run interoperability against a local Nostr relay and independent client, publish an authorised synthetic event, verify signature and deduplication under reconnect."
+    },
+    {
+      "baseline_title": "Blockchain and Web3",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Fail closed on RPC inconsistency, wrong network, reorg, invalid signature or exhausted budget; distinguish pending, confirmed and final.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Chain adapter, wallet/credential handle, read-only RPC, transaction intent, signed decision and receipt contract.",
+      "performance_measurement": "Measure query latency, simulation accuracy, confirmation observation and cost estimate; no real funds used.",
+      "proposed_acceptance_criteria": [
+        "Read-only and simulation path works against real local chain.",
+        "Transaction submission is separately gated; test receipt tracks reorg/finality without claiming financial return."
+      ],
+      "proposed_owner": "Aetherius-OS",
+      "purpose": "Offer optional blockchain/Web3 services through governed adapters rather than mandatory OS consensus.",
+      "required_behaviour": "Discover configured chain, read state, construct and simulate transactions, expose explicit approval and finality status.",
+      "requirement_id": "INF-010",
+      "security_privacy": "Default read-only; never export private keys; chain ID/recipient/amount validation; no submission or payment without scoped owner approval.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:58"
+        ]
+      },
+      "test_plan": "Use local test chain with synthetic accounts and zero-value test assets; exercise read, simulation, rejected wrong-chain request and reorg recovery."
+    },
+    {
+      "baseline_title": "Universal chat application",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Show pending versus delivered states; retry idempotently, handle partial transport outages, avoid silent data loss.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Conversation/message/attachment schemas, transport adapter, synchronisation and notification API.",
+      "performance_measurement": "Measure delivery latency, queue recovery, search latency, accessibility and battery impact on representative devices.",
+      "proposed_acceptance_criteria": [
+        "Real two-client conversation and offline recovery pass.",
+        "A different account cannot read or send to unauthorised threads; delivery states are accurate."
+      ],
+      "proposed_owner": "Aetherius-OS",
+      "purpose": "Provide a unified user-owned chat experience across permitted protocols and devices.",
+      "required_behaviour": "Create threads, send/receive messages and attachments, search, manage identity and retain offline queue; adapters expose capability differences.",
+      "requirement_id": "INF-011",
+      "security_privacy": "Tenant isolation, message access control, consent, encryption where supported, attachment validation and per-transport privacy labels.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:43",
+          "master:57"
+        ]
+      },
+      "test_plan": "Two independently authenticated clients exchange messages; reconnect offline client and verify correct ordering, dedup and attachment integrity."
+    },
+    {
+      "baseline_title": "VoIP and telephony",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Handle denied permission, unreachable endpoint, packet loss and disconnected provider; release media and session resources.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Call session state machine; SIP/WebRTC or authorised telephony adapter; consent and device permission interfaces.",
+      "performance_measurement": "Measure setup latency, jitter, packet loss, round-trip audio and disconnect recovery; no external paid call.",
+      "proposed_acceptance_criteria": [
+        "Two real clients complete a local call with mute/hangup.",
+        "Permission denial and provider loss release resources and expose correct state."
+      ],
+      "proposed_owner": "Agent-Bridge",
+      "purpose": "Enable consented voice calls and telephony through replaceable providers.",
+      "required_behaviour": "Support session setup, ringing, accept/reject, media negotiation, mute, hangup and call status; optional bridge to OS UI.",
+      "requirement_id": "INF-012",
+      "security_privacy": "Explicit microphone access, visible recording indicator, participant consent, credential isolation and no unauthorised dialling or paid calls.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:57"
+        ]
+      },
+      "test_plan": "Use two local test clients with synthetic audio; complete call, reject unauthorized access, mute and terminate; verify no lingering stream."
+    },
+    {
+      "baseline_title": "Offline mesh networking",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Retain pending events within bounded storage; reject unauthorised or expired messages; expose disconnected state.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Peer discovery adapter, capability handshake, offline envelope, queue and reconciliation contracts.",
+      "performance_measurement": "Measure hop latency, loss recovery, queue occupancy and battery/network usage; distinguish virtual transport from physical mesh.",
+      "proposed_acceptance_criteria": [
+        "Offline multi-node delivery and reconciliation demonstrated without Internet.",
+        "Unpaired, revoked or replayed messages fail closed; physical radios remain separate qualification."
+      ],
+      "proposed_owner": "Agent-Bridge",
+      "purpose": "Support bounded offline peer communication when Internet service is unavailable.",
+      "required_behaviour": "Discover authorised nearby peers over configured transport, exchange messages and sync store-and-forward after a partition.",
+      "requirement_id": "INF-013",
+      "security_privacy": "Authenticated pairing, replay protection, routing limits, expiry, revocation and opt-in discovery; do not broadcast private identifiers unnecessarily.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:58",
+          "master:101",
+          "low-bit:13",
+          "low-bit:28"
+        ]
+      },
+      "test_plan": "Three local transport nodes with network disconnected from Internet; relay permitted messages across partition and reconnect, deny unpaired peer."
+    },
+    {
+      "baseline_title": "Digital humans",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Degrade to accessible text on render/device failure; revoke assets and camera/mic permissions immediately.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Avatar state and capability descriptors, rendering/voice adapter, identity and consent references.",
+      "performance_measurement": "Measure rendering latency, frame stability, accessibility task success and resource footprint on reference hardware.",
+      "proposed_acceptance_criteria": [
+        "A real original avatar represents authorised interaction and falls back to text.",
+        "Consent and revocation tests pass; no unverified human identity claims."
+      ],
+      "proposed_owner": "Genesis",
+      "purpose": "Provide explicitly synthetic digital-person embodiments for authorised users.",
+      "required_behaviour": "Render a controllable avatar linked to a persistent user identity, conversation context, accessibility and revocable expression permissions.",
+      "requirement_id": "INF-014",
+      "security_privacy": "Do not impersonate people without consent; clearly label synthetic embodiment; protect likeness assets and personal biometric data.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:16"
+        ]
+      },
+      "test_plan": "Use original or consented assets, verify conversation-to-avatar state, keyboard/touch controls and revocation; test failure fallback."
+    },
+    {
+      "baseline_title": "Multimodal generation",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Reject unavailable modalities and unsupported inputs; preserve partial state and distinguish failed generation from completed output.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Typed generation request/output, provider capability descriptors, job/cancel/asset provenance contract.",
+      "performance_measurement": "Measure time to first output, end-to-end latency, resource use and reproducible output-quality rubric per modality.",
+      "proposed_acceptance_criteria": [
+        "Two supported modalities generate actual valid outputs with provenance.",
+        "Unavailable modalities, denied budget and cancelled jobs are not presented as successful generation."
+      ],
+      "proposed_owner": "Genesis",
+      "purpose": "Offer unified generation across explicitly supported modalities.",
+      "required_behaviour": "Select permitted text/image/audio/video or other model provider, generate output with modality-specific evidence and status.",
+      "requirement_id": "INF-015",
+      "security_privacy": "Respect privacy, rights and consent; validate file formats, quarantine unsafe assets, keep provider credentials isolated, require budget approval.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:16",
+          "master:45",
+          "master:48",
+          "master:49",
+          "master:50",
+          "master:51",
+          "low-bit:33"
+        ]
+      },
+      "test_plan": "Execute supported local generation or authorised free provider path; validate actual media bytes, metadata and cancellation across two modalities."
+    },
+    {
+      "baseline_title": "Computer-use automation",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Fail closed for unexpected surface or prompt injection; no blind action replay; provide human handoff and cancellation.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Observation/action schema, browser/desktop capability adapter, approval and action receipt contract.",
+      "performance_measurement": "Measure task success, action count, latency, intervention rate and inappropriate-action rate on fixed safe tasks.",
+      "proposed_acceptance_criteria": [
+        "Real approved sandbox action changes verified app state.",
+        "Unauthorised external effects, adversarial page instructions and denied scopes cannot execute."
+      ],
+      "proposed_owner": "Aetherius_One",
+      "purpose": "Enable controlled computer-use work through auditable permissions.",
+      "required_behaviour": "Observe authorised surface, plan bounded action, execute through registered UI adapter, report state change and stop at approval gates.",
+      "requirement_id": "INF-016",
+      "security_privacy": "Least privilege, deny credential exfiltration, enforce allowed surfaces and external side-effect approval, redact sensitive observations.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": []
+      },
+      "test_plan": "Use local sandbox web app with user-approved tasks; confirm read and form fill, reject unauthorised submit and injected page instruction."
+    },
+    {
+      "baseline_title": "Reverse Engineer Anything",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Mark unknown/unsupported formats, quarantine risky artifacts and report limits; never invent recovered functions.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Read-only artifact input, source digest, symbol graph, provenance and finding schema; approved analysis tool adapter.",
+      "performance_measurement": "Measure inventory coverage, false-positive/negative rate, parse time and extraction reproducibility.",
+      "proposed_acceptance_criteria": [
+        "A known owned sample is inventoried with accurate source provenance and dependency edges.",
+        "Unauthorised artifact and unsupported format are rejected or explicitly bounded."
+      ],
+      "proposed_owner": "Aetherius_One",
+      "purpose": "Analyse authorised code and artifacts to recover architecture and interoperability contracts.",
+      "required_behaviour": "Inventory source or permitted artifact, identify symbols/interfaces/dependencies, generate traceable hypotheses and reproducibility gaps.",
+      "requirement_id": "INF-018",
+      "security_privacy": "Confirm authorisation and licence, sandbox unknown executables, never copy protected assets or circumvent access controls.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:59"
+        ]
+      },
+      "test_plan": "Compare known owned sample with inventory and symbols, detect deliberately missing/duplicated components and verify exact source locators."
+    },
+    {
+      "baseline_title": "Craft Anything",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Preserve partial work and rollback path; report failing tests and blocked dependencies instead of claiming completion.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Artifact request, project spec, task registry, code/workspace tool and evidence receipt interfaces.",
+      "performance_measurement": "Measure build time, requirement-test traceability, regression rate and reproducibility.",
+      "proposed_acceptance_criteria": [
+        "At least one original artifact builds and passes requirement-mapped tests.",
+        "A failed or unavailable dependency blocks completion with evidence."
+      ],
+      "proposed_owner": "Aetherius_One",
+      "purpose": "Build original software or engineering artifacts through reviewed specifications and tests.",
+      "required_behaviour": "Transform user requirements into design, bounded work package, original implementation, tests and artifact, with dependency/approval checks.",
+      "requirement_id": "INF-019",
+      "security_privacy": "Enforce workspace scope, licensing and product safety; require approval for consequential publication or external actions.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": []
+      },
+      "test_plan": "Build a small original application from a supplied spec; run executable unit and E2E tests; inject a failing requirement and verify non-completion."
+    },
+    {
+      "baseline_title": "Polsia-inspired business mechanisms",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Partial import retains source and unresolved items; reject invalid digest or unapproved data; never delete source merely because inventory exists.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Polsia component intake manifest, sanitised knowledge connector, ProgrammeControlStore task links; business integrations through Agent Bridge.",
+      "performance_measurement": "Measure mapping completeness, rejected unsafe fields, workflow reliability and resource cost.",
+      "proposed_acceptance_criteria": [
+        "Approved Polsia components have traceable destination ownership and tested integration.",
+        "Sensitive data stays private and real financial/external actions require separate approvals."
+      ],
+      "proposed_owner": "Aetherius_One",
+      "purpose": "Integrate useful owner-authorised Polsia business mechanisms into the canonical ecosystem.",
+      "required_behaviour": "Discover approved metadata and map source features to project owners; import reusable mechanisms only after provenance, privacy and functional qualification.",
+      "requirement_id": "INF-020",
+      "security_privacy": "Preserve owner database and history; no raw secrets or competitor captures in public repos; rights review; no autonomous trading, spending or messaging without explicit scoped authority.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:47"
+        ]
+      },
+      "test_plan": "Verify qualified metadata-only adapter on synthetic fixture, validate approved private-schema review receipt, test a destination business workflow with no spending."
+    },
+    {
+      "baseline_title": "Autonomous AI organisations",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Recover expired leases; prevent duplicate completion; escalate unresolved approval and stop all affected workers on emergency request.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Role/team/task descriptor, worker registry, execution and supervision interfaces, budget and approval contract.",
+      "performance_measurement": "Measure task completion throughput, duplicate work, coordination latency, cost and recovery time.",
+      "proposed_acceptance_criteria": [
+        "Real agent team completes dependency-aware workflow with traceable roles.",
+        "Lease recovery, denial and emergency stop prevent lost or duplicated accepted work."
+      ],
+      "proposed_owner": "Aetherius_One",
+      "purpose": "Support governed autonomous organisations of agents and roles.",
+      "required_behaviour": "Form team with owner policy, delegate leased tasks, resolve dependencies, supervise, stop and audit role decisions.",
+      "requirement_id": "INF-021",
+      "security_privacy": "Owner authority remains final; distinct implementation/review roles, capability attenuation, least privilege and resource limits.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:47"
+        ]
+      },
+      "test_plan": "Execute multi-role team across real local workers, simulate worker failure and approval denial, verify evidence/journal and independent-review separation."
+    },
+    {
+      "baseline_title": "God's Eye unified intelligence",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Mark missing/conflicting or stale inputs, refuse unsupported conclusions and prevent private data leakage across users.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Source registry, evidence envelope, typed knowledge graph, scoped query and insight output contracts.",
+      "performance_measurement": "Measure coverage, query latency, evidence-link accuracy, false correlations and stale-source handling.",
+      "proposed_acceptance_criteria": [
+        "Every surfaced insight has explicit evidence and uncertainty.",
+        "Unauthorised sources and unverified correlations never appear as established facts."
+      ],
+      "proposed_owner": "Genesis",
+      "purpose": "Provide a unified intelligence view from authorised sources, without implying omniscience.",
+      "required_behaviour": "Collect permission-scoped evidence, resolve entities, correlate observations, provide source-linked insights and uncertainty.",
+      "requirement_id": "INF-029",
+      "security_privacy": "Only authorised/public lawful sources; minimise personal data, prohibit covert surveillance, enforce access policy and retention.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": []
+      },
+      "test_plan": "Use synthetic multi-source corpus with conflicting claims, permission denials and stale data; verify provenance, uncertainty and scoped access."
+    },
+    {
+      "baseline_title": "Global public intelligence",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "On rate limit/unavailability, back off, preserve stale status and evidence; never fabricate missing current information.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Read-only source connector, retrieval record, attribution and freshness contract.",
+      "performance_measurement": "Measure retrieval success, freshness lag, dedup accuracy and request rate against configured quota.",
+      "proposed_acceptance_criteria": [
+        "Source provenance and freshness retained for actual retrieved data.",
+        "Rate limit and missing source produce explicit bounded errors."
+      ],
+      "proposed_owner": "Agent-Bridge",
+      "purpose": "Ingest and monitor lawful public information with auditable provenance.",
+      "required_behaviour": "Register sources, retrieve permitted public data, normalise, deduplicate, record timestamps and source limits.",
+      "requirement_id": "INF-030",
+      "security_privacy": "Comply with source access and copyright constraints, minimise personal data, no bypass of authentication or paywalls.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": []
+      },
+      "test_plan": "Fetch authorised public or locally hosted fixture corpus with updated, duplicate and unavailable sources; validate attribution and freshness."
+    },
+    {
+      "baseline_title": "Geospatial intelligence",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Reject invalid CRS/coordinates, flag ambiguity, downgrade unavailable routes rather than inventing them.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Geometry/coordinate schema, CRS metadata, spatial query adapter and confidence/provenance outputs.",
+      "performance_measurement": "Measure query accuracy, positional error, rendering latency and data resolution.",
+      "proposed_acceptance_criteria": [
+        "Known spatial queries return correct geometry and source precision.",
+        "Unauthorised precise location and invalid coordinates are rejected."
+      ],
+      "proposed_owner": "Genesis",
+      "purpose": "Represent spatial information and reason over authorised geographic data.",
+      "required_behaviour": "Resolve locations with coordinate reference systems, ingest spatial observations, query relationships and render confidence.",
+      "requirement_id": "INF-031",
+      "security_privacy": "Minimise precise personal location; require explicit permission for device location; protect sensitive coordinates and disclose precision.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": []
+      },
+      "test_plan": "Use open or synthetic spatial dataset with known points/polygons and CRS conversions; test permissions and invalid inputs."
+    },
+    {
+      "baseline_title": "Agent performance monitoring",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Distinguish missing telemetry, error, cancelled and failed tasks; keep metrics auditable.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Metric event schema, provenance digest, task/agent identifiers and dashboard query API.",
+      "performance_measurement": "Measure metric delivery lag, accuracy, storage and instrumentation overhead.",
+      "proposed_acceptance_criteria": [
+        "Recorded counts match task event evidence for success, failure and cancellation.",
+        "Missing or self-reported metrics cannot be presented as independent acceptance."
+      ],
+      "proposed_owner": "Aetherius_One",
+      "purpose": "Monitor agent reliability and resource use with traceable measurements.",
+      "required_behaviour": "Collect per-task runtime, outcome, resource usage, cost and evaluation evidence, aggregate by agent/provider/version.",
+      "requirement_id": "INF-033",
+      "security_privacy": "Redact secrets and private content; scope access; prevent agents from silently self-certifying independent acceptance.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "low-bit:31"
+        ]
+      },
+      "test_plan": "Invoke known real tasks including failure/cancellation, compare counters to journal and verify dashboards do not count partial tasks as accepted."
+    },
+    {
+      "baseline_title": "Device and sensor intelligence",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Detect disconnect, invalid units, stale readings and calibration gaps; label simulation and physical observations separately.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Device descriptor, read request, sensor event, unit/time/quality metadata and permission contract.",
+      "performance_measurement": "Measure sample latency, jitter, dropout, calibration error and adapter overhead by device model.",
+      "proposed_acceptance_criteria": [
+        "Actual authorised adapter data is observable with units and provenance.",
+        "Disconnected/denied devices and simulated readings remain accurately distinguished."
+      ],
+      "proposed_owner": "Agent-Bridge",
+      "purpose": "Expose authorised device and sensor observations to ecosystem consumers.",
+      "required_behaviour": "Discover real adapter capabilities, read timestamped observations with unit and calibration metadata; provide simulated mode separately.",
+      "requirement_id": "INF-034",
+      "security_privacy": "Explicit per-device permission, scoped identity, deny actuation by default, minimise sensor data and isolate credentials.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:56",
+          "master:74"
+        ]
+      },
+      "test_plan": "Test real local permitted sensor or hardware adapter plus simulator, unplug/deny access and verify status and units."
+    },
+    {
+      "baseline_title": "Authorised computer vision",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Reject denied or malformed input, show low confidence and unavailable model; remove retained input according to policy.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Image/frame schema, vision model adapter, result/uncertainty and permission interfaces.",
+      "performance_measurement": "Measure precision/recall on held-out labelled fixtures, inference latency and privacy violations.",
+      "proposed_acceptance_criteria": [
+        "Real model output on authorised images is measured against held-out annotations.",
+        "No image is captured or analysed when permission is denied."
+      ],
+      "proposed_owner": "Genesis",
+      "purpose": "Perform consented computer vision on authorised images or streams.",
+      "required_behaviour": "Accept user-approved frame/image input, run configured model, output detections/classifications with confidence and provenance.",
+      "requirement_id": "INF-035",
+      "security_privacy": "Require camera/file access consent, protect bystanders and private imagery; no hidden monitoring or identity inference without appropriate permission.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:49",
+          "master:50"
+        ]
+      },
+      "test_plan": "Run original or authorised test fixtures with known objects; check false detections, denied camera and deletion/retention controls."
+    },
+    {
+      "baseline_title": "Security intelligence",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Handle stale feeds, false positives and scanner failure; quarantine unverified findings, never silently disable controls.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Security event and finding schema, defensive scanner adapter, incident/alert lifecycle and provenance.",
+      "performance_measurement": "Measure true/false positive rates, detection delay, alert volume and remediation verification.",
+      "proposed_acceptance_criteria": [
+        "Defensive finding is reproducible and evidence-linked on an authorised fixture.",
+        "Unscoped scan and false or stale alert are accurately gated."
+      ],
+      "proposed_owner": "Agent-Bridge",
+      "purpose": "Provide defensive security intelligence for authorised systems.",
+      "required_behaviour": "Ingest approved telemetry and vulnerability findings, correlate indicators, prioritise alerts and provide evidence-linked remediation suggestions.",
+      "requirement_id": "INF-036",
+      "security_privacy": "Only owner-authorised targets; secrets redacted; no offensive automation against third-party systems; access-controlled incident data.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": []
+      },
+      "test_plan": "Use owned local test service with deliberately configured safe finding, validate alert provenance, reject unscoped target and simulate feed failure."
+    },
+    {
+      "baseline_title": "Blockchain intelligence",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Reject wrong-chain data, stale or conflicting RPC results; handle reorg rollback without double counting.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Read-only chain adapter, block/event schema, chain ID and finality state, query and source metadata.",
+      "performance_measurement": "Measure event lag, finality/reorg correctness, throughput and query resource use.",
+      "proposed_acceptance_criteria": [
+        "Actual local chain events match known fixture transactions and finality changes.",
+        "No write or financial decision is triggered by analytics alone."
+      ],
+      "proposed_owner": "Agent-Bridge",
+      "purpose": "Analyse publicly accessible chain events with verified provenance.",
+      "required_behaviour": "Read configured chain data, normalise blocks/transactions/events, reconcile reorgs and compute transparent metrics.",
+      "requirement_id": "INF-037",
+      "security_privacy": "Read-only default; no key exposure or transaction submission; respect privacy of addresses and avoid unsupported identity attribution.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": []
+      },
+      "test_plan": "Use local test chain with synthetic events and simulated reorg; compare independent query results, test bad chain ID."
+    },
+    {
+      "baseline_title": "Nostr intelligence",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Handle relay disconnect, duplicate/replayed or invalid events; distinguish missing coverage instead of claiming global completeness.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Relay subscription, verified Nostr event, filter/query API and provenance.",
+      "performance_measurement": "Measure valid-event throughput, invalid event rejection, reconnect recovery and query freshness.",
+      "proposed_acceptance_criteria": [
+        "Verified event analytics match known local relay corpus.",
+        "Rejected and unavailable events are not counted as valid or complete coverage."
+      ],
+      "proposed_owner": "Agent-Bridge",
+      "purpose": "Analyse authorised Nostr event streams without bypassing relay controls.",
+      "required_behaviour": "Subscribe to configured public or authorised private streams, validate signatures, filter, deduplicate and compute labelled aggregate insights.",
+      "requirement_id": "INF-038",
+      "security_privacy": "Validate signatures and authorisation; no deanonymisation or collection of private events without permission; limit retention.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": []
+      },
+      "test_plan": "Local Nostr relay and independent signer publish synthetic events; compare expected counts, reject invalid signature and duplicate."
+    },
+    {
+      "baseline_title": "Knowledge graphs",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Reject duplicate/conflicting IDs, retain contradiction and supersession relationships; mark unsynchronised exports.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Graph schema, stable IDs, typed relationships, provenance metadata, JSONL/GraphML and Obsidian-compatible export.",
+      "performance_measurement": "Measure entity resolution accuracy, query latency, indexing time, storage and sync fidelity.",
+      "proposed_acceptance_criteria": [
+        "Known graph fixture queries and exports preserve stable IDs/source evidence.",
+        "Unauthorised nodes cannot be discovered indirectly; real external sync requires receipt."
+      ],
+      "proposed_owner": "Genesis",
+      "purpose": "Maintain interoperable evidence-linked knowledge graphs for project and user data.",
+      "required_behaviour": "Create typed nodes/edges, attach source locators/digests and confidence, deduplicate identities and support scoped query/export.",
+      "requirement_id": "INF-039",
+      "security_privacy": "Preserve access scopes across graph traversal; treat source text as data; avoid embedding tokens or private content in public exports.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": [
+          "master:14",
+          "master:62",
+          "master:64",
+          "low-bit:16"
+        ]
+      },
+      "test_plan": "Build graph from known corpus, verify exact node/edge counts and provenance, query paths, test conflicting IDs and private node exclusion."
+    },
+    {
+      "baseline_title": "Predictive analytics",
+      "criteria_status": "proposed_not_owner_approved",
+      "failure_recovery": "Reject missing/incompatible data and stale model, expose drift or low confidence, do not present guessed outputs as measured results.",
+      "implementation_status": "not_assessed",
+      "independent_accepted": false,
+      "interfaces": "Dataset manifest, model configuration/version, forecast request/result, evaluation and monitoring contract.",
+      "performance_measurement": "Measure MAE/RMSE or domain-appropriate calibrated metrics, uncertainty coverage, latency and drift; thresholds proposed after baseline.",
+      "proposed_acceptance_criteria": [
+        "Forecasts are reproducible and evaluated on a genuine held-out set against a baseline.",
+        "Uncertainty and failures are explicit; no guarantee of future outcomes."
+      ],
+      "proposed_owner": "Genesis",
+      "purpose": "Provide uncertainty-aware forecasts for authorised analytical use cases.",
+      "required_behaviour": "Train or invoke a model on timestamped versioned data, output predictions, uncertainty, baseline comparisons and limitations.",
+      "requirement_id": "INF-040",
+      "security_privacy": "Prevent training/evaluation leakage, protect private data, avoid overclaiming causation or guarantee; gate high-impact use for human review.",
+      "source_basis": {
+        "baseline_path": "registry/REQUIREMENT_CROSSWALK.json",
+        "candidate_source_index": "programme/reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json",
+        "criteria_origin": "Stage 40 engineering proposal; not recovered verbatim or confirmed complete",
+        "historical_section_candidates": []
+      },
+      "test_plan": "Use a public or synthetic time series with held-out chronological split; compare to naive baseline, test reproducible evaluation and missing input."
+    }
+  ],
+  "schema": "aetherius.requirement-elaboration-batch/v1",
+  "source_commit": "a19a4b9e741e177a36c7f9cfdd31b7224caeaefbd842cf3da10b2b88ac5cadd9",
+  "status": "proposed_specification_not_implemented_or_accepted",
+  "task_id": "TASK-REQ-BATCH-001"
+}

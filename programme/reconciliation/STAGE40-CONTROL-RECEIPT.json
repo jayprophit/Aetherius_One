@@ -1,0 +1,47 @@
+{
+  "after": {
+    "blockers": 6,
+    "completed": 14,
+    "journal_events": 228,
+    "revision": 228,
+    "tasks": 180
+  },
+  "all_journal_digests_verified": true,
+  "base_commit": "a19a4b9e741e177a36c7f9cfdd31b7224caeaefbd842cf3da10b2b88ac5cadd9",
+  "before": {
+    "blockers": 6,
+    "completed": 12,
+    "journal_events": 214,
+    "revision": 214,
+    "tasks": 172
+  },
+  "completed_this_stage": [
+    {
+      "evidence_digest": "sha256:5cceab93ad3e8c23c617536ddfb7d34948241b6d6f25b81ab5d7346ec366a262",
+      "revision_complete": 225,
+      "revision_heartbeat": 224,
+      "revision_lease": 223,
+      "task_id": "TASK-OS-BRIDGE-004"
+    },
+    {
+      "evidence_digest": "sha256:3ef0ea918117a486a527543f3d6e935313232f91d4f800d5d480e4bdf0aafaca",
+      "revision_complete": 228,
+      "revision_heartbeat": 227,
+      "revision_lease": 226,
+      "task_id": "TASK-REQ-BATCH-001"
+    }
+  ],
+  "independent_accepted": 0,
+  "journal_prefix_preserved": true,
+  "new_task_ids": [
+    "TASK-OS-BRIDGE-004",
+    "TASK-OS-DEVICE-MATRIX",
+    "TASK-OS-PHYSICAL-DEVICE-QUALIFICATION",
+    "TASK-ONE-DEVICE-IDE-QUALIFICATION",
+    "TASK-AB-MULTI-PLATFORM-QUALIFICATION",
+    "TASK-GEN-PLATFORM-RUNTIME-QUALIFICATION",
+    "TASK-MAT-DEVICE-STUDIO-QUALIFICATION",
+    "TASK-LANGUAGE-TOOLCHAIN-COVERAGE"
+  ],
+  "schema": "aetherius.stage40-control-reconciliation/v1"
+}

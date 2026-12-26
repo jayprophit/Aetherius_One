@@ -83,12 +83,26 @@
       "revision_heartbeat": 213,
       "revision_lease": 212,
       "task_id": "TASK-MAT-001"
+    },
+    {
+      "evidence_digest": "sha256:5cceab93ad3e8c23c617536ddfb7d34948241b6d6f25b81ab5d7346ec366a262",
+      "revision_complete": 225,
+      "revision_heartbeat": 224,
+      "revision_lease": 223,
+      "task_id": "TASK-OS-BRIDGE-004"
+    },
+    {
+      "evidence_digest": "sha256:3ef0ea918117a486a527543f3d6e935313232f91d4f800d5d480e4bdf0aafaca",
+      "revision_complete": 228,
+      "revision_heartbeat": 227,
+      "revision_lease": 226,
+      "task_id": "TASK-REQ-BATCH-001"
     }
   ],
-  "completed_count": 12,
-  "generated_at": "2026-12-26T10:29:22.213455+00:00",
+  "completed_count": 14,
+  "generated_at": "2026-12-26T11:01:00.747042+00:00",
   "journal_all_digests_verified": true,
-  "journal_events": 214,
+  "journal_events": 228,
   "lifecycle": [
     "register_task",
     "acquire_lease",
@@ -100,6 +114,6 @@
   "mechanism": "harness/programme_control.py (ProgrammeControlStore)",
   "note": "Previous completed evidence unchanged; new task-local qualifications appended; independent acceptance is separate.",
   "schema": "aetherius.task-execution-checkpoint/v1",
-  "state_revision": 214,
-  "worker": "kai-stage39-canonical-reconciliation"
+  "state_revision": 228,
+  "worker": "kai-stage40-free-first-runtime-qualification"
 }

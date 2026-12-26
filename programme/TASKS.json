@@ -1,22 +1,22 @@
 {
   "counts": {
     "by_priority": {
-      "P0": 18,
-      "P1": 119,
+      "P0": 20,
+      "P1": 125,
       "P2": 35
     },
     "by_project": {
-      "Aetherius-OS": 56,
-      "Aetherius_One": 93,
-      "Agent-Bridge": 7,
-      "Genesis": 7,
-      "MAT": 9
+      "Aetherius-OS": 59,
+      "Aetherius_One": 95,
+      "Agent-Bridge": 8,
+      "Genesis": 8,
+      "MAT": 10
     },
-    "completed": 12,
-    "total": 172
+    "completed": 14,
+    "total": 180
   },
-  "generated_at": "2026-12-26T10:29:22.213455+00:00",
-  "note": "Existing authoritative task registry reconciled with live ProgrammeControlStore. Completed means task-local evidence, not independent requirement acceptance.",
+  "generated_at": "2026-12-26T11:01:00.747042+00:00",
+  "note": "Existing authoritative registry and control state; completed means bounded task evidence, independent acceptance separate.",
   "schema": "aetherius.programme-tasks/v1",
   "source_revision": "Aetherius_One b4dc669 + recovered 38848/29745/38543 records",
   "tasks": [
@@ -1697,6 +1697,11 @@
         "purpose/behaviour/interfaces/security/failure/tests/performance/acceptance proposals recorded for each requirement with permanent IDs preserved",
         "proposed criteria marked proposed (not owner-approved)"
       ],
+      "completion_evidence": {
+        "completed_at": "2026-12-26T11:01:00.747042+00:00",
+        "evidence_digest": "sha256:3ef0ea918117a486a527543f3d6e935313232f91d4f800d5d480e4bdf0aafaca",
+        "independent_verification": false
+      },
       "dependencies": [],
       "evidence_required": [
         "elaboration register digest",
@@ -1732,7 +1737,7 @@
         "INF-039",
         "INF-040"
       ],
-      "status": "queued",
+      "status": "completed",
       "tags": [
         "requirement-elaboration"
       ],
@@ -4695,6 +4700,240 @@
       ],
       "task_id": "TASK-SCOPE-ATOMIC",
       "title": "Extract and reconcile atomic requirements from 145 recovered historical handoff sections"
+    },
+    {
+      "acceptance_criteria": [
+        "Real binary, ternary, quantum worker execution",
+        "Enforce memory and wall time, cancellation and reaping for fixed workers; reject unrestricted fallback",
+        "Pass tests on exact source and CI; document non-Linux, generic plugin and parent-side limitations"
+      ],
+      "completion_evidence": {
+        "completed_at": "2026-12-26T11:01:00.747042+00:00",
+        "evidence_digest": "sha256:5cceab93ad3e8c23c617536ddfb7d34948241b6d6f25b81ab5d7346ec366a262",
+        "independent_verification": false
+      },
+      "dependencies": [
+        "TASK-OS-BRIDGE-003"
+      ],
+      "evidence_required": [
+        "source commit",
+        "local worker tests",
+        "CI job run IDs",
+        "residual security register"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P0",
+      "project": "Aetherius-OS",
+      "source_refs": [
+        "kernel/compute/aetherius_kernel/isolated_worker.py",
+        "docs/security/STAGE-40-BOUNDED-COMPUTE-WORKER.md"
+      ],
+      "status": "completed",
+      "tags": [
+        "platform-qualification",
+        "free-first"
+      ],
+      "task_id": "TASK-OS-BRIDGE-004",
+      "title": "Execute fixed compute backends in bounded Linux subprocesses"
+    },
+    {
+      "acceptance_criteria": [
+        "All cross-platform CI jobs have reproducible conclusions, no unsupported platform falsely reports isolated execution",
+        "Production browser interactions tested at desktop, mobile, tablet orientations and TV-size viewport, with emulator vs physical status distinct",
+        "Resolve reproduced UI/portable code failures and preserve platform evidence"
+      ],
+      "dependencies": [
+        "TASK-OS-BRIDGE-004"
+      ],
+      "evidence_required": [
+        "pinned commit",
+        "matrix job outcomes",
+        "browser profiles evidence",
+        "skips and unresolved hardware targets"
+      ],
+      "execution_environment": "github-actions-linux-x64",
+      "priority": "P0",
+      "project": "Aetherius-OS",
+      "source_refs": [
+        "https://github.com/jayprophit/Aetherius-OS/pull/14",
+        "docs/qualification/STAGE40-DEVICE-RUNTIME-MATRIX.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "platform-qualification",
+        "free-first"
+      ],
+      "task_id": "TASK-OS-DEVICE-MATRIX",
+      "title": "Qualify responsive shell and portable compute on Windows/macOS/Linux and real browser engines"
+    },
+    {
+      "acceptance_criteria": [
+        "Inventory supported desktop, tablet/iPad, phone, TV, watch, glasses, car, ring and IoT device/runtime targets",
+        "Record native install/boot/input/display/audio/network/storage/security/firmware/permissions/accessibility and recovery tests for each applicable target",
+        "Physical tests use actual hardware or clearly labelled vendor emulators; record unsupported and unavailable targets separately"
+      ],
+      "dependencies": [
+        "TASK-OS-DEVICE-MATRIX"
+      ],
+      "evidence_required": [
+        "device model, OS, architecture, SDK/build ID, test commands/results, physical vs emulated"
+      ],
+      "execution_environment": "qualified-device-or-simulator",
+      "priority": "P1",
+      "project": "Aetherius-OS",
+      "source_refs": [
+        "docs/qualification/STAGE40-DEVICE-RUNTIME-MATRIX.md"
+      ],
+      "status": "queued",
+      "tags": [
+        "platform-qualification",
+        "free-first"
+      ],
+      "task_id": "TASK-OS-PHYSICAL-DEVICE-QUALIFICATION",
+      "title": "Qualify OS device targets beyond viewport emulation"
+    },
+    {
+      "acceptance_criteria": [
+        "Run native build/harness portability matrix Linux/Windows/macOS",
+        "Real browser editor workflows with keyboard/mouse and touch emulation, persisted project and actor-bound execution",
+        "Separate physical iPad/Android, plugin isolation, native runtime and browser emulation evidence"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "runtime matrix",
+        "real browser traces",
+        "security and touch results"
+      ],
+      "execution_environment": "github-actions-cross-platform",
+      "priority": "P1",
+      "project": "Aetherius_One",
+      "source_refs": [
+        "VS-F022",
+        "VS-F023",
+        "VS-F024",
+        "VS-F030",
+        "ide/workspace"
+      ],
+      "status": "queued",
+      "tags": [
+        "platform-qualification",
+        "free-first"
+      ],
+      "task_id": "TASK-ONE-DEVICE-IDE-QUALIFICATION",
+      "title": "Qualify IDE and visual development across desktop and touch browser platforms"
+    },
+    {
+      "acceptance_criteria": [
+        "Authenticated transport tests on Linux/Windows/macOS and ARM64 as applicable",
+        "Probe real device capabilities and deny unsupported access rather than invent hardware; exercise reconnect, replay, cancellation and error handling",
+        "Separate device protocol simulation and physical adapters"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "runner and adapter matrix",
+        "transport tests",
+        "hardware/SDK evidence where available"
+      ],
+      "execution_environment": "github-actions-cross-platform",
+      "priority": "P1",
+      "project": "Agent-Bridge",
+      "source_refs": [
+        "models/providers",
+        "data_fabric",
+        "tools",
+        "TASK-AB-003"
+      ],
+      "status": "queued",
+      "tags": [
+        "platform-qualification",
+        "free-first"
+      ],
+      "task_id": "TASK-AB-MULTI-PLATFORM-QUALIFICATION",
+      "title": "Qualify Agent Bridge service transports and device adapters across host/device profiles"
+    },
+    {
+      "acceptance_criteria": [
+        "Python model training/inference and persisted identity runtime exercised on supported Linux/Windows/macOS with explicit dependency requirements",
+        "Evaluate C++/low-bit engine and ARM64 supported execution paths, real model evidence separate from scripted/simulation results",
+        "Measure latency/memory/accuracy and record unsupported accelerators"
+      ],
+      "dependencies": [
+        "TASK-GEN-002"
+      ],
+      "evidence_required": [
+        "runtime/compiler matrix",
+        "pinned model/config/data",
+        "held-out benchmark and test results"
+      ],
+      "execution_environment": "github-actions-cross-platform",
+      "priority": "P1",
+      "project": "Genesis",
+      "source_refs": [
+        "TASK-GEN-002",
+        "TASK-GEN-003"
+      ],
+      "status": "queued",
+      "tags": [
+        "platform-qualification",
+        "free-first"
+      ],
+      "task_id": "TASK-GEN-PLATFORM-RUNTIME-QUALIFICATION",
+      "title": "Qualify Genesis runtime and native/portable model execution across host architectures"
+    },
+    {
+      "acceptance_criteria": [
+        "Validate scientific and publication gates plus Node calculation/API tests on supported host matrix",
+        "Real browser desktop/tablet/phone workflows and accessibility, save/reopen and calculation evidence",
+        "Do not claim physical devices, scientific measurement or experimental acceptance from browser tests"
+      ],
+      "dependencies": [
+        "TASK-MAT-001"
+      ],
+      "evidence_required": [
+        "build/CI, browser traces, calculation provenance, unsupported devices"
+      ],
+      "execution_environment": "github-actions-cross-platform",
+      "priority": "P1",
+      "project": "MAT",
+      "source_refs": [
+        "TASK-MAT-001",
+        "studio/",
+        "scripts/matcalc.mjs"
+      ],
+      "status": "queued",
+      "tags": [
+        "platform-qualification",
+        "free-first"
+      ],
+      "task_id": "TASK-MAT-DEVICE-STUDIO-QUALIFICATION",
+      "title": "Extend MAT studio and Matcalc cross-platform/browser qualification"
+    },
+    {
+      "acceptance_criteria": [
+        "Use existing pinned inventories to classify live vs historical/reference languages and compilers, no counts-as-qualification",
+        "For every live language/build target record owner, manifest, pinned dependencies, runtime/architecture, build/test/security commands, test evidence and unsupported constraints",
+        "Reconcile native C/C++/Rust, Python, TypeScript/JS, HTML/CSS, SQL, scripting, mobile SDKs, Wasm and other actual languages with existing tasks; no invented compiler coverage"
+      ],
+      "dependencies": [],
+      "evidence_required": [
+        "per-repo language/runtime/toolchain crosswalk and evidence",
+        "CI coverage and gaps",
+        "source provenance"
+      ],
+      "execution_environment": "github-actions-cross-platform",
+      "priority": "P1",
+      "project": "Aetherius_One",
+      "source_refs": [
+        "docs/reconciliation/stage37-2026-12-25/STAGE-37-RECONCILIATION.md",
+        "programme/TASKS.json"
+      ],
+      "status": "queued",
+      "tags": [
+        "platform-qualification",
+        "free-first"
+      ],
+      "task_id": "TASK-LANGUAGE-TOOLCHAIN-COVERAGE",
+      "title": "Reconcile all live programming languages, runtimes and environments with build and test evidence"
     }
   ]
 }

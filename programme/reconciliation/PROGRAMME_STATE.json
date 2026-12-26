@@ -130,14 +130,14 @@
     "Independent verification by a non-implementing reviewer"
   ],
   "programme_control": {
-    "completed_task_count": 12,
+    "completed_task_count": 14,
     "cross_session_test": "harness/tests/test_programme_control.py",
-    "current_stage_checkpoint": "stage39",
+    "current_stage_checkpoint": "stage40",
     "gate_spec": "programme/GATE_MEASUREMENT_SPEC.json",
-    "journal_events": 214,
+    "journal_events": 228,
     "module": "harness/programme_control.py",
-    "state_revision": 214,
-    "task_count": 172,
+    "state_revision": 228,
+    "task_count": 180,
     "task_registry": "programme/TASKS.json"
   },
   "requirement_recovery": {
@@ -566,6 +566,87 @@
     "state_revision": 214,
     "tasks_completed": 12,
     "tasks_total": 172
+  },
+  "stage40": {
+    "additional_expenditure_gbp": 0,
+    "base_a1_commit": "a19a4b9e741e177a36c7f9cfdd31b7224caeaefbd842cf3da10b2b88ac5cadd9",
+    "bounded_linux_compute": {
+      "bounded_worker": "Linux fixed built-ins only",
+      "ci_success": [
+        51936956878,
+        51936956876,
+        51936956905,
+        51936956823
+      ],
+      "commit": "4139a4d53b5f52483386f42f0eafb41bc0f8316f",
+      "linux_x64_arm64": true,
+      "native_boot": "QEMU/OVMF only"
+    },
+    "device_qualification_register": "programme/reconciliation/STAGE40-DEVICE-QUALIFICATION.json",
+    "independent_requirement_acceptance": 0,
+    "journal_events": 228,
+    "remaining": [
+      "physical devices and all live toolchain coverage",
+      "atomic 145-section scope mapping",
+      "remaining requirement elaboration and review",
+      "four remaining predecessor integrations",
+      "AUDF F001 residual reproduced; remediation and independent retest pending",
+      "TCB-F022 and non-Linux isolation"
+    ],
+    "remaining_title_only_without_this_batch_proposals": 560,
+    "requirement_elaboration_proposals": 25,
+    "retirements": {
+      "deleted_verified": 4,
+      "tracked": 8
+    },
+    "scope_reference_sync": {
+      "Aetherius-OS": {
+        "bounded_worker": "Linux fixed built-ins only",
+        "ci_success": [
+          51936956878,
+          51936956876,
+          51936956905,
+          51936956823
+        ],
+        "commit": "4139a4d53b5f52483386f42f0eafb41bc0f8316f",
+        "linux_x64_arm64": true,
+        "native_boot": "QEMU/OVMF only"
+      },
+      "Aetherius_One": {
+        "ci_success": [
+          51935496809,
+          51937466571
+        ],
+        "commit": "a19a4b9e741e177a36c7f9cfdd31b7224caeaefbd842cf3da10b2b88ac5cadd9",
+        "scope": "existing validate"
+      },
+      "Agent-Bridge": {
+        "ci_success": [
+          51936570453
+        ],
+        "commit": "5c700d658454f9717194afa52e45087152e6766b",
+        "scope": "branch scope reference + existing CI; canonical push not yet observed"
+      },
+      "Genesis": {
+        "ci_success": [
+          51936577394,
+          51936951023
+        ],
+        "commit": "0f96ffccbbe0150c3f7effd747b5df3b0a6c7336",
+        "scope": "historical source reference integrity only"
+      },
+      "MAT": {
+        "ci_success": [
+          51936573738,
+          51936953241
+        ],
+        "commit": "9fe22a75b11ebf0a19560d42a3957661fd851d09",
+        "scope": "5-job validation including Windows and Ubuntu Studio"
+      }
+    },
+    "state_revision": 228,
+    "tasks_completed": 14,
+    "tasks_total": 180
   },
   "sync_findings": {
     "SYNC-F001": {

@@ -1,0 +1,14 @@
+{
+  "baseline_only_proposals": 9,
+  "candidate_handoff_linked": 16,
+  "immutable_baseline_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+  "independent_verification": false,
+  "limits": "Proposed specification only; not owner-approved, implemented, mapped to proven code or independently accepted.",
+  "local_validation_tests_passed": 2,
+  "proposal_count": 25,
+  "proposal_path": "programme/requirements/INF-BATCH-001-PROPOSED-ELABORATION.json",
+  "proposal_sha256": "d926b6d755c7b6067f5b037d6d03866e4ccf8ee91176cb2265bd1fa68a477f41",
+  "recorded_at": "2026-12-26T11:01:00.747042+00:00",
+  "remaining_title_only_without_this_batch_proposals": 560,
+  "task_id": "TASK-REQ-BATCH-001"
+}
