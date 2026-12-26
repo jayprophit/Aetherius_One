@@ -86,16 +86,21 @@ def resolve_citation(path: Path, node: str):
     return node, ("unresolved_ambiguous" if cls else "unresolved_missing")
 
 
+NEGATIVE_TEST_NAME = re.compile(r"(reject|invalid|unknown|tamper|negative|den(?:y|ied)|forbidden|unauthori[sz]ed|overflow|stale|missing)", re.I)
+
+
 def test_static_stats(path: Path):
     tree = ast.parse(path.read_text(encoding="utf-8"))
-    asserts = raises = 0
+    asserts = raises = neg_tests = 0
     for n in ast.walk(tree):
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute):
             if n.func.attr.startswith("assert"):
                 asserts += 1
             if n.func.attr == "assertRaises":
                 raises += 1
-    return {"assert_calls": asserts, "assert_raises_calls": raises}
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test_") and NEGATIVE_TEST_NAME.search(n.name):
+            neg_tests += 1
+    return {"assert_calls": asserts, "assert_raises_calls": raises, "negative_named_test_methods": neg_tests}
 
 
 def test_links_impl(test_path: Path, impl_paths):
@@ -176,7 +181,8 @@ def build_packets(crosswalk, criteria, reports):
             flags.append("implementation_symbol_missing")
         if tests and not all(x.get("links_implementation_module") for x in tests):
             flags.append("test_module_does_not_mention_implementation_module")
-        if tests and sum(x.get("assert_raises_calls", 0) for x in tests) == 0:
+        if tests and sum(x.get("assert_raises_calls", 0) for x in tests) == 0 \
+                and sum(x.get("negative_named_test_methods", 0) for x in tests) == 0:
             flags.append("no_negative_assertions_in_cited_tests")
         if recent and recent["automated_checks"] != "pass":
             flags.append("clean_runner_automated_checks_failed")

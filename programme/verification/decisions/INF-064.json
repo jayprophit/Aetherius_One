@@ -1,0 +1,67 @@
+{
+ "schema": "aetherius.acceptance-decision/v1",
+ "requirement_id": "INF-064",
+ "decided_at": "2026-12-26T13:49:23Z",
+ "decision": "accepted",
+ "outstanding_conditions": [],
+ "reviewer": {
+  "identity": "pi-review-38848-stage49",
+  "kind": "automated-agent-reviewer",
+  "human": false,
+  "session": "38848 Stage 49 (separate from implementing sessions)",
+  "independence_statement": "Separate session; reviewer inspected the cited modules, added the missing negative tests, re-executed the cited nodes in-process and recorded probes. Same AI system as implementer (not human). Evidence bound to commit and file digests.",
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ]
+ },
+ "criteria_evaluation": {
+  "INF-064-batch1-AC1": {
+   "verdict": "pass",
+   "basis": "cited test test_req_status_and_evidence exercises cli.main req-status (620) and req-evidence INF-064; remediation added test_req_evidence_unknown_requirement_rejected (rc=2, 'unknown requirement' on stderr) which closes the Stage 48 no-negative-assertion defect"
+  },
+  "INF-064-batch1-AC2": {
+   "verdict": "pass",
+   "basis": "cited node(s) pass in clean runner (report 51956486753, commit f31b25d9) and in reviewer in-process re-execution"
+  },
+  "INF-064-batch1-AC3": {
+   "verdict": "pass",
+   "basis": "bounded local CLI slice only (req-status/req-evidence) \u2014 recorded limitation accepted as scope exclusion"
+  }
+ },
+ "evidence": {
+  "assurance_level": "L3",
+  "assurance_basis": "L2 clean-runner reproduction (report 51956486753, commit f31b25d9) + L3 separate-session reviewer with in-process re-execution; L4/L5 not performed",
+  "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+  "clean_runner_report_sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+  "test_run_id": 51956486753,
+  "implementation_files": {
+   "harness/tests/test_requirements_cli_commands.py": "9ba3207c8297039721a93d94f844e79a37caa03e9faae68ccdadd050eb0372fc",
+   "harness/cli.py": "a69d49fd8094ac2aac1d11159c1bcf0d7c84b970a7cfb80c07a724fc5657e570"
+  },
+  "criteria_binding": {
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
+   "approval_record": "programme/verification/criteria/approvals/INF-064.approval.json",
+   "approval_record_sha256": "9342c257f4ed1da29be56add4157c8088118de8ee3770de382887cd8fea24a3f",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:8e8d4e72aa36b5840f6d853cabe741b8996b1a2d3f5fd3d2c6d860acbf6d0ae6"
+  },
+  "reviewer_reruns": [
+   {
+    "test": "harness.tests.test_requirements_cli_commands.TestRequirementCommands.test_req_status_and_evidence",
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+   }
+  ],
+  "reviewer_probes": {
+   "unknown_req_rc2": true,
+   "known_req_rc0": true
+  },
+  "remediation_note": "Stage 48 audit defect 'no_negative_assertions_in_cited_tests' remediated in commit f31b25d9"
+ },
+ "findings": [],
+ "remediation": []
+}
