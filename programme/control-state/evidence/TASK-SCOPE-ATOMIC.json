@@ -1,0 +1,105 @@
+{
+ "accepted_criteria": [
+  "atomic source-to-requirement/feature ledger produced with per-atom provenance (source, section, line, excerpt sha256)",
+  "atoms compared with INF(620)/GMR(3433)/AOS(197) registers by documented lexical rule; matches retained with scores; unmatched preserved",
+  "duplicate/repeated content recorded as relationship groups (not merged/deleted); no superseded relations inferred",
+  "no new permanent IDs assigned (candidate IDs register-local, permanent_id_assigned=false)",
+  "gap candidates created for unmatched atoms (GAPCAND-ATOMIC-*), awaiting owner triage",
+  "fenced-content and zero-atom coverage gaps recorded (681 fenced lines in 41 sections; 6 zero-atom sections)",
+  "incomplete Genesis conversation coverage recorded as a limit, not claimed"
+ ],
+ "artifacts": {
+  "ATOMIC_SCOPE_CANDIDATES.v1.json": {
+   "bytes": 1958914,
+   "sha256": "82ddae247ceac4962e45354cdc9d544a56e4d6cc8aff76fc493036326d3d41d9"
+  },
+  "ATOMIC_SCOPE_GAP_CANDIDATES.v1.json": {
+   "bytes": 70733,
+   "sha256": "3e443b8c3e57993cd4c0db1212b356a80eea6cb14c026220b6a46cbcc17bfd0a"
+  },
+  "ATOMIC_SCOPE_SUMMARY.md": {
+   "bytes": 5631,
+   "sha256": "692a6ce1f0384da1bb5f975a317ca6e18262a4f8e133cadf645e42b3982e132d"
+  },
+  "ATOMIC_SCOPE_UNMATCHED.v1.json": {
+   "bytes": 668715,
+   "sha256": "2d0b5e44616e409e362453964ac589914c186e3b633d48d657c6ee6aa90915ab"
+  }
+ },
+ "counts": {
+  "atoms": 1860,
+  "atoms_in_duplicate_groups": 23,
+  "by_disposition": {
+   "existing_architecture_candidate": 315,
+   "existing_requirement_candidate": 177,
+   "unmatched_scope_candidate": 1368
+  },
+  "by_kind": {
+   "api": 31,
+   "asset": 23,
+   "component": 119,
+   "dependency": 36,
+   "driver": 6,
+   "hardware": 56,
+   "mechanism": 93,
+   "plugin": 8,
+   "research": 167,
+   "scope_statement": 1135,
+   "setting": 26,
+   "test_criterion": 113,
+   "third_party": 14,
+   "ui": 33
+  },
+  "distinct_aos_referenced": 40,
+  "distinct_gmr_referenced": 467,
+  "distinct_inf_referenced": 152,
+  "duplicate_text_groups": 11,
+  "fenced_lines_skipped_total": 681,
+  "sections": 145,
+  "sections_with_fenced_content": 41,
+  "sections_with_zero_atoms": 6,
+  "superseded_relations_identified": 0
+ },
+ "gap_candidate_groups": 59,
+ "independent_verification": false,
+ "limitations": [
+  "Task-local completion evidence only; not independent verification and not requirement acceptance.",
+  "Lexical matching can miss semantic matches and create false candidates; 1,368 of 1,860 atoms matched no existing record.",
+  "Only two recovered handoff files are covered; exhaustive Genesis chat-folder enumeration remains unverified.",
+  "No implementation, parity or acceptance is claimed for any atom."
+ ],
+ "local_tests": {
+  "failures": 0,
+  "note": "run on the generating device before commit; CI re-runs the full harness",
+  "suite": "harness.tests.test_atomic_scope",
+  "tests": 16
+ },
+ "method": "harness/atomic_scope.py (deterministic rule-based extraction; stdlib only; no model inference)",
+ "recorded_at": "2026-12-26T10:53:17.189549+00:00",
+ "recorded_by_session": "pi-38848-stage40-2026-12-26",
+ "source": {
+  "commit": "9ff0b2316be513303b1a02f58269b8c18c03c9a4",
+  "files": [
+   {
+    "bytes": 107480,
+    "path": "docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt",
+    "sha256": "a1ac243c60587d50099ec14b4b936e1f7f3bb397545f639bf36f31d1cbccc6e4",
+    "source_id": "master"
+   },
+   {
+    "bytes": 42964,
+    "path": "docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt",
+    "sha256": "b80c4d7baf688afd6c317ef2d194ea9ddb1976c3dea0fdcefb4d902f22497a3b",
+    "source_id": "low-bit"
+   }
+  ],
+  "repository": "jayprophit/Genesis",
+  "requirement_baseline": "registry/REQUIREMENT_CROSSWALK.json sha256 50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+  "section_index": {
+   "bytes": 88470,
+   "path": "docs/historical/HANDOFF_SECTION_INDEX.v1.json",
+   "sha256": "f60848b8bd5ff268bf689a2f926d7b9105d65326b408c2d0d18fb5c378146dbc"
+  }
+ },
+ "task_id": "TASK-SCOPE-ATOMIC"
+}
