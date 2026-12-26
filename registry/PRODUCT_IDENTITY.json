@@ -1,0 +1,56 @@
+{
+ "schema": "aetherius.product-identity/v1",
+ "recorded_at": "2026-12-26T15:16:50Z",
+ "proposed_working_name": "Ergynth",
+ "tagline": "Intelligence in action.",
+ "etymology": "Ancient Greek ergon (work) + synthesis (combining) \u2014 coined compound",
+ "legacy_alias": "Polsia",
+ "legacy_repository": "jayprophit/Polsia-free-v1-unlimited",
+ "status": "proposed_working_identity_pending_final_brand_clearance",
+ "not_used": [
+  "Ergynth ONE (conflicts with Aetherius ONE's identity)"
+ ],
+ "product_family": [
+  "Ergynth",
+  "Ergynth Core",
+  "Ergynth Studio",
+  "Ergynth Workforce",
+  "Ergynth Finance",
+  "Ergynth Commerce",
+  "Ergynth Trade",
+  "Ergynth Cloud",
+  "Ergynth Connect",
+  "Ergynth Intelligence",
+  "Ergynth Enterprise",
+  "Ergynth Marketplace",
+  "Ergynth Workflows",
+  "Ergynth Analytics"
+ ],
+ "tagline_stack": "Built on Genesis. Orchestrated through Aetherius ONE. Connected through Agent Bridge.",
+ "availability_evidence": {
+  "wipo_global_brand_database": "no results (Kai independent check, 2026-12-26)",
+  "uk_companies_house": "no results (Kai independent check)",
+  "github_repository_search": "0 results (Pi API search)",
+  "github_org_or_user": "404 (Pi)",
+  "pypi_package": "404 (Pi)",
+  "npm_package": "404 (Pi)",
+  "uk_ipo_register": "not searched (security check)",
+  "domains": "unconfirmed",
+  "phonetic_similar": "pending"
+ },
+ "caveat": "Preliminary screening only; not legal trademark clearance.",
+ "phases": [
+  "1 register Ergynth as proposed identity and Polsia as legacy alias (this record)",
+  "2 continue development without disrupting active branches, module identifiers or permanent requirement IDs",
+  "3 complete trademark/domain/provenance checks",
+  "4 original logos/typography/UI/marketing",
+  "5 replace legacy branding in app and docs",
+  "6 rename the GitHub repository only after preservation and integration gates pass",
+  "7 verify CI, redirects, dependencies, cross-repo references after rename"
+ ],
+ "constraints": [
+  "do not rename the GitHub repository yet (concurrent Pi work on Polsia source)",
+  "preserve all permanent requirement IDs, evidence, git history, branches and cross-repository references",
+  "no domain purchases or paid trademark filings; spend GBP 0"
+ ]
+}

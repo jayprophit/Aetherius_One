@@ -73,7 +73,7 @@ jobs:
           fi
       - name: Deterministic scoped test run
         run: |
-          set -eu
+          set -euo pipefail
           python3 -m unittest "${{ inputs.scope }}" 2>&1 | tail -40 | tee scope-result.txt
       - name: Upload worker evidence
         uses: actions/upload-artifact@v4
