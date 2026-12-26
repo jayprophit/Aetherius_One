@@ -130,6 +130,52 @@ class TestIndependentTernaryOracle(unittest.TestCase):
         with self.assertRaises(ValueError):
             T.int_to_balanced(True)
 
+    def test_unbalanced_exhaustive_0_728_canonical_and_immutable(self):
+        """INF-412-AC05: exhaustive 0..728 against the independent encoder, canonical output,
+        strict-integer inputs and input immutability for both unbalanced arithmetic ops."""
+        # exhaustive encode/decode over six-trit range (3**6 - 1 == 728)
+        for n in range(0, 729):
+            got = T.int_to_unbalanced(n)
+            self.assertEqual(got, ref_unbalanced(n), "unbalanced encode mismatch for %d" % n)
+            self.assertEqual(ref_positional(got), n, "independent positional decode mismatch for %d" % n)
+            self.assertEqual(T.from_unbalanced(got), n)
+            self.assertTrue(all(d in (0, 1, 2) and type(d) is int for d in got))
+            if n:
+                self.assertNotEqual(got[0], 0, "leading zero produced for %d" % n)
+        # 728 == 3**6 - 1 -> six trits all 2
+        self.assertEqual(T.int_to_unbalanced(728), ref_unbalanced(728))
+        self.assertEqual(ref_unbalanced(728), [2, 2, 2, 2, 2, 2])
+        # arithmetic correctness, canonical output and input immutability (0..24 pairs)
+        for a in range(0, 25):
+            da = ref_unbalanced(a)
+            for b in range(0, 25):
+                db = ref_unbalanced(b)
+                a_before, b_before = list(da), list(db)
+                s = T.add_unbalanced(da, db)
+                p = T.multiply_unbalanced(da, db)
+                self.assertEqual((da, db), (a_before, b_before), "inputs mutated for %d,%d" % (a, b))
+                self.assertEqual(s, ref_unbalanced(a + b))
+                self.assertEqual(p, ref_unbalanced(a * b))
+                self.assertNotEqual(s[0], 0) if a + b else None
+                self.assertNotEqual(p[0], 0) if a * b else None
+        # boundary: sum landing exactly on 728 stays canonical
+        self.assertEqual(T.add_unbalanced(ref_unbalanced(727), ref_unbalanced(1)), ref_unbalanced(728))
+        # overflow past the registered size bound (MAX_UNBALANCED) is rejected
+        max_digits = [2] * T.MAX_DIGITS
+        with self.assertRaises(ValueError):
+            T.add_unbalanced(max_digits, [1])
+        with self.assertRaises(ValueError):
+            T.multiply_unbalanced(max_digits, [2])
+        # strict-integer / invalid inputs
+        for bad in (-1, True, 1.0, "3", None):
+            with self.assertRaises(ValueError):
+                T.int_to_unbalanced(bad)
+        for bad_digits in ([-1], [3], [True], [], [1, "0"], "01"):
+            with self.assertRaises(ValueError):
+                T.validate_digits(bad_digits, False)
+        with self.assertRaises(ValueError):
+            T.from_unbalanced([2] * (T.MAX_DIGITS + 1))
+
     def test_balanced_boundaries(self):
         m = T.MAX_ABS
         for n in (m, -m):

@@ -1,12 +1,50 @@
 {
  "schema": "aetherius.acceptance-review-packets/v1",
- "generated_at": "2026-12-26T12:09:44Z",
- "clean_runner_report": {
-  "file": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-  "sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-  "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
-  "run_id": 51942915696
- },
+ "generated_at": "2026-12-26T12:27:33Z",
+ "reports_registry": [
+  {
+   "file": "ACCEPTANCE_CHECKS_51942915696.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+   "sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+   "run_id": 51942915696,
+   "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_51946976564.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+   "sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+   "run_id": 51946976564,
+   "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  }
+ ],
  "count": 35,
  "packets": [
   {
@@ -18,8 +56,9 @@
     "Pi conversation UI is not replaced; ordinary Pi model access is outside the Aetherius budget ledger",
     "execution is deterministic synthetic fixtures only"
    ],
-   "next_action_in_registry": "independent Round 10 review of shared workflow tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-001-batch1-AC1",
@@ -34,11 +73,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/tasks.py:TaskBoard",
@@ -74,13 +112,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -91,8 +134,9 @@
    "known_limitations": [
     "subagent gateway transport is disabled in Round 9; only task/agent identities and planning are exercised"
    ],
-   "next_action_in_registry": "review planner/task tests; keep gateway disabled",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-002-batch1-AC1",
@@ -107,11 +151,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/planner.py:plan",
@@ -147,13 +190,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -165,8 +213,9 @@
     "durable job lifecycle and controlled dispatch are tested with local/synthetic contracts; connected remote worker execution remains disabled until valid qualification proof and owner approval",
     "no hosted persistent Agent Bridge daemon"
    ],
-   "next_action_in_registry": "complete remote-isolation-requalification binding and execute authorised remote qualification",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-003-batch1-AC1",
@@ -181,11 +230,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/workers.py:AgentBridge",
@@ -239,13 +287,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -257,8 +310,9 @@
     "TypeScript exporter negative suite cannot execute on iPad; Kai mocked verification only",
     "owner authentication is manifest digest, not cryptographic"
    ],
-   "next_action_in_registry": "re-run mocked exporter suite against committed file",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-004-batch1-AC1",
@@ -277,11 +331,10 @@
       "text": "AC-4: At least one test exercising this requirement is cited and passes \u2014 NOT MET (no test cited)."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "extensions/repo_batch.ts:repo_batch",
@@ -293,6 +346,10 @@
    ],
    "cited_tests": [],
    "clean_runner": null,
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -303,8 +360,9 @@
    "known_limitations": [
     "centralisation is local shared harness state, not a hosted service"
    ],
-   "next_action_in_registry": "review workflow evidence",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-005-batch1-AC1",
@@ -319,11 +377,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/workflow.py:run",
@@ -352,13 +409,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -369,8 +431,9 @@
    "known_limitations": [
     "single-device local state; cross-device sync not implemented"
    ],
-   "next_action_in_registry": "independent review of local state tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-008-batch1-AC1",
@@ -385,11 +448,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/store.py:JsonStore",
@@ -418,13 +480,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -435,8 +502,9 @@
    "known_limitations": [
     "no live browser automation driver; pagination is a state/transaction contract only"
    ],
-   "next_action_in_registry": "review paginator tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-017-batch1-AC1",
@@ -451,11 +519,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/pagination.py:Paginator.run",
@@ -493,13 +560,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": [
     "implementation_symbol_missing"
    ]
@@ -512,8 +584,9 @@
    "known_limitations": [
     "most requirements remain evidence-unmapped; registry records include historical and superseded claims"
    ],
-   "next_action_in_registry": "continue evidence-bound mapping of remaining INF records",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-022-batch1-AC1",
@@ -528,11 +601,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/projects.py:ProjectRegistry",
@@ -568,13 +640,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -585,8 +662,9 @@
    "known_limitations": [
     "improvement is human/reviewer-driven; no autonomous self-modification is implemented"
    ],
-   "next_action_in_registry": "review recovery tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-023-batch1-AC1",
@@ -601,11 +679,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/validation.py:validate_checkpoint",
@@ -634,13 +711,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -652,8 +734,9 @@
     "PCE reviewer is deterministic self-review; Kai's external review is a separate manual process",
     "status staleness across dashboard is structurally checked, not proven for every UI"
    ],
-   "next_action_in_registry": "independent verification of gate tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-024-batch1-AC1",
@@ -668,11 +751,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/validation.py:validate_checkpoint",
@@ -708,13 +790,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": [
     "implementation_symbol_missing"
    ]
@@ -729,8 +816,9 @@
     "OpenCode Go is a paid subscription primary, OpenRouter free-only fallback",
     "TypeScript gateway disabled"
    ],
-   "next_action_in_registry": "independent mocked-transport verification",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-025-batch1-AC1",
@@ -745,11 +833,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/providers.py:ProviderRegistry",
@@ -794,13 +881,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -812,8 +904,9 @@
     "owner authority is configured secret comparison, not Secure Enclave challenge-response",
     "no isolated worker"
    ],
-   "next_action_in_registry": "independent security review",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-026-batch1-AC1",
@@ -828,11 +921,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/policy.py",
@@ -884,13 +976,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -901,8 +998,9 @@
    "known_limitations": [
     "design document only; no pairing, transport, Android client or sync implementation"
    ],
-   "next_action_in_registry": "owner selects implementation round after Round 10 review",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-027-batch1-AC1",
@@ -913,11 +1011,10 @@
       "text": "AC-4: At least one test exercising this requirement is cited and passes \u2014 NOT MET (no test cited)."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "docs/ANDROID_COMPANION_INTERFACE.md",
@@ -929,6 +1026,10 @@
    ],
    "cited_tests": [],
    "clean_runner": null,
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -939,8 +1040,9 @@
    "known_limitations": [
     "custom ChaCha20-Poly1305/scrypt vault is experimental and unaudited; no scheduled off-device backup"
    ],
-   "next_action_in_registry": "review tests; keep marking experimental",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-028-batch1-AC1",
@@ -955,11 +1057,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/vault.py",
@@ -997,13 +1098,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -1014,8 +1120,9 @@
    "known_limitations": [
     "local tracer/metrics/alerts/export only; no operational deployment monitoring or external telemetry backend"
    ],
-   "next_action_in_registry": "integrate tracer with durable execution events and review export evidence",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-032-batch1-AC1",
@@ -1030,11 +1137,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/observability.py:Tracer",
@@ -1056,13 +1162,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -1073,8 +1184,9 @@
    "known_limitations": [
     "hash-bound evidence/change proposals; not every event cryptographically receipted"
    ],
-   "next_action_in_registry": "review evidence tests; keep partial",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-047-batch1-AC1",
@@ -1089,11 +1201,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/evidence.py:verify_record",
@@ -1122,13 +1233,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -1139,8 +1255,9 @@
    "known_limitations": [
     "live provider cost telemetry disabled; synthetic/mock usage only"
    ],
-   "next_action_in_registry": "verify canonical budget bridge with live/mock provider tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-049-batch1-AC1",
@@ -1155,11 +1272,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/budgets.py:BudgetService",
@@ -1215,13 +1331,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 4,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": [
     "test_module_does_not_mention_implementation_module"
    ]
@@ -1234,8 +1355,9 @@
    "known_limitations": [
     "bounded local CLI slice only: req-status/req-evidence; original registry contains title/status only, no complete universal command interface spec; trusted-test execution was Pi-assisted with injected authenticator, not independent security acceptance"
    ],
-   "next_action_in_registry": "independent review of INF-064 bounded slice; do not mark complete",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-064-batch1-AC1",
@@ -1250,11 +1372,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/cli.py:main",
@@ -1283,13 +1404,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": [
     "no_negative_assertions_in_cited_tests"
    ]
@@ -1303,8 +1429,9 @@
     "local budget and cooperative batch stop only; no preemption of an already dispatched package",
     "not a validated distributed or physical emergency stop"
    ],
-   "next_action_in_registry": "exercise stop against qualified worker and in-flight callbacks; independently review fail-closed controls",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-067-batch1-AC1",
@@ -1319,11 +1446,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/budgets.py:BudgetService.emergency_stop",
@@ -1370,13 +1496,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": [
     "implementation_symbol_missing"
    ]
@@ -1390,8 +1521,9 @@
     "transport and manifest contracts tested with injected/mock HTTP; no live third-party MCP server interoperability acceptance",
     "SSRF/security checks are partial and require independent review"
    ],
-   "next_action_in_registry": "review transport security and test against qualified MCP server",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-081-batch1-AC1",
@@ -1406,11 +1538,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/mcp.py:build_plugin_manifest",
@@ -1455,13 +1586,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -1473,8 +1609,9 @@
     "bounded deterministic runtime/tool-loop contract only; live model-directed execution remains gated by budgets and suspension",
     "no operational remote worker loop"
    ],
-   "next_action_in_registry": "connect runtime to canonical ToolBoundary and authorised provider path; test recovery",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-133-batch1-AC1",
@@ -1489,11 +1626,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/agent_runtime.py:AgentRuntime",
@@ -1522,13 +1658,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -1540,8 +1681,9 @@
     "failover ordering and quota fallback are covered with injected transports; no live paid failback is authorised",
     "live provider path requires explicit budget/approval ledger"
    ],
-   "next_action_in_registry": "verify live OpenCode Go routing with conservative reservation and preserved failures",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-138-batch1-AC1",
@@ -1556,11 +1698,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/llm.py:route_and_call",
@@ -1598,13 +1739,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -1615,8 +1761,9 @@
    "known_limitations": [
     "single-device durable state; no distributed saga/compensation layer"
    ],
-   "next_action_in_registry": "review workflow recovery tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-140-batch1-AC1",
@@ -1631,11 +1778,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/workflow.py:WorkflowEngine",
@@ -1664,13 +1810,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -1681,8 +1832,9 @@
    "known_limitations": [
     "batch-boundary checkpoint and local task recovery tests only; no atomic multi-package commit or remote crash recovery"
    ],
-   "next_action_in_registry": "test crash between package completion and checkpoint persistence, then qualified-worker recovery",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-142-batch1-AC1",
@@ -1697,11 +1849,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/requirements_engine.py:RequirementsEngine.export_checkpoint",
@@ -1755,13 +1906,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": [
     "implementation_symbol_missing"
    ]
@@ -1775,8 +1931,9 @@
     "exclusive local filesystem locks and budget/workflow tests; stale runner lock needs explicit recovery",
     "no distributed consensus or multi-host exclusivity guarantee"
    ],
-   "next_action_in_registry": "rehearse multi-process crash/lock recovery and qualified multi-host scheduling",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-147-batch1-AC1",
@@ -1791,11 +1948,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/store.py:JsonStore.lock",
@@ -1849,13 +2005,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": [
     "implementation_symbol_missing"
    ]
@@ -1868,8 +2029,9 @@
    "known_limitations": [
     "durable local lease/ack/nack and local worker lease contracts; no operational distributed remote queue"
    ],
-   "next_action_in_registry": "integrate qualified remote workers with lease heartbeats and recovery",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-149-batch1-AC1",
@@ -1884,11 +2046,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/queue.py:DurableQueue",
@@ -1926,13 +2087,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -1945,8 +2111,9 @@
     "web surface lacks authenticated session/project isolation",
     "project isolation and XSS-hardening not yet independently assessed"
    ],
-   "next_action_in_registry": "implement authenticated project selection, secure edit-through-approval and integrate existing IDE Workspace capabilities",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-161-batch1-AC1",
@@ -1961,11 +2128,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/ide.py:IDEView",
@@ -2010,13 +2176,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -2029,8 +2200,9 @@
     "597 requirements remain evidence-unmapped at this review",
     "mapping eligibility does not equal full specification acceptance"
    ],
-   "next_action_in_registry": "continue evidence-bound mapping batches and connect each implementation to exact revision/tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-176-batch1-AC1",
@@ -2045,11 +2217,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/crosswalk.py:verify",
@@ -2094,13 +2265,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": [
     "no_negative_assertions_in_cited_tests"
    ]
@@ -2113,8 +2289,9 @@
    "known_limitations": [
     "local deterministic vector/graph/citation storage; no background consolidation scheduler or independently validated memory-quality metrics"
    ],
-   "next_action_in_registry": "add durable persistence/consolidation tests and independent evaluation",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-202-batch1-AC1",
@@ -2129,11 +2306,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/memory.py:MemoryStore",
@@ -2162,13 +2338,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -2179,8 +2360,9 @@
    "known_limitations": [
     "owner identity caller/owner-key based; no Secure Enclave UI challenge in approvals path"
    ],
-   "next_action_in_registry": "review approval binding tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-296-batch1-AC1",
@@ -2195,11 +2377,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/approvals.py:Approvals",
@@ -2230,13 +2411,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -2247,8 +2433,9 @@
    "known_limitations": [
     "logical permission/output sandbox only; not OS/container isolation for untrusted tools"
    ],
-   "next_action_in_registry": "review tool confinement tests",
    "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "document_sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
     "criteria": [
      {
       "id": "INF-357-batch1-AC1",
@@ -2263,11 +2450,10 @@
       "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
      }
     ],
-    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
+   "delegated_criteria_approval": null,
    "implementation_refs": [
     {
      "ref": "harness/sandbox.py:ToolSandbox",
@@ -2314,13 +2500,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -2331,8 +2522,9 @@
    "known_limitations": [
     "bounded exact Python integer arithmetic; no native ternary device, division or full instruction set"
    ],
-   "next_action_in_registry": "compare arithmetic against independent vectors and measured hardware when available",
    "criteria": {
+    "document": "registry/REQUIREMENT_CRITERIA.json",
+    "document_sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109",
     "criteria": [
      {
       "id": "INF-411-AC01",
@@ -2355,10 +2547,16 @@
       "text": "Independent arithmetic oracle and bounds"
      }
     ],
-    "source": "registry/REQUIREMENT_CRITERIA.json",
     "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
-    "owner_approval": "",
     "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-411.approval.json",
+    "sha256": "93efe6dd0f548f834deb861189c3051b34ffb8e435e553a684a2db4c133bf7f7",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:3b393dbab97a3c2396fb5ad2ecd5639176a4c5dd77012fd73166a3a7528ba3cd",
+    "approved_at": "2026-12-26T12:19:03Z",
+    "approved_by": "pi-38848-stage43"
    },
    "implementation_refs": [
     {
@@ -2427,13 +2625,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -2444,8 +2647,9 @@
    "known_limitations": [
     "nonnegative bounded integer software reference only; no native processor"
    ],
-   "next_action_in_registry": "compare exact unsigned arithmetic and overflow against independent vectors",
    "criteria": {
+    "document": "registry/REQUIREMENT_CRITERIA.json",
+    "document_sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109",
     "criteria": [
      {
       "id": "INF-412-AC01",
@@ -2468,10 +2672,16 @@
       "text": "Independent unsigned arithmetic oracle (0..728 exhaustive, strict ints, immutability)"
      }
     ],
-    "source": "registry/REQUIREMENT_CRITERIA.json",
     "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
-    "owner_approval": "",
     "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-412.approval.json",
+    "sha256": "025a76093d9fef6c9a6d7cc3b6779fa975eea4ba5e131ca96725393fb0c11cef",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:44836f9ccdce91774f08c4773b53b3a1ed57c6b030c3d172cb4d9c249b7454ee",
+    "approved_at": "2026-12-26T12:19:03Z",
+    "approved_by": "pi-38848-stage43"
    },
    "implementation_refs": [
     {
@@ -2524,13 +2734,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -2541,8 +2756,9 @@
    "known_limitations": [
     "scalar strong Kleene three-valued logic only; no general-purpose programmable logic engine or hardware"
    ],
-   "next_action_in_registry": "independently verify truth tables and integrate only through reviewed computation contracts",
    "criteria": {
+    "document": "registry/REQUIREMENT_CRITERIA.json",
+    "document_sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109",
     "criteria": [
      {
       "id": "INF-413-AC01",
@@ -2561,10 +2777,16 @@
       "text": "Strict operand/operation/backend validation and algebraic laws"
      }
     ],
-    "source": "registry/REQUIREMENT_CRITERIA.json",
     "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
-    "owner_approval": "",
     "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-413.approval.json",
+    "sha256": "59d1b19f0e305f59c5897a2d6b3dbf443dd4e8f5f3f078a4746c02dd768bcb69",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:10c19cc823f34f69873eb39af0f89c8e670cc9a3ffc200a231771a8c8bfe3cd1",
+    "approved_at": "2026-12-26T12:19:03Z",
+    "approved_by": "pi-38848-stage43"
    },
    "implementation_refs": [
     {
@@ -2603,13 +2825,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   },
   {
@@ -2620,8 +2847,9 @@
    "known_limitations": [
     "bounded exact classical software conversion; signed two's-complement and canonical ternary digit arrays only"
    ],
-   "next_action_in_registry": "verify cross-format boundary vectors independently and against actual supported device adapters",
    "criteria": {
+    "document": "registry/REQUIREMENT_CRITERIA.json",
+    "document_sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109",
     "criteria": [
      {
       "id": "INF-414-AC01",
@@ -2640,10 +2868,16 @@
       "text": "Deterministic receipt, independent digest, non-mutation"
      }
     ],
-    "source": "registry/REQUIREMENT_CRITERIA.json",
     "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
-    "owner_approval": "",
     "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-414.approval.json",
+    "sha256": "bab4c43394bde8c3e3d34d0d13275d4a0b640973ca2e4ec8b29f829d430f26bf",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:532059013fb1968e2d81c5ad52da5f8b8e3884bec3be5fe049106d701598acc3",
+    "approved_at": "2026-12-26T12:19:03Z",
+    "approved_by": "pi-38848-stage43"
    },
    "implementation_refs": [
     {
@@ -2735,13 +2969,18 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
-    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
-    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+    "report_sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+    "run_id": 51946976564,
+    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
     "tests_passed": 4,
     "tests_failed": 0,
     "automated_checks": "pass"
    },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json"
+   ],
    "automated_flags": []
   }
  ]

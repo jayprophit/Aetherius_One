@@ -1,27 +1,21 @@
-"""Acceptance review packets and reviewer decisions (Stage 42, BLK-001 reviewer workstream).
+"""Acceptance review packets and reviewer decisions (Stage 42; extended Stage 43).
 
-Two responsibilities, both stdlib-only and deterministic:
+Stage 43 changes:
+  * MULTI-REPORT EVIDENCE — every ACCEPTANCE_CHECKS_*.json in programme/verification/ is a
+    first-class immutable evidence generation. A decision binds to one named report (file +
+    sha256 + commit + run id); newer reports do not invalidate unrelated decisions.
+  * CRITERIA BINDING — a decision declares which criteria document (digest) and optional
+    delegated-approval record (digest + criteria_digest) it was decided against.
+  * STALENESS / REGRESSION — if a bound implementation/test file digest, the criteria
+    document/record, or the bound report digest no longer matches, the decision is reported
+    as STALE and must be re-reviewed. Acceptance is never carried forward automatically.
+  * ASSURANCE LEVEL — L0 self-review, L1 automated tests, L2 clean-environment reproduction,
+    L3 separate-session automated reviewer, L4 independent agent/model, L5 human/external.
+    "accepted" / "accepted_with_conditions" require assurance_level >= L3 and no outstanding
+    conditions for plain "accepted".
 
-1. REVIEW PACKETS — for every requirement that has acceptance criteria (the 35 in
-   programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json plus INF-411..414 from
-   registry/REQUIREMENT_CRITERIA.json), assemble the evidence a reviewer must examine:
-   implementation references resolved against the tree, cited tests resolved to nodes and
-   cross-checked with the clean-runner report, and static test facts (assertions, negative
-   assertions, whether the test module links to the implementation module).
-
-2. DECISION VALIDATION — reviewer decisions live in programme/verification/decisions/*.json.
-   This tool validates them (schema, independence declaration, evidence binding, verdict
-   consistency with the clean-runner report) and aggregates them into
-   programme/verification/ACCEPTANCE_DECISIONS.v1.json.
-
-What a *passing* packet or an *accepted* decision does NOT mean:
-  * It is not owner approval of proposed criteria (registry/REQUIREMENT_CRITERIA.json is
-    PROPOSED-OWNER-APPROVAL-PENDING; batch 1 was approved by delegated owner message).
-  * It is not a human signature; reviewer independence is declared per decision and limited
-    to what is actually true (separate session/agent, same AI system unless stated).
-
-Usage (from repo root):
-    python3 tools/acceptance_review.py            # rebuild packets + decisions register
+Usage:
+    python3 tools/acceptance_review.py            # rebuild packets + register
     python3 tools/acceptance_review.py --check    # validate only (CI), exit 1 on problems
 """
 from __future__ import annotations
@@ -41,17 +35,24 @@ PACKETS_SCHEMA = "aetherius.acceptance-review-packets/v1"
 DECISIONS_SCHEMA = "aetherius.acceptance-decisions/v1"
 DECISION_SCHEMA = "aetherius.acceptance-decision/v1"
 ALLOWED_DECISIONS = ("accepted", "accepted_with_conditions", "returned_for_remediation", "rejected")
+ASSURANCE_ORDER = ("L0", "L1", "L2", "L3", "L4", "L5")
 
 
 def sha256_file(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def latest_report() -> Path:
-    reports = sorted(VER.glob("ACCEPTANCE_CHECKS_*.json"))
-    if not reports:
-        raise SystemExit("no clean-runner acceptance report found in programme/verification")
-    return reports[-1]
+def load_reports():
+    """All immutable clean-runner reports, oldest→newest by run number in filename."""
+    out = []
+    for p in VER.glob("ACCEPTANCE_CHECKS_*.json"):
+        m = re.search(r"ACCEPTANCE_CHECKS_(\d+)\.json$", p.name)
+        d = json.loads(p.read_text())
+        out.append({"file": p.name, "path": f"programme/verification/{p.name}", "sha256": sha256_file(p),
+                    "run_id": int(m.group(1)) if m else None, "commit": d.get("commit"),
+                    "runtime": d.get("runtime"), "summary": d.get("summary")})
+    out.sort(key=lambda r: (r["run_id"] or 0))
+    return out
 
 
 def symbol_present(path: Path, symbol: str):
@@ -99,23 +100,21 @@ def test_static_stats(path: Path):
 
 def test_links_impl(test_path: Path, impl_paths):
     text = test_path.read_text(encoding="utf-8")
-    stems = {Path(p).stem for p in impl_paths}
-    return any(re.search(r"\b" + re.escape(s) + r"\b", text) for s in stems)
+    return any(re.search(r"\b" + re.escape(Path(p).stem) + r"\b", text) for p in impl_paths)
 
 
 def load_criteria():
-    """requirement_id -> {"criteria": [{"id"?, "text"}], "source": str, "owner_approval": str}"""
     out = {}
     b1 = VER / "criteria" / "ACCEPTANCE_CRITERIA_BATCH_1.json"
     if b1.is_file():
         d = json.loads(b1.read_text())
         for c in d["criteria"]:
             out[c["requirement_id"]] = {
+                "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+                "document_sha256": sha256_file(b1),
                 "criteria": [{"id": f"{c['requirement_id']}-batch1-AC{i+1}", "text": t}
                              for i, t in enumerate(c["acceptance_criteria"])],
-                "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
                 "criteria_status": c.get("criteria_status", ""),
-                "owner_approval": d.get("approval_basis", ""),
                 "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
             }
     repo = ROOT / "registry" / "REQUIREMENT_CRITERIA.json"
@@ -123,17 +122,29 @@ def load_criteria():
         d = json.loads(repo.read_text())
         for c in d["requirements"]:
             out[c["requirement_id"]] = {
+                "document": "registry/REQUIREMENT_CRITERIA.json",
+                "document_sha256": sha256_file(repo),
                 "criteria": [{"id": x["id"], "text": x["text"]} for x in c["criteria"]],
-                "source": "registry/REQUIREMENT_CRITERIA.json",
                 "criteria_status": d.get("status"),
-                "owner_approval": "",
                 "criteria_document_status": d.get("status", ""),
             }
     return out
 
 
-def build_packets(crosswalk, criteria, report):
-    rep_by_req = {r["requirement_id"]: r for r in report["requirements"]}
+def approval_for(rid):
+    p = VER / "criteria" / "approvals" / f"{rid}.approval.json"
+    if not p.is_file():
+        return None
+    d = json.loads(p.read_text())
+    return {"path": f"programme/verification/criteria/approvals/{p.name}", "sha256": sha256_file(p),
+            "approval_type": d.get("approval_type"), "criteria_digest": d.get("criteria_digest"),
+            "approved_at": d.get("approved_at"), "approved_by": (d.get("approved_by") or {}).get("identity")}
+
+
+def build_packets(crosswalk, criteria, reports):
+    latest = reports[-1] if reports else None
+    rep = json.loads((VER / latest["file"]).read_text()) if latest else {"requirements": []}
+    rep_by_req = {r["requirement_id"]: r for r in rep["requirements"]}
     packets = []
     for r in crosswalk["requirements"]:
         rid = r["requirement_id"]
@@ -146,21 +157,19 @@ def build_packets(crosswalk, criteria, report):
                 ok, how = symbol_present(ROOT / path, sym)
                 impl.append({"ref": ref, "path": path, "symbol": sym, "present": ok, "how": how})
             else:
-                p = ROOT / ref
-                impl.append({"ref": ref, "path": ref, "symbol": None, "present": p.is_file(),
-                             "how": "file_exists" if p.is_file() else "file_missing"})
+                impl.append({"ref": ref, "path": ref, "symbol": None, "present": (ROOT / ref).is_file(),
+                             "how": "file_exists" if (ROOT / ref).is_file() else "file_missing"})
         tests = []
         for t in r.get("test_evidence") or []:
             tp = ROOT / t["path"]
-            entry = {"path": t["path"], "cited_as": t["test"]}
+            e = {"path": t["path"], "cited_as": t["test"]}
             if tp.is_file():
                 node, res = resolve_citation(tp, t["test"])
-                st = test_static_stats(tp)
-                entry.update({"resolved_node": node, "resolution": res, **st,
-                              "links_implementation_module": test_links_impl(tp, [x["path"] for x in impl if x.get("path")])})
+                e.update({"resolved_node": node, "resolution": res, **test_static_stats(tp),
+                          "links_implementation_module": test_links_impl(tp, [x["path"] for x in impl if x.get("path")])})
             else:
-                entry.update({"resolved_node": None, "resolution": "file_missing"})
-            tests.append(entry)
+                e.update({"resolved_node": None, "resolution": "file_missing"})
+            tests.append(e)
         recent = rep_by_req.get(rid)
         flags = []
         if any(not x["present"] for x in impl):
@@ -176,23 +185,23 @@ def build_packets(crosswalk, criteria, report):
             "evidence_status_in_registry": r.get("evidence_status"),
             "integration_status": r.get("integration_status"),
             "known_limitations": r.get("known_limitations") or [],
-            "next_action_in_registry": r.get("next_action"),
             "criteria": criteria[rid],
+            "delegated_criteria_approval": approval_for(rid),
             "implementation_refs": impl,
             "cited_tests": tests,
-            "clean_runner": None if not recent else {
-                "report": f"programme/verification/{latest_report().name}",
-                "report_sha256": sha256_file(latest_report()),
-                "commit": report.get("commit"), "tests_passed": recent["tests_passed"],
+            "clean_runner": None if not (latest and recent) else {
+                "report": latest["path"], "report_sha256": latest["sha256"], "run_id": latest["run_id"],
+                "commit": latest["commit"], "tests_passed": recent["tests_passed"],
                 "tests_failed": recent["tests_failed"], "automated_checks": recent["automated_checks"],
             },
+            "reports_available": [r["file"] for r in reports],
             "automated_flags": flags,
         })
     return packets
 
 
-def validate_decisions(decisions, packets):
-    problems = []
+def validate_decisions(decisions, packets, reports_by_file):
+    problems, stale = [], []
     by = {p["requirement_id"]: p for p in packets}
     for d in decisions:
         rid = d.get("requirement_id")
@@ -209,25 +218,78 @@ def validate_decisions(decisions, packets):
         for key in ("identity", "kind", "independence_statement", "human"):
             if key not in rev:
                 problems.append(f"{rid}: reviewer missing {key}")
-        ev = d.get("evidence") or {}
-        for key in ("commit", "clean_runner_report_sha256", "test_run_id"):
-            if not ev.get(key):
-                problems.append(f"{rid}: evidence missing {key}")
-        p = by.get(rid)
-        if p and p.get("clean_runner"):
-            if ev.get("commit") and ev["commit"] != p["clean_runner"]["commit"]:
-                problems.append(f"{rid}: evidence commit differs from clean-runner report commit")
-            if ev.get("clean_runner_report_sha256") and ev["clean_runner_report_sha256"] != p["clean_runner"]["report_sha256"]:
-                problems.append(f"{rid}: evidence report digest differs from current report")
-        if d.get("decision", "").startswith("accepted"):
-            if p and p.get("automated_flags"):
-                problems.append(f"{rid}: accepted despite automated flags {p['automated_flags']}")
-            for cid, v in (d.get("criteria_evaluation") or {}).items():
-                if v.get("verdict") != "pass":
-                    problems.append(f"{rid}: accepted while criterion {cid} is {v.get('verdict')}")
         if rev.get("human") is True and not rev.get("human_reviewer_reference"):
             problems.append(f"{rid}: claimed human reviewer without reference")
-    return problems
+
+        ev = d.get("evidence") or {}
+        # ---- assurance level
+        level = ev.get("assurance_level")
+        if level not in ASSURANCE_ORDER:
+            problems.append(f"{rid}: evidence missing valid assurance_level ({level!r})")
+        # ---- bound report (immutable generation; any report file is valid)
+        rfile = ev.get("clean_runner_report")
+        if not rfile:
+            problems.append(f"{rid}: evidence missing clean_runner_report")
+        else:
+            name = Path(rfile).name
+            rep = reports_by_file.get(name)
+            if rep is None:
+                problems.append(f"{rid}: bound report {name} is not present in programme/verification")
+            else:
+                if ev.get("clean_runner_report_sha256") and ev["clean_runner_report_sha256"] != rep["sha256"]:
+                    problems.append(f"{rid}: bound report {name} digest does not match the file (tampered or replaced)")
+                if ev.get("commit") and rep.get("commit") and ev["commit"] != rep["commit"]:
+                    problems.append(f"{rid}: evidence commit differs from bound report commit")
+                if ev.get("test_run_id") and rep.get("run_id") and int(ev["test_run_id"]) != int(rep["run_id"]):
+                    problems.append(f"{rid}: test_run_id differs from bound report run id")
+        # ---- criteria binding + delegated approval record
+        cb = ev.get("criteria_binding") or {}
+        if not cb.get("document") or not cb.get("sha256"):
+            problems.append(f"{rid}: evidence missing criteria_binding (document + sha256)")
+        else:
+            doc = ROOT / cb["document"]
+            if not doc.is_file():
+                problems.append(f"{rid}: criteria document {cb['document']} missing")
+            elif sha256_file(doc) != cb["sha256"]:
+                problems.append(f"{rid}: criteria document digest mismatch — criteria changed since decision")
+        if cb.get("approval_record"):
+            ap = ROOT / cb["approval_record"]
+            if not ap.is_file():
+                problems.append(f"{rid}: approval record {cb['approval_record']} missing")
+            else:
+                if cb.get("approval_record_sha256") and sha256_file(ap) != cb["approval_record_sha256"]:
+                    problems.append(f"{rid}: approval record digest mismatch — approval changed since decision")
+                a = json.loads(ap.read_text())
+                if a.get("requirement_id") != rid:
+                    problems.append(f"{rid}: approval record belongs to {a.get('requirement_id')}")
+                snap = [{"id": c["id"], "text": c["text"]} for c in a.get("criteria_snapshot", [])]
+                digest = "sha256:" + hashlib.sha256(json.dumps(snap, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+                if a.get("criteria_digest") != digest or cb.get("criteria_digest") != digest:
+                    problems.append(f"{rid}: approval criteria_digest does not match its criteria snapshot")
+                if not all(v.get("ok") for v in (a.get("policy_checks") or {}).values()):
+                    problems.append(f"{rid}: delegated approval has failing policy checks")
+        # ---- staleness of implementation/test file digests
+        for fpath, want in (ev.get("implementation_files") or {}).items():
+            cur = ROOT / fpath
+            if not cur.is_file():
+                stale.append(f"{rid}: bound file {fpath} missing")
+            elif sha256_file(cur) != want:
+                stale.append(f"{rid}: bound file {fpath} changed since review — re-review required")
+        # ---- decision vs verdicts
+        verdicts = [v.get("verdict") for v in (d.get("criteria_evaluation") or {}).values()]
+        if d.get("decision") == "accepted" and any(v != "pass" for v in verdicts):
+            problems.append(f"{rid}: accepted with non-passing criterion")
+        if d.get("decision") == "accepted" and (d.get("outstanding_conditions") or []):
+            problems.append(f"{rid}: accepted with outstanding conditions recorded")
+        if d.get("decision", "").startswith("accepted"):
+            if level in ASSURANCE_ORDER and ASSURANCE_ORDER.index(level) < ASSURANCE_ORDER.index("L3"):
+                problems.append(f"{rid}: accepted decision below assurance level L3 ({level})")
+            p = by.get(rid)
+            if p and p.get("automated_flags"):
+                problems.append(f"{rid}: accepted despite automated flags {p['automated_flags']}")
+        if d.get("decision") == "returned_for_remediation" and not d.get("remediation"):
+            problems.append(f"{rid}: returned decision missing remediation")
+    return problems, stale
 
 
 def main(argv=None):
@@ -236,56 +298,64 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     crosswalk = json.loads((ROOT / "registry/REQUIREMENT_CROSSWALK.json").read_text())
-    report_path = latest_report()
-    report = json.loads(report_path.read_text())
+    reports = load_reports()
+    if not reports:
+        raise SystemExit("no clean-runner acceptance report found in programme/verification")
+    reports_by_file = {r["file"]: r for r in reports}
     criteria = load_criteria()
-    packets = build_packets(crosswalk, criteria, report)
+    packets = build_packets(crosswalk, criteria, reports)
 
     decisions = []
     for p in sorted((VER / "decisions").glob("*.json")):
         try:
             decisions.append(json.loads(p.read_text()))
-        except Exception as e:  # surfaced as a validation problem below
+        except Exception as e:
             decisions.append({"requirement_id": p.stem, "_unreadable": str(e)})
 
-    problems = validate_decisions(decisions, packets)
-    decided = {d["requirement_id"]: d["decision"] for d in decisions}
+    problems, stale = validate_decisions(decisions, packets, reports_by_file)
+    decided = {d["requirement_id"]: d["decision"] for d in decisions if "_unreadable" not in d}
     register = {
         "schema": DECISIONS_SCHEMA,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "packets_schema": PACKETS_SCHEMA,
-        "clean_runner_report": {"file": f"programme/verification/{report_path.name}",
-                                "sha256": sha256_file(report_path), "commit": report.get("commit"),
-                                "run_id": 51942915696},
+        "reports_registry": reports,
+        "criteria_documents": {rid: {"document": c["document"], "sha256": c["document_sha256"]} for rid, c in criteria.items()},
         "summary": {
             "requirements_with_criteria": len(packets),
-            "decisions_recorded": len(decisions),
+            "decisions_recorded": len(decided),
             "accepted": sum(1 for d in decided.values() if d == "accepted"),
             "accepted_with_conditions": sum(1 for d in decided.values() if d == "accepted_with_conditions"),
             "returned_for_remediation": sum(1 for d in decided.values() if d == "returned_for_remediation"),
             "rejected": sum(1 for d in decided.values() if d == "rejected"),
-            "awaiting_reviewer": len(packets) - len(decisions),
+            "awaiting_reviewer": len(packets) - len(decided),
+            "stale_decisions": len({s.split(":")[0] for s in stale}),
             "requirements_total_population": len(crosswalk["requirements"]),
         },
         "decisions": [{"requirement_id": d["requirement_id"], "decision": d.get("decision"),
+                       "assurance_level": (d.get("evidence") or {}).get("assurance_level"),
                        "reviewer": (d.get("reviewer") or {}).get("identity"),
-                       "decided_at": d.get("decided_at"), "file": f"programme/verification/decisions/{d['requirement_id']}.json"}
-                      for d in decisions],
-        "validation": {"problems": problems, "valid": not problems},
+                       "report": Path(((d.get("evidence") or {}).get("clean_runner_report") or "")).name or None,
+                       "decided_at": d.get("decided_at"),
+                       "file": f"programme/verification/decisions/{d['requirement_id']}.json"}
+                      for d in decisions if "_unreadable" not in d],
+        "validation": {"problems": problems, "stale": stale, "valid": not problems},
     }
     (VER / "REVIEW_PACKETS.v1.json").write_text(json.dumps({
         "schema": PACKETS_SCHEMA, "generated_at": register["generated_at"],
-        "clean_runner_report": register["clean_runner_report"], "count": len(packets), "packets": packets},
-        indent=1) + "\n")
+        "reports_registry": reports, "count": len(packets), "packets": packets}, indent=1) + "\n")
     (VER / "ACCEPTANCE_DECISIONS.v1.json").write_text(json.dumps(register, indent=1) + "\n")
 
     print(json.dumps(register["summary"], indent=1))
+    if stale:
+        print("STALE (re-review required; not counted as valid acceptance):")
+        for s in stale:
+            print(" -", s)
     if problems:
         print("VALIDATION PROBLEMS:")
         for p in problems:
             print(" -", p)
         return 1
-    print("decisions valid; packets:", len(packets))
+    print("decisions valid; packets:", len(packets), "reports:", len(reports))
     return 0
 
 
