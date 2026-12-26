@@ -1,0 +1,2748 @@
+{
+ "schema": "aetherius.acceptance-review-packets/v1",
+ "generated_at": "2026-12-26T12:09:44Z",
+ "clean_runner_report": {
+  "file": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+  "sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+  "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+  "run_id": 51942915696
+ },
+ "count": 35,
+ "packets": [
+  {
+   "requirement_id": "INF-001",
+   "name": "Pi orchestration",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "Pi conversation UI is not replaced; ordinary Pi model access is outside the Aetherius budget ledger",
+    "execution is deterministic synthetic fixtures only"
+   ],
+   "next_action_in_registry": "independent Round 10 review of shared workflow tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-001-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Pi orchestration') is exercised by the cited test(s): TestIntegratedWorkflow.test_end_to_end_workflow_shared_state."
+     },
+     {
+      "id": "INF-001-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-001-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/tasks.py:TaskBoard",
+     "path": "harness/tasks.py",
+     "symbol": "TaskBoard",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/iface.py:dispatch",
+     "path": "harness/iface.py",
+     "symbol": "dispatch",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/workflow.py:run",
+     "path": "harness/workflow.py",
+     "symbol": "run",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round8.py",
+     "cited_as": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "resolved_node": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "resolution": "class_qualified",
+     "assert_calls": 75,
+     "assert_raises_calls": 10,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-002",
+   "name": "Multi-agent teams",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "subagent gateway transport is disabled in Round 9; only task/agent identities and planning are exercised"
+   ],
+   "next_action_in_registry": "review planner/task tests; keep gateway disabled",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-002-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Multi-agent teams') is exercised by the cited test(s): R9.test_global_cycles_blocked_descendants_and_cancelled_not_done."
+     },
+     {
+      "id": "INF-002-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-002-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/planner.py:plan",
+     "path": "harness/planner.py",
+     "symbol": "plan",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/tasks.py:TaskBoard",
+     "path": "harness/tasks.py",
+     "symbol": "TaskBoard",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "extensions/subagents.ts",
+     "path": "extensions/subagents.ts",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round9.py",
+     "cited_as": "R9.test_global_cycles_blocked_descendants_and_cancelled_not_done",
+     "resolved_node": "R9.test_global_cycles_blocked_descendants_and_cancelled_not_done",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 8,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-003",
+   "name": "Agent Bridge",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "durable job lifecycle and controlled dispatch are tested with local/synthetic contracts; connected remote worker execution remains disabled until valid qualification proof and owner approval",
+    "no hosted persistent Agent Bridge daemon"
+   ],
+   "next_action_in_registry": "complete remote-isolation-requalification binding and execute authorised remote qualification",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-003-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Agent Bridge') is exercised by the cited test(s): TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle, TestCancellationRecoveryAndControl.test_interrupted_worker_recovery_and_explicit_requeue, TestAdapterContracts.test_bridge_dispatch_requires_valid_proof_and_owner_authorisation."
+     },
+     {
+      "id": "INF-003-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-003-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/workers.py:AgentBridge",
+     "path": "harness/workers.py",
+     "symbol": "AgentBridge",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/worker_adapters.py:validate_isolation_proof",
+     "path": "harness/worker_adapters.py",
+     "symbol": "validate_isolation_proof",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/worker_qualification.py:validate_operational_dispatch",
+     "path": "harness/worker_qualification.py",
+     "symbol": "validate_operational_dispatch",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round23.py",
+     "cited_as": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle",
+     "resolved_node": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle",
+     "resolution": "class_qualified",
+     "assert_calls": 92,
+     "assert_raises_calls": 24,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_round23.py",
+     "cited_as": "TestCancellationRecoveryAndControl.test_interrupted_worker_recovery_and_explicit_requeue",
+     "resolved_node": "TestCancellationRecoveryAndControl.test_interrupted_worker_recovery_and_explicit_requeue",
+     "resolution": "class_qualified",
+     "assert_calls": 92,
+     "assert_raises_calls": 24,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_round23_isolation.py",
+     "cited_as": "TestAdapterContracts.test_bridge_dispatch_requires_valid_proof_and_owner_authorisation",
+     "resolved_node": "TestAdapterContracts.test_bridge_dispatch_requires_valid_proof_and_owner_authorisation",
+     "resolution": "class_qualified",
+     "assert_calls": 35,
+     "assert_raises_calls": 7,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 3,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-004",
+   "name": "GitHub",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "restricted/manual",
+   "known_limitations": [
+    "TypeScript exporter negative suite cannot execute on iPad; Kai mocked verification only",
+    "owner authentication is manifest digest, not cryptographic"
+   ],
+   "next_action_in_registry": "re-run mocked exporter suite against committed file",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-004-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('GitHub') is exercised by the cited test(s): NONE CITED."
+     },
+     {
+      "id": "INF-004-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-004-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     },
+     {
+      "id": "INF-004-batch1-AC4",
+      "text": "AC-4: At least one test exercising this requirement is cited and passes \u2014 NOT MET (no test cited)."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "extensions/repo_batch.ts:repo_batch",
+     "path": "extensions/repo_batch.ts",
+     "symbol": "repo_batch",
+     "present": true,
+     "how": "text_search_only"
+    }
+   ],
+   "cited_tests": [],
+   "clean_runner": null,
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-005",
+   "name": "Centralised infrastructure",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "centralisation is local shared harness state, not a hosted service"
+   ],
+   "next_action_in_registry": "review workflow evidence",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-005-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Centralised infrastructure') is exercised by the cited test(s): TestIntegratedWorkflow.test_end_to_end_workflow_shared_state."
+     },
+     {
+      "id": "INF-005-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-005-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/workflow.py:run",
+     "path": "harness/workflow.py",
+     "symbol": "run",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/store.py:JsonStore",
+     "path": "harness/store.py",
+     "symbol": "JsonStore",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round8.py",
+     "cited_as": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "resolved_node": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "resolution": "class_qualified",
+     "assert_calls": 75,
+     "assert_raises_calls": 10,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-008",
+   "name": "Local-first computing",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "single-device local state; cross-device sync not implemented"
+   ],
+   "next_action_in_registry": "independent review of local state tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-008-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Local-first computing') is exercised by the cited test(s): TestProjectRegistry.test_export_import_roundtrip_and_stale_import_rejected."
+     },
+     {
+      "id": "INF-008-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-008-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/store.py:JsonStore",
+     "path": "harness/store.py",
+     "symbol": "JsonStore",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/projects.py:ProjectRegistry",
+     "path": "harness/projects.py",
+     "symbol": "ProjectRegistry",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round7.py",
+     "cited_as": "TestProjectRegistry.test_export_import_roundtrip_and_stale_import_rejected",
+     "resolved_node": "TestProjectRegistry.test_export_import_roundtrip_and_stale_import_rejected",
+     "resolution": "class_qualified",
+     "assert_calls": 108,
+     "assert_raises_calls": 12,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-017",
+   "name": "Browser automation and pagination",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "no live browser automation driver; pagination is a state/transaction contract only"
+   ],
+   "next_action_in_registry": "review paginator tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-017-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Browser automation and pagination') is exercised by the cited test(s): TestPaginationRound6.test_stale_second_paginator_instance_cannot_reprocess, TestPaginationRound6.test_concurrent_worker_lock_blocks_second."
+     },
+     {
+      "id": "INF-017-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-017-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/pagination.py:Paginator.run",
+     "path": "harness/pagination.py",
+     "symbol": "Paginator.run",
+     "present": false,
+     "how": "not_found"
+    },
+    {
+     "ref": "harness/pagination.py:Paginator.resolve_uncertain",
+     "path": "harness/pagination.py",
+     "symbol": "Paginator.resolve_uncertain",
+     "present": false,
+     "how": "not_found"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round6.py",
+     "cited_as": "TestPaginationRound6.test_stale_second_paginator_instance_cannot_reprocess",
+     "resolved_node": "TestPaginationRound6.test_stale_second_paginator_instance_cannot_reprocess",
+     "resolution": "class_qualified",
+     "assert_calls": 39,
+     "assert_raises_calls": 1,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_round6.py",
+     "cited_as": "TestPaginationRound6.test_concurrent_worker_lock_blocks_second",
+     "resolved_node": "TestPaginationRound6.test_concurrent_worker_lock_blocks_second",
+     "resolution": "class_qualified",
+     "assert_calls": 39,
+     "assert_raises_calls": 1,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": [
+    "implementation_symbol_missing"
+   ]
+  },
+  {
+   "requirement_id": "INF-022",
+   "name": "Knowledge and capability registry",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "most requirements remain evidence-unmapped; registry records include historical and superseded claims"
+   ],
+   "next_action_in_registry": "continue evidence-bound mapping of remaining INF records",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-022-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Knowledge and capability registry') is exercised by the cited test(s): TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos."
+     },
+     {
+      "id": "INF-022-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-022-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/projects.py:ProjectRegistry",
+     "path": "harness/projects.py",
+     "symbol": "ProjectRegistry",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "registry/CAPABILITIES.yaml",
+     "path": "registry/CAPABILITIES.yaml",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    },
+    {
+     "ref": "registry/REQUIREMENT_CROSSWALK.json",
+     "path": "registry/REQUIREMENT_CROSSWALK.json",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round7.py",
+     "cited_as": "TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos",
+     "resolved_node": "TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos",
+     "resolution": "class_qualified",
+     "assert_calls": 108,
+     "assert_raises_calls": 12,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-023",
+   "name": "Continuous improvement",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "improvement is human/reviewer-driven; no autonomous self-modification is implemented"
+   ],
+   "next_action_in_registry": "review recovery tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-023-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Continuous improvement') is exercised by the cited test(s): R9.test_recovery_reservation_before_execution_and_no_free_completion."
+     },
+     {
+      "id": "INF-023-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-023-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/validation.py:validate_checkpoint",
+     "path": "harness/validation.py",
+     "symbol": "validate_checkpoint",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "docs/FOUNDATION_HARDENING_REPORT.md",
+     "path": "docs/FOUNDATION_HARDENING_REPORT.md",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round9.py",
+     "cited_as": "R9.test_recovery_reservation_before_execution_and_no_free_completion",
+     "resolved_node": "R9.test_recovery_reservation_before_execution_and_no_free_completion",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 8,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-024",
+   "name": "Independent verification",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "PCE reviewer is deterministic self-review; Kai's external review is a separate manual process",
+    "status staleness across dashboard is structurally checked, not proven for every UI"
+   ],
+   "next_action_in_registry": "independent verification of gate tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-024-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Independent verification') is exercised by the cited test(s): TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task."
+     },
+     {
+      "id": "INF-024-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-024-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/validation.py:validate_checkpoint",
+     "path": "harness/validation.py",
+     "symbol": "validate_checkpoint",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/tasks.py:TaskBoard.verify",
+     "path": "harness/tasks.py",
+     "symbol": "TaskBoard.verify",
+     "present": false,
+     "how": "not_found"
+    },
+    {
+     "ref": "harness/dashboard.py:project_view",
+     "path": "harness/dashboard.py",
+     "symbol": "project_view",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round8.py",
+     "cited_as": "TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task",
+     "resolved_node": "TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task",
+     "resolution": "class_qualified",
+     "assert_calls": 75,
+     "assert_raises_calls": 10,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": [
+    "implementation_symbol_missing"
+   ]
+  },
+  {
+   "requirement_id": "INF-025",
+   "name": "Free-paid-hybrid routing",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "live calls disabled",
+    "OpenCode Go is a paid subscription primary, OpenRouter free-only fallback",
+    "TypeScript gateway disabled"
+   ],
+   "next_action_in_registry": "independent mocked-transport verification",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-025-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Free-paid-hybrid routing') is exercised by the cited test(s): TestLLM.test_quota_falls_back_to_free_only, TestLLM.test_unknown_cost_openrouter_model_rejected."
+     },
+     {
+      "id": "INF-025-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-025-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/providers.py:ProviderRegistry",
+     "path": "harness/providers.py",
+     "symbol": "ProviderRegistry",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/llm.py:route_and_call",
+     "path": "harness/llm.py",
+     "symbol": "route_and_call",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/provider_gate.py:ProviderGate",
+     "path": "harness/provider_gate.py",
+     "symbol": "ProviderGate",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_llm.py",
+     "cited_as": "TestLLM.test_quota_falls_back_to_free_only",
+     "resolved_node": "TestLLM.test_quota_falls_back_to_free_only",
+     "resolution": "class_qualified",
+     "assert_calls": 17,
+     "assert_raises_calls": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_llm.py",
+     "cited_as": "TestLLM.test_unknown_cost_openrouter_model_rejected",
+     "resolved_node": "TestLLM.test_unknown_cost_openrouter_model_rejected",
+     "resolution": "class_qualified",
+     "assert_calls": 17,
+     "assert_raises_calls": 2,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-026",
+   "name": "Security and governance",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "owner authority is configured secret comparison, not Secure Enclave challenge-response",
+    "no isolated worker"
+   ],
+   "next_action_in_registry": "independent security review",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-026-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Security and governance') is exercised by the cited test(s): TestBudgetAuthority.test_overrun_reported_and_suspends, R9.test_python_transport_requires_real_bound_one_use_authorisation."
+     },
+     {
+      "id": "INF-026-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-026-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/policy.py",
+     "path": "harness/policy.py",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    },
+    {
+     "ref": "harness/budgets.py:BudgetService",
+     "path": "harness/budgets.py",
+     "symbol": "BudgetService",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/provider_gate.py:ProviderGate",
+     "path": "harness/provider_gate.py",
+     "symbol": "ProviderGate",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/approvals.py",
+     "path": "harness/approvals.py",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round8.py",
+     "cited_as": "TestBudgetAuthority.test_overrun_reported_and_suspends",
+     "resolved_node": "TestBudgetAuthority.test_overrun_reported_and_suspends",
+     "resolution": "class_qualified",
+     "assert_calls": 75,
+     "assert_raises_calls": 10,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_round9.py",
+     "cited_as": "R9.test_python_transport_requires_real_bound_one_use_authorisation",
+     "resolved_node": "R9.test_python_transport_requires_real_bound_one_use_authorisation",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 8,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-027",
+   "name": "Cross-device communication",
+   "evidence_status_in_registry": "not_implemented",
+   "integration_status": "design_only",
+   "known_limitations": [
+    "design document only; no pairing, transport, Android client or sync implementation"
+   ],
+   "next_action_in_registry": "owner selects implementation round after Round 10 review",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-027-batch1-AC1",
+      "text": "AC-1: A working implementation exists and is demonstrated \u2014 NOT MET (recorded as not_implemented / design only)."
+     },
+     {
+      "id": "INF-027-batch1-AC2",
+      "text": "AC-4: At least one test exercising this requirement is cited and passes \u2014 NOT MET (no test cited)."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "docs/ANDROID_COMPANION_INTERFACE.md",
+     "path": "docs/ANDROID_COMPANION_INTERFACE.md",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    }
+   ],
+   "cited_tests": [],
+   "clean_runner": null,
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-028",
+   "name": "Backup and disaster recovery",
+   "evidence_status_in_registry": "experimental",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "custom ChaCha20-Poly1305/scrypt vault is experimental and unaudited; no scheduled off-device backup"
+   ],
+   "next_action_in_registry": "review tests; keep marking experimental",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-028-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Backup and disaster recovery') is exercised by the cited test(s): TestBackupRestore.test_restore_roundtrip_hashes_match, TestBackupRestore.test_tampered_archive_rejected."
+     },
+     {
+      "id": "INF-028-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-028-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/vault.py",
+     "path": "harness/vault.py",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    },
+    {
+     "ref": "harness/tests/test_vault.py",
+     "path": "harness/tests/test_vault.py",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_vault.py",
+     "cited_as": "TestBackupRestore.test_restore_roundtrip_hashes_match",
+     "resolved_node": "TestBackupRestore.test_restore_roundtrip_hashes_match",
+     "resolution": "class_qualified",
+     "assert_calls": 14,
+     "assert_raises_calls": 4,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_vault.py",
+     "cited_as": "TestBackupRestore.test_tampered_archive_rejected",
+     "resolved_node": "TestBackupRestore.test_tampered_archive_rejected",
+     "resolution": "class_qualified",
+     "assert_calls": 14,
+     "assert_raises_calls": 4,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-032",
+   "name": "System observability",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "local tracer/metrics/alerts/export only; no operational deployment monitoring or external telemetry backend"
+   ],
+   "next_action_in_registry": "integrate tracer with durable execution events and review export evidence",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-032-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('System observability') is exercised by the cited test(s): TestMemoryObservabilityQueueSDK.test_tracer_metrics_alerts_and_export."
+     },
+     {
+      "id": "INF-032-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-032-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/observability.py:Tracer",
+     "path": "harness/observability.py",
+     "symbol": "Tracer",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_roadmap_modules.py",
+     "cited_as": "TestMemoryObservabilityQueueSDK.test_tracer_metrics_alerts_and_export",
+     "resolved_node": "TestMemoryObservabilityQueueSDK.test_tracer_metrics_alerts_and_export",
+     "resolution": "class_qualified",
+     "assert_calls": 30,
+     "assert_raises_calls": 5,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-047",
+   "name": "Evidence and provenance tracking",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "hash-bound evidence/change proposals; not every event cryptographically receipted"
+   ],
+   "next_action_in_registry": "review evidence tests; keep partial",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-047-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Evidence and provenance tracking') is exercised by the cited test(s): test_invalid_or_mismatched_evidence_rejection."
+     },
+     {
+      "id": "INF-047-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-047-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/evidence.py:verify_record",
+     "path": "harness/evidence.py",
+     "symbol": "verify_record",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/changes.py:verify_change_proposal",
+     "path": "harness/changes.py",
+     "symbol": "verify_change_proposal",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round22.py",
+     "cited_as": "test_invalid_or_mismatched_evidence_rejection",
+     "resolved_node": "TestIsolationAndEvidence.test_invalid_or_mismatched_evidence_rejection",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 165,
+     "assert_raises_calls": 37,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-049",
+   "name": "Resource and budget monitoring",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "live provider cost telemetry disabled; synthetic/mock usage only"
+   ],
+   "next_action_in_registry": "verify canonical budget bridge with live/mock provider tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-049-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Resource and budget monitoring') is exercised by the cited test(s): test_over_budget_reservation_fails, test_unified_round21_accounting_remains_authoritative, test_enforces_aggregate_request_token_and_session_limits, test_standing_policy_uses_canonical_execution_store_and_authority."
+     },
+     {
+      "id": "INF-049-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-049-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/budgets.py:BudgetService",
+     "path": "harness/budgets.py",
+     "symbol": "BudgetService",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/storage.py:JsonExecutionStore",
+     "path": "harness/storage.py",
+     "symbol": "JsonExecutionStore",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round7.py",
+     "cited_as": "test_over_budget_reservation_fails",
+     "resolved_node": "TestBudgets.test_over_budget_reservation_fails",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 108,
+     "assert_raises_calls": 12,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_round22.py",
+     "cited_as": "test_unified_round21_accounting_remains_authoritative",
+     "resolved_node": "TestControlsAndChangeProduction.test_unified_round21_accounting_remains_authoritative",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 165,
+     "assert_raises_calls": 37,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_targeted_requirement_slice.py",
+     "cited_as": "test_enforces_aggregate_request_token_and_session_limits",
+     "resolved_node": "TestStandingPolicyAggregate.test_enforces_aggregate_request_token_and_session_limits",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 22,
+     "assert_raises_calls": 6,
+     "links_implementation_module": false
+    },
+    {
+     "path": "harness/tests/test_targeted_requirement_slice.py",
+     "cited_as": "test_standing_policy_uses_canonical_execution_store_and_authority",
+     "resolved_node": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 22,
+     "assert_raises_calls": 6,
+     "links_implementation_module": false
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 4,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": [
+    "test_module_does_not_mention_implementation_module"
+   ]
+  },
+  {
+   "requirement_id": "INF-064",
+   "name": "Universal command interface",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "bounded local CLI slice only: req-status/req-evidence; original registry contains title/status only, no complete universal command interface spec; trusted-test execution was Pi-assisted with injected authenticator, not independent security acceptance"
+   ],
+   "next_action_in_registry": "independent review of INF-064 bounded slice; do not mark complete",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-064-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Universal command interface') is exercised by the cited test(s): test_req_status_and_evidence."
+     },
+     {
+      "id": "INF-064-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-064-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/cli.py:main",
+     "path": "harness/cli.py",
+     "symbol": "main",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/requirements_engine.py:RequirementsEngine",
+     "path": "harness/requirements_engine.py",
+     "symbol": "RequirementsEngine",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_requirements_cli_commands.py",
+     "cited_as": "test_req_status_and_evidence",
+     "resolved_node": "TestRequirementCommands.test_req_status_and_evidence",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 4,
+     "assert_raises_calls": 0,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": [
+    "no_negative_assertions_in_cited_tests"
+   ]
+  },
+  {
+   "requirement_id": "INF-067",
+   "name": "Emergency stop mechanism",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "local budget and cooperative batch stop only; no preemption of an already dispatched package",
+    "not a validated distributed or physical emergency stop"
+   ],
+   "next_action_in_registry": "exercise stop against qualified worker and in-flight callbacks; independently review fail-closed controls",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-067-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Emergency stop mechanism') is exercised by the cited test(s): test_cancellation_and_emergency_stop_enforcement, TestContinuousControllerControls.test_stop_between_packages_is_persisted, TestContinuousControllerControls.test_stop_during_selection_prevents_dispatch."
+     },
+     {
+      "id": "INF-067-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-067-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/budgets.py:BudgetService.emergency_stop",
+     "path": "harness/budgets.py",
+     "symbol": "BudgetService.emergency_stop",
+     "present": false,
+     "how": "not_found"
+    },
+    {
+     "ref": "harness/continuous_controller.py:ContinuousController.stop",
+     "path": "harness/continuous_controller.py",
+     "symbol": "ContinuousController.stop",
+     "present": false,
+     "how": "not_found"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round22.py",
+     "cited_as": "test_cancellation_and_emergency_stop_enforcement",
+     "resolved_node": "TestControlsAndChangeProduction.test_cancellation_and_emergency_stop_enforcement",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 165,
+     "assert_raises_calls": 37,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_continuous_controller_controls.py",
+     "cited_as": "TestContinuousControllerControls.test_stop_between_packages_is_persisted",
+     "resolved_node": "TestContinuousControllerControls.test_stop_between_packages_is_persisted",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 3,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_continuous_controller_controls.py",
+     "cited_as": "TestContinuousControllerControls.test_stop_during_selection_prevents_dispatch",
+     "resolved_node": "TestContinuousControllerControls.test_stop_during_selection_prevents_dispatch",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 3,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 3,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": [
+    "implementation_symbol_missing"
+   ]
+  },
+  {
+   "requirement_id": "INF-081",
+   "name": "MCP integration",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "transport and manifest contracts tested with injected/mock HTTP; no live third-party MCP server interoperability acceptance",
+    "SSRF/security checks are partial and require independent review"
+   ],
+   "next_action_in_registry": "review transport security and test against qualified MCP server",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-081-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('MCP integration') is exercised by the cited test(s): TestMCPContracts.test_mcp_tools_convert_to_safe_plugin_manifest, TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls."
+     },
+     {
+      "id": "INF-081-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-081-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/mcp.py:build_plugin_manifest",
+     "path": "harness/mcp.py",
+     "symbol": "build_plugin_manifest",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/mcp.py:validate_message",
+     "path": "harness/mcp.py",
+     "symbol": "validate_message",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/mcp_client.py:MCPHttpClient",
+     "path": "harness/mcp_client.py",
+     "symbol": "MCPHttpClient",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_skillscan_mcp.py",
+     "cited_as": "TestMCPContracts.test_mcp_tools_convert_to_safe_plugin_manifest",
+     "resolved_node": "TestMCPContracts.test_mcp_tools_convert_to_safe_plugin_manifest",
+     "resolution": "class_qualified",
+     "assert_calls": 12,
+     "assert_raises_calls": 3,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_agent_bridge_integration.py",
+     "cited_as": "TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls",
+     "resolved_node": "TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls",
+     "resolution": "class_qualified",
+     "assert_calls": 51,
+     "assert_raises_calls": 14,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-133",
+   "name": "Agent execution loop",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "bounded deterministic runtime/tool-loop contract only; live model-directed execution remains gated by budgets and suspension",
+    "no operational remote worker loop"
+   ],
+   "next_action_in_registry": "connect runtime to canonical ToolBoundary and authorised provider path; test recovery",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-133-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Agent execution loop') is exercised by the cited test(s): TestAgentRuntime.test_tool_loop_handoff_and_guardrails."
+     },
+     {
+      "id": "INF-133-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-133-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/agent_runtime.py:AgentRuntime",
+     "path": "harness/agent_runtime.py",
+     "symbol": "AgentRuntime",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/agent_runtime.py:MessageBus",
+     "path": "harness/agent_runtime.py",
+     "symbol": "MessageBus",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_roadmap_modules.py",
+     "cited_as": "TestAgentRuntime.test_tool_loop_handoff_and_guardrails",
+     "resolved_node": "TestAgentRuntime.test_tool_loop_handoff_and_guardrails",
+     "resolution": "class_qualified",
+     "assert_calls": 30,
+     "assert_raises_calls": 5,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-138",
+   "name": "Provider failover",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "failover ordering and quota fallback are covered with injected transports; no live paid failback is authorised",
+    "live provider path requires explicit budget/approval ledger"
+   ],
+   "next_action_in_registry": "verify live OpenCode Go routing with conservative reservation and preserved failures",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-138-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Provider failover') is exercised by the cited test(s): TestLLM.test_quota_falls_back_to_free_only, TestLLM.test_no_keys_reports_errors_never_invents."
+     },
+     {
+      "id": "INF-138-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-138-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/llm.py:route_and_call",
+     "path": "harness/llm.py",
+     "symbol": "route_and_call",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/providers.py:ProviderRegistry",
+     "path": "harness/providers.py",
+     "symbol": "ProviderRegistry",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_llm.py",
+     "cited_as": "TestLLM.test_quota_falls_back_to_free_only",
+     "resolved_node": "TestLLM.test_quota_falls_back_to_free_only",
+     "resolution": "class_qualified",
+     "assert_calls": 17,
+     "assert_raises_calls": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_llm.py",
+     "cited_as": "TestLLM.test_no_keys_reports_errors_never_invents",
+     "resolved_node": "TestLLM.test_no_keys_reports_errors_never_invents",
+     "resolution": "class_qualified",
+     "assert_calls": 17,
+     "assert_raises_calls": 2,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-140",
+   "name": "Durable workflow execution",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "single-device durable state; no distributed saga/compensation layer"
+   ],
+   "next_action_in_registry": "review workflow recovery tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-140-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Durable workflow execution') is exercised by the cited test(s): test_workflow_recovery_after_interruption_and_reinitialisation."
+     },
+     {
+      "id": "INF-140-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-140-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/workflow.py:WorkflowEngine",
+     "path": "harness/workflow.py",
+     "symbol": "WorkflowEngine",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/workflow.py:run",
+     "path": "harness/workflow.py",
+     "symbol": "run",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round22.py",
+     "cited_as": "test_workflow_recovery_after_interruption_and_reinitialisation",
+     "resolved_node": "TestPCELifecycle.test_workflow_recovery_after_interruption_and_reinitialisation",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 165,
+     "assert_raises_calls": 37,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-142",
+   "name": "Execution checkpointing",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "batch-boundary checkpoint and local task recovery tests only; no atomic multi-package commit or remote crash recovery"
+   ],
+   "next_action_in_registry": "test crash between package completion and checkpoint persistence, then qualified-worker recovery",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-142-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Execution checkpointing') is exercised by the cited test(s): TestContinuousControllerControls.test_normal_batch_and_pause_preserve_checkpoint, test_save_load_resume_after_disconnect, test_checkpoint_sequence_increments."
+     },
+     {
+      "id": "INF-142-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-142-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/requirements_engine.py:RequirementsEngine.export_checkpoint",
+     "path": "harness/requirements_engine.py",
+     "symbol": "RequirementsEngine.export_checkpoint",
+     "present": false,
+     "how": "not_found"
+    },
+    {
+     "ref": "harness/continuous_controller.py:ContinuousController._record_batch",
+     "path": "harness/continuous_controller.py",
+     "symbol": "ContinuousController._record_batch",
+     "present": false,
+     "how": "not_found"
+    },
+    {
+     "ref": "harness/tasks.py",
+     "path": "harness/tasks.py",
+     "symbol": null,
+     "present": true,
+     "how": "file_exists"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_continuous_controller_controls.py",
+     "cited_as": "TestContinuousControllerControls.test_normal_batch_and_pause_preserve_checkpoint",
+     "resolved_node": "TestContinuousControllerControls.test_normal_batch_and_pause_preserve_checkpoint",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 3,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_harness.py",
+     "cited_as": "test_save_load_resume_after_disconnect",
+     "resolved_node": "TestCheckpoints.test_save_load_resume_after_disconnect",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 52,
+     "assert_raises_calls": 12,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_harness.py",
+     "cited_as": "test_checkpoint_sequence_increments",
+     "resolved_node": "TestCheckpoints.test_checkpoint_sequence_increments",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 52,
+     "assert_raises_calls": 12,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 3,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": [
+    "implementation_symbol_missing"
+   ]
+  },
+  {
+   "requirement_id": "INF-147",
+   "name": "Concurrency management",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "exclusive local filesystem locks and budget/workflow tests; stale runner lock needs explicit recovery",
+    "no distributed consensus or multi-host exclusivity guarantee"
+   ],
+   "next_action_in_registry": "rehearse multi-process crash/lock recovery and qualified multi-host scheduling",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-147-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Concurrency management') is exercised by the cited test(s): TestContinuousControllerControls.test_concurrent_runner_lock_fails_closed, TestContinuousControllerControls.test_runner_lock_released_on_exception, test_concurrent_workflow_attempts_no_duplicate_charge."
+     },
+     {
+      "id": "INF-147-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-147-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/store.py:JsonStore.lock",
+     "path": "harness/store.py",
+     "symbol": "JsonStore.lock",
+     "present": false,
+     "how": "not_found"
+    },
+    {
+     "ref": "harness/continuous_controller.py:ContinuousController.run",
+     "path": "harness/continuous_controller.py",
+     "symbol": "ContinuousController.run",
+     "present": false,
+     "how": "not_found"
+    },
+    {
+     "ref": "harness/budgets.py:BudgetService",
+     "path": "harness/budgets.py",
+     "symbol": "BudgetService",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_continuous_controller_controls.py",
+     "cited_as": "TestContinuousControllerControls.test_concurrent_runner_lock_fails_closed",
+     "resolved_node": "TestContinuousControllerControls.test_concurrent_runner_lock_fails_closed",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 3,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_continuous_controller_controls.py",
+     "cited_as": "TestContinuousControllerControls.test_runner_lock_released_on_exception",
+     "resolved_node": "TestContinuousControllerControls.test_runner_lock_released_on_exception",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 3,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_round22.py",
+     "cited_as": "test_concurrent_workflow_attempts_no_duplicate_charge",
+     "resolved_node": "TestPCELifecycle.test_concurrent_workflow_attempts_no_duplicate_charge",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 165,
+     "assert_raises_calls": 37,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 3,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": [
+    "implementation_symbol_missing"
+   ]
+  },
+  {
+   "requirement_id": "INF-149",
+   "name": "Distributed task leasing",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "durable local lease/ack/nack and local worker lease contracts; no operational distributed remote queue"
+   ],
+   "next_action_in_registry": "integrate qualified remote workers with lease heartbeats and recovery",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-149-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Distributed task leasing') is exercised by the cited test(s): TestMemoryObservabilityQueueSDK.test_queue_lease_ack_nack_idempotent, TestDelegationLifecycle.test_duplicate_job_dispatch_and_concurrent_lease_rejection."
+     },
+     {
+      "id": "INF-149-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-149-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/queue.py:DurableQueue",
+     "path": "harness/queue.py",
+     "symbol": "DurableQueue",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/workers.py:AgentBridge",
+     "path": "harness/workers.py",
+     "symbol": "AgentBridge",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_roadmap_modules.py",
+     "cited_as": "TestMemoryObservabilityQueueSDK.test_queue_lease_ack_nack_idempotent",
+     "resolved_node": "TestMemoryObservabilityQueueSDK.test_queue_lease_ack_nack_idempotent",
+     "resolution": "class_qualified",
+     "assert_calls": 30,
+     "assert_raises_calls": 5,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_round23.py",
+     "cited_as": "TestDelegationLifecycle.test_duplicate_job_dispatch_and_concurrent_lease_rejection",
+     "resolved_node": "TestDelegationLifecycle.test_duplicate_job_dispatch_and_concurrent_lease_rejection",
+     "resolution": "class_qualified",
+     "assert_calls": 92,
+     "assert_raises_calls": 24,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-161",
+   "name": "Integrated development environment",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "initial read-only IDE slice only: explorer, file digest viewer and search; no code editing, terminal, git UI or authenticated project selection",
+    "web surface lacks authenticated session/project isolation",
+    "project isolation and XSS-hardening not yet independently assessed"
+   ],
+   "next_action_in_registry": "implement authenticated project selection, secure edit-through-approval and integrate existing IDE Workspace capabilities",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-161-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Integrated development environment') is exercised by the cited test(s): TestIDESurface.test_tree_read_search_and_private_filter, TestIDESurface.test_web_routes_functional_and_read_only."
+     },
+     {
+      "id": "INF-161-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-161-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/ide.py:IDEView",
+     "path": "harness/ide.py",
+     "symbol": "IDEView",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "web/app.py:route",
+     "path": "web/app.py",
+     "symbol": "route",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/engineering_tools.py:WorkspaceTools",
+     "path": "harness/engineering_tools.py",
+     "symbol": "WorkspaceTools",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_ide_surface.py",
+     "cited_as": "TestIDESurface.test_tree_read_search_and_private_filter",
+     "resolved_node": "TestIDESurface.test_tree_read_search_and_private_filter",
+     "resolution": "class_qualified",
+     "assert_calls": 31,
+     "assert_raises_calls": 5,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_ide_surface.py",
+     "cited_as": "TestIDESurface.test_web_routes_functional_and_read_only",
+     "resolved_node": "TestIDESurface.test_web_routes_functional_and_read_only",
+     "resolution": "class_qualified",
+     "assert_calls": 31,
+     "assert_raises_calls": 5,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-176",
+   "name": "Requirements traceability",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "crosswalk guard verifies path/test existence but is not proof of functional or independent completion",
+    "597 requirements remain evidence-unmapped at this review",
+    "mapping eligibility does not equal full specification acceptance"
+   ],
+   "next_action_in_registry": "continue evidence-bound mapping batches and connect each implementation to exact revision/tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-176-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Requirements traceability') is exercised by the cited test(s): TestRequirementsEngine.test_ingest_all_620_preserves_ids_and_dependency_graph, TestRequirementCommands.test_req_status_and_evidence."
+     },
+     {
+      "id": "INF-176-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-176-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/crosswalk.py:verify",
+     "path": "harness/crosswalk.py",
+     "symbol": "verify",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/crosswalk.py:merge",
+     "path": "harness/crosswalk.py",
+     "symbol": "merge",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/requirements_engine.py:RequirementsEngine",
+     "path": "harness/requirements_engine.py",
+     "symbol": "RequirementsEngine",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_requirements_engine.py",
+     "cited_as": "TestRequirementsEngine.test_ingest_all_620_preserves_ids_and_dependency_graph",
+     "resolved_node": "TestRequirementsEngine.test_ingest_all_620_preserves_ids_and_dependency_graph",
+     "resolution": "class_qualified",
+     "assert_calls": 45,
+     "assert_raises_calls": 0,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_requirements_cli_commands.py",
+     "cited_as": "TestRequirementCommands.test_req_status_and_evidence",
+     "resolved_node": "TestRequirementCommands.test_req_status_and_evidence",
+     "resolution": "class_qualified",
+     "assert_calls": 4,
+     "assert_raises_calls": 0,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": [
+    "no_negative_assertions_in_cited_tests"
+   ]
+  },
+  {
+   "requirement_id": "INF-202",
+   "name": "Memory consolidation engine",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "local deterministic vector/graph/citation storage; no background consolidation scheduler or independently validated memory-quality metrics"
+   ],
+   "next_action_in_registry": "add durable persistence/consolidation tests and independent evaluation",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-202-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Memory consolidation engine') is exercised by the cited test(s): TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations."
+     },
+     {
+      "id": "INF-202-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-202-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/memory.py:MemoryStore",
+     "path": "harness/memory.py",
+     "symbol": "MemoryStore",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/memory.py:embed_text",
+     "path": "harness/memory.py",
+     "symbol": "embed_text",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_roadmap_modules.py",
+     "cited_as": "TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations",
+     "resolved_node": "TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations",
+     "resolution": "class_qualified",
+     "assert_calls": 30,
+     "assert_raises_calls": 5,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-296",
+   "name": "Approval inbox",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "owner identity caller/owner-key based; no Secure Enclave UI challenge in approvals path"
+   ],
+   "next_action_in_registry": "review approval binding tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-296-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Approval inbox') is exercised by the cited test(s): test_approval_binding_and_expiry_enforcement, test_approval_expiry."
+     },
+     {
+      "id": "INF-296-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-296-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/approvals.py:Approvals",
+     "path": "harness/approvals.py",
+     "symbol": "Approvals",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_round22.py",
+     "cited_as": "test_approval_binding_and_expiry_enforcement",
+     "resolved_node": "TestControlsAndChangeProduction.test_approval_binding_and_expiry_enforcement",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 165,
+     "assert_raises_calls": 37,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_hardening2.py",
+     "cited_as": "test_approval_expiry",
+     "resolved_node": "TestPhaseD.test_approval_expiry",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 29,
+     "assert_raises_calls": 8,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-357",
+   "name": "Tool execution security",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "logical permission/output sandbox only; not OS/container isolation for untrusted tools"
+   ],
+   "next_action_in_registry": "review tool confinement tests",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-357-batch1-AC1",
+      "text": "AC-1: The behaviour named by this requirement ('Tool execution security') is exercised by the cited test(s): test_path_confinement_and_operations, test_sandbox_permissions_and_output_limit, test_tool_bridge_runs_real_unittest_inprocess."
+     },
+     {
+      "id": "INF-357-batch1-AC2",
+      "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+     },
+     {
+      "id": "INF-357-batch1-AC3",
+      "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+     }
+    ],
+    "source": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+    "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
+    "owner_approval": "owner message 2026-12-23: 'I approve any and all batches to accept criteria. I approve G02.'",
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/sandbox.py:ToolSandbox",
+     "path": "harness/sandbox.py",
+     "symbol": "ToolSandbox",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/engineering_tools.py:WorkspaceTools",
+     "path": "harness/engineering_tools.py",
+     "symbol": "WorkspaceTools",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_tools_authority.py",
+     "cited_as": "test_path_confinement_and_operations",
+     "resolved_node": "TestEngineeringTools.test_path_confinement_and_operations",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 13,
+     "assert_raises_calls": 5,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_roadmap_modules.py",
+     "cited_as": "test_sandbox_permissions_and_output_limit",
+     "resolved_node": "TestSandboxStreaming.test_sandbox_permissions_and_output_limit",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 30,
+     "assert_raises_calls": 5,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_targeted_requirement_slice.py",
+     "cited_as": "test_tool_bridge_runs_real_unittest_inprocess",
+     "resolved_node": "TestActualToolTestExecution.test_tool_bridge_runs_real_unittest_inprocess",
+     "resolution": "resolved_by_ast",
+     "assert_calls": 22,
+     "assert_raises_calls": 6,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 3,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-411",
+   "name": "Balanced ternary arithmetic",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "bounded exact Python integer arithmetic; no native ternary device, division or full instruction set"
+   ],
+   "next_action_in_registry": "compare arithmetic against independent vectors and measured hardware when available",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-411-AC01",
+      "text": "Balanced encoding/decoding exactness"
+     },
+     {
+      "id": "INF-411-AC02",
+      "text": "Signed addition and multiplication exactness"
+     },
+     {
+      "id": "INF-411-AC03",
+      "text": "Negation, canonicalisation and immutability"
+     },
+     {
+      "id": "INF-411-AC04",
+      "text": "Reject invalid trits/booleans/overflow"
+     },
+     {
+      "id": "INF-411-AC05",
+      "text": "Independent arithmetic oracle and bounds"
+     }
+    ],
+    "source": "registry/REQUIREMENT_CRITERIA.json",
+    "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
+    "owner_approval": "",
+    "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/ternary.py:int_to_balanced",
+     "path": "harness/ternary.py",
+     "symbol": "int_to_balanced",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:balanced_to_int",
+     "path": "harness/ternary.py",
+     "symbol": "balanced_to_int",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:add",
+     "path": "harness/ternary.py",
+     "symbol": "add",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:multiply",
+     "path": "harness/ternary.py",
+     "symbol": "multiply",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:negate",
+     "path": "harness/ternary.py",
+     "symbol": "negate",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_ternary.py",
+     "cited_as": "T.test_roundtrip_and_ops",
+     "resolved_node": "T.test_roundtrip_and_ops",
+     "resolution": "class_qualified",
+     "assert_calls": 40,
+     "assert_raises_calls": 21,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_ternary.py",
+     "cited_as": "T.test_unbalanced_and_errors",
+     "resolved_node": "T.test_unbalanced_and_errors",
+     "resolution": "class_qualified",
+     "assert_calls": 40,
+     "assert_raises_calls": 21,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_ternary.py",
+     "cited_as": "T.test_public_validation_bound",
+     "resolved_node": "T.test_public_validation_bound",
+     "resolution": "class_qualified",
+     "assert_calls": 40,
+     "assert_raises_calls": 21,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 3,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-412",
+   "name": "Unbalanced ternary arithmetic",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "nonnegative bounded integer software reference only; no native processor"
+   ],
+   "next_action_in_registry": "compare exact unsigned arithmetic and overflow against independent vectors",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-412-AC01",
+      "text": "Unbalanced encoding/decoding exactness"
+     },
+     {
+      "id": "INF-412-AC02",
+      "text": "Unsigned addition and multiplication exactness"
+     },
+     {
+      "id": "INF-412-AC03",
+      "text": "Canonicalisation and carry"
+     },
+     {
+      "id": "INF-412-AC04",
+      "text": "Invalid/overflow rejection"
+     },
+     {
+      "id": "INF-412-AC05",
+      "text": "Independent unsigned arithmetic oracle (0..728 exhaustive, strict ints, immutability)"
+     }
+    ],
+    "source": "registry/REQUIREMENT_CRITERIA.json",
+    "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
+    "owner_approval": "",
+    "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/ternary.py:int_to_unbalanced",
+     "path": "harness/ternary.py",
+     "symbol": "int_to_unbalanced",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:from_unbalanced",
+     "path": "harness/ternary.py",
+     "symbol": "from_unbalanced",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:add_unbalanced",
+     "path": "harness/ternary.py",
+     "symbol": "add_unbalanced",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:multiply_unbalanced",
+     "path": "harness/ternary.py",
+     "symbol": "multiply_unbalanced",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_ternary.py",
+     "cited_as": "T.test_unsigned_arithmetic_and_roundtrip",
+     "resolved_node": "T.test_unsigned_arithmetic_and_roundtrip",
+     "resolution": "class_qualified",
+     "assert_calls": 40,
+     "assert_raises_calls": 21,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_ternary.py",
+     "cited_as": "T.test_public_validation_bound",
+     "resolved_node": "T.test_public_validation_bound",
+     "resolution": "class_qualified",
+     "assert_calls": 40,
+     "assert_raises_calls": 21,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-413",
+   "name": "Ternary logic engine",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "scalar strong Kleene three-valued logic only; no general-purpose programmable logic engine or hardware"
+   ],
+   "next_action_in_registry": "independently verify truth tables and integrate only through reviewed computation contracts",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-413-AC01",
+      "text": "Strong-Kleene NOT truth table (3 cases)"
+     },
+     {
+      "id": "INF-413-AC02",
+      "text": "Strong-Kleene AND truth table (9 cases)"
+     },
+     {
+      "id": "INF-413-AC03",
+      "text": "Strong-Kleene OR truth table (9 cases)"
+     },
+     {
+      "id": "INF-413-AC04",
+      "text": "Strict operand/operation/backend validation and algebraic laws"
+     }
+    ],
+    "source": "registry/REQUIREMENT_CRITERIA.json",
+    "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
+    "owner_approval": "",
+    "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/compute_reference.py:ternary_logic",
+     "path": "harness/compute_reference.py",
+     "symbol": "ternary_logic",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/compute_reference.py:execute",
+     "path": "harness/compute_reference.py",
+     "symbol": "execute",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_compute_reference.py",
+     "cited_as": "TestComputeReference.test_complete_kleene_truth_tables",
+     "resolved_node": "TestComputeReference.test_complete_kleene_truth_tables",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 12,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_compute_reference.py",
+     "cited_as": "TestComputeReference.test_strict_shape_and_unsupported_backends",
+     "resolved_node": "TestComputeReference.test_strict_shape_and_unsupported_backends",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 12,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-414",
+   "name": "Binary-ternary conversion",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
+   "known_limitations": [
+    "bounded exact classical software conversion; signed two's-complement and canonical ternary digit arrays only"
+   ],
+   "next_action_in_registry": "verify cross-format boundary vectors independently and against actual supported device adapters",
+   "criteria": {
+    "criteria": [
+     {
+      "id": "INF-414-AC01",
+      "text": "Binary two's-complement encode/decode against independent reference"
+     },
+     {
+      "id": "INF-414-AC02",
+      "text": "Cross-format conversion (all nine compatible directions)"
+     },
+     {
+      "id": "INF-414-AC03",
+      "text": "Incompatible format and overflow rejection"
+     },
+     {
+      "id": "INF-414-AC04",
+      "text": "Deterministic receipt, independent digest, non-mutation"
+     }
+    ],
+    "source": "registry/REQUIREMENT_CRITERIA.json",
+    "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
+    "owner_approval": "",
+    "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/compute_reference.py:encode_binary",
+     "path": "harness/compute_reference.py",
+     "symbol": "encode_binary",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/compute_reference.py:decode_binary",
+     "path": "harness/compute_reference.py",
+     "symbol": "decode_binary",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/compute_reference.py:execute",
+     "path": "harness/compute_reference.py",
+     "symbol": "execute",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:int_to_balanced",
+     "path": "harness/ternary.py",
+     "symbol": "int_to_balanced",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:balanced_to_int",
+     "path": "harness/ternary.py",
+     "symbol": "balanced_to_int",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:int_to_unbalanced",
+     "path": "harness/ternary.py",
+     "symbol": "int_to_unbalanced",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/ternary.py:from_unbalanced",
+     "path": "harness/ternary.py",
+     "symbol": "from_unbalanced",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_ternary.py",
+     "cited_as": "T.test_roundtrip_and_ops",
+     "resolved_node": "T.test_roundtrip_and_ops",
+     "resolution": "class_qualified",
+     "assert_calls": 40,
+     "assert_raises_calls": 21,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_ternary.py",
+     "cited_as": "T.test_unsigned_arithmetic_and_roundtrip",
+     "resolved_node": "T.test_unsigned_arithmetic_and_roundtrip",
+     "resolution": "class_qualified",
+     "assert_calls": 40,
+     "assert_raises_calls": 21,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_compute_reference.py",
+     "cited_as": "TestComputeReference.test_binary_known_vectors_and_range",
+     "resolved_node": "TestComputeReference.test_binary_known_vectors_and_range",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 12,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_compute_reference.py",
+     "cited_as": "TestComputeReference.test_explicit_cross_format_conversion",
+     "resolved_node": "TestComputeReference.test_explicit_cross_format_conversion",
+     "resolution": "class_qualified",
+     "assert_calls": 29,
+     "assert_raises_calls": 12,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+    "report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+    "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+    "tests_passed": 4,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "automated_flags": []
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "schema": "aetherius.acceptance-decision/v1",
+ "requirement_id": "INF-411",
+ "requirement_name": "Balanced ternary arithmetic",
+ "decided_at": "2026-12-26T12:08:38Z",
+ "reviewer": {
+  "identity": "pi-review-38848-stage42",
+  "kind": "automated-agent-reviewer",
+  "human": false,
+  "session": "38848 (Stage 42, separate session/context from implementing sessions)",
+  "independence_statement": "This reviewer ran in a separate session with its own context, read the implementation and the cited tests directly, and wrote its own 48-probe check set (reviewer_probes/INF-411-414-probe.py) instead of relying on the implementer's assertions. It is the same AI system as the implementer (not a human), so this is independent-agent review, not human sign-off. Evidence is bound to exact commit and file digests.",
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ]
+ },
+ "evidence": {
+  "reviewed_tree_commit": "d9c1524ed758317f530f3b9870a8d891b8504f038f655a72e2661d0818cc101c",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+  "test_run_id": 51942915696,
+  "clean_runner_result": "cited tests passed in clean GitHub runner (33/33 automated AC-1/AC-2 checks pass)",
+  "supplementary_validate_run": {
+   "run_id": 51943452269,
+   "result": "663 tests OK at d9c1524e (includes independent oracle test modules)"
+  },
+  "reviewer_probe": {
+   "path": "programme/verification/reviewer_probes/INF-411-414-probe.py",
+   "sha256": "faacd73b3330f5f0f7fd86eeff44d57fb5fa391bbbdcb71c181184174a5e3975",
+   "checks": 48,
+   "passed": 48,
+   "note": "probe authoring was by the reviewer from the criteria text; it does not call the cited tests"
+  },
+  "reviewed_by_platform": "iPadOS-27.2.1-iPad13,10-arm64-64bit",
+  "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+  "clean_runner_report_sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+  "implementation_files": {
+   "harness/ternary.py": "79d203db8e369629e2cb498726abebc1a0723d39ad6cbcc8006fa241874595de",
+   "harness/tests/test_ternary.py": "d3fa5c321a735554b20e54f3cf78f9dee722f0d3db4ac3dc26482fa266dc0f7e",
+   "harness/tests/test_independent_ternary_oracle.py": "b69b74abc0d2a4557f744f401d132b7a01c95a014995c9072152730b2287d28b"
+  }
+ },
+ "decision": "accepted_with_conditions",
+ "criteria_evaluation": {
+  "INF-411-AC01": {
+   "verdict": "pass",
+   "basis": "oracle test encodes/decodes -150..150 against an independent reference that never calls harness.ternary; exhaustive six-trit enumeration; reviewer probe roundtrip -300..300 (301 values, all exact)"
+  },
+  "INF-411-AC02": {
+   "verdict": "pass",
+   "basis": "oracle add/mul/negate vs integer arithmetic; reviewer probe add over 81x25 pairs and multiply over 31x21 pairs all exact"
+  },
+  "INF-411-AC03": {
+   "verdict": "pass",
+   "basis": "oracle asserts canonical output and unchanged inputs; reviewer probe confirms add does not mutate operand and negate canonicalises [0,0,1,-1,-1] -> [-1,1,1]"
+  },
+  "INF-411-AC04": {
+   "verdict": "pass",
+   "basis": "21 assertRaises in cited test module; reviewer probe: bool/float/string inputs rejected, trit 2 and bool trits rejected, empty digits rejected, add overflow rejected"
+  },
+  "INF-411-AC05": {
+   "verdict": "pass",
+   "basis": "independent arithmetic oracle + independently derived bounds (MAX_DIGITS/MAX_ABS/MAX_UNBALANCED) present in test_independent_ternary_oracle.py and passing in clean runner"
+  }
+ },
+ "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING (registry/REQUIREMENT_CRITERIA.json)",
+ "known_limitations_reviewed": [
+  "bounded exact Python integer arithmetic; no native ternary device, division or full instruction set"
+ ],
+ "conditions": [
+  "Acceptance is against the criteria as written in registry/REQUIREMENT_CRITERIA.json, whose document status is 'PROPOSED \u2014 OWNER APPROVAL PENDING'; final requirement acceptance still needs owner approval of those criteria.",
+  "Scope is the bounded classical software-reference implementation only; no native ternary hardware, division or full instruction set is claimed.",
+  "Re-review is required if any bound implementation or test file digest changes."
+ ],
+ "findings": [],
+ "remediation": []
+}
