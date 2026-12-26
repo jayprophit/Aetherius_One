@@ -1,0 +1,36 @@
+{
+ "assertions": [
+  "lease_exclusivity_race",
+  "optimistic_revision_race",
+  "crash_and_lease_recovery",
+  "heartbeat_exclusivity",
+  "idempotent_registration_race",
+  "journal_integrity"
+ ],
+ "ci_evidence": {
+  "branch": "stage41/coordination-and-acceptance-2026-12-26",
+  "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+  "coordination_test": "harness.tests.test_cross_process_coordination.CrossProcessCoordinationTests.test_multiprocess_coordination_demo_passes -> ok",
+  "harness_suite_result": "Ran 663 tests ... OK",
+  "repository": "jayprophit/Aetherius_One",
+  "runner": "ubuntu-latest GitHub-hosted (separate from implementing device)",
+  "validate_run_conclusion": "success",
+  "validate_run_id": 51942915787
+ },
+ "implementation_files": {
+  "harness/coordination_worker.py": "778482e6d8da31e7cb6db25cb27f45e857bdb4882ffad31f93a542ec47e3ac9c",
+  "harness/tests/test_cross_process_coordination.py": "928d8431bf75dac836fb4f4b4337f2e2c6cc32dae6f3847695f81e82dc30565e",
+  "tools/coordination_demo.py": "50763db9fa58413621bc2c598606518a2f651e03d1c94176e20c0d1a0965956e"
+ },
+ "independent_verification": false,
+ "limitations": [
+  "Separate OS processes on one host and one shared filesystem; no multi-host/distributed locking demonstrated.",
+  "No second independent agent session was involved; the CI runner is a separate execution environment, not an independent reviewer.",
+  "Device shell serialises background jobs (all workers shared one PID), so the multi-process proof comes from the GitHub runner only.",
+  "Lease timings in the crash scenario use explicit store time for recovery determinism."
+ ],
+ "recorded_at": "2026-12-26T11:47:00.105013+00:00",
+ "recorded_by_session": "pi-38848-stage41-2026-12-26",
+ "summary": "Separate-OS-process coordination demonstrated against ProgrammeControlStore on a clean GitHub runner: 6 contended lease acquisitions -> exactly 1 winner and 5 LeaseConflict; optimistic revision race -> 1 winner; crash-while-holding-lease (exit 3) -> lease expiry -> recovery -> re-acquire by a different session; only the holder can heartbeat; 4 concurrent identical registrations -> 1 created + 3 idempotent no-ops; all journal digests verified.",
+ "task_id": "TASK-SYNC-002"
+}
