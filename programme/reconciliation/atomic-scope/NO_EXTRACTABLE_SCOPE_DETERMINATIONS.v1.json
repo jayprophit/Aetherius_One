@@ -1,0 +1,24 @@
+{
+ "schema": "aetherius.atomic-scope-determinations/v1",
+ "task_id": "TASK-SCOPE-ATOMIC-TRIAGE",
+ "determinations": [
+  {
+   "anchor": "master:94",
+   "title": "Genesis repository qualification",
+   "section_sha256": "d7fec0c3afc46fb3fb27df46a9ceea0d0bdb40d4946310546a72d728c7577cff",
+   "lines": "2219-2224",
+   "v2_atoms": 0,
+   "quoted_excerpt": "A previous Genesis checkpoint identified commit `24ad3af` and GitHub Actions run `49134963326`, reportedly passing 18 jobs across Linux, macOS and Windows. This was described as a hosted baseline qualification, not native OS release qualification or physical-device verification.",
+   "determination": "no_extractable_requirement_scope",
+   "reason": "Six-line historical provenance note describing a past hosted qualification claim; explicitly disclaims native OS release and physical-device verification. No obligation, feature or mechanism statement to extract.",
+   "possible_follow_up": "Optionally verify the historical CI claim (run 49134963326, commit 24ad3af) as provenance evidence; not a requirement.",
+   "decided_by": "pi-38848-stage45",
+   "independent_verified": false
+  }
+ ],
+ "summary": {
+  "sections_with_zero_atoms_in_v2": 1,
+  "determined": 1,
+  "requiring_extraction": 0
+ }
+}

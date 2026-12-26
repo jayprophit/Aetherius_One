@@ -1,0 +1,21 @@
+{
+ "schema": "aetherius.atomic-scope-triage-reconciliation/v1",
+ "register": "programme/reconciliation/atomic-scope/ATOMIC_SCOPE_CANDIDATES.v2.json",
+ "total_candidates": 2422,
+ "unresolved_candidate": 1366,
+ "classified_candidates": 1056,
+ "classified_breakdown": {
+  "architecture_requirement_candidate": 404,
+  "existing_requirement_candidate": 233,
+  "functional_requirement_candidate": 126,
+  "research_requirement_candidate": 122,
+  "security_requirement_candidate": 64,
+  "integration_requirement_candidate": 55,
+  "non_functional_requirement_candidate": 42,
+  "duplicate_or_overlapping_candidate": 10
+ },
+ "classified_sum": 1056,
+ "duplicate_or_overlapping_included_in_classified": true,
+ "discrepancy": "Stage 44 report quoted 1,046 classified; that figure omitted the 10 duplicate_or_overlapping_candidate atoms by mistake. Correct classified subtotal is 1,056 (including duplicates), which equals total - unresolved.",
+ "reconciled_by": "pi-38848-stage45"
+}
