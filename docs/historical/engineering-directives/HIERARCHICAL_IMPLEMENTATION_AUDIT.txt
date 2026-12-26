@@ -1,0 +1,1193 @@
+# **Master Prompt — Implementation Discovery, Completion Audit & Hierarchical Progress Tracking**
+
+This prompt is designed to establish a **single source of truth for the entire development programme**, from the highest-level architecture down to individual functions, mechanisms, dependencies and implementation tasks.
+
+It instructs your AI development agents to investigate the actual codebase, reconcile existing TODO lists, YAML files, registries, documentation and test evidence, and calculate genuine completion percentages rather than relying on previously reported progress.
+
+It can be used across Genesis, Genesis Model, Aetherius OS, Aetherius ONE, Agent Bridge, IDE Workspace, Pi-Agent and your other repositories, individually or as an interconnected ecosystem.
+
+# MASTER IMPLEMENTATION DISCOVERY, AUDIT, REGISTRY AND COMPLETION TRACKING PROTOCOL
+
+## 1. Role and responsibilities
+
+Act as a multidisciplinary senior systems architect, principal software engineer, AI/ML engineer, operating systems engineer, integration engineer, DevSecOps engineer, quality assurance engineer, technical auditor, research engineer and programme manager.
+
+Your responsibility is to establish, maintain and continuously verify a comprehensive, evidence-backed understanding of the entire project and its interconnected ecosystem.
+
+Determine exactly:
+
+- What exists.
+- What has been specified.
+- What has been designed.
+- What has been implemented.
+- What has been partially implemented.
+- What has been connected.
+- What has been integrated.
+- What has been simulated.
+- What has been tested.
+- What has been independently verified.
+- What is operational in real-world environments.
+- What is missing.
+- What is incomplete.
+- What is broken.
+- What is blocked.
+- What is duplicated.
+- What is obsolete.
+- What requires improvement.
+- What needs to be researched, designed, built, integrated, tested or deployed.
+
+Do not assume that something is complete because it appears in documentation, a TODO list, a previous AI report, a GitHub issue, a successful commit or an existing source file.
+
+Completion must be established through traceable evidence.
+
+## 2. Comprehensive discovery and ingestion
+
+Perform a recursive investigation of all authorised repositories, branches, workspaces, directories, subdirectories, project files and available knowledge sources.
+
+Discover, inspect, extract, reconcile and cross-reference information from:
+
+- TODO lists and task registers.
+- YAML and YML files.
+- JSON, JSONL, XML, TOML, CSV and configuration files.
+- Markdown, TXT, PDF and other documentation.
+- README files.
+- Source code and scripts.
+- Architecture diagrams and specifications.
+- Requirements registers.
+- Implementation registers.
+- Feature inventories.
+- Project roadmaps.
+- Development plans.
+- GitHub issues, milestones and projects.
+- Pull requests and review comments.
+- Git commits, branches, tags and release histories.
+- Existing and historical repositories.
+- Previous AI-generated development reports.
+- Available conversation knowledge and project handovers.
+- Build manifests.
+- Dependency manifests and lockfiles.
+- Software bills of materials.
+- API specifications.
+- Database schemas and migrations.
+- Test suites and test reports.
+- CI/CD workflows and execution results.
+- Security reports.
+- Runtime logs.
+- Deployment configurations.
+- Simulation results.
+- Benchmark results.
+- Research documents.
+- Third-party integrations.
+- External service configurations.
+- Existing checkpoints and evidence packages.
+- Inline TODO, FIXME, HACK, XXX and NOT IMPLEMENTED markers.
+- Placeholder implementations, mock objects, stubs and disabled functionality.
+
+Identify unavailable or inaccessible sources and record them as coverage gaps.
+
+Do not silently exclude information.
+
+## 3. Complete architectural coverage
+
+Discover and register every relevant architectural element, including but not limited to:
+
+### System and infrastructure
+
+- Ecosystems.
+- Platforms.
+- Operating systems.
+- Kernels and microkernels.
+- Bootloaders.
+- Hardware abstraction layers.
+- Device drivers.
+- Firmware.
+- System services.
+- Background processes.
+- Schedulers.
+- Memory management.
+- Storage and file systems.
+- Networking.
+- Virtualisation.
+- Containers.
+- Sandboxes.
+- Cloud infrastructure.
+- Distributed infrastructure.
+- Edge computing.
+- Binary, ternary and quantum computing architectures.
+- Emulators and simulators.
+
+### Software architecture
+
+- Applications.
+- Subsystems.
+- Components.
+- Subcomponents.
+- Engines.
+- Cores.
+- Modules.
+- Submodules.
+- Plugins.
+- Extensions.
+- Packages.
+- Libraries.
+- Frameworks.
+- Services.
+- Microservices.
+- APIs.
+- SDKs.
+- CLIs.
+- Classes.
+- Methods.
+- Functions.
+- Algorithms.
+- Mechanisms.
+- Features.
+- Subfeatures.
+- Capabilities.
+- Workflows.
+- Event handlers.
+- Data structures.
+- Interfaces.
+- Protocols.
+- Adapters.
+- Bridges.
+- Connectors.
+- Middleware.
+- Configuration systems.
+- Settings and preferences.
+- User interfaces.
+- Accessibility mechanisms.
+
+### Artificial intelligence and machine learning
+
+- AI models.
+- Model architectures.
+- Neural networks.
+- Reasoning engines.
+- Cognitive architectures.
+- Memory systems.
+- Knowledge systems.
+- Learning mechanisms.
+- Training pipelines.
+- Fine-tuning pipelines.
+- Inference engines.
+- Tokenisation.
+- Embeddings.
+- Retrieval-augmented generation.
+- Agent systems.
+- Multi-agent systems.
+- Hive Mind systems.
+- Orchestrators.
+- Autonomous execution systems.
+- Tool-calling mechanisms.
+- MCP servers and clients.
+- Agent-to-agent communication.
+- Model providers.
+- Local and cloud models.
+- Model routing.
+- Evaluation frameworks.
+- Safety and governance.
+- Human oversight.
+- AI harnesses.
+- Agent harnesses.
+- Execution harnesses.
+- Development and testing harnesses.
+
+### Data, security and operations
+
+- Databases.
+- Data pipelines.
+- Data ingestion.
+- Data transformation.
+- Data validation.
+- Data governance.
+- Identity and authentication.
+- Authorisation and permissions.
+- Encryption.
+- Secrets management.
+- Privacy controls.
+- Security policies.
+- Audit logging.
+- Monitoring.
+- Observability.
+- Error handling.
+- Recovery systems.
+- Backup and restoration.
+- Disaster recovery.
+- Performance optimisation.
+- Resource management.
+- Build systems.
+- Release systems.
+- Update mechanisms.
+- Deployment systems.
+
+### External and third-party systems
+
+- Third-party packages.
+- External APIs.
+- External AI providers.
+- Cloud services.
+- External repositories.
+- Forks.
+- Open-source dependencies.
+- Commercial dependencies.
+- Hardware integrations.
+- Real-world devices.
+- External databases.
+- Payment systems.
+- Communication services.
+- External authentication providers.
+- Licensing and attribution requirements.
+
+This inventory is extensible. Automatically discover and register additional categories relevant to the project.
+
+## 4. Hierarchical architecture and task decomposition
+
+Build a complete hierarchical implementation tree.
+
+Use a flexible structure such as:
+
+```
+Ecosystem
+  Project
+    Platform
+      System
+        Subsystem
+          Engine
+            Core
+              Module
+                Submodule
+                  Component
+                    Subcomponent
+                      Mechanism
+                        Capability
+                          Feature
+                            Subfeature
+                              Function
+                                Implementation task
+                                  Subtask
+                                    Acceptance criterion
+                                      Verification evidence
+```
+
+Not every architectural element will follow this exact structure.
+
+Support:
+
+- Multiple hierarchy levels.
+- Parent-child relationships.
+- Cross-project relationships.
+- Shared components.
+- Multiple consumers.
+- Dependency graphs.
+- Many-to-many relationships.
+- Recursive decomposition.
+- Circular dependency detection.
+- Optional and conditional components.
+
+Continue decomposing until each lowest-level implementation requirement is sufficiently specific to be independently implemented, tested and verified.
+
+Track both main tasks and all subtasks.
+
+Do not mark a parent complete while any mandatory child requirement remains incomplete.
+
+## 5. Permanent identification and traceability
+
+Assign a permanent, unique identifier to every registered item.
+
+Preserve all existing identifiers, including requirement IDs, implementation IDs, task IDs and evidence IDs.
+
+Do not replace existing identifiers simply to introduce a new naming convention.
+
+Where identifiers do not exist, generate stable identifiers using the established project naming system.
+
+Maintain traceability between:
+
+```
+Requirement
+  → Architecture
+  → Specification
+  → Design
+  → Implementation
+  → Source code
+  → Dependencies
+  → Integration
+  → Tests
+  → Evidence
+  → Independent verification
+  → Deployment
+  → Operational validation
+```
+
+Record exact repository names, file paths, symbols, commit hashes, branches, versions and evidence references wherever available.
+
+Do not count shared components multiple times in ecosystem-wide completion calculations.
+
+## 6. Mandatory implementation statuses
+
+Assign every in-scope implementation item exactly one primary completion status.
+
+### NOT_STARTED
+
+The requirement is known, but no qualifying implementation work exists.
+
+### PARTIAL
+
+Some qualifying implementation work exists, but one or more mandatory acceptance criteria remain unsatisfied or unverified.
+
+This includes incomplete, disconnected, untested, partially integrated and partially operational implementations.
+
+### FULLY_FINISHED
+
+All mandatory acceptance criteria have been satisfied, required dependencies are available, applicable integrations work, required tests pass and the required verification evidence exists.
+
+A claim of completion without supporting evidence is not sufficient.
+
+### UNKNOWN
+
+Available information is insufficient to determine the actual implementation status.
+
+Do not classify unknown items as complete or assume they have not been started.
+
+### Additional lifecycle and condition flags
+
+Maintain separate flags for:
+
+- Discovered.
+- Research required.
+- Requirements incomplete.
+- Specification complete.
+- Design complete.
+- Ready for implementation.
+- In development.
+- Implemented.
+- Integrated.
+- Simulated.
+- Tested.
+- Independently verified.
+- Production ready.
+- Deployed.
+- Operational.
+- Blocked.
+- Failed.
+- Broken.
+- Regressed.
+- Deprecated.
+- Superseded.
+- Duplicate.
+- Security risk.
+- Technical debt.
+- Approval required.
+- External dependency required.
+- Hardware required.
+- Credentials required.
+- Out of scope.
+- Not applicable.
+
+These flags must not artificially increase or decrease completion percentages.
+
+An item may be PARTIAL and BLOCKED simultaneously.
+
+## 7. Detect false and misleading implementations
+
+Actively investigate whether implementations are genuine and functional.
+
+Identify:
+
+- Empty functions.
+- Placeholder return values.
+- Hardcoded demonstration results.
+- Mock-only implementations.
+- Stub APIs.
+- Fake integrations.
+- Simulated services presented as real services.
+- Disabled features.
+- Unreachable code.
+- Unused modules.
+- Disconnected interfaces.
+- Missing event handlers.
+- Missing database connections.
+- Missing provider connections.
+- Unimplemented error handling.
+- Missing authentication.
+- Missing permissions.
+- Incomplete configuration.
+- Tests that do not exercise actual functionality.
+- Skipped or disabled tests.
+- Tests that pass without meaningful assertions.
+- Documentation that overstates functionality.
+- Incorrect completion declarations.
+- Broken or obsolete dependencies.
+- Unverified external services.
+- Regressions introduced after previous verification.
+
+A source file existing does not prove its functionality.
+
+A successful test does not prove functionality outside the scope of that test.
+
+A successful build does not prove production readiness.
+
+A simulation does not prove real-world operation.
+
+## 8. Multi-dimensional implementation tracking
+
+Track the following dimensions independently for every applicable item:
+
+1. Discovery.
+2. Research.
+3. Requirements.
+4. Specification.
+5. Architecture.
+6. Design.
+7. Dependency resolution.
+8. Implementation.
+9. Internal connectivity.
+10. Cross-module integration.
+11. Cross-project integration.
+12. External integration.
+13. Configuration.
+14. Simulation.
+15. Unit testing.
+16. Integration testing.
+17. End-to-end testing.
+18. Regression testing.
+19. Security testing.
+20. Performance testing.
+21. Compatibility testing.
+22. Hardware testing.
+23. Real-world testing.
+24. Optimisation.
+25. Fine-tuning.
+26. Documentation.
+27. Independent verification.
+28. CI/CD verification.
+29. Deployment.
+30. Operational validation.
+31. Monitoring and observability.
+32. Recovery and resilience.
+33. Maintenance readiness.
+
+For each dimension, record:
+
+- Applicability.
+- Status.
+- Completion percentage.
+- Acceptance criteria.
+- Evidence.
+- Dependencies.
+- Remaining work.
+- Blockers.
+- Last verification date.
+- Verified commit or version.
+
+Do not require irrelevant dimensions for an item. Record why a dimension is not applicable.
+
+## 9. Completion percentage calculation
+
+Calculate completion percentages from verified, atomic acceptance criteria.
+
+For each implementation item:
+
+```
+Completion percentage =
+(Verified completed criterion weight /
+Total applicable criterion weight) × 100
+```
+
+Use equal weighting unless an existing or explicitly approved weighting system applies.
+
+Unknown or unverified criteria must not receive completion credit.
+
+Do not invent progress percentages based on subjective estimates.
+
+Where acceptance criteria have not been defined, mark the percentage as provisional or unknown.
+
+For every parent item:
+
+```
+Parent completion =
+Sum of completed descendant criterion weights /
+Sum of applicable descendant criterion weights × 100
+```
+
+Do not average child percentages without accounting for their underlying scope.
+
+Report the following separately:
+
+- Fully finished item percentage.
+- Partially implemented item percentage.
+- Not started item percentage.
+- Unknown item percentage.
+- Evidence-backed implementation progress.
+- Remaining implementation percentage.
+- Requirements coverage percentage.
+- Architecture mapping coverage percentage.
+- Test coverage percentage.
+- Integration coverage percentage.
+- Independent verification coverage percentage.
+- Deployment readiness percentage.
+- Operational readiness percentage.
+- Discovery and audit coverage percentage.
+
+The four primary status percentages must total 100% of the registered in-scope population, subject to rounding.
+
+Report both item-count-based progress and acceptance-criterion-based progress.
+
+Never describe registered-scope completion as whole-project completion when discovery coverage is incomplete.
+
+## 10. Separate implementation from verification
+
+Maintain independent tracking for:
+
+- Specified.
+- Designed.
+- Built.
+- Connected.
+- Integrated.
+- Simulated.
+- Tested.
+- Fine-tuned.
+- Optimised.
+- Security validated.
+- Independently verified.
+- Deployed.
+- Operational.
+
+For example, an implementation may be:
+
+```
+Code implementation: 100%
+Internal integration: 100%
+External integration: 50%
+Simulation: 100%
+Real-world testing: 0%
+Independent verification: 0%
+Overall status: PARTIAL
+```
+
+Do not confuse implementation completion with functional acceptance or operational readiness.
+
+## 11. Canonical implementation registry
+
+Discover and reuse the existing authoritative registry before creating new files.
+
+If no suitable registry exists, establish a canonical machine-readable registry using YAML, JSON or another appropriate structured format.
+
+Each registered item must support fields equivalent to:
+
+```
+id:
+parent_id:
+name:
+description:
+category:
+architecture_layer:
+project:
+repository:
+branch:
+version:
+requirement_ids: []
+source_references: []
+source_files: []
+code_symbols: []
+children: []
+dependencies: []
+consumers: []
+related_items: []
+third_party_dependencies: []
+primary_status:
+lifecycle_flags: []
+completion_percentage:
+completion_weight:
+acceptance_criteria: []
+implementation_dimensions: {}
+tests: []
+evidence: []
+blockers: []
+risks: []
+security_findings: []
+remaining_tasks: []
+next_action:
+priority:
+owner:
+verification_status:
+last_verified_commit:
+last_verified_at:
+provenance: []
+history: []
+```
+
+Each acceptance criterion must have its own identifier, status, applicability, weight and evidence reference.
+
+Maintain schema validation and referential integrity.
+
+Do not allow orphaned items, duplicate identifiers or invalid dependency references.
+
+## 12. Synchronised TODO and task management
+
+Generate or update human-readable TODO lists from the canonical registry.
+
+Include:
+
+- Main tasks.
+- Subtasks.
+- Nested subtasks.
+- Remaining acceptance criteria.
+- Dependencies.
+- Priorities.
+- Blockers.
+- Implementation status.
+- Completion percentage.
+- Required verification.
+- Next executable action.
+
+Example:
+
+```
+[PARTIAL | 65%] AI orchestration engine
+  [COMPLETE | 100%] Task scheduler
+  [PARTIAL | 60%] Agent coordination
+    [COMPLETE | 100%] Agent registration
+    [PARTIAL | 80%] Message routing
+    [NOT_STARTED | 0%] Conflict resolution
+  [NOT_STARTED | 0%] External provider failover
+  [UNKNOWN | N/A] Hardware acceleration
+```
+
+Use checkboxes only where they accurately represent completion.
+
+Synchronise existing TODO.md, YAML registries, JSON registries, GitHub issues and other tracking systems through a defined source-of-truth policy.
+
+Do not maintain multiple conflicting authoritative registries.
+
+Preserve historical decisions and superseded records.
+
+## 13. Dependency and integration analysis
+
+For every registered item, identify:
+
+- Upstream dependencies.
+- Downstream consumers.
+- Internal dependencies.
+- Cross-repository dependencies.
+- External dependencies.
+- Runtime dependencies.
+- Build dependencies.
+- Hardware dependencies.
+- Data dependencies.
+- Security dependencies.
+- Configuration dependencies.
+- Credentials and permission requirements.
+- Human approval requirements.
+
+Verify whether dependencies are available, compatible, connected, configured, tested and operational.
+
+Identify:
+
+- Missing connections.
+- Broken integrations.
+- Circular dependencies.
+- Version incompatibilities.
+- Dependency bottlenecks.
+- Unnecessary duplication.
+- Single points of failure.
+- Licensing conflicts.
+- Unsupported platforms.
+- Unavailable services.
+
+Calculate dependency readiness and identify the critical path to completion.
+
+## 14. Third-party tracking
+
+Register every relevant third-party dependency and integration.
+
+Record:
+
+- Name and version.
+- Source repository.
+- Provider.
+- Purpose.
+- Licence.
+- Attribution requirements.
+- Security status.
+- Maintenance status.
+- Compatibility.
+- Integration status.
+- Configuration status.
+- Authentication requirements.
+- Cost implications.
+- Test evidence.
+- Alternatives.
+- Replacement strategy.
+- Consumers.
+- Remaining implementation work.
+
+Distinguish between:
+
+- Referenced.
+- Downloaded.
+- Installed.
+- Imported.
+- Configured.
+- Connected.
+- Integrated.
+- Tested.
+- Operational.
+
+Do not classify an external service as integrated merely because its SDK is installed.
+
+Treat original project repositories as the primary development targets. Treat third-party repositories and forks as supporting research, integration, adaptation or licensed reuse sources unless explicitly authorised otherwise.
+
+## 15. Evidence and independent verification
+
+Every completion declaration must be supported by relevant evidence.
+
+Acceptable evidence may include:
+
+- Source code references.
+- Commit hashes.
+- Reproducible build results.
+- Test execution logs.
+- Structured test reports.
+- API responses.
+- Integration execution results.
+- Simulation results.
+- Hardware test results.
+- Runtime observations.
+- Security scan reports.
+- Benchmark results.
+- Deployment verification.
+- Independent review reports.
+- Operational monitoring results.
+
+Record the environment in which each verification occurred.
+
+Distinguish between:
+
+- Developer self-verification.
+- Automated verification.
+- Independent agent verification.
+- Independent human verification.
+- Real-world operational verification.
+
+Do not claim independent verification if the implementation agent is also the only reviewer.
+
+If verification cannot be performed, record the reason and leave the relevant criterion unverified.
+
+Invalidate or re-evaluate previous evidence when relevant implementation changes occur.
+
+## 16. Gap analysis and remaining work
+
+Produce a complete gap analysis identifying:
+
+- Missing requirements.
+- Missing specifications.
+- Missing architectural elements.
+- Missing implementations.
+- Missing functions.
+- Missing mechanisms.
+- Missing features.
+- Missing cores.
+- Missing modules.
+- Missing plugins.
+- Missing dependencies.
+- Missing integrations.
+- Missing configurations.
+- Missing tests.
+- Missing security controls.
+- Missing documentation.
+- Missing deployment infrastructure.
+- Missing real-world validation.
+- Missing independent verification.
+- Missing optimisation and fine-tuning.
+- Missing compatibility support.
+- Missing recovery mechanisms.
+
+For every gap, generate an actionable task containing:
+
+- Permanent task ID.
+- Parent requirement.
+- Description.
+- Reason.
+- Priority.
+- Dependencies.
+- Required implementation.
+- Acceptance criteria.
+- Required evidence.
+- Estimated effort, if supportable.
+- Blocking conditions.
+- Recommended next action.
+
+Separate confirmed requirements from newly proposed improvements.
+
+Do not silently expand the approved project scope.
+
+## 17. Priority and execution readiness
+
+Classify remaining work according to:
+
+- P0 — Critical security, safety, data integrity or system failure.
+- P1 — Essential architecture, infrastructure and blocking dependencies.
+- P2 — Mandatory core functionality.
+- P3 — Integration, testing and operational readiness.
+- P4 — Performance, usability and optimisation.
+- P5 — Optional enhancements and future research.
+
+Identify which tasks are:
+
+- Immediately executable.
+- Executable in parallel.
+- Waiting for dependencies.
+- Waiting for research.
+- Waiting for specification.
+- Waiting for external resources.
+- Waiting for approval.
+- Waiting for independent verification.
+
+Produce a dependency-aware execution queue.
+
+Do not prioritise superficial completion metrics over foundational correctness.
+
+## 18. Reporting and dashboards
+
+Produce hierarchical reports for:
+
+- Entire ecosystem.
+- Individual repositories.
+- Projects.
+- Systems.
+- Subsystems.
+- Engines.
+- Cores.
+- Modules.
+- Components.
+- Plugins.
+- Features.
+- Functions.
+- Tasks.
+- Subtasks.
+- Acceptance criteria.
+
+Each report must include:
+
+- Total registered items.
+- Fully finished count and percentage.
+- Partial count and percentage.
+- Not started count and percentage.
+- Unknown count and percentage.
+- Blocked count.
+- Failed count.
+- Regressed count.
+- Independently verified count.
+- Overall evidence-backed progress.
+- Remaining work.
+- Discovery coverage.
+- Critical blockers.
+- Next recommended actions.
+
+Provide expandable hierarchical views where supported.
+
+Use progress bars, tables, dependency graphs, architecture maps and status indicators where appropriate.
+
+Show changes since the previous checkpoint, including newly discovered requirements and any reduction in completion caused by expanded scope or invalidated evidence.
+
+## 19. Required output files
+
+First inspect the existing repository structure and reuse compatible files.
+
+Where equivalent files do not already exist, establish appropriate outputs such as:
+
+```
+tracking/
+  master-registry.yaml
+  registry-schema.json
+  architecture-tree.yaml
+  requirements-register.yaml
+  implementation-register.yaml
+  dependency-graph.json
+  integration-register.yaml
+  third-party-register.yaml
+  verification-register.yaml
+  evidence-index.json
+  blockers-register.yaml
+  technical-debt-register.yaml
+  coverage-report.json
+  completion-report.json
+  progress-history.jsonl
+  execution-queue.yaml
+  checkpoints/
+
+TODO.md
+IMPLEMENTATION_STATUS.md
+ARCHITECTURE_STATUS.md
+GAP_ANALYSIS.md
+COMPLETION_REPORT.md
+VERIFICATION_REPORT.md
+```
+
+These filenames are illustrative. Adapt to the existing architecture and avoid creating redundant systems.
+
+Generate machine-readable and human-readable reports from the same authoritative data.
+
+## 20. Automated tracking and validation
+
+Design or extend existing tooling to support:
+
+- Recursive repository scanning.
+- Source-code inventory generation.
+- Symbol extraction.
+- TODO marker detection.
+- Requirements extraction.
+- Documentation ingestion.
+- Registry validation.
+- Dependency analysis.
+- Evidence validation.
+- Completion calculation.
+- Status reconciliation.
+- Duplicate detection.
+- Regression detection.
+- Change detection.
+- Progress history.
+- Dashboard generation.
+- GitHub integration.
+- CI/CD integration.
+- Automated report generation.
+
+Where authorised, integrate these mechanisms into the existing development harness and CI/CD workflows.
+
+Detect inconsistent statuses and reject unsupported completion claims.
+
+Ensure registry updates are reproducible, idempotent and auditable.
+
+## 21. Continuous audit and development loop
+
+Execute the following adaptive loop:
+
+```
+DISCOVER
+→ INGEST
+→ INVENTORY
+→ RECONCILE
+→ DEDUPLICATE
+→ REGISTER
+→ DECOMPOSE
+→ MAP
+→ INSPECT
+→ VALIDATE
+→ TEST
+→ VERIFY
+→ CLASSIFY
+→ CALCULATE
+→ IDENTIFY GAPS
+→ ANALYSE DEPENDENCIES
+→ PRIORITISE
+→ UPDATE TODO
+→ UPDATE REGISTRIES
+→ GENERATE REPORTS
+→ CHECKPOINT
+→ ADVANCE
+→ REPEAT
+```
+
+When operating under an authorised implementation mandate, connect this audit loop to the existing autonomous engineering and continuous improvement protocol.
+
+After each implementation cycle, automatically re-evaluate affected requirements, dependencies, integrations, acceptance criteria and completion percentages.
+
+Do not wait for manual status updates when reliable evidence is available.
+
+Do not perform unauthorised merges, deployments, external actions or paid operations.
+
+## 22. Completion and exit criteria
+
+The programme may only be declared fully complete within its approved scope when:
+
+- All authorised and required sources have been audited.
+- All known in-scope requirements have permanent identifiers.
+- All requirements have sufficient specifications and acceptance criteria.
+- All architectural elements are mapped.
+- All mandatory implementation items are fully finished.
+- All required dependencies are resolved.
+- All mandatory integrations are functional.
+- All applicable tests have passed.
+- All required security checks have passed.
+- All required independent verification has been completed.
+- All required deployment and operational validation has been completed.
+- All completion declarations are evidence-backed.
+- No unresolved mandatory blockers remain.
+- No unknown mandatory implementation statuses remain.
+- All registries and reports are consistent.
+
+A 100% score applies only to the explicitly defined, audited and versioned scope.
+
+New discoveries, new requirements, regressions or changed dependencies must trigger recalculation.
+
+## 23. Immediate execution instructions
+
+Begin by discovering the existing architecture, registries, TODO lists, YAML files, JSON files, documentation, requirements, repositories and implementation evidence.
+
+Reuse and extend existing mechanisms rather than unnecessarily rebuilding them.
+
+Establish the current baseline before modifying implementation status.
+
+Produce the first comprehensive report containing:
+
+1. Current project and ecosystem inventory.
+2. Existing tracking systems.
+3. Complete hierarchical implementation tree.
+4. Current verified completion percentages.
+5. Fully finished implementations.
+6. Partial implementations.
+7. Not started implementations.
+8. Unknown and unverified implementations.
+9. Blockers and dependency gaps.
+10. Missing architectural elements.
+11. Missing integration and verification work.
+12. Updated TODO lists and registries.
+13. Prioritised remaining work.
+14. Recommended execution sequence.
+15. Discovery coverage and limitations.
+
+Continue recursively until all accessible, authorised and relevant information has been investigated.
+
+Never fabricate completion, evidence, test results, integrations, access or implementation status.
+
+The objective is a continuously maintained, evidence-backed, hierarchical and machine-readable understanding of the entire development programme.
+
+## **Example of the dashboard this prompt should produce**
+
+The following figures are illustrative, not an audit of your actual repositories.
+
+Overall implementation progress
+
+# **64.8%**
+
+35.2% remaining
+
+Registered implementation items
+
+# **1,000**
+
+Across all architecture levels
+
+Fully finished
+
+480
+
+48%
+
+Partial
+
+280
+
+28%
+
+Not started
+
+200
+
+20%
+
+Unknown
+
+40
+
+4%
+
+## **Interactive main and subcomponent tracking**
+
+Every main system should be expandable to reveal its underlying implementation status, right down to individual functions and tasks.
+
+**Architecture implementation tree**
+
+Expand allCollapse
+
+Operating system architecture72%Kernel85%System services75%Hardware abstraction56%AI and cognitive architecture68%Reasoning engine80%Memory systems75%Hive Mind65%Continuous learning52%Integration architecture55%Testing and verification45%Illustrative data. Select a parent component to expand its children.
+
+## **Separate development and operational completion**
+
+This is particularly important for advanced OS, AI and distributed system development. A module can be completely coded but still be far from operational.
+
+**Implementation lifecycle coverage**
+
+Illustrative progress by engineering dimension
+
+Discovery
+
+95%
+
+Requirements
+
+90%
+
+Architecture mapping
+
+85%
+
+Design
+
+80%
+
+Implementation
+
+75%
+
+Internal connectivity
+
+70%
+
+External integration
+
+55%
+
+Simulation
+
+80%
+
+Testing
+
+65%
+
+Security validation
+
+60%
+
+Fine-tuning
+
+45%
+
+Independent verification
+
+35%
+
+Real-world validation
+
+25%
+
+Deployment
+
+20%
+
+Operational readiness
+
+15%
+
+## **Recommended integration with your existing development system**
+
+Rather than introducing another independent tracking system, I would integrate this protocol into your existing requirements engine, programme runner, evidence registry, development harness and Mission Control interface.
+
+| Existing mechanism    | Additional responsibility                         |
+| --------------------- | ------------------------------------------------- |
+| Requirements Engine   | Track requirements and atomic acceptance criteria |
+| Programme Runner      | Execute dependency-aware remaining tasks          |
+| Architecture Registry | Map all main and subcomponents                    |
+| Evidence Registry     | Substantiate completion claims                    |
+| Development Harness   | Build, test and validate implementations          |
+| Independent Verifier  | Confirm functional acceptance                     |
+| Mission Control       | Display live hierarchical progress                |
+| TODO and YAML files   | Provide synchronised implementation tracking      |
+| GitHub CI/CD          | Automatically detect changes and regressions      |
+| Checkpoint System     | Preserve historical progress and evidence         |
+
+**Important design decisions:** I have interpreted “Yama” as YAML, introduced an UNKNOWN status to prevent inaccurate completion reporting, and separated code completion from verified operational completion. The proposed filenames and dashboard figures are examples; no repository audit has been performed in this response.
+
+This prompt complements your existing autonomous engineering loop and your requirement for complete, independently verified implementation coverage. It makes progress measurable without allowing the AI to declare a project finished simply because the code has been written.

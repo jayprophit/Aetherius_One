@@ -69,12 +69,26 @@
       "revision_heartbeat": 39,
       "revision_lease": 38,
       "task_id": "TASK-OS-BRIDGE-003"
+    },
+    {
+      "evidence_digest": "sha256:f89060a49275a215cbc4f9d7670e9b60dd9a096c65e171633606f2b051858935",
+      "revision_complete": 211,
+      "revision_heartbeat": 210,
+      "revision_lease": 209,
+      "task_id": "TASK-SCOPE-HANDOFF-RECOVERY"
+    },
+    {
+      "evidence_digest": "sha256:09f283c248ffc759b8d604242c403620062420d529d03d40d68ca5df6f101460",
+      "revision_complete": 214,
+      "revision_heartbeat": 213,
+      "revision_lease": 212,
+      "task_id": "TASK-MAT-001"
     }
   ],
-  "completed_count": 10,
-  "generated_at": "2026-12-25T14:23:59Z",
+  "completed_count": 12,
+  "generated_at": "2026-12-26T10:29:22.213455+00:00",
   "journal_all_digests_verified": true,
-  "journal_events": 40,
+  "journal_events": 214,
   "lifecycle": [
     "register_task",
     "acquire_lease",
@@ -84,8 +98,8 @@
     "complete_task(evidence_digest)"
   ],
   "mechanism": "harness/programme_control.py (ProgrammeControlStore)",
-  "note": "Tasks executed on the iPad local worker; independent acceptance is a separate gate and remains 0.",
+  "note": "Previous completed evidence unchanged; new task-local qualifications appended; independent acceptance is separate.",
   "schema": "aetherius.task-execution-checkpoint/v1",
-  "state_revision": 40,
-  "worker": "session-32772-local-worker (iPad Pi shell/Python)"
+  "state_revision": 214,
+  "worker": "kai-stage39-canonical-reconciliation"
 }

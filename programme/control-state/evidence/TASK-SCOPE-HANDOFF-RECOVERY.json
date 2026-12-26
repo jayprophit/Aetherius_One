@@ -1,0 +1,35 @@
+{
+  "candidate_ids_validated": 268,
+  "canonical_branch": "main",
+  "canonical_repository": "jayprophit/Genesis",
+  "ci_runs_success": [
+    51934520400,
+    51934603612
+  ],
+  "commit": "9ff0b2316be513303b1a02f58269b8c18c03c9a4",
+  "crosswalk_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+  "independent_verification": false,
+  "limitations": "Section subject mappings are candidates; not full conversation coverage or atomic requirement/functional acceptance.",
+  "local_tests": {
+    "failed": 0,
+    "passed": 3
+  },
+  "readback_files_matching": 7,
+  "recorded_at": "2026-12-26T10:29:22.213455+00:00",
+  "sections": 145,
+  "source_files": [
+    {
+      "bytes": 107480,
+      "path": "docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt",
+      "sha256": "a1ac243c60587d50099ec14b4b936e1f7f3bb397545f639bf36f31d1cbccc6e4"
+    },
+    {
+      "bytes": 42964,
+      "path": "docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt",
+      "sha256": "b80c4d7baf688afd6c317ef2d194ea9ddb1976c3dea0fdcefb4d902f22497a3b"
+    }
+  ],
+  "source_index": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/HANDOFF_SECTION_INDEX.v1.json",
+  "source_index_sha256": "f60848b8bd5ff268bf689a2f926d7b9105d65326b408c2d0d18fb5c378146dbc",
+  "task_id": "TASK-SCOPE-HANDOFF-RECOVERY"
+}

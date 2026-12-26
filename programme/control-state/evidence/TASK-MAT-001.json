@@ -1,0 +1,23 @@
+{
+  "all_jobs_success": [
+    "Publication Model",
+    "Book Build",
+    "Studio Build (ubuntu-latest)",
+    "Scientific Validation",
+    "Studio Build (windows-latest)"
+  ],
+  "canonical_branch": "main",
+  "canonical_repository": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+  "ci_run_id": 51933919963,
+  "commit": "0245a0e35671053cd47e2c95a47ff1559849bac2",
+  "conclusion": "success",
+  "independent_verification": false,
+  "limitations": "Qualification concerns exact revision and CI, not independent industrial/scientific acceptance.",
+  "main_push_run_id": 51934607158,
+  "main_push_run_status_at_receipt": "in_progress",
+  "qualified_branch": "integration/mat-stage17-stage36-reconcile-2026-12-26",
+  "recorded_at": "2026-12-26T10:29:22.213455+00:00",
+  "repair": "Merged nine nonconflicting previously validated generated navigation/publication/index and responsive CSS fixes; preserved Matcalc and scope policy; no test assertions weakened.",
+  "task_id": "TASK-MAT-001",
+  "ubuntu_studio_job_id": 160568985492
+}

@@ -1,0 +1,3783 @@
+{
+  "baseline_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+  "candidate_requirements": {
+    "INF-001": [
+      "master:89"
+    ],
+    "INF-002": [
+      "master:12"
+    ],
+    "INF-003": [
+      "master:3",
+      "master:34",
+      "master:97",
+      "low-bit:11"
+    ],
+    "INF-004": [
+      "master:3",
+      "low-bit:10"
+    ],
+    "INF-005": [
+      "master:101",
+      "low-bit:9"
+    ],
+    "INF-006": [
+      "master:58",
+      "master:101"
+    ],
+    "INF-007": [
+      "master:101",
+      "low-bit:9",
+      "low-bit:13",
+      "low-bit:28"
+    ],
+    "INF-008": [
+      "master:101",
+      "low-bit:29"
+    ],
+    "INF-009": [
+      "master:43",
+      "master:58"
+    ],
+    "INF-010": [
+      "master:58"
+    ],
+    "INF-011": [
+      "master:43",
+      "master:57"
+    ],
+    "INF-012": [
+      "master:57"
+    ],
+    "INF-013": [
+      "master:58",
+      "master:101",
+      "low-bit:13",
+      "low-bit:28"
+    ],
+    "INF-014": [
+      "master:16"
+    ],
+    "INF-015": [
+      "master:16",
+      "master:45",
+      "master:48",
+      "master:49",
+      "master:50",
+      "master:51",
+      "low-bit:33"
+    ],
+    "INF-018": [
+      "master:59"
+    ],
+    "INF-020": [
+      "master:47"
+    ],
+    "INF-021": [
+      "master:47"
+    ],
+    "INF-022": [
+      "master:14",
+      "master:77",
+      "master:81",
+      "master:84",
+      "master:91",
+      "master:102",
+      "low-bit:16",
+      "low-bit:37",
+      "low-bit:40"
+    ],
+    "INF-023": [
+      "master:1",
+      "master:2",
+      "master:83",
+      "master:85",
+      "master:86",
+      "low-bit:2",
+      "low-bit:18",
+      "low-bit:38",
+      "low-bit:42",
+      "low-bit:43"
+    ],
+    "INF-024": [
+      "master:2",
+      "master:36",
+      "master:83",
+      "master:87",
+      "master:88",
+      "master:92",
+      "master:94",
+      "master:102",
+      "low-bit:42"
+    ],
+    "INF-025": [
+      "master:32",
+      "master:96"
+    ],
+    "INF-026": [
+      "master:2",
+      "master:28",
+      "low-bit:30"
+    ],
+    "INF-027": [
+      "master:20",
+      "master:37",
+      "master:57"
+    ],
+    "INF-028": [
+      "master:25",
+      "master:99"
+    ],
+    "INF-032": [
+      "low-bit:18",
+      "low-bit:31"
+    ],
+    "INF-033": [
+      "low-bit:31"
+    ],
+    "INF-034": [
+      "master:56",
+      "master:74"
+    ],
+    "INF-035": [
+      "master:49",
+      "master:50"
+    ],
+    "INF-039": [
+      "master:14",
+      "master:62",
+      "master:64",
+      "low-bit:16"
+    ],
+    "INF-044": [
+      "master:44"
+    ],
+    "INF-046": [
+      "master:85",
+      "low-bit:18"
+    ],
+    "INF-047": [
+      "master:2",
+      "master:45",
+      "master:61",
+      "master:63",
+      "master:70",
+      "master:77",
+      "master:82",
+      "master:88",
+      "master:92",
+      "master:102",
+      "low-bit:35",
+      "low-bit:36",
+      "low-bit:42"
+    ],
+    "INF-050": [
+      "master:74"
+    ],
+    "INF-051": [
+      "master:17",
+      "master:79"
+    ],
+    "INF-052": [
+      "master:17",
+      "master:42"
+    ],
+    "INF-055": [
+      "master:51"
+    ],
+    "INF-058": [
+      "master:17",
+      "master:18",
+      "master:79"
+    ],
+    "INF-060": [
+      "master:20"
+    ],
+    "INF-061": [
+      "master:27"
+    ],
+    "INF-062": [
+      "master:56"
+    ],
+    "INF-065": [
+      "master:17",
+      "master:42",
+      "master:74"
+    ],
+    "INF-066": [
+      "master:100",
+      "low-bit:2"
+    ],
+    "INF-068": [
+      "master:43",
+      "master:45"
+    ],
+    "INF-069": [
+      "master:15",
+      "master:35"
+    ],
+    "INF-070": [
+      "master:15",
+      "master:42"
+    ],
+    "INF-072": [
+      "master:98"
+    ],
+    "INF-073": [
+      "master:98"
+    ],
+    "INF-081": [
+      "master:34",
+      "master:98",
+      "low-bit:11"
+    ],
+    "INF-082": [
+      "master:34",
+      "low-bit:11"
+    ],
+    "INF-083": [
+      "master:34",
+      "master:37",
+      "master:98",
+      "low-bit:11",
+      "low-bit:12"
+    ],
+    "INF-085": [
+      "master:15"
+    ],
+    "INF-088": [
+      "master:15"
+    ],
+    "INF-089": [
+      "master:38"
+    ],
+    "INF-091": [
+      "master:38"
+    ],
+    "INF-092": [
+      "master:38"
+    ],
+    "INF-093": [
+      "master:38"
+    ],
+    "INF-095": [
+      "master:38"
+    ],
+    "INF-099": [
+      "low-bit:31"
+    ],
+    "INF-100": [
+      "master:15"
+    ],
+    "INF-101": [
+      "master:25",
+      "master:35"
+    ],
+    "INF-104": [
+      "master:16",
+      "master:50",
+      "low-bit:33"
+    ],
+    "INF-105": [
+      "master:16",
+      "master:51"
+    ],
+    "INF-107": [
+      "master:41",
+      "master:47"
+    ],
+    "INF-110": [
+      "master:41"
+    ],
+    "INF-113": [
+      "master:47"
+    ],
+    "INF-115": [
+      "master:58"
+    ],
+    "INF-118": [
+      "master:25"
+    ],
+    "INF-120": [
+      "master:8",
+      "master:35"
+    ],
+    "INF-121": [
+      "master:8"
+    ],
+    "INF-123": [
+      "master:20"
+    ],
+    "INF-124": [
+      "master:47"
+    ],
+    "INF-129": [
+      "master:41"
+    ],
+    "INF-130": [
+      "master:27"
+    ],
+    "INF-131": [
+      "master:29",
+      "master:31",
+      "master:90"
+    ],
+    "INF-132": [
+      "master:29",
+      "master:90"
+    ],
+    "INF-133": [
+      "master:29"
+    ],
+    "INF-134": [
+      "master:64"
+    ],
+    "INF-137": [
+      "master:32"
+    ],
+    "INF-138": [
+      "master:32"
+    ],
+    "INF-139": [
+      "master:32"
+    ],
+    "INF-140": [
+      "master:31",
+      "master:90"
+    ],
+    "INF-142": [
+      "master:31"
+    ],
+    "INF-145": [
+      "low-bit:9",
+      "low-bit:13",
+      "low-bit:28"
+    ],
+    "INF-149": [
+      "master:31"
+    ],
+    "INF-152": [
+      "master:19",
+      "master:29",
+      "master:39"
+    ],
+    "INF-153": [
+      "master:19",
+      "master:26",
+      "master:39",
+      "master:40"
+    ],
+    "INF-154": [
+      "master:26",
+      "master:27"
+    ],
+    "INF-155": [
+      "master:26"
+    ],
+    "INF-156": [
+      "master:26"
+    ],
+    "INF-159": [
+      "master:30"
+    ],
+    "INF-160": [
+      "master:29",
+      "master:90",
+      "low-bit:12"
+    ],
+    "INF-161": [
+      "master:30",
+      "low-bit:17"
+    ],
+    "INF-162": [
+      "master:30"
+    ],
+    "INF-164": [
+      "master:26",
+      "master:27"
+    ],
+    "INF-165": [
+      "master:26",
+      "master:27"
+    ],
+    "INF-166": [
+      "master:26"
+    ],
+    "INF-167": [
+      "low-bit:29"
+    ],
+    "INF-169": [
+      "master:31",
+      "master:33",
+      "master:80",
+      "master:87",
+      "low-bit:32"
+    ],
+    "INF-170": [
+      "master:36",
+      "master:87",
+      "master:88",
+      "master:92"
+    ],
+    "INF-172": [
+      "master:4",
+      "master:95",
+      "low-bit:10",
+      "low-bit:39"
+    ],
+    "INF-173": [
+      "master:25",
+      "low-bit:29"
+    ],
+    "INF-174": [
+      "master:89"
+    ],
+    "INF-175": [
+      "master:89"
+    ],
+    "INF-176": [
+      "master:1",
+      "master:81",
+      "master:82",
+      "master:83",
+      "master:84",
+      "master:88",
+      "master:91",
+      "master:102",
+      "low-bit:37",
+      "low-bit:38",
+      "low-bit:40",
+      "low-bit:43"
+    ],
+    "INF-177": [
+      "master:1",
+      "master:3",
+      "master:81",
+      "master:91"
+    ],
+    "INF-178": [
+      "master:81",
+      "master:82",
+      "master:84",
+      "low-bit:38"
+    ],
+    "INF-179": [
+      "master:22",
+      "master:28",
+      "low-bit:30"
+    ],
+    "INF-180": [
+      "master:6",
+      "master:8",
+      "master:25",
+      "low-bit:1"
+    ],
+    "INF-182": [
+      "master:20",
+      "master:24",
+      "low-bit:6",
+      "low-bit:7",
+      "low-bit:14"
+    ],
+    "INF-183": [
+      "master:28",
+      "low-bit:30"
+    ],
+    "INF-185": [
+      "master:99"
+    ],
+    "INF-186": [
+      "master:9"
+    ],
+    "INF-187": [
+      "master:9",
+      "master:68"
+    ],
+    "INF-190": [
+      "master:22"
+    ],
+    "INF-191": [
+      "master:11",
+      "low-bit:19",
+      "low-bit:20"
+    ],
+    "INF-192": [
+      "low-bit:13",
+      "low-bit:20",
+      "low-bit:27"
+    ],
+    "INF-193": [
+      "master:9"
+    ],
+    "INF-197": [
+      "master:55",
+      "master:60",
+      "master:62",
+      "master:65",
+      "master:67",
+      "master:72"
+    ],
+    "INF-198": [
+      "low-bit:34"
+    ],
+    "INF-199": [
+      "master:7",
+      "master:9",
+      "master:52",
+      "master:53"
+    ],
+    "INF-200": [
+      "master:12",
+      "low-bit:13",
+      "low-bit:15"
+    ],
+    "INF-202": [
+      "master:10",
+      "low-bit:15"
+    ],
+    "INF-204": [
+      "master:7",
+      "low-bit:19"
+    ],
+    "INF-206": [
+      "master:12",
+      "master:44",
+      "master:46"
+    ],
+    "INF-207": [
+      "master:76",
+      "low-bit:34"
+    ],
+    "INF-208": [
+      "master:6",
+      "master:99",
+      "low-bit:1",
+      "low-bit:41"
+    ],
+    "INF-209": [
+      "master:7",
+      "master:18"
+    ],
+    "INF-210": [
+      "master:55",
+      "master:67",
+      "master:71"
+    ],
+    "INF-214": [
+      "master:7",
+      "master:18"
+    ],
+    "INF-216": [
+      "master:57"
+    ],
+    "INF-224": [
+      "master:46"
+    ],
+    "INF-230": [
+      "master:6",
+      "low-bit:1"
+    ],
+    "INF-231": [
+      "master:10",
+      "low-bit:15"
+    ],
+    "INF-232": [
+      "master:10"
+    ],
+    "INF-239": [
+      "master:10",
+      "master:61",
+      "low-bit:15"
+    ],
+    "INF-240": [
+      "master:10"
+    ],
+    "INF-263": [
+      "master:28",
+      "master:58"
+    ],
+    "INF-266": [
+      "master:37",
+      "master:56"
+    ],
+    "INF-267": [
+      "master:37",
+      "master:54"
+    ],
+    "INF-268": [
+      "master:56"
+    ],
+    "INF-269": [
+      "master:37",
+      "master:71"
+    ],
+    "INF-270": [
+      "master:74"
+    ],
+    "INF-271": [
+      "master:49",
+      "master:52"
+    ],
+    "INF-273": [
+      "low-bit:23"
+    ],
+    "INF-274": [
+      "low-bit:21"
+    ],
+    "INF-275": [
+      "master:23",
+      "low-bit:3"
+    ],
+    "INF-276": [
+      "master:41",
+      "master:47"
+    ],
+    "INF-277": [
+      "master:86"
+    ],
+    "INF-278": [
+      "master:44"
+    ],
+    "INF-280": [
+      "master:47"
+    ],
+    "INF-282": [
+      "master:100",
+      "low-bit:2"
+    ],
+    "INF-283": [
+      "master:100"
+    ],
+    "INF-284": [
+      "master:100"
+    ],
+    "INF-285": [
+      "master:100"
+    ],
+    "INF-286": [
+      "master:13",
+      "low-bit:3",
+      "low-bit:4",
+      "low-bit:5",
+      "low-bit:6"
+    ],
+    "INF-288": [
+      "master:13",
+      "master:93"
+    ],
+    "INF-289": [
+      "master:100",
+      "low-bit:32"
+    ],
+    "INF-292": [
+      "master:39"
+    ],
+    "INF-294": [
+      "master:14",
+      "master:62",
+      "low-bit:16"
+    ],
+    "INF-297": [
+      "master:30"
+    ],
+    "INF-299": [
+      "low-bit:31"
+    ],
+    "INF-300": [
+      "master:14",
+      "master:39",
+      "master:79"
+    ],
+    "INF-301": [
+      "master:75"
+    ],
+    "INF-303": [
+      "master:66"
+    ],
+    "INF-307": [
+      "master:66"
+    ],
+    "INF-308": [
+      "master:66"
+    ],
+    "INF-309": [
+      "master:14",
+      "master:60",
+      "master:61",
+      "master:62",
+      "master:63",
+      "master:66",
+      "master:75",
+      "master:77",
+      "low-bit:16",
+      "low-bit:36"
+    ],
+    "INF-311": [
+      "master:33",
+      "master:78",
+      "master:80"
+    ],
+    "INF-316": [
+      "master:76",
+      "master:78"
+    ],
+    "INF-317": [
+      "master:84"
+    ],
+    "INF-319": [
+      "master:69"
+    ],
+    "INF-323": [
+      "master:5",
+      "master:77"
+    ],
+    "INF-328": [
+      "master:4",
+      "master:5",
+      "master:95",
+      "master:99",
+      "low-bit:10",
+      "low-bit:37",
+      "low-bit:39"
+    ],
+    "INF-329": [
+      "master:36",
+      "master:83",
+      "master:85",
+      "master:87",
+      "master:93",
+      "master:94",
+      "low-bit:18",
+      "low-bit:32",
+      "low-bit:40",
+      "low-bit:43"
+    ],
+    "INF-330": [
+      "master:33",
+      "master:80",
+      "low-bit:32"
+    ],
+    "INF-332": [
+      "master:4",
+      "master:5"
+    ],
+    "INF-333": [
+      "master:36"
+    ],
+    "INF-335": [
+      "master:66"
+    ],
+    "INF-336": [
+      "master:63",
+      "master:64",
+      "master:66",
+      "master:70"
+    ],
+    "INF-339": [
+      "master:96"
+    ],
+    "INF-341": [
+      "master:28",
+      "master:59",
+      "low-bit:30"
+    ],
+    "INF-357": [
+      "master:31",
+      "master:35"
+    ],
+    "INF-374": [
+      "master:59"
+    ],
+    "INF-385": [
+      "master:28"
+    ],
+    "INF-391": [
+      "master:59"
+    ],
+    "INF-392": [
+      "master:59"
+    ],
+    "INF-393": [
+      "master:87"
+    ],
+    "INF-397": [
+      "master:80"
+    ],
+    "INF-401": [
+      "master:19",
+      "master:21",
+      "master:23"
+    ],
+    "INF-402": [
+      "master:78",
+      "low-bit:25"
+    ],
+    "INF-403": [
+      "low-bit:6"
+    ],
+    "INF-404": [
+      "master:21",
+      "master:22",
+      "master:101",
+      "low-bit:6",
+      "low-bit:7",
+      "low-bit:8",
+      "low-bit:14"
+    ],
+    "INF-405": [
+      "master:19",
+      "master:21",
+      "master:22",
+      "master:24",
+      "master:97",
+      "low-bit:7",
+      "low-bit:8",
+      "low-bit:14",
+      "low-bit:41"
+    ],
+    "INF-406": [
+      "master:21"
+    ],
+    "INF-407": [
+      "master:24",
+      "low-bit:8"
+    ],
+    "INF-409": [
+      "master:96"
+    ],
+    "INF-410": [
+      "master:94"
+    ],
+    "INF-411": [
+      "master:23"
+    ],
+    "INF-420": [
+      "master:13",
+      "master:93",
+      "low-bit:3",
+      "low-bit:4"
+    ],
+    "INF-421": [
+      "master:13",
+      "low-bit:3",
+      "low-bit:4",
+      "low-bit:6"
+    ],
+    "INF-422": [
+      "low-bit:5"
+    ],
+    "INF-426": [
+      "master:23",
+      "low-bit:21"
+    ],
+    "INF-428": [
+      "low-bit:21"
+    ],
+    "INF-441": [
+      "master:23"
+    ],
+    "INF-442": [
+      "master:23"
+    ],
+    "INF-443": [
+      "master:23"
+    ],
+    "INF-446": [
+      "low-bit:21"
+    ],
+    "INF-447": [
+      "low-bit:9",
+      "low-bit:28"
+    ],
+    "INF-452": [
+      "low-bit:23"
+    ],
+    "INF-464": [
+      "low-bit:22"
+    ],
+    "INF-470": [
+      "master:58"
+    ],
+    "INF-473": [
+      "low-bit:5",
+      "low-bit:6",
+      "low-bit:32"
+    ],
+    "INF-475": [
+      "master:78",
+      "low-bit:22",
+      "low-bit:23",
+      "low-bit:25"
+    ],
+    "INF-479": [
+      "low-bit:4",
+      "low-bit:5",
+      "low-bit:6",
+      "low-bit:21",
+      "low-bit:25",
+      "low-bit:32",
+      "low-bit:35"
+    ],
+    "INF-484": [
+      "low-bit:24"
+    ],
+    "INF-487": [
+      "low-bit:24"
+    ],
+    "INF-509": [
+      "low-bit:24"
+    ],
+    "INF-531": [
+      "master:9"
+    ],
+    "INF-532": [
+      "master:68"
+    ],
+    "INF-537": [
+      "master:16",
+      "master:17",
+      "low-bit:33"
+    ],
+    "INF-538": [
+      "master:9"
+    ],
+    "INF-539": [
+      "master:12",
+      "low-bit:15"
+    ],
+    "INF-540": [
+      "low-bit:27"
+    ],
+    "INF-541": [
+      "master:11"
+    ],
+    "INF-542": [
+      "master:11"
+    ],
+    "INF-543": [
+      "master:11"
+    ],
+    "INF-552": [
+      "master:46"
+    ],
+    "INF-553": [
+      "master:57"
+    ],
+    "INF-556": [
+      "master:40"
+    ],
+    "INF-558": [
+      "master:30",
+      "low-bit:17"
+    ],
+    "INF-559": [
+      "master:43"
+    ],
+    "INF-561": [
+      "master:55",
+      "master:60",
+      "master:65",
+      "master:67",
+      "master:71",
+      "master:75"
+    ],
+    "INF-562": [
+      "master:68",
+      "master:71"
+    ],
+    "INF-563": [
+      "master:71",
+      "master:72"
+    ],
+    "INF-564": [
+      "master:71"
+    ],
+    "INF-565": [
+      "master:69",
+      "master:75"
+    ],
+    "INF-566": [
+      "master:69",
+      "master:70",
+      "low-bit:35"
+    ],
+    "INF-567": [
+      "master:63",
+      "master:69",
+      "master:70",
+      "low-bit:35",
+      "low-bit:36"
+    ],
+    "INF-568": [
+      "master:61",
+      "master:63",
+      "master:70",
+      "low-bit:36"
+    ],
+    "INF-569": [
+      "master:67",
+      "master:69",
+      "master:76",
+      "low-bit:34"
+    ],
+    "INF-570": [
+      "master:68"
+    ],
+    "INF-574": [
+      "master:76"
+    ],
+    "INF-577": [
+      "master:18"
+    ],
+    "INF-578": [
+      "master:7",
+      "low-bit:41"
+    ],
+    "INF-579": [
+      "master:11",
+      "low-bit:19",
+      "low-bit:20"
+    ],
+    "INF-580": [
+      "low-bit:26"
+    ],
+    "INF-582": [
+      "master:72"
+    ],
+    "INF-587": [
+      "low-bit:26"
+    ],
+    "INF-588": [
+      "master:12"
+    ],
+    "INF-589": [
+      "low-bit:20"
+    ],
+    "INF-590": [
+      "master:10"
+    ],
+    "INF-591": [
+      "master:86",
+      "low-bit:17"
+    ],
+    "INF-592": [
+      "master:54",
+      "master:65",
+      "master:73"
+    ],
+    "INF-593": [
+      "master:54",
+      "master:73"
+    ],
+    "INF-594": [
+      "master:54"
+    ],
+    "INF-595": [
+      "master:54",
+      "master:55",
+      "master:65",
+      "master:73"
+    ],
+    "INF-598": [
+      "master:56"
+    ],
+    "INF-599": [
+      "master:56"
+    ],
+    "INF-600": [
+      "master:87"
+    ],
+    "INF-601": [
+      "master:56",
+      "master:73"
+    ],
+    "INF-603": [
+      "master:100"
+    ],
+    "INF-606": [
+      "master:48",
+      "master:52",
+      "master:53"
+    ],
+    "INF-607": [
+      "master:53"
+    ],
+    "INF-612": [
+      "master:99"
+    ],
+    "INF-614": [
+      "master:24",
+      "low-bit:14"
+    ],
+    "INF-615": [
+      "master:34",
+      "master:37",
+      "master:40",
+      "master:97",
+      "master:98",
+      "low-bit:12"
+    ],
+    "INF-616": [
+      "master:4",
+      "master:95",
+      "low-bit:39"
+    ]
+  },
+  "distinct_candidate_requirement_ids": 268,
+  "existing_elaboration_batch_links": [
+    {
+      "candidate_source_links": {
+        "INF-006": [
+          "master:58",
+          "master:101"
+        ],
+        "INF-007": [
+          "master:101",
+          "low-bit:9",
+          "low-bit:13",
+          "low-bit:28"
+        ],
+        "INF-009": [
+          "master:43",
+          "master:58"
+        ],
+        "INF-010": [
+          "master:58"
+        ],
+        "INF-011": [
+          "master:43",
+          "master:57"
+        ],
+        "INF-012": [
+          "master:57"
+        ],
+        "INF-013": [
+          "master:58",
+          "master:101",
+          "low-bit:13",
+          "low-bit:28"
+        ],
+        "INF-014": [
+          "master:16"
+        ],
+        "INF-015": [
+          "master:16",
+          "master:45",
+          "master:48",
+          "master:49",
+          "master:50",
+          "master:51",
+          "low-bit:33"
+        ],
+        "INF-018": [
+          "master:59"
+        ],
+        "INF-020": [
+          "master:47"
+        ],
+        "INF-021": [
+          "master:47"
+        ],
+        "INF-033": [
+          "low-bit:31"
+        ],
+        "INF-034": [
+          "master:56",
+          "master:74"
+        ],
+        "INF-035": [
+          "master:49",
+          "master:50"
+        ],
+        "INF-039": [
+          "master:14",
+          "master:62",
+          "master:64",
+          "low-bit:16"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-001",
+      "unlinked_requirement_ids": [
+        "INF-016",
+        "INF-019",
+        "INF-029",
+        "INF-030",
+        "INF-031",
+        "INF-036",
+        "INF-037",
+        "INF-038",
+        "INF-040"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-044": [
+          "master:44"
+        ],
+        "INF-046": [
+          "master:85",
+          "low-bit:18"
+        ],
+        "INF-050": [
+          "master:74"
+        ],
+        "INF-051": [
+          "master:17",
+          "master:79"
+        ],
+        "INF-052": [
+          "master:17",
+          "master:42"
+        ],
+        "INF-055": [
+          "master:51"
+        ],
+        "INF-058": [
+          "master:17",
+          "master:18",
+          "master:79"
+        ],
+        "INF-060": [
+          "master:20"
+        ],
+        "INF-061": [
+          "master:27"
+        ],
+        "INF-062": [
+          "master:56"
+        ],
+        "INF-065": [
+          "master:17",
+          "master:42",
+          "master:74"
+        ],
+        "INF-066": [
+          "master:100",
+          "low-bit:2"
+        ],
+        "INF-068": [
+          "master:43",
+          "master:45"
+        ],
+        "INF-069": [
+          "master:15",
+          "master:35"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-002",
+      "unlinked_requirement_ids": [
+        "INF-041",
+        "INF-042",
+        "INF-043",
+        "INF-045",
+        "INF-048",
+        "INF-053",
+        "INF-054",
+        "INF-056",
+        "INF-057",
+        "INF-059",
+        "INF-063"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-070": [
+          "master:15",
+          "master:42"
+        ],
+        "INF-072": [
+          "master:98"
+        ],
+        "INF-073": [
+          "master:98"
+        ],
+        "INF-082": [
+          "master:34",
+          "low-bit:11"
+        ],
+        "INF-083": [
+          "master:34",
+          "master:37",
+          "master:98",
+          "low-bit:11",
+          "low-bit:12"
+        ],
+        "INF-085": [
+          "master:15"
+        ],
+        "INF-088": [
+          "master:15"
+        ],
+        "INF-089": [
+          "master:38"
+        ],
+        "INF-091": [
+          "master:38"
+        ],
+        "INF-092": [
+          "master:38"
+        ],
+        "INF-093": [
+          "master:38"
+        ],
+        "INF-095": [
+          "master:38"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-003",
+      "unlinked_requirement_ids": [
+        "INF-071",
+        "INF-074",
+        "INF-075",
+        "INF-076",
+        "INF-077",
+        "INF-078",
+        "INF-079",
+        "INF-080",
+        "INF-084",
+        "INF-086",
+        "INF-087",
+        "INF-090",
+        "INF-094"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-099": [
+          "low-bit:31"
+        ],
+        "INF-100": [
+          "master:15"
+        ],
+        "INF-101": [
+          "master:25",
+          "master:35"
+        ],
+        "INF-104": [
+          "master:16",
+          "master:50",
+          "low-bit:33"
+        ],
+        "INF-105": [
+          "master:16",
+          "master:51"
+        ],
+        "INF-107": [
+          "master:41",
+          "master:47"
+        ],
+        "INF-110": [
+          "master:41"
+        ],
+        "INF-113": [
+          "master:47"
+        ],
+        "INF-115": [
+          "master:58"
+        ],
+        "INF-118": [
+          "master:25"
+        ],
+        "INF-120": [
+          "master:8",
+          "master:35"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-004",
+      "unlinked_requirement_ids": [
+        "INF-096",
+        "INF-097",
+        "INF-098",
+        "INF-102",
+        "INF-103",
+        "INF-106",
+        "INF-108",
+        "INF-109",
+        "INF-111",
+        "INF-112",
+        "INF-114",
+        "INF-116",
+        "INF-117",
+        "INF-119"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-121": [
+          "master:8"
+        ],
+        "INF-123": [
+          "master:20"
+        ],
+        "INF-124": [
+          "master:47"
+        ],
+        "INF-129": [
+          "master:41"
+        ],
+        "INF-130": [
+          "master:27"
+        ],
+        "INF-131": [
+          "master:29",
+          "master:31",
+          "master:90"
+        ],
+        "INF-132": [
+          "master:29",
+          "master:90"
+        ],
+        "INF-134": [
+          "master:64"
+        ],
+        "INF-137": [
+          "master:32"
+        ],
+        "INF-139": [
+          "master:32"
+        ],
+        "INF-145": [
+          "low-bit:9",
+          "low-bit:13",
+          "low-bit:28"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-005",
+      "unlinked_requirement_ids": [
+        "INF-122",
+        "INF-125",
+        "INF-126",
+        "INF-127",
+        "INF-128",
+        "INF-135",
+        "INF-136",
+        "INF-141",
+        "INF-143",
+        "INF-144",
+        "INF-146",
+        "INF-148",
+        "INF-150",
+        "INF-151"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-152": [
+          "master:19",
+          "master:29",
+          "master:39"
+        ],
+        "INF-153": [
+          "master:19",
+          "master:26",
+          "master:39",
+          "master:40"
+        ],
+        "INF-154": [
+          "master:26",
+          "master:27"
+        ],
+        "INF-155": [
+          "master:26"
+        ],
+        "INF-156": [
+          "master:26"
+        ],
+        "INF-159": [
+          "master:30"
+        ],
+        "INF-160": [
+          "master:29",
+          "master:90",
+          "low-bit:12"
+        ],
+        "INF-162": [
+          "master:30"
+        ],
+        "INF-164": [
+          "master:26",
+          "master:27"
+        ],
+        "INF-165": [
+          "master:26",
+          "master:27"
+        ],
+        "INF-166": [
+          "master:26"
+        ],
+        "INF-167": [
+          "low-bit:29"
+        ],
+        "INF-169": [
+          "master:31",
+          "master:33",
+          "master:80",
+          "master:87",
+          "low-bit:32"
+        ],
+        "INF-170": [
+          "master:36",
+          "master:87",
+          "master:88",
+          "master:92"
+        ],
+        "INF-172": [
+          "master:4",
+          "master:95",
+          "low-bit:10",
+          "low-bit:39"
+        ],
+        "INF-173": [
+          "master:25",
+          "low-bit:29"
+        ],
+        "INF-174": [
+          "master:89"
+        ],
+        "INF-175": [
+          "master:89"
+        ],
+        "INF-177": [
+          "master:1",
+          "master:3",
+          "master:81",
+          "master:91"
+        ],
+        "INF-178": [
+          "master:81",
+          "master:82",
+          "master:84",
+          "low-bit:38"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-006",
+      "unlinked_requirement_ids": [
+        "INF-157",
+        "INF-158",
+        "INF-163",
+        "INF-168",
+        "INF-171"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-179": [
+          "master:22",
+          "master:28",
+          "low-bit:30"
+        ],
+        "INF-180": [
+          "master:6",
+          "master:8",
+          "master:25",
+          "low-bit:1"
+        ],
+        "INF-182": [
+          "master:20",
+          "master:24",
+          "low-bit:6",
+          "low-bit:7",
+          "low-bit:14"
+        ],
+        "INF-183": [
+          "master:28",
+          "low-bit:30"
+        ],
+        "INF-185": [
+          "master:99"
+        ],
+        "INF-186": [
+          "master:9"
+        ],
+        "INF-187": [
+          "master:9",
+          "master:68"
+        ],
+        "INF-190": [
+          "master:22"
+        ],
+        "INF-191": [
+          "master:11",
+          "low-bit:19",
+          "low-bit:20"
+        ],
+        "INF-192": [
+          "low-bit:13",
+          "low-bit:20",
+          "low-bit:27"
+        ],
+        "INF-193": [
+          "master:9"
+        ],
+        "INF-197": [
+          "master:55",
+          "master:60",
+          "master:62",
+          "master:65",
+          "master:67",
+          "master:72"
+        ],
+        "INF-198": [
+          "low-bit:34"
+        ],
+        "INF-199": [
+          "master:7",
+          "master:9",
+          "master:52",
+          "master:53"
+        ],
+        "INF-200": [
+          "master:12",
+          "low-bit:13",
+          "low-bit:15"
+        ],
+        "INF-204": [
+          "master:7",
+          "low-bit:19"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-007",
+      "unlinked_requirement_ids": [
+        "INF-181",
+        "INF-184",
+        "INF-188",
+        "INF-189",
+        "INF-194",
+        "INF-195",
+        "INF-196",
+        "INF-201",
+        "INF-203"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-206": [
+          "master:12",
+          "master:44",
+          "master:46"
+        ],
+        "INF-207": [
+          "master:76",
+          "low-bit:34"
+        ],
+        "INF-208": [
+          "master:6",
+          "master:99",
+          "low-bit:1",
+          "low-bit:41"
+        ],
+        "INF-209": [
+          "master:7",
+          "master:18"
+        ],
+        "INF-210": [
+          "master:55",
+          "master:67",
+          "master:71"
+        ],
+        "INF-214": [
+          "master:7",
+          "master:18"
+        ],
+        "INF-216": [
+          "master:57"
+        ],
+        "INF-224": [
+          "master:46"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-008",
+      "unlinked_requirement_ids": [
+        "INF-205",
+        "INF-211",
+        "INF-212",
+        "INF-213",
+        "INF-215",
+        "INF-217",
+        "INF-218",
+        "INF-219",
+        "INF-220",
+        "INF-221",
+        "INF-222",
+        "INF-223",
+        "INF-225",
+        "INF-226",
+        "INF-227",
+        "INF-228",
+        "INF-229"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-230": [
+          "master:6",
+          "low-bit:1"
+        ],
+        "INF-231": [
+          "master:10",
+          "low-bit:15"
+        ],
+        "INF-232": [
+          "master:10"
+        ],
+        "INF-239": [
+          "master:10",
+          "master:61",
+          "low-bit:15"
+        ],
+        "INF-240": [
+          "master:10"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-009",
+      "unlinked_requirement_ids": [
+        "INF-233",
+        "INF-234",
+        "INF-235",
+        "INF-236",
+        "INF-237",
+        "INF-238",
+        "INF-241",
+        "INF-242",
+        "INF-243",
+        "INF-244",
+        "INF-245",
+        "INF-246",
+        "INF-247",
+        "INF-248",
+        "INF-249",
+        "INF-250",
+        "INF-251",
+        "INF-252",
+        "INF-253",
+        "INF-254"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-263": [
+          "master:28",
+          "master:58"
+        ],
+        "INF-266": [
+          "master:37",
+          "master:56"
+        ],
+        "INF-267": [
+          "master:37",
+          "master:54"
+        ],
+        "INF-268": [
+          "master:56"
+        ],
+        "INF-269": [
+          "master:37",
+          "master:71"
+        ],
+        "INF-270": [
+          "master:74"
+        ],
+        "INF-271": [
+          "master:49",
+          "master:52"
+        ],
+        "INF-273": [
+          "low-bit:23"
+        ],
+        "INF-274": [
+          "low-bit:21"
+        ],
+        "INF-275": [
+          "master:23",
+          "low-bit:3"
+        ],
+        "INF-276": [
+          "master:41",
+          "master:47"
+        ],
+        "INF-277": [
+          "master:86"
+        ],
+        "INF-278": [
+          "master:44"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-010",
+      "unlinked_requirement_ids": [
+        "INF-255",
+        "INF-256",
+        "INF-257",
+        "INF-258",
+        "INF-259",
+        "INF-260",
+        "INF-261",
+        "INF-262",
+        "INF-264",
+        "INF-265",
+        "INF-272",
+        "INF-279"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-280": [
+          "master:47"
+        ],
+        "INF-282": [
+          "master:100",
+          "low-bit:2"
+        ],
+        "INF-283": [
+          "master:100"
+        ],
+        "INF-284": [
+          "master:100"
+        ],
+        "INF-285": [
+          "master:100"
+        ],
+        "INF-286": [
+          "master:13",
+          "low-bit:3",
+          "low-bit:4",
+          "low-bit:5",
+          "low-bit:6"
+        ],
+        "INF-288": [
+          "master:13",
+          "master:93"
+        ],
+        "INF-289": [
+          "master:100",
+          "low-bit:32"
+        ],
+        "INF-292": [
+          "master:39"
+        ],
+        "INF-294": [
+          "master:14",
+          "master:62",
+          "low-bit:16"
+        ],
+        "INF-297": [
+          "master:30"
+        ],
+        "INF-299": [
+          "low-bit:31"
+        ],
+        "INF-300": [
+          "master:14",
+          "master:39",
+          "master:79"
+        ],
+        "INF-301": [
+          "master:75"
+        ],
+        "INF-303": [
+          "master:66"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-011",
+      "unlinked_requirement_ids": [
+        "INF-281",
+        "INF-287",
+        "INF-290",
+        "INF-291",
+        "INF-293",
+        "INF-295",
+        "INF-298",
+        "INF-302",
+        "INF-304",
+        "INF-305"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-307": [
+          "master:66"
+        ],
+        "INF-308": [
+          "master:66"
+        ],
+        "INF-309": [
+          "master:14",
+          "master:60",
+          "master:61",
+          "master:62",
+          "master:63",
+          "master:66",
+          "master:75",
+          "master:77",
+          "low-bit:16",
+          "low-bit:36"
+        ],
+        "INF-311": [
+          "master:33",
+          "master:78",
+          "master:80"
+        ],
+        "INF-316": [
+          "master:76",
+          "master:78"
+        ],
+        "INF-317": [
+          "master:84"
+        ],
+        "INF-319": [
+          "master:69"
+        ],
+        "INF-323": [
+          "master:5",
+          "master:77"
+        ],
+        "INF-328": [
+          "master:4",
+          "master:5",
+          "master:95",
+          "master:99",
+          "low-bit:10",
+          "low-bit:37",
+          "low-bit:39"
+        ],
+        "INF-329": [
+          "master:36",
+          "master:83",
+          "master:85",
+          "master:87",
+          "master:93",
+          "master:94",
+          "low-bit:18",
+          "low-bit:32",
+          "low-bit:40",
+          "low-bit:43"
+        ],
+        "INF-330": [
+          "master:33",
+          "master:80",
+          "low-bit:32"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-012",
+      "unlinked_requirement_ids": [
+        "INF-306",
+        "INF-310",
+        "INF-312",
+        "INF-313",
+        "INF-314",
+        "INF-315",
+        "INF-318",
+        "INF-320",
+        "INF-321",
+        "INF-322",
+        "INF-324",
+        "INF-325",
+        "INF-326",
+        "INF-327"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-332": [
+          "master:4",
+          "master:5"
+        ],
+        "INF-333": [
+          "master:36"
+        ],
+        "INF-335": [
+          "master:66"
+        ],
+        "INF-336": [
+          "master:63",
+          "master:64",
+          "master:66",
+          "master:70"
+        ],
+        "INF-339": [
+          "master:96"
+        ],
+        "INF-341": [
+          "master:28",
+          "master:59",
+          "low-bit:30"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-013",
+      "unlinked_requirement_ids": [
+        "INF-331",
+        "INF-334",
+        "INF-337",
+        "INF-338",
+        "INF-340",
+        "INF-342",
+        "INF-343",
+        "INF-344",
+        "INF-345",
+        "INF-346",
+        "INF-347",
+        "INF-348",
+        "INF-349",
+        "INF-350",
+        "INF-351",
+        "INF-352",
+        "INF-353",
+        "INF-354",
+        "INF-355"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-374": [
+          "master:59"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-014",
+      "unlinked_requirement_ids": [
+        "INF-356",
+        "INF-358",
+        "INF-359",
+        "INF-360",
+        "INF-361",
+        "INF-362",
+        "INF-363",
+        "INF-364",
+        "INF-365",
+        "INF-366",
+        "INF-367",
+        "INF-368",
+        "INF-369",
+        "INF-370",
+        "INF-371",
+        "INF-372",
+        "INF-373",
+        "INF-375",
+        "INF-376",
+        "INF-377",
+        "INF-378",
+        "INF-379",
+        "INF-380",
+        "INF-381"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-385": [
+          "master:28"
+        ],
+        "INF-391": [
+          "master:59"
+        ],
+        "INF-392": [
+          "master:59"
+        ],
+        "INF-393": [
+          "master:87"
+        ],
+        "INF-397": [
+          "master:80"
+        ],
+        "INF-401": [
+          "master:19",
+          "master:21",
+          "master:23"
+        ],
+        "INF-402": [
+          "master:78",
+          "low-bit:25"
+        ],
+        "INF-403": [
+          "low-bit:6"
+        ],
+        "INF-404": [
+          "master:21",
+          "master:22",
+          "master:101",
+          "low-bit:6",
+          "low-bit:7",
+          "low-bit:8",
+          "low-bit:14"
+        ],
+        "INF-405": [
+          "master:19",
+          "master:21",
+          "master:22",
+          "master:24",
+          "master:97",
+          "low-bit:7",
+          "low-bit:8",
+          "low-bit:14",
+          "low-bit:41"
+        ],
+        "INF-406": [
+          "master:21"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-015",
+      "unlinked_requirement_ids": [
+        "INF-382",
+        "INF-383",
+        "INF-384",
+        "INF-386",
+        "INF-387",
+        "INF-388",
+        "INF-389",
+        "INF-390",
+        "INF-394",
+        "INF-395",
+        "INF-396",
+        "INF-398",
+        "INF-399",
+        "INF-400"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-407": [
+          "master:24",
+          "low-bit:8"
+        ],
+        "INF-409": [
+          "master:96"
+        ],
+        "INF-410": [
+          "master:94"
+        ],
+        "INF-420": [
+          "master:13",
+          "master:93",
+          "low-bit:3",
+          "low-bit:4"
+        ],
+        "INF-421": [
+          "master:13",
+          "low-bit:3",
+          "low-bit:4",
+          "low-bit:6"
+        ],
+        "INF-422": [
+          "low-bit:5"
+        ],
+        "INF-426": [
+          "master:23",
+          "low-bit:21"
+        ],
+        "INF-428": [
+          "low-bit:21"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-016",
+      "unlinked_requirement_ids": [
+        "INF-408",
+        "INF-415",
+        "INF-416",
+        "INF-417",
+        "INF-418",
+        "INF-419",
+        "INF-423",
+        "INF-424",
+        "INF-425",
+        "INF-427",
+        "INF-429",
+        "INF-430",
+        "INF-431",
+        "INF-432",
+        "INF-433",
+        "INF-434",
+        "INF-435"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-441": [
+          "master:23"
+        ],
+        "INF-442": [
+          "master:23"
+        ],
+        "INF-443": [
+          "master:23"
+        ],
+        "INF-446": [
+          "low-bit:21"
+        ],
+        "INF-447": [
+          "low-bit:9",
+          "low-bit:28"
+        ],
+        "INF-452": [
+          "low-bit:23"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-017",
+      "unlinked_requirement_ids": [
+        "INF-436",
+        "INF-437",
+        "INF-438",
+        "INF-439",
+        "INF-440",
+        "INF-444",
+        "INF-445",
+        "INF-448",
+        "INF-449",
+        "INF-450",
+        "INF-451",
+        "INF-453",
+        "INF-454",
+        "INF-455",
+        "INF-456",
+        "INF-457",
+        "INF-458",
+        "INF-459",
+        "INF-460"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-464": [
+          "low-bit:22"
+        ],
+        "INF-470": [
+          "master:58"
+        ],
+        "INF-473": [
+          "low-bit:5",
+          "low-bit:6",
+          "low-bit:32"
+        ],
+        "INF-475": [
+          "master:78",
+          "low-bit:22",
+          "low-bit:23",
+          "low-bit:25"
+        ],
+        "INF-479": [
+          "low-bit:4",
+          "low-bit:5",
+          "low-bit:6",
+          "low-bit:21",
+          "low-bit:25",
+          "low-bit:32",
+          "low-bit:35"
+        ],
+        "INF-484": [
+          "low-bit:24"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-018",
+      "unlinked_requirement_ids": [
+        "INF-461",
+        "INF-462",
+        "INF-463",
+        "INF-465",
+        "INF-466",
+        "INF-467",
+        "INF-468",
+        "INF-469",
+        "INF-471",
+        "INF-472",
+        "INF-474",
+        "INF-476",
+        "INF-477",
+        "INF-478",
+        "INF-480",
+        "INF-481",
+        "INF-482",
+        "INF-483",
+        "INF-485"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-487": [
+          "low-bit:24"
+        ],
+        "INF-509": [
+          "low-bit:24"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-019",
+      "unlinked_requirement_ids": [
+        "INF-486",
+        "INF-488",
+        "INF-489",
+        "INF-490",
+        "INF-491",
+        "INF-492",
+        "INF-493",
+        "INF-494",
+        "INF-495",
+        "INF-496",
+        "INF-497",
+        "INF-498",
+        "INF-499",
+        "INF-500",
+        "INF-501",
+        "INF-502",
+        "INF-503",
+        "INF-504",
+        "INF-505",
+        "INF-506",
+        "INF-507",
+        "INF-508",
+        "INF-510"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-531": [
+          "master:9"
+        ],
+        "INF-532": [
+          "master:68"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-020",
+      "unlinked_requirement_ids": [
+        "INF-511",
+        "INF-512",
+        "INF-513",
+        "INF-514",
+        "INF-515",
+        "INF-516",
+        "INF-517",
+        "INF-518",
+        "INF-519",
+        "INF-520",
+        "INF-521",
+        "INF-522",
+        "INF-523",
+        "INF-524",
+        "INF-525",
+        "INF-526",
+        "INF-527",
+        "INF-528",
+        "INF-529",
+        "INF-530",
+        "INF-533",
+        "INF-534",
+        "INF-535"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-537": [
+          "master:16",
+          "master:17",
+          "low-bit:33"
+        ],
+        "INF-538": [
+          "master:9"
+        ],
+        "INF-539": [
+          "master:12",
+          "low-bit:15"
+        ],
+        "INF-540": [
+          "low-bit:27"
+        ],
+        "INF-541": [
+          "master:11"
+        ],
+        "INF-542": [
+          "master:11"
+        ],
+        "INF-543": [
+          "master:11"
+        ],
+        "INF-552": [
+          "master:46"
+        ],
+        "INF-553": [
+          "master:57"
+        ],
+        "INF-556": [
+          "master:40"
+        ],
+        "INF-558": [
+          "master:30",
+          "low-bit:17"
+        ],
+        "INF-559": [
+          "master:43"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-021",
+      "unlinked_requirement_ids": [
+        "INF-536",
+        "INF-544",
+        "INF-545",
+        "INF-546",
+        "INF-547",
+        "INF-548",
+        "INF-549",
+        "INF-550",
+        "INF-551",
+        "INF-554",
+        "INF-555",
+        "INF-557",
+        "INF-560"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-561": [
+          "master:55",
+          "master:60",
+          "master:65",
+          "master:67",
+          "master:71",
+          "master:75"
+        ],
+        "INF-562": [
+          "master:68",
+          "master:71"
+        ],
+        "INF-563": [
+          "master:71",
+          "master:72"
+        ],
+        "INF-564": [
+          "master:71"
+        ],
+        "INF-565": [
+          "master:69",
+          "master:75"
+        ],
+        "INF-566": [
+          "master:69",
+          "master:70",
+          "low-bit:35"
+        ],
+        "INF-567": [
+          "master:63",
+          "master:69",
+          "master:70",
+          "low-bit:35",
+          "low-bit:36"
+        ],
+        "INF-568": [
+          "master:61",
+          "master:63",
+          "master:70",
+          "low-bit:36"
+        ],
+        "INF-569": [
+          "master:67",
+          "master:69",
+          "master:76",
+          "low-bit:34"
+        ],
+        "INF-570": [
+          "master:68"
+        ],
+        "INF-574": [
+          "master:76"
+        ],
+        "INF-577": [
+          "master:18"
+        ],
+        "INF-578": [
+          "master:7",
+          "low-bit:41"
+        ],
+        "INF-579": [
+          "master:11",
+          "low-bit:19",
+          "low-bit:20"
+        ],
+        "INF-580": [
+          "low-bit:26"
+        ],
+        "INF-582": [
+          "master:72"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-022",
+      "unlinked_requirement_ids": [
+        "INF-571",
+        "INF-572",
+        "INF-573",
+        "INF-575",
+        "INF-576",
+        "INF-581",
+        "INF-583",
+        "INF-584",
+        "INF-585"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-587": [
+          "low-bit:26"
+        ],
+        "INF-588": [
+          "master:12"
+        ],
+        "INF-589": [
+          "low-bit:20"
+        ],
+        "INF-590": [
+          "master:10"
+        ],
+        "INF-591": [
+          "master:86",
+          "low-bit:17"
+        ],
+        "INF-592": [
+          "master:54",
+          "master:65",
+          "master:73"
+        ],
+        "INF-593": [
+          "master:54",
+          "master:73"
+        ],
+        "INF-594": [
+          "master:54"
+        ],
+        "INF-595": [
+          "master:54",
+          "master:55",
+          "master:65",
+          "master:73"
+        ],
+        "INF-598": [
+          "master:56"
+        ],
+        "INF-599": [
+          "master:56"
+        ],
+        "INF-600": [
+          "master:87"
+        ],
+        "INF-601": [
+          "master:56",
+          "master:73"
+        ],
+        "INF-603": [
+          "master:100"
+        ],
+        "INF-606": [
+          "master:48",
+          "master:52",
+          "master:53"
+        ],
+        "INF-607": [
+          "master:53"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-023",
+      "unlinked_requirement_ids": [
+        "INF-586",
+        "INF-596",
+        "INF-597",
+        "INF-602",
+        "INF-604",
+        "INF-605",
+        "INF-608",
+        "INF-609",
+        "INF-610"
+      ]
+    },
+    {
+      "candidate_source_links": {
+        "INF-612": [
+          "master:99"
+        ],
+        "INF-614": [
+          "master:24",
+          "low-bit:14"
+        ],
+        "INF-615": [
+          "master:34",
+          "master:37",
+          "master:40",
+          "master:97",
+          "master:98",
+          "low-bit:12"
+        ],
+        "INF-616": [
+          "master:4",
+          "master:95",
+          "low-bit:39"
+        ]
+      },
+      "task_id": "TASK-REQ-BATCH-024",
+      "unlinked_requirement_ids": [
+        "INF-611",
+        "INF-613",
+        "INF-617",
+        "INF-618",
+        "INF-619",
+        "INF-620"
+      ]
+    }
+  ],
+  "schema": "aetherius.handoff-requirement-candidates/v1",
+  "section_locators": {
+    "low-bit:1": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L23-L56",
+      "proposed_owner": "Genesis",
+      "section": 1,
+      "section_sha256": "67d2e44ee7d4061dcb6af10a479ebc9baab9d741f5c78bb67907eec3b1961a87",
+      "source": "low-bit",
+      "title": "EXISTING GENESIS PROJECT"
+    },
+    "low-bit:10": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L590-L649",
+      "proposed_owner": "Aetherius_One",
+      "section": 10,
+      "section_sha256": "39cd21a3d18ffbe3ae64ab9b23152a48b469b5e0cc64a712302283f2a8b6d323",
+      "source": "low-bit",
+      "title": "GITHUB / REPOSITORY ARCHITECTURE"
+    },
+    "low-bit:11": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L650-L720",
+      "proposed_owner": "Agent-Bridge",
+      "section": 11,
+      "section_sha256": "bedc1e202a6534b24222c01a91819c402979f4fdc5c0d2fa441a75eb6a411892",
+      "source": "low-bit",
+      "title": "EXTERNAL API AND CONNECTOR SYSTEM"
+    },
+    "low-bit:12": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L721-L758",
+      "proposed_owner": "Genesis",
+      "section": 12,
+      "section_sha256": "34a0591a2a9f46de43816887cfb1d3c78a29d49a05b6cf38c6065e14d6124ce7",
+      "source": "low-bit",
+      "title": "GENESIS API PLATFORM"
+    },
+    "low-bit:13": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L759-L854",
+      "proposed_owner": "Agent-Bridge",
+      "section": 13,
+      "section_sha256": "61ccb8fff7b6484a53fbec0bc1a34b1d5101fc33b4f1cbaf6837b3071c5ac9ef",
+      "source": "low-bit",
+      "title": "SMART MESH NETWORK"
+    },
+    "low-bit:14": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L855-L902",
+      "proposed_owner": "Aetherius-OS",
+      "section": 14,
+      "section_sha256": "ecabf8effbd54110e22f536da77fce533e28bdd6d0c596fec942cbd94833c774",
+      "source": "low-bit",
+      "title": "NESTED VIRTUALIZATION"
+    },
+    "low-bit:15": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L903-L943",
+      "proposed_owner": "Genesis",
+      "section": 15,
+      "section_sha256": "3a7f6c2eba65a8a1931ae32949321a7dc3045651cfea26412f31f1b5fa0daa1b",
+      "source": "low-bit",
+      "title": "COLLECTIVE MEMORY"
+    },
+    "low-bit:16": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L944-L989",
+      "proposed_owner": "Genesis",
+      "section": 16,
+      "section_sha256": "bbc8908e24244a84630ab176639803411246b2fc2d450a97fe132e0618dfecc8",
+      "source": "low-bit",
+      "title": "KNOWLEDGE ARCHITECTURE"
+    },
+    "low-bit:17": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L990-L1072",
+      "proposed_owner": "Aetherius_One",
+      "section": 17,
+      "section_sha256": "11705155e5870750cb9e5097552c6c850cd2314292c0e3b5d7b9e1257f985e61",
+      "source": "low-bit",
+      "title": "PROGRAMMING LANGUAGE INTELLIGENCE"
+    },
+    "low-bit:18": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1073-L1152",
+      "proposed_owner": "Aetherius_One",
+      "section": 18,
+      "section_sha256": "d55d0af99bdc0e2b661637ed1d3ebf2e3f9cf420102faf4e1608c485fb95e382",
+      "source": "low-bit",
+      "title": "DEVOPS + MLOPS + AIOPS + CODEOPS"
+    },
+    "low-bit:19": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1153-L1205",
+      "proposed_owner": "Genesis",
+      "section": 19,
+      "section_sha256": "13eb0d9e0fb1705abee0f23aa2be7372c32c1e814f78229e0928e37a695c38b5",
+      "source": "low-bit",
+      "title": "CRISPR-INSPIRED SOFTWARE EVOLUTION"
+    },
+    "low-bit:2": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L57-L100",
+      "proposed_owner": "Genesis",
+      "section": 2,
+      "section_sha256": "f085a249e1223003b518878b0eb88307fc54d7f7e9cb1ae2f8ec994d3cd4291a",
+      "source": "low-bit",
+      "title": "CORE DESIGN PHILOSOPHY"
+    },
+    "low-bit:20": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1206-L1243",
+      "proposed_owner": "Genesis",
+      "section": 20,
+      "section_sha256": "fe8d8b7028cd7ec2484102750bc43204e14252ecc2dd634ec278afe5eb578e23",
+      "source": "low-bit",
+      "title": "EVOLUTIONARY COMPUTATION"
+    },
+    "low-bit:21": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1244-L1291",
+      "proposed_owner": "Aetherius-OS",
+      "section": 21,
+      "section_sha256": "33f1ad6f9aff523eadcaab3a62c83dfdd8b4167c136c52b9d4b5805877943620",
+      "source": "low-bit",
+      "title": "SOFTWARE-BASED QUANTUM / QUANTUM-INSPIRED RESEARCH"
+    },
+    "low-bit:22": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1292-L1330",
+      "proposed_owner": "Genesis",
+      "section": 22,
+      "section_sha256": "4629be066e1c5b338b1f8a1bdb0560d6358d920f510484ff26bbf9858e131914",
+      "source": "low-bit",
+      "title": "HYPERDIMENSIONAL COMPUTING"
+    },
+    "low-bit:23": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1331-L1352",
+      "proposed_owner": "Genesis",
+      "section": 23,
+      "section_sha256": "335e2157b52549f75b0d88fee62c04ceb259c420501fc80b734a70a36875777a",
+      "source": "low-bit",
+      "title": "NEUROMORPHIC / EVENT-DRIVEN COMPUTATION"
+    },
+    "low-bit:24": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1353-L1374",
+      "proposed_owner": "Genesis",
+      "section": 24,
+      "section_sha256": "38fe063098a3c4f0656d138c6048a7f937153d08e903ed5b7e4ac0997a041279",
+      "source": "low-bit",
+      "title": "TIME-ENCODED INFORMATION"
+    },
+    "low-bit:25": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1375-L1394",
+      "proposed_owner": "Genesis",
+      "section": 25,
+      "section_sha256": "99967169f75991410daf06287026ae5166f77252a714120d0d328157a4765c70",
+      "source": "low-bit",
+      "title": "HOLOGRAPHIC / DISTRIBUTED REPRESENTATIONS"
+    },
+    "low-bit:26": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1395-L1415",
+      "proposed_owner": "Genesis",
+      "section": 26,
+      "section_sha256": "3b30964b4e4fa292c4751ccfe46a7390ccd4e614518a2e21b558e5552f0ed927",
+      "source": "low-bit",
+      "title": "MORPHOGENETIC COMPUTATION"
+    },
+    "low-bit:27": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1416-L1433",
+      "proposed_owner": "Genesis",
+      "section": 27,
+      "section_sha256": "9d71b6ea9ae44cbfe85703053a805ac2efec055c7ea04573169cbb742aefcdc6",
+      "source": "low-bit",
+      "title": "SWARM INTELLIGENCE"
+    },
+    "low-bit:28": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1434-L1472",
+      "proposed_owner": "Aetherius-OS",
+      "section": 28,
+      "section_sha256": "7fca9d2a513a0e3d8484ca8849bd30f6c1e44f843359607381cdfc78cb994abb",
+      "source": "low-bit",
+      "title": "VIRTUAL CLOUD + MESH COMBINATION"
+    },
+    "low-bit:29": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1473-L1490",
+      "proposed_owner": "Aetherius-OS",
+      "section": 29,
+      "section_sha256": "c4ffae0bda77867452d2f285703da189aa81f63d7701349913d7f8ef80bb7881",
+      "source": "low-bit",
+      "title": "OFFLINE-FIRST OPERATION"
+    },
+    "low-bit:3": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L101-L146",
+      "proposed_owner": "Genesis",
+      "section": 3,
+      "section_sha256": "ad56bbf2819450de058e05f194c8482b73f4143b8fe008b3d48892f5dfca513a",
+      "source": "low-bit",
+      "title": "MICROSOFT BITNET FOUNDATION"
+    },
+    "low-bit:30": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1491-L1521",
+      "proposed_owner": "Aetherius-OS",
+      "section": 30,
+      "section_sha256": "ed0f31345490484144e79e9180cfc087ccdbc55830f9d5393fa42afb35f58f5c",
+      "source": "low-bit",
+      "title": "SECURITY ARCHITECTURE"
+    },
+    "low-bit:31": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1522-L1559",
+      "proposed_owner": "Agent-Bridge",
+      "section": 31,
+      "section_sha256": "408d32aded29fd139f051cd46f95195398aab47d8147bd8ecccb0603d6ec5674",
+      "source": "low-bit",
+      "title": "OBSERVABILITY"
+    },
+    "low-bit:32": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1560-L1602",
+      "proposed_owner": "Aetherius_One",
+      "section": 32,
+      "section_sha256": "de352578e0ae93a6c6b98be101d3e453e46d76eb91a40ddf547b7ca149c58e28",
+      "source": "low-bit",
+      "title": "BENCHMARK LAB"
+    },
+    "low-bit:33": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1603-L1624",
+      "proposed_owner": "Genesis",
+      "section": 33,
+      "section_sha256": "f7d882a469ffb64e51a972b7b2721b88174ccca9b97fa5323415c2a49eb5eca1",
+      "source": "low-bit",
+      "title": "MULTIMODAL FUTURE PATH"
+    },
+    "low-bit:34": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1625-L1686",
+      "proposed_owner": "Genesis",
+      "section": 34,
+      "section_sha256": "a6aee678f074e40babb367fab0f931ec05ef434382912f150a454480ba7fbd57",
+      "source": "low-bit",
+      "title": "CULTURAL / HISTORICAL / FICTIONAL INSPIRATION"
+    },
+    "low-bit:35": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1687-L1716",
+      "proposed_owner": "Genesis",
+      "section": 35,
+      "section_sha256": "b3a0fbf40ca0b36391b72d91529a246ec773bcf57e3bb2e90124330562d73f46",
+      "source": "low-bit",
+      "title": "IDEAS THAT MUST REMAIN SPECULATIVE UNLESS DEMONSTRATED"
+    },
+    "low-bit:36": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1717-L1754",
+      "proposed_owner": "Genesis",
+      "section": 36,
+      "section_sha256": "927065836eddf32fafb2c5d52696b892a0216e566efe25a63f116cb244c42853",
+      "source": "low-bit",
+      "title": "RESEARCH CLASSIFICATION SYSTEM"
+    },
+    "low-bit:37": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1755-L1799",
+      "proposed_owner": "Genesis",
+      "section": 37,
+      "section_sha256": "33a57916d606f6536498ebeaec2cd1938aa2d9f68cc245d2e949ba49523dca29",
+      "source": "low-bit",
+      "title": "RECOMMENDED GENESIS DOCUMENTATION"
+    },
+    "low-bit:38": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1800-L1880",
+      "proposed_owner": "Aetherius_One",
+      "section": 38,
+      "section_sha256": "4c0f3261e753eb07a65f810fed5e8b6e920c5bc167badb37bdf84d5635cc4b7b",
+      "source": "low-bit",
+      "title": "IMPLEMENTATION PRIORITIES"
+    },
+    "low-bit:39": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1881-L1911",
+      "proposed_owner": "Aetherius_One",
+      "section": 39,
+      "section_sha256": "3e81a4342222f8db7f4c18c52792af2886d64bee483674b9dd9e5d7e45c31497",
+      "source": "low-bit",
+      "title": "IMPORTANT REPOSITORY RULE"
+    },
+    "low-bit:4": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L147-L224",
+      "proposed_owner": "Genesis",
+      "section": 4,
+      "section_sha256": "14d6a858bfdeff68e188e95fdf7a9c45a5dc296e18ae968c9b088f94ab516974",
+      "source": "low-bit",
+      "title": "GENESIS TRUE 1-BIT RESEARCH BRANCH"
+    },
+    "low-bit:40": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1912-L1941",
+      "proposed_owner": "Aetherius_One",
+      "section": 40,
+      "section_sha256": "71e2caca7f96d0b1c17673ec9e27979d2aabafa7003bb82b27913d8c57dcdf4e",
+      "source": "low-bit",
+      "title": "FIRST TASK IN THE NEW CHAT"
+    },
+    "low-bit:41": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L1942-L1999",
+      "proposed_owner": "Genesis",
+      "section": 41,
+      "section_sha256": "a98c9a3e844f5bee82962f0d28670ce72481f15cf1424bc96e45598ca28907e6",
+      "source": "low-bit",
+      "title": "USER'S INTENDED END STATE"
+    },
+    "low-bit:42": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L2000-L2025",
+      "proposed_owner": "Aetherius_One",
+      "section": 42,
+      "section_sha256": "3fc7f490ab488e643afc0099b8cfaf634c11990bdf32ea23bd0bd0b67f0a2196",
+      "source": "low-bit",
+      "title": "OPERATING PRINCIPLE"
+    },
+    "low-bit:43": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L2026-L2048",
+      "proposed_owner": "Aetherius_One",
+      "section": 43,
+      "section_sha256": "dbaf9a9d6bac96116a4c74b88fc5c3ffa745948009244685d615f1bcd3f96bad",
+      "source": "low-bit",
+      "title": "CONTINUE FROM HERE"
+    },
+    "low-bit:5": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L225-L271",
+      "proposed_owner": "Genesis",
+      "section": 5,
+      "section_sha256": "a23e89117732a443ce4153ea6fb10140e96dca790482c5821271e416661ec689",
+      "source": "low-bit",
+      "title": "DO NOT CONFUSE \"LESS THAN ONE BIT\""
+    },
+    "low-bit:6": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L272-L436",
+      "proposed_owner": "Aetherius-OS",
+      "section": 6,
+      "section_sha256": "91d704dee0cfb4b82e82a7a8f70049fba4aea6938bda378025729fe2b9bdee69",
+      "source": "low-bit",
+      "title": "GENESIS VIRTUAL LOW-BIT ACCELERATOR"
+    },
+    "low-bit:7": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L437-L476",
+      "proposed_owner": "Aetherius-OS",
+      "section": 7,
+      "section_sha256": "7fa7abf72d207e9828d65ab7b0672348abe60f753216563f147a55dfb22d6650",
+      "source": "low-bit",
+      "title": "VIRTUAL HARDWARE LAYER"
+    },
+    "low-bit:8": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L477-L518",
+      "proposed_owner": "Aetherius-OS",
+      "section": 8,
+      "section_sha256": "144747b25dcf27c11329e2935b87cb64eab6c0234c517dd37a7abafb9bda9f01",
+      "source": "low-bit",
+      "title": "EVERYTHING MAINLY VIRTUAL"
+    },
+    "low-bit:9": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt#L519-L589",
+      "proposed_owner": "Aetherius-OS",
+      "section": 9,
+      "section_sha256": "7846978cb92c3fa71968e6fe81adf12e2a015973e1125fc00a0f6c0befd38ac2",
+      "source": "low-bit",
+      "title": "GENESIS VIRTUAL CLOUD"
+    },
+    "master:1": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L15-L46",
+      "proposed_owner": "Aetherius_One",
+      "section": 1,
+      "section_sha256": "bada3a3d5cdebbc99ebf9252deb5e3d8dfc63da6a0485771bd6d4c8188ed1224",
+      "source": "master",
+      "title": "Primary engineering directive"
+    },
+    "master:10": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L248-L274",
+      "proposed_owner": "Genesis",
+      "section": 10,
+      "section_sha256": "d7d171d80a6dc3202dcca582259c45c36a55630907bedf154515a59cf28aa685",
+      "source": "master",
+      "title": "Memory architecture"
+    },
+    "master:100": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2318-L2327",
+      "proposed_owner": "Aetherius-OS",
+      "section": 100,
+      "section_sha256": "517f0b589854b8afaa5c75d33bdf595450d5a1a8626349ea7816884814866d96",
+      "source": "master",
+      "title": "Sustainability and resource efficiency"
+    },
+    "master:101": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2328-L2354",
+      "proposed_owner": "Aetherius-OS",
+      "section": 101,
+      "section_sha256": "f8340d74f1387040d1712d9d8c58086154566808db03be94bcd9d9708f8d6eb2",
+      "source": "master",
+      "title": "Additional infrastructure coverage"
+    },
+    "master:102": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2355-L2501",
+      "proposed_owner": "Aetherius_One",
+      "section": 102,
+      "section_sha256": "2d645c2abc3874ca80869e07c3fcc1ef6fae305817371bc4655fd7ed69173d86",
+      "source": "master",
+      "title": "Required final programme reports"
+    },
+    "master:11": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L275-L315",
+      "proposed_owner": "Genesis",
+      "section": 11,
+      "section_sha256": "8bacf504fa8305c404660a6923429fbe3514a10465b586540a9cf32a119759bf",
+      "source": "master",
+      "title": "Learning and self-improvement"
+    },
+    "master:12": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L316-L358",
+      "proposed_owner": "Genesis",
+      "section": 12,
+      "section_sha256": "63ab308143b85c7347d6e95289816f365d5982140b5562fa9bf6b1b3122602f0",
+      "source": "master",
+      "title": "Native Hive Mind"
+    },
+    "master:13": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L359-L414",
+      "proposed_owner": "Genesis",
+      "section": 13,
+      "section_sha256": "7337c8128897bd24fd74e861bc746b5f9ef66d8ef61285886ed71ea53463427e",
+      "source": "master",
+      "title": "Genesis model architecture"
+    },
+    "master:14": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L415-L442",
+      "proposed_owner": "Genesis",
+      "section": 14,
+      "section_sha256": "b845286c2c8ecf210572c152cfe9ebabd4f779abee098d03f9018d97c3598bfb",
+      "source": "master",
+      "title": "AI knowledge and retrieval systems"
+    },
+    "master:15": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L443-L452",
+      "proposed_owner": "Genesis",
+      "section": 15,
+      "section_sha256": "74c216d264e0612933cd8f9fb4034807ce228d31d969d7a81a1b1c7453c8ac86",
+      "source": "master",
+      "title": "Capability and skill architecture"
+    },
+    "master:16": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L453-L490",
+      "proposed_owner": "Genesis",
+      "section": 16,
+      "section_sha256": "9f925bbcf6b733bfcf93e04d0ca3287ec6986bff911a0acd7c0981aff1bd7274",
+      "source": "master",
+      "title": "Multimodal Genesis"
+    },
+    "master:17": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L491-L526",
+      "proposed_owner": "Genesis",
+      "section": 17,
+      "section_sha256": "a6e62f83bf847aeed0892e0628332d197e375266aad824c501e977b72485a42d",
+      "source": "master",
+      "title": "Genesis personal assistant and digital embodiment"
+    },
+    "master:18": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L527-L538",
+      "proposed_owner": "Genesis",
+      "section": 18,
+      "section_sha256": "2bcf95459e61de731c7ebb55d7cef66f04857ecd49387f5fa86a2ab57650b786",
+      "source": "master",
+      "title": "Autonomous daily existence"
+    },
+    "master:19": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L539-L562",
+      "proposed_owner": "Aetherius-OS",
+      "section": 19,
+      "section_sha256": "91b11774b43be682bb6a5add2a26dd01df5c5feb3d106b890ec36b86d985ae20",
+      "source": "master",
+      "title": "Universal operating system vision"
+    },
+    "master:2": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L47-L66",
+      "proposed_owner": "Aetherius_One",
+      "section": 2,
+      "section_sha256": "bb44e25e82ccc36bc2bb9786b438e8e2f06a9de00f5a395f4efa0c75936f5abd",
+      "source": "master",
+      "title": "Mandatory development principles"
+    },
+    "master:20": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L563-L570",
+      "proposed_owner": "Aetherius-OS",
+      "section": 20,
+      "section_sha256": "8fc555e1a9531f60e7386d455f29ce9ff73f9c89ee520eb6a2f27d0d9e81beb2",
+      "source": "master",
+      "title": "Supported device classes"
+    },
+    "master:21": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L571-L604",
+      "proposed_owner": "Aetherius-OS",
+      "section": 21,
+      "section_sha256": "8728fd1dcadd4c978ea992cdf8326dd65f4030be3e1969cc71a783ec079929c7",
+      "source": "master",
+      "title": "Kernel-to-application architecture"
+    },
+    "master:22": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L605-L657",
+      "proposed_owner": "Aetherius-OS",
+      "section": 22,
+      "section_sha256": "a8e166dcfa879ff831b29c7984ad5291fe4208fbb59a20596fc220f773838d06",
+      "source": "master",
+      "title": "Kernel and low-level systems inventory"
+    },
+    "master:23": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L658-L703",
+      "proposed_owner": "Aetherius-OS",
+      "section": 23,
+      "section_sha256": "14a2636763e7e5a958a46993535046350be69afa861c0bdd6dfe70bb38325492",
+      "source": "master",
+      "title": "Binary, ternary and quantum computing"
+    },
+    "master:24": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L704-L709",
+      "proposed_owner": "Aetherius-OS",
+      "section": 24,
+      "section_sha256": "71ad62dd3eb3fb55ecc139ad7b0ad59011ad049b056451e3b20e02c1dac79d80",
+      "source": "master",
+      "title": "Virtualisation and execution"
+    },
+    "master:25": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L710-L762",
+      "proposed_owner": "Aetherius-OS",
+      "section": 25,
+      "section_sha256": "8824f936c7152d052ee14b62e897339e3470d9df8535182c4a58441ee8dfb660",
+      "source": "master",
+      "title": "Universal operating system services"
+    },
+    "master:26": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L763-L811",
+      "proposed_owner": "Aetherius-OS",
+      "section": 26,
+      "section_sha256": "e74843c7f1dda66b5a9672a3a3fb7f3c18db2562b46a329410f5bef58722aaeb",
+      "source": "master",
+      "title": "Desktop, mobile and tablet experience"
+    },
+    "master:27": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L812-L839",
+      "proposed_owner": "Aetherius-OS",
+      "section": 27,
+      "section_sha256": "0407610b9f3a88ae7e5a27ea822e8337f084061f5d2ca0af88772bdd06301918",
+      "source": "master",
+      "title": "Settings and configuration architecture"
+    },
+    "master:28": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L840-L883",
+      "proposed_owner": "Aetherius-OS",
+      "section": 28,
+      "section_sha256": "2b829d0de040c18b9a8228436e63fc420c4d09e64155945865efbab226ff6840",
+      "source": "master",
+      "title": "Security and sovereign substrate"
+    },
+    "master:29": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L884-L893",
+      "proposed_owner": "Aetherius_One",
+      "section": 29,
+      "section_sha256": "e43da39db906b0dca9373b0d55069c142928a8c9d030ac4f2db0e59673ffaf67",
+      "source": "master",
+      "title": "Unified AI workspace and execution harness"
+    },
+    "master:3": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L67-L80",
+      "proposed_owner": "Aetherius_One",
+      "section": 3,
+      "section_sha256": "f4d382031c056032fa360454f4735d0d904abfc5314106f7de81551f35fec6ec",
+      "source": "master",
+      "title": "Primary GitHub projects"
+    },
+    "master:30": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L894-L946",
+      "proposed_owner": "Aetherius_One",
+      "section": 30,
+      "section_sha256": "d60a9de3ca8905654c361abc1300c0d1e8fb09b0bf4fd1b5a00a50729f52ddca",
+      "source": "master",
+      "title": "IDE and development workspace"
+    },
+    "master:31": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L947-L1013",
+      "proposed_owner": "Aetherius_One",
+      "section": 31,
+      "section_sha256": "5b3b28ad87890db4cf8a3076adc8e72b38e135c1e343a6479008925548167f74",
+      "source": "master",
+      "title": "Harness engineering"
+    },
+    "master:32": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1014-L1021",
+      "proposed_owner": "Aetherius_One",
+      "section": 32,
+      "section_sha256": "454e2dc186bf3e5d10f3f9af737e3fdf5e077096f453194d988faab4bf661157",
+      "source": "master",
+      "title": "Model and provider interoperability"
+    },
+    "master:33": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1022-L1050",
+      "proposed_owner": "Aetherius_One",
+      "section": 33,
+      "section_sha256": "cf8a0a498d346e44961fdc5ad1e76da11759e5974950405b147c53df3c4c7a21",
+      "source": "master",
+      "title": "AI engineering product research"
+    },
+    "master:34": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1051-L1083",
+      "proposed_owner": "Agent-Bridge",
+      "section": 34,
+      "section_sha256": "76830a882eac0b49f2d0e324652fe2e93a443753557dbcf77a5cc41f6dc9bbca",
+      "source": "master",
+      "title": "Universal interoperability layer"
+    },
+    "master:35": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1084-L1089",
+      "proposed_owner": "Agent-Bridge",
+      "section": 35,
+      "section_sha256": "99164d5d5a63ec820b388b865c41390770e121a18a8ab440a1e9409a543c86cc",
+      "source": "master",
+      "title": "Tool execution contract"
+    },
+    "master:36": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1090-L1103",
+      "proposed_owner": "Agent-Bridge",
+      "section": 36,
+      "section_sha256": "3481b7951205a5210bf8e713bf005894fe5caaee110298c332205ee154381b45",
+      "source": "master",
+      "title": "Bridge qualification"
+    },
+    "master:37": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1104-L1111",
+      "proposed_owner": "Agent-Bridge",
+      "section": 37,
+      "section_sha256": "45fdcd8bfd14d337f8173b5a2c306d5c5510605d03ab3aeccff845e1e0ada7a9",
+      "source": "master",
+      "title": "Integration domains"
+    },
+    "master:38": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1112-L1117",
+      "proposed_owner": "Aetherius-OS",
+      "section": 38,
+      "section_sha256": "a18517b0b725846970bdc2158766f8d9001c271125ae1f0ea3043be7e7ad09d2",
+      "source": "master",
+      "title": "Aetherius Store"
+    },
+    "master:39": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1118-L1134",
+      "proposed_owner": "Aetherius-OS",
+      "section": 39,
+      "section_sha256": "27e542002b667694806575f24616e52f39cfd79cec5c02f926fda74606338bff",
+      "source": "master",
+      "title": "System applications"
+    },
+    "master:4": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L81-L117",
+      "proposed_owner": "Aetherius_One",
+      "section": 4,
+      "section_sha256": "1cab3c11b1587d790be22fcd6d587a40f3dc0a32fa0738cb993f653425f2844a",
+      "source": "master",
+      "title": "Repository consolidation"
+    },
+    "master:40": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1135-L1140",
+      "proposed_owner": "Aetherius-OS",
+      "section": 40,
+      "section_sha256": "a5b016c411acca34011e0512b2f316c3a88699173aed28e2ac0e202c44a49cb3",
+      "source": "master",
+      "title": "Productivity and office suite"
+    },
+    "master:41": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1141-L1178",
+      "proposed_owner": "Aetherius-OS",
+      "section": 41,
+      "section_sha256": "2d7f00df6c64b43072d99daea0c7dca48426d06b6360eef5ea9125ec63e26b81",
+      "source": "master",
+      "title": "E-commerce"
+    },
+    "master:42": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1179-L1186",
+      "proposed_owner": "Aetherius-OS",
+      "section": 42,
+      "section_sha256": "a708ad0640f26b612bc33fd994cd17c0eb344fe9a9d9498103e338bb601bab9f",
+      "source": "master",
+      "title": "E-learning"
+    },
+    "master:43": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1187-L1192",
+      "proposed_owner": "Aetherius-OS",
+      "section": 43,
+      "section_sha256": "fcfb86a27461e747316e752b63d702f3d7bfc8fc3df42e9e6975cca653d76d66",
+      "source": "master",
+      "title": "Social media"
+    },
+    "master:44": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1193-L1196",
+      "proposed_owner": "Aetherius-OS",
+      "section": 44,
+      "section_sha256": "a004014ceb4b4216a53329823f18a2188d46040cf550fe99de6e7bd723faeda8",
+      "source": "master",
+      "title": "Employment and recruitment"
+    },
+    "master:45": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1197-L1200",
+      "proposed_owner": "Aetherius-OS",
+      "section": 45,
+      "section_sha256": "691919aab7351506fe6f7312425f4f292dcb2370b5c472466a65cd354a20d70e",
+      "source": "master",
+      "title": "Publishing, blogging and news"
+    },
+    "master:46": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1201-L1204",
+      "proposed_owner": "Aetherius-OS",
+      "section": 46,
+      "section_sha256": "b2262a886d9c5b1f987d008888eb982c84b780f332726dc6be6fa3ddf2703157",
+      "source": "master",
+      "title": "Events and communities"
+    },
+    "master:47": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1205-L1214",
+      "proposed_owner": "Aetherius-OS",
+      "section": 47,
+      "section_sha256": "7db254f615aca792db201409d35864020feab4d8c9dc31309bc71fd8f43a1806",
+      "source": "master",
+      "title": "Business and autonomous enterprise — Polsia"
+    },
+    "master:48": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1215-L1222",
+      "proposed_owner": "Aetherius-OS",
+      "section": 48,
+      "section_sha256": "ef677aefd05210b7675ebe61a8237e68ec69862c5c43495e3782f5cbf85cd4a6",
+      "source": "master",
+      "title": "Gamification"
+    },
+    "master:49": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1223-L1228",
+      "proposed_owner": "Aetherius-OS",
+      "section": 49,
+      "section_sha256": "3c198a8d30b1c7e02136d838873e1cb8abf8d1ba3199e104f8fac6cbf233b122",
+      "source": "master",
+      "title": "Graphics engine"
+    },
+    "master:5": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L118-L138",
+      "proposed_owner": "Aetherius_One",
+      "section": 5,
+      "section_sha256": "0aae3cc36a61bd5f84f654438f45f952fa54475dda497d0a715143a05c7d2502",
+      "source": "master",
+      "title": "Asset harvesting and migration"
+    },
+    "master:50": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1229-L1234",
+      "proposed_owner": "Aetherius-OS",
+      "section": 50,
+      "section_sha256": "d8d9bde91759e58b75b75d037c89a66e5bee11611f6c0b53666dd5cfbcc1a0bb",
+      "source": "master",
+      "title": "Video engine"
+    },
+    "master:51": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1235-L1240",
+      "proposed_owner": "Aetherius-OS",
+      "section": 51,
+      "section_sha256": "7a20fa3c3510153aec4a9f3b782eb771cf9f766548ae282eb5c8ff6e46443e3f",
+      "source": "master",
+      "title": "Sound engine"
+    },
+    "master:52": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1241-L1246",
+      "proposed_owner": "Aetherius-OS",
+      "section": 52,
+      "section_sha256": "3dd408e679e5829a175f066af8204ce2da46244594d940f8e9586d571753a4d1",
+      "source": "master",
+      "title": "Game engine"
+    },
+    "master:53": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1247-L1256",
+      "proposed_owner": "Aetherius-OS",
+      "section": 53,
+      "section_sha256": "5f869e63691f16025ce89d30d0eaaacc483f7979359f2f921b6d54a5d0c4cdb4",
+      "source": "master",
+      "title": "Unified game concept"
+    },
+    "master:54": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1257-L1262",
+      "proposed_owner": "Aetherius-OS",
+      "section": 54,
+      "section_sha256": "c1a5db24c79addcf427abf149fc3731b7e217398d61b5400362bd924f65beaff",
+      "source": "master",
+      "title": "CAD, CAM, CAE and engineering studio"
+    },
+    "master:55": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1263-L1266",
+      "proposed_owner": "MAT",
+      "section": 55,
+      "section_sha256": "37258478aeced3a565561b6cdbec08691bde43350b07f946d457f25fbb72775b",
+      "source": "master",
+      "title": "Scientific computing engine"
+    },
+    "master:56": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1267-L1274",
+      "proposed_owner": "Agent-Bridge",
+      "section": 56,
+      "section_sha256": "991f8a950f06d024041696dfac61a703fb8303a909001f5540b67b650048355f",
+      "source": "master",
+      "title": "Robotics, IoT and autonomous systems"
+    },
+    "master:57": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1275-L1280",
+      "proposed_owner": "Aetherius-OS",
+      "section": 57,
+      "section_sha256": "ddc0def3cf9c1c6794f15d44e79c7e36a824ec9c6c65458f8c86d544182ff165",
+      "source": "master",
+      "title": "Communication engine"
+    },
+    "master:58": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1281-L1286",
+      "proposed_owner": "Aetherius-OS",
+      "section": 58,
+      "section_sha256": "b21a819272bc05a441a605b34e9de2a2988284195ba50b0209a97f44263e979d",
+      "source": "master",
+      "title": "Blockchain and decentralised systems"
+    },
+    "master:59": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1287-L1302",
+      "proposed_owner": "Aetherius-OS",
+      "section": 59,
+      "section_sha256": "704325ec9612791b0adac6e4fdb491ca48b0cadda1a8b41c53fbd276ac0b9267",
+      "source": "master",
+      "title": "Cybersecurity and reverse engineering"
+    },
+    "master:6": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L139-L167",
+      "proposed_owner": "Genesis",
+      "section": 6,
+      "section_sha256": "1b411f822a5226b1c66f8c83d80f11b7ee921aa243564b3362f5e87f8bf9ebac",
+      "source": "master",
+      "title": "Genesis fundamental identity"
+    },
+    "master:60": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1303-L1312",
+      "proposed_owner": "MAT",
+      "section": 60,
+      "section_sha256": "24bbd3e84765fde17f06a557c0159d510cf6abb706a6e373fcfc20989b0aadc0",
+      "source": "master",
+      "title": "MAT fundamental purpose"
+    },
+    "master:61": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1313-L1331",
+      "proposed_owner": "MAT",
+      "section": 61,
+      "section_sha256": "9816efd0bbd7298ff4ed391897422ddd49021a10882855c7046c90e3833fad6c",
+      "source": "master",
+      "title": "MAT permanent record architecture"
+    },
+    "master:62": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1332-L1347",
+      "proposed_owner": "MAT",
+      "section": 62,
+      "section_sha256": "530824ae71e98c6051764e6c08cfd15ca9d4fc234b865ed4c20c22617a8b5018",
+      "source": "master",
+      "title": "Universal matter knowledge graph"
+    },
+    "master:63": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1348-L1405",
+      "proposed_owner": "MAT",
+      "section": 63,
+      "section_sha256": "10f1bc5b3678c7f1f2a5f3ddd35515ea719d32f678f10eea5122d940e256a880",
+      "source": "master",
+      "title": "MAT record contents"
+    },
+    "master:64": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1406-L1417",
+      "proposed_owner": "MAT",
+      "section": 64,
+      "section_sha256": "1e72e7d13cab01b6501048c3cb786cd7a7c44c3429916b2ae0a820ec9f5c0cd5",
+      "source": "master",
+      "title": "MAT_RAW and MAT_VECTOR"
+    },
+    "master:65": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1418-L1437",
+      "proposed_owner": "MAT",
+      "section": 65,
+      "section_sha256": "7cc1530d4795f00ca1a1603be9d821886e4726f39a70a77ee348c9e80d798837",
+      "source": "master",
+      "title": "Matter compiler"
+    },
+    "master:66": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1438-L1466",
+      "proposed_owner": "MAT",
+      "section": 66,
+      "section_sha256": "a414cf1f9474439f269878d602265fe64a121673dec97ba5658339df510c09f9",
+      "source": "master",
+      "title": "Scientific model and dataset integrations"
+    },
+    "master:67": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1467-L1519",
+      "proposed_owner": "MAT",
+      "section": 67,
+      "section_sha256": "6e51932be8e689efc34c6ea67e9b92e8e8b42e1eb158cc4400c5db16cfcfc8e6",
+      "source": "master",
+      "title": "Scientific disciplines"
+    },
+    "master:68": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1520-L1531",
+      "proposed_owner": "MAT",
+      "section": 68,
+      "section_sha256": "49e28bf7c27a4b05c5cb91c9e3e3178e7dfdcb283ccaee211719f54af74116c3",
+      "source": "master",
+      "title": "Causali E framework"
+    },
+    "master:69": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1532-L1566",
+      "proposed_owner": "MAT",
+      "section": 69,
+      "section_sha256": "bc79b21083ec1af5688f740cb3885051b3c48f1d4cad3ef40b0ce684ae91ca38",
+      "source": "master",
+      "title": "Historical, alternative and unconventional research"
+    },
+    "master:7": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L168-L194",
+      "proposed_owner": "Genesis",
+      "section": 7,
+      "section_sha256": "6c031024e45197d1f0b1183b12d42cf36c8e6c024d02438ace6936491e262598",
+      "source": "master",
+      "title": "Digital organism architecture"
+    },
+    "master:70": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1567-L1588",
+      "proposed_owner": "MAT",
+      "section": 70,
+      "section_sha256": "87f1102bb159f9af76f1c22e3870bd1b7c822c657235175fd272ae380d65cb03",
+      "source": "master",
+      "title": "Evidence and provenance firewall"
+    },
+    "master:71": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1589-L1598",
+      "proposed_owner": "MAT",
+      "section": 71,
+      "section_sha256": "bc9bc88d67b45f5603df29780ad8068e75a4f84fc71212c69f4f81debdc86f45",
+      "source": "master",
+      "title": "Scientific discovery and autonomous laboratories"
+    },
+    "master:72": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1599-L1604",
+      "proposed_owner": "MAT",
+      "section": 72,
+      "section_sha256": "08eef5ea9c9e1e8d04d7ed2e02d870ed77ad30c54cf81ee848823125d73aa179",
+      "source": "master",
+      "title": "Genetics and biotechnology"
+    },
+    "master:73": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1605-L1632",
+      "proposed_owner": "MAT",
+      "section": 73,
+      "section_sha256": "bbbb0b77dfc320068496c220eb6a8674322ef2829e3658327165f76213302206",
+      "source": "master",
+      "title": "Shell project and protective engineering"
+    },
+    "master:74": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1633-L1642",
+      "proposed_owner": "Aetherius-OS",
+      "section": 74,
+      "section_sha256": "a3239ce4ae924d9f252b5db3d9c22c8a8f3ea5ab5aa08401fddcecfa7daf7689",
+      "source": "master",
+      "title": "Athena health and fitness platform"
+    },
+    "master:75": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1643-L1682",
+      "proposed_owner": "Aetherius_One",
+      "section": 75,
+      "section_sha256": "2b84a29a44a0fd73a26f86ba2302daac1e9e65c5cce5fa234c13957782dc5643",
+      "source": "master",
+      "title": "Universal research engine"
+    },
+    "master:76": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1683-L1692",
+      "proposed_owner": "Aetherius_One",
+      "section": 76,
+      "section_sha256": "e8d0e362a82d050c3ecfda8929111e7b487ce49114a6501d27dda05a4d11ff25",
+      "source": "master",
+      "title": "Cross-disciplinary knowledge correlation"
+    },
+    "master:77": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1693-L1712",
+      "proposed_owner": "Aetherius_One",
+      "section": 77,
+      "section_sha256": "eb8043e9fb0164be3f5498e3731f0b59959aedcb16c77b7ed0124cc9b6fd1f19",
+      "source": "master",
+      "title": "Research ingestion pipeline"
+    },
+    "master:78": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1713-L1758",
+      "proposed_owner": "Aetherius_One",
+      "section": 78,
+      "section_sha256": "a5738af919088990e8437cc39bae58d824ad69d4607859790938aefc7bf1909d",
+      "source": "master",
+      "title": "Previously discussed research technologies"
+    },
+    "master:79": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1759-L1766",
+      "proposed_owner": "Aetherius_One",
+      "section": 79,
+      "section_sha256": "f0ef44efb745b28eaf69e6fd041586e3293be5335d56ef7aab3c32eb17eac508",
+      "source": "master",
+      "title": "Daniel Miessler and LifeOS research"
+    },
+    "master:8": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L195-L204",
+      "proposed_owner": "Genesis",
+      "section": 8,
+      "section_sha256": "edc96fcd22658bfb0b2bc896a754e3349488a06e4d47063cbfbbc901e262b15b",
+      "source": "master",
+      "title": "Parent, Child and Grandchild architecture"
+    },
+    "master:80": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1767-L1803",
+      "proposed_owner": "Aetherius_One",
+      "section": 80,
+      "section_sha256": "8112bc2d3ca330f322c82572491c45793def5929cc614f52641d31e01138edfc",
+      "source": "master",
+      "title": "Research comparison inventory"
+    },
+    "master:81": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1804-L1847",
+      "proposed_owner": "Aetherius_One",
+      "section": 81,
+      "section_sha256": "cac304e833c8b1c214a19523ad8ba34b17543d058c4062245f8b7c2b3abbc982",
+      "source": "master",
+      "title": "Master registry architecture"
+    },
+    "master:82": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1848-L1893",
+      "proposed_owner": "Aetherius_One",
+      "section": 82,
+      "section_sha256": "b771bf6a9450d0609929769acac46f42f9dbe198fde334684aebd95ae89837b2",
+      "source": "master",
+      "title": "Requirement record schema"
+    },
+    "master:83": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1894-L1943",
+      "proposed_owner": "Aetherius_One",
+      "section": 83,
+      "section_sha256": "fc32829ba8feb2ce42682851e9c4abfa27fc18e7594d38f075b0b9ac4f353a82",
+      "source": "master",
+      "title": "Requirement lifecycle"
+    },
+    "master:84": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1944-L1955",
+      "proposed_owner": "Aetherius_One",
+      "section": 84,
+      "section_sha256": "e9cc8d107f11c2870fbdf84734c8d0639b2fb4c19a454524326b764c0ead8b53",
+      "source": "master",
+      "title": "Document-to-build-block conversion"
+    },
+    "master:85": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L1956-L2002",
+      "proposed_owner": "Aetherius_One",
+      "section": 85,
+      "section_sha256": "bad2c6579c042fc49ea52dedcd7e75b0bec7fb1ee28379785149de6135939ab8",
+      "source": "master",
+      "title": "Engineering and continuous improvement loop"
+    },
+    "master:86": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2003-L2006",
+      "proposed_owner": "Aetherius_One",
+      "section": 86,
+      "section_sha256": "ed95bca023fea1a374bb6903465548178fbeaf91a5ce758d7091bc7f747c51aa",
+      "source": "master",
+      "title": "Engineering disciplines and operational systems"
+    },
+    "master:87": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2007-L2048",
+      "proposed_owner": "Aetherius_One",
+      "section": 87,
+      "section_sha256": "8222e8ee2fd3908b5e66e0603b2d3c14c34143f51c6aa2068e8786ed5ca975c3",
+      "source": "master",
+      "title": "Testing and verification"
+    },
+    "master:88": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2049-L2056",
+      "proposed_owner": "Aetherius_One",
+      "section": 88,
+      "section_sha256": "13011bba8954a2c55a9fd506878e941f16a30b6c402df32f85c10560a720b510",
+      "source": "master",
+      "title": "Definition of done"
+    },
+    "master:89": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2057-L2086",
+      "proposed_owner": "Aetherius_One",
+      "section": 89,
+      "section_sha256": "f8ef2af55b07794168fc155fdccbc21f7c0e016d5edbf7a406cc943dc8631354",
+      "source": "master",
+      "title": "Pi-Agent historical engineering checkpoints"
+    },
+    "master:9": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L205-L247",
+      "proposed_owner": "Genesis",
+      "section": 9,
+      "section_sha256": "199320175b7851d8b39c8b930af116f79281e1c627c0e804c86efff9b80b53f0",
+      "source": "master",
+      "title": "Cognitive architecture"
+    },
+    "master:90": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2087-L2113",
+      "proposed_owner": "Aetherius_One",
+      "section": 90,
+      "section_sha256": "267dc50fd18494a3a8356a906644fb361d1c93dafaf7a0ea7490645c409ed099",
+      "source": "master",
+      "title": "Authoritative runtime integration"
+    },
+    "master:91": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2114-L2147",
+      "proposed_owner": "Aetherius_One",
+      "section": 91,
+      "section_sha256": "eaa5b35648147e71c1db240fe31c48d3d572a34412bd2cb241e61c68febbff8b",
+      "source": "master",
+      "title": "Original requirements programme"
+    },
+    "master:92": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2148-L2195",
+      "proposed_owner": "Aetherius_One",
+      "section": 92,
+      "section_sha256": "71678982f9973b049b88aea744a8894e2dd51e7c9b76c3b128c271d8b84d72fb",
+      "source": "master",
+      "title": "G19 independent review"
+    },
+    "master:93": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2196-L2218",
+      "proposed_owner": "Genesis",
+      "section": 93,
+      "section_sha256": "5488d7f41c809eab18b872cfe58bbba9ebaafe72ce0dc83ee259852848a461d0",
+      "source": "master",
+      "title": "Genesis model historical checkpoints"
+    },
+    "master:94": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2219-L2224",
+      "proposed_owner": "Genesis",
+      "section": 94,
+      "section_sha256": "d7fec0c3afc46fb3fb27df46a9ceea0d0bdb40d4946310546a72d728c7577cff",
+      "source": "master",
+      "title": "Genesis repository qualification"
+    },
+    "master:95": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2225-L2244",
+      "proposed_owner": "Aetherius_One",
+      "section": 95,
+      "section_sha256": "9bea8f21de1939c9074686610f7e6b523b5e006ffdc3f016e13001e8f5e8f10e",
+      "source": "master",
+      "title": "Migration and consolidation checkpoint"
+    },
+    "master:96": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2245-L2256",
+      "proposed_owner": "Aetherius_One",
+      "section": 96,
+      "section_sha256": "416e3c0cb391952ea5d5ccae234032e8348375f2163b11a767fcbf857f64419c",
+      "source": "master",
+      "title": "Execution environment constraints"
+    },
+    "master:97": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2257-L2281",
+      "proposed_owner": "Aetherius_One",
+      "section": 97,
+      "section_sha256": "612799f922e360a2ddb0c13aca045e45ef8125776f75adc330d179c6b3bfc585",
+      "source": "master",
+      "title": "Mandatory integration matrix"
+    },
+    "master:98": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2282-L2287",
+      "proposed_owner": "Agent-Bridge",
+      "section": 98,
+      "section_sha256": "633d30165ab1bb5cdbfa9db6bfebd7a6a5004d8c012d679c270e402d1817054b",
+      "source": "master",
+      "title": "Shared system contracts"
+    },
+    "master:99": {
+      "locator": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt#L2288-L2317",
+      "proposed_owner": "Aetherius-OS",
+      "section": 99,
+      "section_sha256": "94c2497c62ddbc1b064643867dbd5880b6a6ada2d84fd564c270541f3d84f94a",
+      "source": "master",
+      "title": "Backup and recovery"
+    }
+  },
+  "source_index": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/HANDOFF_SECTION_INDEX.v1.json",
+  "source_index_sha256": "f60848b8bd5ff268bf689a2f926d7b9105d65326b408c2d0d18fb5c378146dbc",
+  "source_sections": 145,
+  "status": "preliminary subject links; atomic requirements, semantics, equivalence, evidence and acceptance not established"
+}

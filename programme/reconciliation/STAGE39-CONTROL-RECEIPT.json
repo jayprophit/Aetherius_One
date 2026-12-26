@@ -1,0 +1,51 @@
+{
+  "after": {
+    "blockers": 6,
+    "completed": 12,
+    "journal_events": 214,
+    "revision": 214,
+    "tasks": 172
+  },
+  "all_journal_digests_verified": true,
+  "base_commit": "cf36d180814776a8e8d6d803b844c43f6711afa4c37c019f285657fa49665c58",
+  "before": {
+    "blockers": 6,
+    "completed": 10,
+    "journal_events": 197,
+    "revision": 197,
+    "tasks": 161
+  },
+  "completed_this_stage": [
+    {
+      "evidence_digest": "sha256:f89060a49275a215cbc4f9d7670e9b60dd9a096c65e171633606f2b051858935",
+      "revision_complete": 211,
+      "revision_heartbeat": 210,
+      "revision_lease": 209,
+      "task_id": "TASK-SCOPE-HANDOFF-RECOVERY"
+    },
+    {
+      "evidence_digest": "sha256:09f283c248ffc759b8d604242c403620062420d529d03d40d68ca5df6f101460",
+      "revision_complete": 214,
+      "revision_heartbeat": 213,
+      "revision_lease": 212,
+      "task_id": "TASK-MAT-001"
+    }
+  ],
+  "existing_task_records_preserved_except_intentional_mat_completion": true,
+  "independent_accepted": 0,
+  "journal_prefix_preserved": true,
+  "new_task_ids": [
+    "TASK-POLSIA-PRESERVATION",
+    "TASK-POLSIA-QUALIFICATION",
+    "TASK-POLSIA-ONE",
+    "TASK-POLSIA-AB",
+    "TASK-POLSIA-GENESIS",
+    "TASK-POLSIA-OS-BUSINESS",
+    "TASK-POLSIA-OS-FINANCE",
+    "TASK-POLSIA-OS-CLOUD",
+    "TASK-POLSIA-MAT",
+    "TASK-SCOPE-HANDOFF-RECOVERY",
+    "TASK-SCOPE-ATOMIC"
+  ],
+  "schema": "aetherius.stage39-control-reconciliation/v1"
+}

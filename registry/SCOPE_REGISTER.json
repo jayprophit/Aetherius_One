@@ -3,10 +3,12 @@
   "policy_id": "POL-SCOPE-0001",
   "recovery_blockers": [
     {
+      "evidence": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/HANDOFF_SECTION_INDEX.v1.json",
       "id": "SCOPE-REC-001",
       "item": "Verbatim 102-section Genesis master handoff attachment",
+      "remaining_task": "TASK-SCOPE-ATOMIC",
       "scope": "ecosystem",
-      "status": "blocked_missing_artifact"
+      "status": "source_bytes_recovered_canonical_published_candidate_mapped"
     }
   ],
   "schema": "aetherius.scope-register/v1",

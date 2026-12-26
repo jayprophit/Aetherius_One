@@ -1,0 +1,36 @@
+{
+  "schema": "aetherius.engineering-directives/v1",
+  "source_count": 4,
+  "source_origin": "owner-provided current conversation files",
+  "sources": [
+    {
+      "application": "Genesis historical handoff index; TASK-SCOPE-HANDOFF-RECOVERY; TASK-SCOPE-ATOMIC",
+      "bytes": 33996,
+      "path": "docs/historical/engineering-directives/DOCUMENT_TO_ARCHITECTURE.txt",
+      "purpose": "Document ingestion, source preservation and section/component mapping",
+      "sha256": "dab07ae38051b5e81be08ff5d093d3fb507a248d7edbe397b5233fe55e0a76e9"
+    },
+    {
+      "application": "ProgrammeControlStore lease/heartbeat/evidence completion; TASK-MAT-001",
+      "bytes": 50369,
+      "path": "docs/historical/engineering-directives/CONTINUOUS_IMPROVEMENT_LOOP.txt",
+      "purpose": "Evidence-driven adaptive engineering loop",
+      "sha256": "f4e5bf5fc316397193bb95102ddfa59fc0a63b5ee972d80987d098222f17fe2f"
+    },
+    {
+      "application": "TASKS.json + control state + journal + existing 620 crosswalk; no requirement acceptance inferred",
+      "bytes": 31919,
+      "path": "docs/historical/engineering-directives/HIERARCHICAL_IMPLEMENTATION_AUDIT.txt",
+      "purpose": "Hierarchical progress and evidence audit",
+      "sha256": "6f372c0ea01f355867929d6594377e63a44629faf8edb395d8c08fd9ae45491b"
+    },
+    {
+      "application": "MAT five-job CI recovery; source scope mapping; existing native, runtime, security and integration tasks",
+      "bytes": 57676,
+      "path": "docs/historical/engineering-directives/MASTER_SYSTEMS_ENGINEERING.txt",
+      "purpose": "Cross-project full lifecycle qualification",
+      "sha256": "e8ed325dcc6c5b58116631371a0e5a8bc7ac72ef07bc477b72090c147bc3f2c3"
+    }
+  ],
+  "status": "preserved_original_sources_existing_authorities_unchanged"
+}

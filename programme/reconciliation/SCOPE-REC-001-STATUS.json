@@ -1,16 +1,19 @@
 {
-  "attachment_found_in_this_session": false,
+  "attachment_found_in_this_session": true,
   "blocker_id": "SCOPE-REC-001",
   "closure_criteria": [
     "obtain original bytes with matching sha256",
     "publish verbatim in Genesis docs/historical",
     "map 102 sections to projects/requirements"
   ],
-  "generated_at": "2026-12-25T13:17:45Z",
+  "generated_at": "2026-12-26T10:29:22.213455+00:00",
+  "independent_acceptance": false,
+  "index": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/HANDOFF_SECTION_INDEX.v1.json",
   "item": "Genesis Master Project Knowledge and Engineering Handoff (Pasted text(20261225-124852).txt)",
   "known_sha256": "a1ac243c60587d50099ec14b4b936e1f7f3bb397545f639bf36f31d1cbccc6e4",
   "known_size": 107480,
-  "note": "Digest and metadata supplied by owner/Kai; no reconstruction attempted; blocker deliberately remains open until bytes are ingested.",
+  "note": "Missing exact-byte transfer blocker resolved; both originals on Genesis main with CI and 145 locators. Atomic requirement review and exhaustive chat coverage remain open.",
+  "remaining_task": "TASK-SCOPE-ATOMIC",
   "schema": "aetherius.recovery-blocker-status/v1",
   "search_performed": [
     "workspace root",
@@ -18,6 +21,12 @@
     "application Documents container",
     "file size 107480 scan"
   ],
+  "section_candidates": 145,
   "sections": 102,
-  "status": "blocked_missing_attachment_bytes"
+  "source1_publication": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_MASTER_HANDOFF_2026-12-25.txt",
+  "source2_bytes": 42964,
+  "source2_publication": "https://github.com/jayprophit/Genesis/blob/9ff0b2316be513303b1a02f58269b8c18c03c9a4/docs/historical/GENESIS_LOW_BIT_VIRTUAL_CLOUD_HANDOFF_2026-12-25.txt",
+  "source2_sections": 43,
+  "source2_sha256": "b80c4d7baf688afd6c317ef2d194ea9ddb1976c3dea0fdcefb4d902f22497a3b",
+  "status": "original_bytes_recovered_canonical_published_section_candidates_mapped"
 }
