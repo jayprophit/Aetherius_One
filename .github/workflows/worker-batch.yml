@@ -62,6 +62,15 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
+      - name: Record worker start time
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import time
+          with open("worker-start.txt", "w", encoding="utf-8") as fh:
+              fh.write(repr(time.time()))
+          PY
       - name: Materialize exact-commit archive
         run: |
           set -euo pipefail
@@ -94,6 +103,12 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import json, os, platform, time
+          started = time.time()
+          try:
+              with open("worker-start.txt", encoding="utf-8") as fh:
+                  started = float(fh.read().strip())
+          except Exception:
+              pass
           doc = {
               "batch_id": os.environ["BATCH_ID"],
               "worker_id": os.environ["WORKER_ID"],
@@ -101,8 +116,8 @@ jobs:
               "task_id": os.environ["TASK_ID"],
               "scope": os.environ["SCOPE"],
               "pid": os.getpid(),
-              "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-              "started_at_epoch": time.time(),
+              "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
+              "started_at_epoch": started,
               "host": platform.node(),
               "mode": "deterministic",
           }
@@ -147,7 +162,7 @@ jobs:
               "completed_at_epoch": completed,
               "returncode": int(sys.argv[1]),
               "passed": int(sys.argv[1]) == 0,
-              "evidence": ["worker-id.json", "scope-result.txt"],
+              "evidence": ["worker-start.txt", "worker-id.json", "scope-result.txt"],
           }
           with open("worker-result.json", "w", encoding="utf-8") as fh:
               json.dump(result, fh, indent=1, sort_keys=True)
@@ -160,6 +175,7 @@ jobs:
         with:
           name: worker-${{ needs.prepare.outputs.batch_id }}-${{ matrix.worker_id }}
           path: |
+            worker-start.txt
             worker-id.json
             worker-result.json
             scope-result.txt
