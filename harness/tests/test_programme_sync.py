@@ -21,29 +21,48 @@ CONTROL_DIR = os.path.join(ROOT, "programme", "control-state")
 SYNCED_CONTROL = os.path.join(CONTROL_DIR, "programme-control.json")
 
 
+def _load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def _sha(path):
     with open(path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
 
 
 class ProgrammeSyncTests(unittest.TestCase):
+    def setUp(self):
+        # The live programme evolves. Keep the fixture's expected ID sets and
+        # counts bound to the input registry, not the Stage 38 historical total.
+        with open(TASKS, encoding="utf-8") as f:
+            tasks = json.load(f)["tasks"]
+        self.expected_completed = {t["task_id"] for t in tasks if t["status"] == "completed"}
+        self.expected_queued = {t["task_id"] for t in tasks if t["status"] == "queued"}
+        self.assertEqual(len(tasks), len(self.expected_completed) + len(self.expected_queued))
+        self.assertTrue(self.expected_completed)
+        self.assertGreaterEqual(len(self.expected_queued), 10)
+        self.completed_count = len(self.expected_completed)
+        self.queued_count = len(self.expected_queued)
+        self.total_count = len(tasks)
+
     def _state_copy(self, td):
-        """Build a fresh baseline control state with the 10 pre-existing completed records.
+        """Build a fresh baseline control state with the registry-declared completed records.
 
         Uses the existing ProgrammeControlStore API so tests do not depend on whether the
         checked-in control state has already been synchronised.
         """
         control = os.path.join(td, "control")
         os.makedirs(control)
-        source = json.load(open(SYNCED_CONTROL, encoding="utf-8"))
+        source = _load_json(SYNCED_CONTROL)
         completed = [rec for rec in source["tasks"].values()
                      if rec.get("body", {}).get("status") == "completed"]
-        self.assertEqual(len(completed), 10)
+        self.assertEqual({r["body"]["task_id"] for r in completed}, self.expected_completed)
         store = PC.ProgrammeControlStore(control)
         for rec in sorted(completed, key=lambda x: x["body"]["task_id"]):
             store.register_task(copy.deepcopy(rec["body"]), session="test-fixture-baseline",
                                 idempotency_key=rec.get("idempotency_key"))
-        self.assertEqual(len(store.list_tasks()["tasks"]), 10)
+        self.assertEqual(len(store.list_tasks()["tasks"]), self.completed_count)
         self.assertEqual(len(store.list_blockers()["blockers"]), 0)
         return control
 
@@ -53,7 +72,7 @@ class ProgrammeSyncTests(unittest.TestCase):
                                receipt_path=receipt, dry_run=kwargs.get("dry_run", False),
                                fail_after=kwargs.get("fail_after"), store=kwargs.get("store"))
 
-    def test_dry_run_plans_151_tasks_and_blocks_without_writing(self):
+    def test_dry_run_plans_missing_tasks_and_blocks_without_writing(self):
         with tempfile.TemporaryDirectory() as td:
             control = self._state_copy(td)
             state = os.path.join(control, "programme-control.json")
@@ -63,35 +82,35 @@ class ProgrammeSyncTests(unittest.TestCase):
             self.assertTrue(r["dry_run"])
             self.assertFalse(r["applied"])
             self.assertIsNone(r["error"])
-            self.assertEqual(r["plan"]["missing_task_count"], 151)
-            self.assertEqual(len(r["plan"]["preserved_completed"]), 10)
+            self.assertEqual(r["plan"]["missing_task_count"], self.queued_count)
+            self.assertEqual(len(r["plan"]["preserved_completed"]), self.completed_count)
             self.assertEqual(len(r["plan"]["blockers_missing"]), 6)
             self.assertEqual((_sha(state), _sha(journal)), before)
-            self.assertEqual(r["before"]["control_task_count"], 10)
+            self.assertEqual(r["before"]["control_task_count"], self.completed_count)
 
-    def test_apply_registers_all_161_preserves_completion_and_journal(self):
+    def test_apply_registers_all_preserves_completion_and_journal(self):
         with tempfile.TemporaryDirectory() as td:
             control = self._state_copy(td)
-            tasks_doc = json.load(open(TASKS, encoding="utf-8"))
+            tasks_doc = _load_json(TASKS)
             r = self._apply(control)
             self.assertIsNone(r["error"])
             self.assertTrue(r["applied"])
-            self.assertEqual(len(r["registered_tasks"]), 151)
+            self.assertEqual(len(r["registered_tasks"]), self.queued_count)
             self.assertEqual(r["registered_blockers"], ["BLK-001", "BLK-002", "BLK-003", "BLK-004", "BLK-005", "BLK-006"])
-            self.assertEqual(r["after"]["control_task_count"], 161)
-            self.assertEqual(r["after"]["status_counts"], {"completed": 10, "queued": 151})
+            self.assertEqual(r["after"]["control_task_count"], self.total_count)
+            self.assertEqual(r["after"]["status_counts"], {"completed": self.completed_count, "queued": self.queued_count})
             self.assertEqual(r["after"]["control_blocker_count"], 6)
             self.assertTrue(r["after"]["journal_all_digests_valid"])
             self.assertTrue(r["verified"]["completed_evidence_preserved"])
             self.assertTrue(r["verified"]["journal_valid"])
-            self.assertEqual(r["verified"]["expected_registry_total"], 161)
+            self.assertEqual(r["verified"]["expected_registry_total"], self.total_count)
             self.assertTrue(r["receipt_digest"].startswith("sha256:"))
             store = PC.ProgrammeControlStore(control)
             listed = store.list_tasks()
-            self.assertEqual(listed["revision"], r["before"]["control_revision"] + 151 + 6)
-            self.assertEqual(len(listed["tasks"]), 161)
-            self.assertEqual(sum(1 for t in listed["tasks"] if t["status"] == "completed"), 10)
-            self.assertEqual(sum(1 for t in listed["tasks"] if t["status"] == "queued"), 151)
+            self.assertEqual(listed["revision"], r["before"]["control_revision"] + self.queued_count + 6)
+            self.assertEqual(len(listed["tasks"]), self.total_count)
+            self.assertEqual({t["task_id"] for t in listed["tasks"] if t["status"] == "completed"}, self.expected_completed)
+            self.assertEqual({t["task_id"] for t in listed["tasks"] if t["status"] == "queued"}, self.expected_queued)
             completed = {t["task_id"] for t in tasks_doc["tasks"] if t["status"] == "completed"}
             for tid in completed:
                 rec = store.get_task(tid)
@@ -118,11 +137,12 @@ class ProgrammeSyncTests(unittest.TestCase):
     def test_conflicting_existing_record_blocks_application(self):
         with tempfile.TemporaryDirectory() as td:
             control = self._state_copy(td)
-            tasks_doc = json.load(open(TASKS, encoding="utf-8"))
+            tasks_doc = _load_json(TASKS)
             completed = next(t for t in tasks_doc["tasks"] if t["status"] == "completed")
             completed["title"] = completed["title"] + " (conflicting edit)"
             tasks_path = os.path.join(td, "TASKS-conflict.json")
-            json.dump(tasks_doc, open(tasks_path, "w", encoding="utf-8"))
+            with open(tasks_path, "w", encoding="utf-8") as f:
+                json.dump(tasks_doc, f)
             state = os.path.join(control, "programme-control.json")
             before = _sha(state)
             r = self._apply(control, tasks=tasks_path)
@@ -132,7 +152,7 @@ class ProgrammeSyncTests(unittest.TestCase):
             self.assertEqual(_sha(state), before)
 
     def test_duplicate_unknown_dependency_and_cycle_detection(self):
-        tasks_doc = json.load(open(TASKS, encoding="utf-8"))
+        tasks_doc = _load_json(TASKS)
         # duplicate id
         dup = copy.deepcopy(tasks_doc)
         dup["tasks"].append(copy.deepcopy(dup["tasks"][0]))
@@ -156,7 +176,7 @@ class ProgrammeSyncTests(unittest.TestCase):
         self.assertTrue(a3["cycles"])
 
     def test_queued_and_completed_state_semantics(self):
-        tasks_doc = json.load(open(TASKS, encoding="utf-8"))
+        tasks_doc = _load_json(TASKS)
         # queued cannot carry completion evidence
         bad = copy.deepcopy(tasks_doc)
         q = next(t for t in bad["tasks"] if t["status"] == "queued")
@@ -193,7 +213,7 @@ class ProgrammeSyncTests(unittest.TestCase):
             self.assertEqual(by_id["BLK-006"]["status"], "open")
             self.assertEqual(by_id["BLK-003"]["status"], "in_progress")
             # full stored body has source fields preserved and valid required schema
-            raw = json.load(open(os.path.join(control, "programme-control.json"), encoding="utf-8"))
+            raw = _load_json(os.path.join(control, "programme-control.json"))
             for bid in by_id:
                 body = raw["blockers"][bid]["body"]
                 for key in ("blocker_id", "title", "category", "affected_projects", "severity", "root_cause",
@@ -215,17 +235,17 @@ class ProgrammeSyncTests(unittest.TestCase):
             self.assertIn("injected partial failure", r1["error"])
             self.assertEqual(len(r1["registered_tasks"]), 10)
             store = PC.ProgrammeControlStore(control)
-            self.assertEqual(len(store.list_tasks()["tasks"]), 20)
+            self.assertEqual(len(store.list_tasks()["tasks"]), self.completed_count + 10)
             self.assertEqual(store.list_tasks()["revision"], r1["before"]["control_revision"] + 10)
-            self.assertEqual(r1["after"]["control_task_count"], 20)
+            self.assertEqual(r1["after"]["control_task_count"], self.completed_count + 10)
             self.assertEqual(r1["after"]["control_revision"], r1["before"]["control_revision"] + 10)
             self.assertTrue(all(e["verified"] for e in store.journal()))
             self.assertEqual(len(store.list_blockers()["blockers"]), 0)
             # Restart with the same operation resumes remaining registrations idempotently.
             r2 = self._apply(control, tag="resume")
             self.assertTrue(r2["applied"])
-            self.assertEqual(len(r2["registered_tasks"]), 141)
-            self.assertEqual(r2["after"]["control_task_count"], 161)
+            self.assertEqual(len(r2["registered_tasks"]), self.queued_count - 10)
+            self.assertEqual(r2["after"]["control_task_count"], self.total_count)
             self.assertEqual(len(r2["registered_blockers"]), 6)
             self.assertTrue(r2["verified"]["journal_valid"])
             self.assertTrue(r2["verified"]["completed_evidence_preserved"])
@@ -251,12 +271,12 @@ class ProgrammeSyncTests(unittest.TestCase):
             for r in results.values():
                 self.assertIsNone(r["error"])
             store = PC.ProgrammeControlStore(control)
-            self.assertEqual(len(store.list_tasks()["tasks"]), 161)
+            self.assertEqual(len(store.list_tasks()["tasks"]), self.total_count)
             self.assertEqual(len(store.list_blockers()["blockers"]), 6)
             self.assertTrue(all(e["verified"] for e in store.journal()))
             combined = sorted(results["t0"]["registered_tasks"] + results["t1"]["registered_tasks"])
-            self.assertEqual(len(combined), 151)
-            self.assertEqual(len(set(combined)), 151)
+            self.assertEqual(len(combined), self.queued_count)
+            self.assertEqual(set(combined), self.expected_queued)
 
 
 if __name__ == "__main__":

@@ -541,6 +541,7 @@
     "mat_branch_ci_success": 51933919963,
     "mat_commit": "0245a0e35671053cd47e2c95a47ff1559849bac2",
     "mat_main_ci_at_receipt": "51934607158 in_progress",
+    "mat_main_ci_verified": "51934607158 success",
     "new_polsia_tasks": 9,
     "original_handoff_bytes_recovered": 150444,
     "polsia_source_ownership": "Pi working on source; this imports only previously prepared integration obligations; no source writes",
@@ -555,6 +556,12 @@
     "retirements": {
       "deleted_verified": 4,
       "tracked": 8
+    },
+    "stage39_initial_ci_failure": {
+      "cause": "seven programme sync historical fixture tests pinned 161 tasks/10 completions while live registry grew to 172/12",
+      "fix": "derive expected ID sets/counts from current input registry; retain event, completion-evidence, idempotency and conflict/concurrency assertions",
+      "job": 160572355761,
+      "run": 51934976669
     },
     "state_revision": 214,
     "tasks_completed": 12,
