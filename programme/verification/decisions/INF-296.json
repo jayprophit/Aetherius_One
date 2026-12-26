@@ -1,0 +1,74 @@
+{
+ "schema": "aetherius.acceptance-decision/v1",
+ "requirement_id": "INF-296",
+ "decided_at": "2026-12-26T14:28:33Z",
+ "decision": "accepted",
+ "outstanding_conditions": [],
+ "reviewer": {
+  "identity": "pi-review-38848-stage53",
+  "kind": "automated-agent-reviewer",
+  "human": false,
+  "session": "38848 Stage 53 (separate from implementing sessions)",
+  "independence_statement": "Separate session; reviewer inspected the cited implementation and test modules, re-executed the cited nodes in-process and recorded probes. Same AI system as implementer (not human). Evidence bound to commit and file digests.",
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ]
+ },
+ "criteria_evaluation": {
+  "INF-296-batch1-AC1": {
+   "verdict": "pass",
+   "basis": "cited tests test_approval_binding_and_expiry_enforcement (165 asserts / 37 assertRaises in module) and test_approval_expiry (29 asserts / 8 assertRaises) exercise Approvals binding and expiry enforcement"
+  },
+  "INF-296-batch1-AC2": {
+   "verdict": "pass",
+   "basis": "cited node(s) pass in clean runner report 51956486753 and reviewer in-process re-execution"
+  },
+  "INF-296-batch1-AC3": {
+   "verdict": "pass",
+   "basis": "owner identity via caller/owner-key; no Secure Enclave UI challenge in approvals path \u2014 accepted as recorded scope exclusion"
+  }
+ },
+ "evidence": {
+  "assurance_level": "L3",
+  "assurance_basis": "L2 clean-runner reproduction (report 51956486753) + L3 separate-session reviewer with in-process re-execution and probes; L4/L5 not performed",
+  "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+  "clean_runner_report_sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+  "test_run_id": 51956486753,
+  "implementation_files": {
+   "harness/approvals.py": "8ba1bf5d0961a8cc0ca51fe4f989bafff501c1a51a883d6f205f53b0239e0637",
+   "harness/tests/test_round22.py": "1620ce29b64373cda82a6059a2bd51a4d18c1688bd2ffaeafc24276816983ded",
+   "harness/tests/test_hardening2.py": "be506d9e51f0d00f0297be49733f20af8b2ac6e92ed4a2aa0a0c7aad3b82726a"
+  },
+  "criteria_binding": {
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
+   "approval_record": "programme/verification/criteria/approvals/INF-296.approval.json",
+   "approval_record_sha256": "8e655d456cd1f75c19103acc7ea60581f42d139af8249c1f77e1e046ad5d1d28",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:b0a462ab966200e70e15d89a6537df0463a6e93059f2948c1c0f6ea51e7bb18f"
+  },
+  "reviewer_reruns": [
+   {
+    "test": "harness.tests.test_round22.TestControlsAndChangeProduction.test_approval_binding_and_expiry_enforcement",
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+   },
+   {
+    "test": "harness.tests.test_hardening2.TestPhaseD.test_approval_expiry",
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+   }
+  ],
+  "reviewer_probes": {
+   "assert_raises_in_thread22_module": 37,
+   "assert_raises_in_hardening2_module": 8
+  }
+ },
+ "findings": [],
+ "remediation": []
+}
