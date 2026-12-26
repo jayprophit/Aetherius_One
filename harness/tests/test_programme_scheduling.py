@@ -77,6 +77,19 @@ class TestProgrammeScheduling(unittest.TestCase):
             body = store.get_task("TASK-ROOT", now=103)["body"]
             self.assertEqual(body["status"], "leased")
 
+    def test_registry_tasks_read_only_analysis(self):
+        tasks = [make("TASK-A", title="Integrate kernel compute runtime", priority="P1"),
+                 make("TASK-B", title="Verify integration security", deps=["TASK-A"], refs=["TCB-F021"], priority="P1")]
+        tasks[0]["status"] = "queued"; tasks[1]["status"] = "queued"
+        with tempfile.TemporaryDirectory() as td:
+            store = PC.ProgrammeControlStore(td)
+            report = store.scheduling_report(registry_tasks=tasks)
+            self.assertEqual(report["counts"]["ready"], 1)
+            self.assertEqual(report["suggested_order"], ["TASK-A"])
+            self.assertEqual(report["unblocking_ready"], ["TASK-A"])
+            self.assertIn("TASK-B", report["critical_path"])
+            self.assertEqual(store.list_tasks()["tasks"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
