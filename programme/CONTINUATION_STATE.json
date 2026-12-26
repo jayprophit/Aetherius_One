@@ -1,10 +1,10 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-26T16:26:45Z",
- "session": "Stage 64 \u2014 GLM 5.3 Flash default routing, closed-loop implementation executor, abrupt-exit recovery and Genesis TASK-GEN-001/002 change; continue from here",
+ "generated_at": "2026-12-26T23:36:51Z",
+ "session": "Stage 65 \u2014 live AI-driven closed-loop implementation qualified (review branch), security hardening, hierarchical delegation runtime and live two-subtask qualification; continue from here",
  "repository_heads": {
-  "Aetherius_One": "Stage 64 implementation on top of Stage 63 main f64ebb2ab824a7b25d3b51411365f56e8f8dc8cbde0651680025af6beded263f (re-verify remote head)",
-  "Genesis": "50a35c3d4f295f79227221596fe8f7ad917e2e75 (Stage 64 TASK-GEN-001/002 canonical-direction docs + smoke test)",
+  "Aetherius_One": "Stage 65 implementation on top of Stage 64 main 4e0a5c53b79b936dd47fb8f9dfbb00fe663f4e9511dbe538fc4ad8bfd4bdb305 (re-verify remote head)",
+  "Genesis": "main 50a35c3d4f295f79227221596fe8f7ad917e2e75; review branch stage65/genesis-bridge-optional at 67024e23dfd293a044f4923ee7a0878955cbee31 (NOT merged)",
   "Aetherius-OS": "4139a4d53b5f (last observed)",
   "Agent-Bridge": "5c700d658454 (last observed)",
   "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
@@ -73,13 +73,13 @@
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
-  "cd Aetherius_One; python3 -m unittest harness.tests.test_stage64_closed_loop harness.tests.test_stage63_live_workers",
-  "python3 tools/production_worker.py metrics .harness-state/worker-results-prod --out .harness-state/metrics-stage64.json",
-  "python3 tools/production_worker.py recover .harness-state/worker-results-prod",
+  "cd Aetherius_One; python3 -m unittest harness.tests.test_stage65_delegation harness.tests.test_stage64_closed_loop harness.tests.test_stage63_live_workers",
   "python3 tools/acceptance_review.py --check",
-  "execute Wave A review of 16 Batch A candidates with durable outputs",
-  "implement actual Aetherius OS ISA v2 integration and further Genesis/Genesis-Model runtime work",
-  "qualify INF-149 in genuinely separate execution environments"
+  "review Genesis branch stage65/genesis-bridge-optional commit 67024e23 independently before merge; do not auto-merge",
+  "process Batch A 16 acceptance candidates under strengthened validators",
+  "continue Aetherius OS ISA v2 integration; Genesis model loading/inference/Hive Mind qualification; AUDF/Tri-Compute/AgentBridge/IDE/MAT/TASK-SYNC waves",
+  "qualify INF-149 distributed multi-host coordination in genuinely separate environments",
+  "implement resumable cross-process continuous worker queue over durable worker_results/delegation state"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -364,5 +364,93 @@
    "INF-149 distributed multi-host leasing/heartbeats/fencing remains unaccepted",
    "cross-process long-running replenishment controller still pending; in-process bounded replenisher verified"
   ]
+ },
+ "stage65_delivery": {
+  "live_closed_loop_implementation": {
+   "task_id": "stage65-genesis-optional-bridge-004",
+   "worker_id": "W-74",
+   "lead_id": "LEAD-B",
+   "model": "glm-5.3-flash",
+   "target_repo": "jayprophit/Genesis",
+   "base_commit": "50a35c3d4f295f79227221596fe8f7ad917e2e75",
+   "repo_defect": "genesis_model/aetherius_bridge.py had hard-coded C:/Users Agent-Bridge sys.path and eager torch import",
+   "lifecycle_completed": [
+    "inspect/read_file actual source",
+    "apply_patch optional Agent-Bridge/.agent imports and remove Windows path",
+    "apply_patch clear RuntimeError when AgentBridge unavailable",
+    "write_file tests/test_aetherius_bridge_optional.py",
+    "run_tests FAILED ModuleNotFoundError (observed)",
+    "model correction write_file",
+    "run_tests PASS 4/4",
+    "request_review recorded",
+    "finish persisted via go_task_save"
+   ],
+   "changed_files": [
+    "genesis_model/aetherius_bridge.py",
+    "tests/test_aetherius_bridge_optional.py"
+   ],
+   "persisted_output_digest": "sha256:49da37e32f52e1f9921e77b3528e236bfa1b11e4bedb495593190dd850082637",
+   "journal": "worker-results-prod/checkpoints/stage65-genesis-optional-bridge-004.jsonl",
+   "journal_sha256": "98aca08bd54a3d8a...",
+   "review_branch": {
+    "repo": "jayprophit/Genesis",
+    "branch": "stage65/genesis-bridge-optional",
+    "commit": "67024e23dfd293a044f4923ee7a0878955cbee31",
+    "merged": false,
+    "independent_review_required": true
+   },
+   "evidence_report": "reports/stage65-live-implementation-and-delegation.json",
+   "diff_report": "reports/stage65-genesis-bridge-optional.diff",
+   "notes": "Extension auto-loop interruptions occurred (tool runtime interrupted); live model JSON tool actions were applied through the same validated persistent CLI executor steps and verified JSON output. Not claimed as unattended long-running controller execution."
+  },
+  "security_hardening": {
+   "isolated_copy": "fresh copytree per task; rejects source symlinks; ignores .git/node_modules/__pycache__/.harness-state",
+   "tool_controls": "identity/task match, permission allowlist, authorised_paths scope, arg allowlist, patch/write size, step/tool budgets, no shell tool",
+   "test_isolation": "separate Python process via CLI run-test; removes credential-bearing env vars before importing generated tests; HOME/TMP sandbox; 20s SIGALRM; output tail bound",
+   "publication": "only review branch via GitHub API; main untouched; auto_merge=false",
+   "residual_limitations": [
+    "no OS/container/network namespace isolation on iOS",
+    "test child filesystem access not kernel-confined to work_root; only cwd/path validation and credential stripping",
+    "network restriction not kernel-enforced; no paid secrets present"
+   ]
+  },
+  "delegation_runtime": {
+   "module": "harness/delegation.py",
+   "leads": [
+    "LEAD-A",
+    "LEAD-B",
+    "LEAD-C",
+    "LEAD-D"
+   ],
+   "max_children": 2,
+   "depth_limit": 1,
+   "guardrails": [
+    "lead ownership",
+    "disjoint write scopes",
+    "budget sum <= parent",
+    "unique child task/worker/scope",
+    "durable child results/digest verification",
+    "conflict detection on changed files",
+    "parent integration via go_task_save with independent review"
+   ],
+   "live_qualification": {
+    "parent_task_id": "LEAD-B-STAGE65-DELEG-001",
+    "children": [
+     "DEC-SUB-1",
+     "DEC-SUB-2"
+    ],
+    "parent_output_digest": "sha256:22a0acccd4df991d1ce5097e4cf211e50a99867c4c8f94cd5e36a47fd579082f",
+    "status": "completed",
+    "report": "reports/stage65-delegation-qualification.json"
+   }
+  },
+  "tests": {
+   "stage65": "harness/tests/test_stage65_delegation.py (6 tests)",
+   "combined_stage63_64_65": "24 tests OK, 1 skipped on iOS subprocess test; Linux CI runs it"
+  },
+  "productivity": {
+   "store_records": "see reports/stage65-live-implementation-and-delegation.json"
+  },
+  "additional_spend_gbp": 0
  }
 }

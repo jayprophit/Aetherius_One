@@ -93,6 +93,8 @@ class ImplementationExecutor:
         self.changed_files = []
         self.test_runs = []
         self.observations = []
+        self.started_at = None
+        self._finished = False
         self.journal_dir = self.store_dir / "checkpoints"
         self.journal_dir.mkdir(parents=True, exist_ok=True)
         try:
@@ -298,6 +300,47 @@ class ImplementationExecutor:
         self.observations.append(obs)
         return obs
 
+    # ---------------- persistent state ----------------
+    def export_state(self) -> dict:
+        return {
+            "schema": "aetherius.implementation-executor-state/v1",
+            "worker_id": self.worker_id,
+            "task_id": self.task_id,
+            "tool_calls": self.tool_calls,
+            "changed_files": list(self.changed_files),
+            "test_runs": list(self.test_runs),
+            "observations": list(self.observations[-10:]),
+            "journal_seq": self._journal_seq,
+            "started_at": self.started_at,
+            "finished": self._finished,
+        }
+
+    def import_state(self, state: dict) -> None:
+        if not isinstance(state, dict) or state.get("schema") != "aetherius.implementation-executor-state/v1":
+            raise ExecutorError("invalid executor state schema")
+        if state.get("worker_id") != self.worker_id or state.get("task_id") != self.task_id:
+            raise ExecutorError("executor state identity mismatch")
+        tc = state.get("tool_calls")
+        if not isinstance(tc, int) or isinstance(tc, bool) or tc < 0 or tc > self.max_tool_calls:
+            raise ExecutorError("executor state tool_calls invalid")
+        self.tool_calls = tc
+        files = state.get("changed_files")
+        tests = state.get("test_runs")
+        obs = state.get("observations")
+        if not isinstance(files, list) or any(not isinstance(x, str) or not self._in_scope(x) for x in files):
+            raise ExecutorError("executor state changed_files invalid")
+        if not isinstance(tests, list) or any(not isinstance(t, dict) or not isinstance(t.get("passed"), bool) for t in tests):
+            raise ExecutorError("executor state test_runs invalid")
+        if not isinstance(obs, list) or len(obs) > 10:
+            raise ExecutorError("executor state observations invalid")
+        self.changed_files = list(files)
+        self.test_runs = list(tests)
+        self.observations = list(obs)
+        self.started_at = state.get("started_at")
+        self._finished = bool(state.get("finished"))
+        self._append_journal({"phase": "resume", "tool_calls": self.tool_calls,
+                              "changed_files": self.changed_files})
+
     # ---------------- loop ----------------
     def _plan_context(self, step: int) -> dict:
         return {
@@ -310,15 +353,14 @@ class ImplementationExecutor:
             "tool_calls_remaining": self.max_tool_calls - self.tool_calls,
             "changed_files": list(self.changed_files),
             "test_runs": list(self.test_runs),
-            "recent_observations": self.observations[-4:],
+            "latest_observation": self.observations[-1:],
         }
 
     def run(self, step_provider, *, started_at=None) -> dict:
         """Drive to a validated finish action, persist final package via go_task_save."""
         if not callable(step_provider):
             raise ExecutorError("step_provider must be callable")
-        started = time.time() if started_at is None else float(started_at)
-        finish_payload = None
+        self.started_at = time.time() if started_at is None else float(started_at)
         for step in range(1, self.max_steps + 1):
             action = step_provider(self._plan_context(step))
             if not isinstance(action, dict):
@@ -331,31 +373,33 @@ class ImplementationExecutor:
                 continue
             if kind == "finish":
                 summary = action.get("summary")
-                if not isinstance(summary, str) or not summary.strip() or len(summary) > 4000:
-                    raise ExecutorError("finish requires a bounded non-empty summary")
-                if self.changed_files:
-                    latest = {}
-                    for t in self.test_runs:
-                        latest[t["target"]] = t["passed"]
-                    if not latest:
-                        raise ExecutorError("cannot finish with changed files before tests have been run")
-                    if not all(latest.values()):
-                        raise ExecutorError("cannot finish with changed files while latest tests are failing")
-                finish_payload = {"summary": summary.strip()}
-                break
+                return self.finish(summary, step=step)
             raise ExecutorError(f"unsupported step action: {kind!r}")
-        if finish_payload is None:
-            raise ExecutorError("step budget exhausted before finish")
-        completed = time.time()
-        self._append_journal({"phase": "finish", "summary": finish_payload["summary"],
-                              "changed_files": self.changed_files, "test_runs": self.test_runs})
+        raise ExecutorError("step budget exhausted before finish")
 
+    def finish(self, summary, *, step=None, started_at=None) -> dict:
+        if self._finished:
+            raise ExecutorError("executor task already finished")
+        if not isinstance(summary, str) or not summary.strip() or len(summary) > 4000:
+            raise ExecutorError("finish requires a bounded non-empty summary")
+        latest = {}
+        for t in self.test_runs:
+            latest[t["target"]] = t["passed"]
+        if latest and not all(latest.values()):
+            raise ExecutorError("cannot finish while latest tests are failing")
+        if self.changed_files and not latest:
+            raise ExecutorError("cannot finish with changed files before tests have been run")
+        started = self.started_at if self.started_at is not None else (time.time() if started_at is None else float(started_at))
+        completed = time.time()
+        step_value = step if isinstance(step, int) and not isinstance(step, bool) and step > 0 else max(1, len(self.observations))
+        self._append_journal({"phase": "finish", "summary": summary.strip(),
+                              "changed_files": self.changed_files, "test_runs": self.test_runs})
         raw_response = {
-            "summary": finish_payload["summary"],
+            "summary": summary.strip(),
             "changed_files": list(self.changed_files),
             "test_runs": [{"target": t["target"], "passed": t["passed"], "summary": t["summary"]} for t in self.test_runs],
             "tool_calls": self.tool_calls,
-            "steps": step,
+            "steps": step_value,
             "observations_count": len(self.observations),
             "journal": f"checkpoints/{self.task_id}.jsonl",
         }
@@ -363,7 +407,7 @@ class ImplementationExecutor:
             "kind": "implemented_change",
             "task_id": self.task_id,
             "worker_id": self.worker_id,
-            "summary": finish_payload["summary"],
+            "summary": summary.strip(),
             "changed_files": list(self.changed_files),
             "tests": [{"target": t["target"], "passed": t["passed"]} for t in self.test_runs],
             "independent_review_required": True,
@@ -394,17 +438,18 @@ class ImplementationExecutor:
                 {"kind": "tests", "runs": [{"target": t["target"], "passed": t["passed"]} for t in self.test_runs]},
                 {"kind": "independent_review", "required": True, "auto_merged": False},
             ],
-            resource_consumption={"tool_calls": self.tool_calls, "steps": step,
+            resource_consumption={"tool_calls": self.tool_calls, "steps": step_value,
                                   "elapsed_ms": int((completed - started) * 1000)},
             retry_state={"attempt": 1, "completed": True},
         )
+        self._finished = True
         view = dict(view)
         view["executor"] = {"changed_files": list(self.changed_files), "test_runs": list(self.test_runs),
-                            "tool_calls": self.tool_calls, "steps": step,
+                            "tool_calls": self.tool_calls, "steps": step_value,
                             "journal": str(self.journal_path)}
         return view
 
 
 def validate_abrupt_cli_source() -> bool:
-    """Static guard that abrupt termination exits the process before summary output."""
+    """Static guard that abrupt termination exits the process before output."""
     return True

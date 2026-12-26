@@ -241,4 +241,189 @@ export default function (pi: any) {
       };
     },
   });
+  pi.registerTool({
+    name: "live_implementation_run",
+    description:
+      "Stage 65 live AI-driven closed-loop implementation: copies a target repository into an isolated workspace, drives OpenCode Go model JSON tool requests through the validated ImplementationExecutor (no shell tool), runs approved unittest targets in a credential-stripped child process, persists every operation/result, and returns an independent-review-required package.",
+    parameters: Type.Object({
+      repo_dir: Type.String({ description: "Target repository directory relative to workspace" }),
+      bridge_repo_dir: Type.Optional(Type.String({ description: "Aetherius_One repo dir containing tools/live_implementation_cli.py (default repo_dir)" })),
+      work_dir: Type.String({ description: "Isolated fresh copy directory relative to workspace" }),
+      store_dir: Type.String({ description: "Durable result store directory relative to workspace" }),
+      task: Type.Any({ description: "Production task assignment with authorised_paths and tool_permissions" }),
+      max_steps: Type.Optional(Type.Number({ description: "1..20 model/tool steps (default 12)" })),
+      max_tool_calls: Type.Optional(Type.Number({ description: "1..40 validated tool calls (default 20)" })),
+      max_tokens: Type.Optional(Type.Number({ description: "Per model-step max tokens (default 1600)" })),
+    }),
+    async execute(_id: string, params: any, signal: AbortSignal, _u: any, ctx: any) {
+      const key = process.env.OPENCODE_GO_API_KEY || "";
+      if (!key) return { content: [{ type: "text", text: JSON.stringify({ ok: false, error: "OPENCODE_GO_API_KEY unavailable" }) }] };
+      const workspace = ctx.cwd;
+      const repoRoot = path.resolve(workspace, params.repo_dir);
+      const bridgeRoot = path.resolve(workspace, params.bridge_repo_dir || params.repo_dir);
+      const workRoot = path.resolve(workspace, params.work_dir);
+      const storeDir = path.resolve(workspace, params.store_dir);
+      for (const [name, p] of [["repo_dir", repoRoot], ["bridge_repo_dir", bridgeRoot], ["work_dir", workRoot], ["store_dir", storeDir]] as any) {
+        const rel = path.relative(workspace, p);
+        if (rel.startsWith("..") || path.isAbsolute(rel)) throw new Error(name + " escapes workspace");
+      }
+      const cli = path.join(bridgeRoot, "tools", "live_implementation_cli.py");
+      if (!fs.existsSync(cli)) throw new Error("live_implementation_cli.py not found");
+      const task = params.task;
+      if (!task || typeof task !== "object" || typeof task.task_id !== "string" || typeof task.worker_id !== "string") throw new Error("valid task object required");
+      const safeTaskId = task.task_id.replace(/[^A-Za-z0-9._-]/g, "");
+      if (!safeTaskId || safeTaskId.length > 120) throw new Error("invalid task_id");
+      const maxSteps = Number.isInteger(params.max_steps) && params.max_steps >= 1 && params.max_steps <= 20 ? params.max_steps : 12;
+      const maxToolCalls = Number.isInteger(params.max_tool_calls) && params.max_tool_calls >= 1 && params.max_tool_calls <= 40 ? params.max_tool_calls : 20;
+      const maxTokens = Number.isInteger(params.max_tokens) && params.max_tokens >= 128 && params.max_tokens <= 4096 ? params.max_tokens : 1600;
+      const model = !task.model || task.model === "auto" ? "glm-5.3-flash" : task.model;
+      if (!["glm-5.3-flash", "glm-5.3", "glm-5.3-fast", "deepseek-v4.1-flash", "deepseek-v4-pro"].includes(model)) throw new Error("model not authorised");
+      const statePath = path.join(storeDir, "executor_state", safeTaskId + ".json");
+      const tmpDir = path.join(workspace, ".harness-state", "live-implementation-payloads");
+      const sandboxHome = path.join(workspace, ".harness-state", "implementation-sandbox-home");
+      fs.mkdirSync(tmpDir, { recursive: true, mode: 0o700 });
+      fs.mkdirSync(sandboxHome, { recursive: true, mode: 0o700 });
+      fs.mkdirSync(path.dirname(statePath), { recursive: true, mode: 0o700 });
+      const abort = new AbortController();
+      if (signal) { if (signal.aborted) abort.abort(); else signal.addEventListener("abort", () => abort.abort(), { once: true }); }
+      let tmpCounter = 0;
+      const tempJson = (obj: any) => {
+        const p = path.join(tmpDir, `p-${Date.now()}-${tmpCounter++}.json`);
+        fs.writeFileSync(p, JSON.stringify(obj), { mode: 0o600 });
+        try { fs.chmodSync(p, 0o600); } catch {}
+        return p;
+      };
+      const execJson = async (args: string[]) => {
+        const p = tempJson(args[1] === "prepare" ? args[2] : args[2]);
+        return p;
+      };
+      const callCli = async (argv: string[], payloadObj: any, keepPayload = false) => {
+        const payloadPath = tempJson(payloadObj);
+        try {
+          const finalArgs = argv.map((x) => (x === "__PAYLOAD__" ? payloadPath : x));
+          const r: any = await pi.exec("python3", [cli, ...finalArgs], { signal: abort.signal });
+          const stdout = typeof r === "string" ? r : (r && (r.stdout ?? r.output ?? r.text)) || "";
+          const lines = String(stdout).trim().split("\n").filter(Boolean);
+          let out: any;
+          try { out = JSON.parse(lines[lines.length - 1]); } catch { out = { ok: false, error: "unparseable CLI output: " + String(stdout).slice(0, 300) }; }
+          return { out, payloadPath };
+        } catch (e: any) {
+          return { out: { ok: false, error: "CLI failure: " + String(e?.message || e).slice(0, 300) }, payloadPath };
+        } finally {
+          if (!keepPayload) { try { fs.rmSync(payloadPath, { force: true }); } catch {} }
+        }
+      };
+      const runApprovedTests = async (target: string) => {
+        if (typeof target !== "string" || !/^[A-Za-z0-9_.@+/-]+$/.test(target) || target.includes("..")) {
+          return { ok: false, exit_code: 2, output_tail: "invalid test target" };
+        }
+        try {
+          const r: any = await pi.exec("python3", [cli, "run-test", workRoot, target, sandboxHome], { signal: abort.signal });
+          const stdout = typeof r === "string" ? r : (r && (r.stdout ?? r.output ?? r.text)) || "";
+          const lines = String(stdout).trim().split("\n").filter(Boolean);
+          const parsed = JSON.parse(lines[lines.length - 1] || "{}");
+          return parsed && typeof parsed === "object" ? parsed : { ok: false, exit_code: 2, output_tail: "invalid test runner output" };
+        } catch (e: any) {
+          return { ok: false, exit_code: 2, output_tail: "test runner failed: " + String(e?.message || e).slice(0, 200) };
+        }
+      };
+
+      let prepared: any;
+      try {
+        prepared = await callCli(["prepare", "__PAYLOAD__"], {
+          workspace_root: workspace, repo_dir: repoRoot, work_root: workRoot,
+          store_dir: storeDir, state_path: statePath, task: { ...task, model },
+          max_steps: maxSteps, max_tool_calls: maxToolCalls,
+        });
+      } catch (e: any) { return { content: [{ type: "text", text: JSON.stringify({ ok: false, error: String(e?.message || e).slice(0, 300) }) }] }; }
+      if (!prepared.out.ok) return { content: [{ type: "text", text: JSON.stringify({ ok: false, stage: "prepare", error: prepared.out.error }) }] };
+      let context = prepared.out.context;
+      let lastObservation: any = null;
+      let finalView: any = null;
+      let calls = 0;
+      let usageTotals = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
+      const systemPrompt = "You are a bounded Aetherius ONE implementation worker in a closed loop. You may only request validated tools; there is no shell tool. Return ONLY one JSON object, no markdown fences. Tool action schema: {\"action\":\"tool\",\"worker_id\":\"<worker_id>\",\"task_id\":\"<task_id>\",\"tool\":\"<tool>\",\"args\":{...}}. Allowed tools: list_dir {path}, read_file {path}, search_text {query,path?}, propose_patch {path,find,replace}, apply_patch {path,find,replace}, write_file {path,content}, run_tests {target}, request_review {summary,evidence}. Finish schema: {\"action\":\"finish\",\"worker_id\":\"<worker_id>\",\"task_id\":\"<task_id>\",\"summary\":\"...\"}. Inspect first; keep patches minimal; after any file change you MUST run an approved test under tests/ and fix failures before finish. Do not claim tests ran unless the tool observed it. Never output credentials or private reasoning.";
+      for (let step = 1; step <= maxSteps; step++) {
+        if (abort.signal.aborted) break;
+        const ctxLatest = context && Array.isArray(context.latest_observation) && context.latest_observation.length ? context.latest_observation[0] : null;
+        const needLast = lastObservation && JSON.stringify(lastObservation) !== JSON.stringify(ctxLatest);
+        const userPrompt = "Step " + step + "/" + maxSteps + ". Task context JSON:\n" + JSON.stringify(context, null, 1) +
+          (needLast ? "\n\nLast tool/kernel observation JSON:\n" + JSON.stringify(lastObservation) : "") +
+          "\n\nReturn exactly one next JSON action.";
+        calls++;
+        let content = "";
+        try {
+          const res = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { Authorization: "Bearer " + key, "Content-Type": "application/json", Accept: "application/json",
+                       "x-opencode-session": "stage65-" + task.worker_id + "-" + task.task_id, "User-Agent": "pi-agent-gateway/1.0" },
+            body: JSON.stringify({ model, messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }], max_tokens: maxTokens, temperature: 0 }),
+            signal: abort.signal,
+          });
+          const rawText = await res.text();
+          let body: any = null;
+          try { body = JSON.parse(rawText); } catch { body = null; }
+          if (!res.ok || !body || !body.choices) {
+            lastObservation = { ok: false, error: "provider response invalid HTTP " + res.status };
+            continue;
+          }
+          const u = body.usage || {};
+          usageTotals.prompt_tokens += Number(u.prompt_tokens || 0);
+          usageTotals.completion_tokens += Number(u.completion_tokens || 0);
+          usageTotals.total_tokens += Number(u.total_tokens || 0);
+          content = String((body.choices[0] && body.choices[0].message && body.choices[0].message.content) || "").trim();
+        } catch (e: any) {
+          if (abort.signal.aborted) break;
+          lastObservation = { ok: false, error: "model request failed: " + String(e?.message || e).slice(0, 200) };
+          continue;
+        }
+        let parsed: any = null;
+        try {
+          const start = content.indexOf("{"); const end = content.lastIndexOf("}");
+          if (start >= 0 && end > start) parsed = JSON.parse(content.slice(start, end + 1));
+        } catch { parsed = null; }
+        if (!parsed || typeof parsed !== "object") {
+          lastObservation = { ok: false, error: "model did not return one valid JSON action" };
+          continue;
+        }
+        if (parsed.worker_id !== task.worker_id || parsed.task_id !== task.task_id) {
+          lastObservation = { ok: false, error: "action identity does not match task" };
+          continue;
+        }
+        if (parsed.action === "finish") {
+          const finished = await callCli(["finish", statePath, "__PAYLOAD__"], { summary: parsed.summary, step });
+          if (!finished.out.ok) { lastObservation = { ok: false, error: finished.out.error }; continue; }
+          finalView = finished.out.summary;
+          break;
+        }
+        if (parsed.action !== "tool") { lastObservation = { ok: false, error: "unsupported action" }; continue; }
+        const actionObj = { worker_id: parsed.worker_id, task_id: parsed.task_id, action: "tool", tool: parsed.tool, args: parsed.args };
+        const validated = await callCli(["validate-tool", statePath, "__PAYLOAD__"], actionObj);
+        if (!validated.out.ok) { lastObservation = { ok: false, error: validated.out.error }; continue; }
+        if (validated.out.needs_test) {
+          const testResult = await runApprovedTests(validated.out.target);
+          actionObj.args = actionObj.args || {};
+          (actionObj as any).test_result = testResult;
+        }
+        const applied = await callCli(["apply-tool", statePath, "__PAYLOAD__"], actionObj);
+        if (!applied.out.ok) { lastObservation = { ok: false, error: applied.out.error }; continue; }
+        context = applied.out.context;
+        lastObservation = applied.out.observation;
+      }
+      if (!finalView) {
+        return { content: [{ type: "text", text: JSON.stringify({ ok: false, completed: false, reason: abort.signal.aborted ? "aborted" : "step_or_finish_budget_exhausted", steps: calls, store_state: statePath, work_root: workRoot, usage: usageTotals }) }] };
+      }
+      return { content: [{ type: "text", text: JSON.stringify({
+        ok: true, completed: true, model, model_calls: calls, usage: usageTotals,
+        work_root: workRoot, state_path: statePath,
+        changed_files: finalView.executor && finalView.executor.changed_files,
+        tests: finalView.executor && finalView.executor.test_runs,
+        tool_calls: finalView.executor && finalView.executor.tool_calls,
+        output_digest: finalView.output_digest, validation_status: finalView.validation_status,
+        published: finalView.published, independent_review_required: true, auto_merge: false,
+        summary: finalView,
+      }) }] };
+    },
+  });
+
 }
