@@ -1,0 +1,76 @@
+{
+ "schema": "aetherius.acceptance-decision/v1",
+ "requirement_id": "INF-176",
+ "decided_at": "2026-12-26T13:49:23Z",
+ "decision": "accepted",
+ "outstanding_conditions": [],
+ "reviewer": {
+  "identity": "pi-review-38848-stage49",
+  "kind": "automated-agent-reviewer",
+  "human": false,
+  "session": "38848 Stage 49 (separate from implementing sessions)",
+  "independence_statement": "Separate session; reviewer inspected the cited modules, added the missing negative tests, re-executed the cited nodes in-process and recorded probes. Same AI system as implementer (not human). Evidence bound to commit and file digests.",
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ]
+ },
+ "criteria_evaluation": {
+  "INF-176-batch1-AC1": {
+   "verdict": "pass",
+   "basis": "cited tests exercise ingest of all 620 ids + dependency graph and CLI requirements status; remediation added crosswalk.verify tampered-registry rejection (619 records -> ok False) and implementation_reference_valid missing path/symbol rejection, closing the Stage 48 no-negative-assertion defect"
+  },
+  "INF-176-batch1-AC2": {
+   "verdict": "pass",
+   "basis": "cited node(s) pass in clean runner (report 51956486753, commit f31b25d9) and in reviewer in-process re-execution"
+  },
+  "INF-176-batch1-AC3": {
+   "verdict": "pass",
+   "basis": "crosswalk guard verifies path/test existence but is not proof of functional completion; 597 unmapped at review \u2014 accepted as recorded limitation"
+  }
+ },
+ "evidence": {
+  "assurance_level": "L3",
+  "assurance_basis": "L2 clean-runner reproduction (report 51956486753, commit f31b25d9) + L3 separate-session reviewer with in-process re-execution; L4/L5 not performed",
+  "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+  "clean_runner_report_sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+  "test_run_id": 51956486753,
+  "implementation_files": {
+   "harness/tests/test_requirements_engine.py": "bdef6b3c1a6e4732562744a8700d4bcefa07906791719485b69a3d2e4cd57e51",
+   "harness/crosswalk.py": "0b539e5b8943fb3139531cb9538f87ca14d42dbebaa42bbbc65251fe452b37a4",
+   "harness/requirements_engine.py": "39df2e41de1db118a4bdf267cbdc5e7c5ba34f912a7d7b71ecb1d61b200756e4",
+   "harness/tests/test_requirements_cli_commands.py": "9ba3207c8297039721a93d94f844e79a37caa03e9faae68ccdadd050eb0372fc"
+  },
+  "criteria_binding": {
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
+   "approval_record": "programme/verification/criteria/approvals/INF-176.approval.json",
+   "approval_record_sha256": "6c7581b0b9e7819c8c0606cfbfc811dcd7ac5cf247d4defb3686ce00b5a91150",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:267fc2cb4a9cb5be5527992053741df66c24d5068a4fc814a37e1ee4228be838"
+  },
+  "reviewer_reruns": [
+   {
+    "test": "harness.tests.test_requirements_engine.TestRequirementsEngine.test_ingest_all_620_preserves_ids_and_dependency_graph",
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+   },
+   {
+    "test": "harness.tests.test_requirements_cli_commands.TestRequirementCommands.test_req_status_and_evidence",
+    "run": 1,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+   }
+  ],
+  "reviewer_probes": {
+   "verify_rejects_619": true,
+   "impl_ref_rejects_missing": true
+  },
+  "remediation_note": "Stage 48 audit defect 'no_negative_assertions_in_cited_tests' remediated in commit f31b25d9"
+ },
+ "findings": [],
+ "remediation": []
+}

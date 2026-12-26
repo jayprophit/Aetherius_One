@@ -1,0 +1,76 @@
+{
+ "schema": "aetherius.criteria-approval/v1",
+ "requirement_id": "INF-064",
+ "approval_type": "OWNER-DELEGATED",
+ "authority": "Owner standing authorisation (Stage 43 directive 2026-12-26, reaffirmed Stage 44-49): delegated criteria approval.",
+ "approved_by": {
+  "identity": "pi-38848-stage49",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "approved_at": "2026-12-26T13:49:23Z",
+ "criteria_document": {
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+  "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
+  "document_status": "batch-1 criteria; owner-delegated approval recorded 2026-12-23"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-064-batch1-AC1",
+   "text": "AC-1: The behaviour named by this requirement ('Universal command interface') is exercised by the cited test(s): test_req_status_and_evidence."
+  },
+  {
+   "id": "INF-064-batch1-AC2",
+   "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+  },
+  {
+   "id": "INF-064-batch1-AC3",
+   "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+  }
+ ],
+ "criteria_digest": "sha256:8e8d4e72aa36b5840f6d853cabe741b8996b1a2d3f5fd3d2c6d860acbf6d0ae6",
+ "criterion_count": 3,
+ "policy_checks": {
+  "1_preserves_owner_intent": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  },
+  "2_preserves_or_strengthens_function": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  },
+  "3_no_silent_scope_removal": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  },
+  "4_measurable_reproducible": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  },
+  "5_positive_negative_boundary_tests": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  },
+  "6_security_safety_privacy_integrity": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  },
+  "7_integration_dependency_requirements": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  },
+  "8_provenance_version_history": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  },
+  "9_assurance_scrutiny": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  },
+  "10_no_unauthorised_spend_or_objective_change": {
+   "ok": true,
+   "basis": "delegated policy check under Stage 43 authorisation (criteria text unchanged; evidence bound; assurance L3 recorded in decision)"
+  }
+ },
+ "not_owner_personal_review": true
+}

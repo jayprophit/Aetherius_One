@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-decisions/v1",
- "generated_at": "2026-12-26T13:28:05Z",
+ "generated_at": "2026-12-26T13:50:03Z",
  "packets_schema": "aetherius.acceptance-review-packets/v1",
  "reports_registry": [
   {
@@ -30,6 +30,27 @@
    "sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
    "run_id": 51946976564,
    "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_51956486753.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+   "sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+   "run_id": 51956486753,
+   "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
    "runtime": {
     "python": "3.14.4",
     "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
@@ -190,12 +211,12 @@
  },
  "summary": {
   "requirements_with_criteria": 35,
-  "decisions_recorded": 7,
-  "accepted": 6,
+  "decisions_recorded": 9,
+  "accepted": 8,
   "accepted_with_conditions": 0,
   "returned_for_remediation": 1,
   "rejected": 0,
-  "awaiting_reviewer": 28,
+  "awaiting_reviewer": 26,
   "stale_decisions": 0,
   "requirements_total_population": 620
  },
@@ -226,6 +247,24 @@
    "report": "ACCEPTANCE_CHECKS_51946976564.json",
    "decided_at": "2026-12-26T13:27:29Z",
    "file": "programme/verification/decisions/INF-047.json"
+  },
+  {
+   "requirement_id": "INF-064",
+   "decision": "accepted",
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage49",
+   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "decided_at": "2026-12-26T13:49:23Z",
+   "file": "programme/verification/decisions/INF-064.json"
+  },
+  {
+   "requirement_id": "INF-176",
+   "decision": "accepted",
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage49",
+   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "decided_at": "2026-12-26T13:49:23Z",
+   "file": "programme/verification/decisions/INF-176.json"
   },
   {
    "requirement_id": "INF-411",

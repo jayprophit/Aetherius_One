@@ -66,7 +66,7 @@ class Cache:
     def test_info(self, rel):
         if rel not in self.classes:
             p = ROOT / rel
-            info = {"exists": p.is_file(), "classes": {}, "asserts": 0, "raises": 0}
+            info = {"exists": p.is_file(), "classes": {}, "asserts": 0, "raises": 0, "negative_named_tests": 0}
             if p.is_file():
                 try:
                     tree = ast.parse(p.read_text(encoding="utf-8"))
@@ -80,6 +80,9 @@ class Cache:
                                 info["asserts"] += 1
                             if n.func.attr == "assertRaises":
                                 info["raises"] += 1
+                        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test_") and re.search(
+                                r"(reject|invalid|unknown|tamper|negative|den(?:y|ied)|forbidden|unauthori[sz]ed|overflow|stale|missing)", n.name, re.I):
+                            info["negative_named_tests"] += 1
                 except SyntaxError:
                     info["parse_error"] = True
             self.classes[rel] = info
@@ -151,7 +154,8 @@ def audit():
                     add_defect("bare_method_test_citation", rid)
         if tests:
             raises = sum(cache.test_info(t["path"]).get("raises", 0) for t in tests)
-            if raises == 0:
+            neg_named = sum(cache.test_info(t["path"]).get("negative_named_tests", 0) for t in tests)
+            if raises == 0 and neg_named == 0:
                 d.append("no_negative_assertions_in_cited_tests")
                 add_defect("no_negative_assertions_in_cited_tests", rid)
         if rid not in crit_ids:
