@@ -1,0 +1,64 @@
+{
+ "artifact_id": 17948955232,
+ "commit": "43153c0e424cae42beac56b89dfc476051f5dffd",
+ "comparison": {
+  "observation": "Held-out perplexity and training loss improved further with 600 steps; generated text remains token-garbage/overfit/degraded because of tiny corpus/capacity and cannot be called language quality. This is a genuine controlled experiment, not production weights.",
+  "stage70_6steps_perplexity": 385.0595,
+  "stage71_300steps_perplexity": 94.1964,
+  "stage71_loss_last": 4.7606,
+  "stage72_600steps_perplexity": 50.2778,
+  "stage72_loss_last": 3.4378
+ },
+ "experiment": "controlled training-duration extension: 300 -> 600 steps, same corpus/architecture/lr, same held-out evaluation",
+ "generated_at": "2026-12-27T02:04:56Z",
+ "inference": {
+  "agent_request_response": {
+   "answer": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+   "seconds": 0.0044,
+   "steps": 1
+  },
+  "checkpoint_sha256_expected_from_train": null,
+  "completion": "\ufffd\ufffd\ufffd\ufffd<|assistant|>\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u001d<|/think|>\ufffd\u001d\ufffd\ufffd\ufffd\ufffd\ufffd\u03de\u03dd^^\ufffd<|assistant|>^\ufffd\u001d\ufffd",
+  "completion_greedy": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+  "device": "cpu",
+  "format_version": 1,
+  "generation_greedy_seconds": 0.0116,
+  "generation_seconds": 0.0197,
+  "heldout_perplexity": {
+   "bits_per_byte": 2.60229,
+   "blocks": 2,
+   "bytes": 139,
+   "loss": 3.917563,
+   "perplexity": 50.2778,
+   "scored_tokens": 64,
+   "tokens": 372
+  },
+  "max_new_tokens": 32,
+  "max_rss_kb": 308760,
+  "meta_steps": 600,
+  "meta_tokens_seen": 38400,
+  "parameters": 156480,
+  "prompt": "Genesis learns",
+  "runtime_demo_verified": true,
+  "schema": "genesis.model-qualification-inference/v1",
+  "scope": "fresh-process reloaded tiny qualification checkpoint; genuine neural inference, not production model",
+  "torch": "2.5.1+cpu"
+ },
+ "loss_history_extremes": {
+  "first": 6.2453,
+  "last": 3.4378
+ },
+ "repository": "jayprophit/Genesis",
+ "schema": "aetherius.stage72-genesis-quality/v1",
+ "scope": "tiny 156,480-parameter qualification model; not production Genesis Model",
+ "training": {
+  "checkpoint": "qualification-artifacts/tiny-genesis/genesis.pt",
+  "checkpoint_sha256": "f01904788d00ef76cd84d701391c435a964f41a893f9c5384f9b074dcbd373eb",
+  "checkpoint_size_bytes": 1519782,
+  "elapsed_seconds": 3.216,
+  "max_rss_kb": 364148,
+  "steps": 600,
+  "tokens_seen": 38400
+ },
+ "workflow_run_id": 52041470648
+}

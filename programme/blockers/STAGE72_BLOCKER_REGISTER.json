@@ -124,9 +124,14 @@
   {
    "attempted_remediation": [
     "Stage 71 improved held-out perplexity 385.06 -> 94.20 with 300 steps; preserved baseline",
-    "No free GPU/accelerator identified and connected in this stage"
+    "No free GPU/accelerator identified and connected in this stage",
+    "Stage 72 controlled 600-step experiment: held-out perplexity 94.20 -> 50.28; checkpoint f0190478...; generation still degraded"
    ],
    "component": "Genesis production weights",
+   "evidence": [
+    "reports/stage72-genesis-quality-600.json",
+    "Genesis workflow run 52041470648"
+   ],
    "id": "BLK-008",
    "next_recovery_action": "Continue CPU-budget experiments and data/tokenizer improvements; investigate authorised free accelerator",
    "repository": "Genesis",
@@ -163,7 +168,7 @@
    "status": "unresolved"
   }
  ],
- "generated_at": "2026-12-27T02:01:00Z",
+ "generated_at": "2026-12-27T02:04:56Z",
  "owner_authorisation": "Stage 72 standing owner authorisation for proactive technical blocker resolution; no fabricated evidence, no unauthorised spend",
  "schema": "aetherius.blocker-register/v1",
  "stage": 72

@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T02:01:00Z",
+ "generated_at": "2026-12-27T02:04:56Z",
  "session": "Stage 72 \u2014 INF-149 genuine two-host qualification and INF-049 accepted (32/620); Ergynth bridge integrated; blocker register; continue Stage 73",
  "repository_heads": {
   "Aetherius_One": "pending Stage 72 report commit",
@@ -658,11 +658,15 @@
    "reports/stage72-master-report.json",
    "reports/stage72-inf149-multihost-report.json",
    "reports/stage72-ergynth-integration.json",
-   "programme/blockers/STAGE72_BLOCKER_REGISTER.json"
+   "programme/blockers/STAGE72_BLOCKER_REGISTER.json",
+   "reports/stage72-genesis-quality-600.json"
   ],
   "inf149_run": 52040881674,
   "acceptance_report": 52041259730,
   "ergynth_commit": "4a7d853cf8d4787ca7b6b05828accb349dfe08b99ded9cfab19a65967a600e39",
-  "additional_spend_gbp": 0
+  "additional_spend_gbp": 0,
+  "genesis_600_run": 52041470648,
+  "genesis_600_perplexity": 50.2778,
+  "genesis_600_checkpoint_sha256": "f01904788d00ef76cd84d701391c435a964f41a893f9c5384f9b074dcbd373eb"
  }
 }
