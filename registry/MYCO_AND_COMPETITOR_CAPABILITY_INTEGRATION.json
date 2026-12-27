@@ -1,45 +1,603 @@
 {
- "schema": "aetherius.research-capability-integration/v1",
- "generated_at": "2026-12-26T00:00:00Z",
- "stage": 67,
- "provenance": {
-  "source": "Stage 67 owner directive summary of MyCo.com and competing AI platform analysis; the full original attachment was not present in this session workspace, so extraction is limited to the mechanisms listed in the directive and must be reconciled against the complete document when supplied.",
-  "competitor_claims": "Recorded as research evidence/product self-description only; no competitor source code, protected assets or privately verified implementation details were accessed or copied.",
-  "no_proprietary_source_copied": true,
-  "permanent_ids_assigned": false,
-  "id_policy": "Deduplicate against the 620 INF requirements, 2,422 atomic candidates, architecture registers and Ergynth work packages before allocating permanent IDs."
- },
  "architectural_ownership": {
-  "Genesis": ["intelligence", "persistent memory", "context graphs", "proactive monitoring", "decision-making", "specialist agents", "learning/self-improvement", "model routing"],
-  "Aetherius ONE": ["provider-independent orchestration", "workflow engines", "scheduling", "automation", "job management", "shared capability discovery", "agent coordination"],
-  "Agent Bridge": ["tool execution", "external agents", "APIs", "MCP", "connector lifecycle", "universal communication gateways", "third-party interoperability"],
-  "Aetherius OS": ["native computer use", "hardware/device access", "process execution", "resource management", "virtualisation", "native system services", "binary/ternary/quantum foundational computing"],
-  "IDE Workspace": ["development tools", "visual workflow editing", "application generation", "debugging", "testing", "developer environments"],
-  "Ergynth": ["native business engines", "financial operations", "CRM", "sales", "marketing", "procurement", "workforce", "manufacturing", "logistics", "business reporting", "business-specific proactive intelligence", "customer workflows"],
-  "MAT": ["scientific and materials knowledge", "research workflows", "data ingestion and analysis", "scientific integrations"],
-  "Shared": ["execution security", "data portability", "approval policies", "audit", "identity", "budget controls", "versioned interfaces"]
+  "Aetherius ONE": [
+   "provider-independent orchestration",
+   "workflow engines",
+   "scheduling",
+   "automation",
+   "job management",
+   "shared capability discovery",
+   "agent coordination"
+  ],
+  "Aetherius OS": [
+   "native computer use",
+   "hardware/device access",
+   "process execution",
+   "resource management",
+   "virtualisation",
+   "native system services",
+   "binary/ternary/quantum foundational computing"
+  ],
+  "Agent Bridge": [
+   "tool execution",
+   "external agents",
+   "APIs",
+   "MCP",
+   "connector lifecycle",
+   "universal communication gateways",
+   "third-party interoperability"
+  ],
+  "Ergynth": [
+   "native business engines",
+   "financial operations",
+   "CRM",
+   "sales",
+   "marketing",
+   "procurement",
+   "workforce",
+   "manufacturing",
+   "logistics",
+   "business reporting",
+   "business-specific proactive intelligence",
+   "customer workflows"
+  ],
+  "Genesis": [
+   "intelligence",
+   "persistent memory",
+   "context graphs",
+   "proactive monitoring",
+   "decision-making",
+   "specialist agents",
+   "learning/self-improvement",
+   "model routing"
+  ],
+  "IDE Workspace": [
+   "development tools",
+   "visual workflow editing",
+   "application generation",
+   "debugging",
+   "testing",
+   "developer environments"
+  ],
+  "MAT": [
+   "scientific and materials knowledge",
+   "research workflows",
+   "data ingestion and analysis",
+   "scientific integrations"
+  ],
+  "Shared": [
+   "execution security",
+   "data portability",
+   "approval policies",
+   "audit",
+   "identity",
+   "budget controls",
+   "versioned interfaces"
+  ]
  },
  "candidate_work_packages": [
-  {"candidate_key": "MYCO-WP-01", "name": "Universal communications", "scope": "Multi-channel messaging, voice, notifications", "primary_owner": "Agent Bridge", "secondary_owners": ["Aetherius ONE"], "priority": "P0", "dedupe_status": "pending_against_INF_and_atomic_candidates", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-02", "name": "Proactive intelligence", "scope": "Continuous event monitoring, opportunity/anomaly detection and action generation", "primary_owner": "Genesis", "secondary_owners": ["Ergynth"], "priority": "P0", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-03", "name": "Persistent context", "scope": "Personal, organisational and business context graphs plus retrieval", "primary_owner": "Genesis", "secondary_owners": ["Ergynth", "MAT"], "priority": "P0", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-04", "name": "Connector architecture", "scope": "Authentication, lifecycle, permissions, health, portability, revocation", "primary_owner": "Agent Bridge", "secondary_owners": ["Shared"], "priority": "P0", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-05", "name": "Advanced research and extraction", "scope": "Browser crawling, pagination, OCR and structured retrieval", "primary_owner": "Shared", "secondary_owners": ["Agent Bridge", "Aetherius OS", "MAT"], "priority": "P0", "dedupe_status": "partial_stage66_http_pagination", "implementation_status": "partial"},
-  {"candidate_key": "MYCO-WP-06", "name": "Autonomous scheduling", "scope": "Recurring jobs, calendars, event triggers and resource-aware planning", "primary_owner": "Aetherius ONE", "secondary_owners": [], "priority": "P0", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-07", "name": "Execution security", "scope": "Isolation, permissions, approvals, verification and destructive-action controls", "primary_owner": "Shared", "secondary_owners": ["Aetherius OS", "Agent Bridge"], "priority": "P0", "dedupe_status": "partial_stage66_67_hardening", "implementation_status": "partial"},
-  {"candidate_key": "MYCO-WP-08", "name": "Workflow engine", "scope": "Triggers, branches, loops, parallelism, subworkflows, checkpoints and replay", "primary_owner": "Aetherius ONE", "secondary_owners": ["IDE Workspace"], "priority": "P0", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-09", "name": "Universal computer use", "scope": "Native and remote application/device interaction and accessibility", "primary_owner": "Aetherius OS", "secondary_owners": ["Agent Bridge"], "priority": "P0", "dedupe_status": "pending", "implementation_status": "requires_remote"},
-  {"candidate_key": "MYCO-WP-10", "name": "Visual workflow editor", "scope": "Node editor, BPMN-compatible representations, simulation, replay and versioning", "primary_owner": "IDE Workspace", "secondary_owners": ["Aetherius ONE"], "priority": "P1", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-11", "name": "Intelligent briefings", "scope": "Configurable personal, business and system reports with provenance", "primary_owner": "Genesis", "secondary_owners": ["Ergynth"], "priority": "P1", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-12", "name": "Universal inbox", "scope": "Cross-channel communications, prioritisation and task linkage", "primary_owner": "Agent Bridge", "secondary_owners": ["Aetherius ONE"], "priority": "P1", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-13", "name": "Human-agent collaboration", "scope": "Approval inbox, escalation, handoff and risk-based oversight", "primary_owner": "Shared", "secondary_owners": ["Aetherius ONE"], "priority": "P1", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-14", "name": "Application builder", "scope": "Dashboards, forms, portals and generated applications", "primary_owner": "IDE Workspace", "secondary_owners": ["Ergynth"], "priority": "P1", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-15", "name": "Automation marketplace", "scope": "Templates, skills, plugins and connectors with lifecycle management", "primary_owner": "Aetherius ONE", "secondary_owners": ["Agent Bridge"], "priority": "P1", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-16", "name": "Self-improvement", "scope": "Failure analysis, reusable skills, isolated testing, benchmarking and rollout/rollback", "primary_owner": "Genesis", "secondary_owners": ["Shared"], "priority": "P1", "dedupe_status": "pending", "implementation_status": "not_started"},
-  {"candidate_key": "MYCO-WP-17", "name": "Offline independence and portability", "scope": "Local execution, backups, export/import, provider migration and disaster recovery", "primary_owner": "Shared", "secondary_owners": ["Ergynth", "Aetherius OS"], "priority": "P1", "dedupe_status": "pending", "implementation_status": "partial"},
-  {"candidate_key": "MYCO-WP-18", "name": "Forecasting and optimisation", "scope": "Predictive scheduling and resource planning", "primary_owner": "Ergynth", "secondary_owners": ["Aetherius ONE"], "priority": "P2", "dedupe_status": "pending", "implementation_status": "not_started"}
+  {
+   "candidate_key": "MYCO-WP-01",
+   "dedupe_status": "pending_against_INF_and_atomic_candidates",
+   "implementation_status": "not_started",
+   "name": "Universal communications",
+   "primary_owner": "Agent Bridge",
+   "priority": "P0",
+   "scope": "Multi-channel messaging, voice, notifications",
+   "secondary_owners": [
+    "Aetherius ONE"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-02",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Proactive intelligence",
+   "primary_owner": "Genesis",
+   "priority": "P0",
+   "scope": "Continuous event monitoring, opportunity/anomaly detection and action generation",
+   "secondary_owners": [
+    "Ergynth"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-03",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Persistent context",
+   "primary_owner": "Genesis",
+   "priority": "P0",
+   "scope": "Personal, organisational and business context graphs plus retrieval",
+   "secondary_owners": [
+    "Ergynth",
+    "MAT"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-04",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Connector architecture",
+   "primary_owner": "Agent Bridge",
+   "priority": "P0",
+   "scope": "Authentication, lifecycle, permissions, health, portability, revocation",
+   "secondary_owners": [
+    "Shared"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-05",
+   "dedupe_status": "partial_stage66_http_pagination",
+   "implementation_status": "partial",
+   "name": "Advanced research and extraction",
+   "primary_owner": "Shared",
+   "priority": "P0",
+   "scope": "Browser crawling, pagination, OCR and structured retrieval",
+   "secondary_owners": [
+    "Agent Bridge",
+    "Aetherius OS",
+    "MAT"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-06",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Autonomous scheduling",
+   "primary_owner": "Aetherius ONE",
+   "priority": "P0",
+   "scope": "Recurring jobs, calendars, event triggers and resource-aware planning",
+   "secondary_owners": []
+  },
+  {
+   "candidate_key": "MYCO-WP-07",
+   "dedupe_status": "partial_stage66_67_hardening",
+   "implementation_status": "partial",
+   "name": "Execution security",
+   "primary_owner": "Shared",
+   "priority": "P0",
+   "scope": "Isolation, permissions, approvals, verification and destructive-action controls",
+   "secondary_owners": [
+    "Aetherius OS",
+    "Agent Bridge"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-08",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Workflow engine",
+   "primary_owner": "Aetherius ONE",
+   "priority": "P0",
+   "scope": "Triggers, branches, loops, parallelism, subworkflows, checkpoints and replay",
+   "secondary_owners": [
+    "IDE Workspace"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-09",
+   "dedupe_status": "pending",
+   "implementation_status": "requires_remote",
+   "name": "Universal computer use",
+   "primary_owner": "Aetherius OS",
+   "priority": "P0",
+   "scope": "Native and remote application/device interaction and accessibility",
+   "secondary_owners": [
+    "Agent Bridge"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-10",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Visual workflow editor",
+   "primary_owner": "IDE Workspace",
+   "priority": "P1",
+   "scope": "Node editor, BPMN-compatible representations, simulation, replay and versioning",
+   "secondary_owners": [
+    "Aetherius ONE"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-11",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Intelligent briefings",
+   "primary_owner": "Genesis",
+   "priority": "P1",
+   "scope": "Configurable personal, business and system reports with provenance",
+   "secondary_owners": [
+    "Ergynth"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-12",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Universal inbox",
+   "primary_owner": "Agent Bridge",
+   "priority": "P1",
+   "scope": "Cross-channel communications, prioritisation and task linkage",
+   "secondary_owners": [
+    "Aetherius ONE"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-13",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Human-agent collaboration",
+   "primary_owner": "Shared",
+   "priority": "P1",
+   "scope": "Approval inbox, escalation, handoff and risk-based oversight",
+   "secondary_owners": [
+    "Aetherius ONE"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-14",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Application builder",
+   "primary_owner": "IDE Workspace",
+   "priority": "P1",
+   "scope": "Dashboards, forms, portals and generated applications",
+   "secondary_owners": [
+    "Ergynth"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-15",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Automation marketplace",
+   "primary_owner": "Aetherius ONE",
+   "priority": "P1",
+   "scope": "Templates, skills, plugins and connectors with lifecycle management",
+   "secondary_owners": [
+    "Agent Bridge"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-16",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Self-improvement",
+   "primary_owner": "Genesis",
+   "priority": "P1",
+   "scope": "Failure analysis, reusable skills, isolated testing, benchmarking and rollout/rollback",
+   "secondary_owners": [
+    "Shared"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-17",
+   "dedupe_status": "pending",
+   "implementation_status": "partial",
+   "name": "Offline independence and portability",
+   "primary_owner": "Shared",
+   "priority": "P1",
+   "scope": "Local execution, backups, export/import, provider migration and disaster recovery",
+   "secondary_owners": [
+    "Ergynth",
+    "Aetherius OS"
+   ]
+  },
+  {
+   "candidate_key": "MYCO-WP-18",
+   "dedupe_status": "pending",
+   "implementation_status": "not_started",
+   "name": "Forecasting and optimisation",
+   "primary_owner": "Ergynth",
+   "priority": "P2",
+   "scope": "Predictive scheduling and resource planning",
+   "secondary_owners": [
+    "Aetherius ONE"
+   ]
+  }
  ],
- "ergynth_business_scope": ["CRM", "lead generation/qualification", "customer onboarding", "sales", "quotations", "contracts", "scheduling", "appointments", "finance", "accounting", "invoicing", "banking reconciliation", "procurement", "inventory", "manufacturing", "logistics", "human resources", "marketing", "customer support", "reputation", "customer portals", "business reporting", "forecasting", "risk management", "application generation", "workflow automation"],
- "deployment_profiles": {"standalone": "independent harness/policy/business engines/storage and authorised third-party or local models; no mandatory Genesis/Aetherius ONE/Agent Bridge dependency", "integrated": "optional versioned integration with Genesis, Genesis Model, Aetherius ONE, Agent Bridge, Aetherius OS, IDE Workspace"},
- "qualification_status": {"research_ingested_from_directive_summary": true, "full_attachment_ingested": false, "deduplicated": false, "implemented": "partial only for listed Stage 66/67 modules", "independently_verified": false}
+ "deployment_profiles": {
+  "integrated": "optional versioned integration with Genesis, Genesis Model, Aetherius ONE, Agent Bridge, Aetherius OS, IDE Workspace",
+  "standalone": "independent harness/policy/business engines/storage and authorised third-party or local models; no mandatory Genesis/Aetherius ONE/Agent Bridge dependency"
+ },
+ "ergynth_business_scope": [
+  "CRM",
+  "lead generation/qualification",
+  "customer onboarding",
+  "sales",
+  "quotations",
+  "contracts",
+  "scheduling",
+  "appointments",
+  "finance",
+  "accounting",
+  "invoicing",
+  "banking reconciliation",
+  "procurement",
+  "inventory",
+  "manufacturing",
+  "logistics",
+  "human resources",
+  "marketing",
+  "customer support",
+  "reputation",
+  "customer portals",
+  "business reporting",
+  "forecasting",
+  "risk management",
+  "application generation",
+  "workflow automation"
+ ],
+ "generated_at": "2026-12-26T00:00:00Z",
+ "provenance": {
+  "competitor_claims": "Recorded as research evidence/product self-description only; no competitor source code, protected assets or privately verified implementation details were accessed or copied.",
+  "id_policy": "Deduplicate against the 620 INF requirements, 2,422 atomic candidates, architecture registers and Ergynth work packages before allocating permanent IDs.",
+  "no_proprietary_source_copied": true,
+  "permanent_ids_assigned": false,
+  "source": "Stage 67 owner directive summary of MyCo.com and competing AI platform analysis; the full original attachment was not present in this session workspace, so extraction is limited to the mechanisms listed in the directive and must be reconciled against the complete document when supplied.",
+  "supplementary_handoff": "Stage 68 owner directive detailed research handoff used as supplementary source; original attachment still not ingested."
+ },
+ "qualification_status": {
+  "deduplicated": false,
+  "full_attachment_ingested": false,
+  "implemented": "partial only for listed Stage 66/67 modules",
+  "independently_verified": false,
+  "research_ingested_from_directive_summary": true
+ },
+ "schema": "aetherius.research-capability-integration/v1",
+ "stage": 67,
+ "supplementary_handoff": {
+  "briefing_domains": [
+   "appointments",
+   "tasks",
+   "sales",
+   "revenue",
+   "cash flow",
+   "expenditure",
+   "marketing",
+   "customer satisfaction",
+   "projects",
+   "inventory",
+   "suppliers",
+   "workforce",
+   "security",
+   "websites",
+   "competitors",
+   "compliance deadlines",
+   "AI agent activity",
+   "resource consumption",
+   "opportunities",
+   "risks",
+   "recommended actions"
+  ],
+  "briefing_periods": [
+   "daily",
+   "weekly",
+   "monthly",
+   "quarterly",
+   "annual"
+  ],
+  "communication_channels": [
+   "web chat",
+   "desktop",
+   "iPhone/iPad",
+   "Android",
+   "WhatsApp",
+   "SMS",
+   "Slack",
+   "Microsoft Teams",
+   "Telegram",
+   "Discord",
+   "email",
+   "voice calls",
+   "smart watches",
+   "smart speakers",
+   "smart glasses",
+   "push notifications",
+   "Nostr",
+   "APIs",
+   "webhooks"
+  ],
+  "communication_mechanisms": [
+   "unified inbox",
+   "message classification",
+   "phishing/spam detection",
+   "thread summarisation",
+   "attachment analysis",
+   "customer identification",
+   "lead extraction",
+   "personalised drafting",
+   "multilingual translation",
+   "voice transcription",
+   "shared team inboxes",
+   "escalation",
+   "customer communication histories",
+   "consent management",
+   "delivery/response tracking",
+   "duplicate outreach prevention"
+  ],
+  "competitor_caveat": "Architectural ideas only; no protected source/assets/interfaces copied; claims are research evidence.",
+  "competitor_references": [
+   "MyCo",
+   "Lindy",
+   "Fyxer",
+   "Manus",
+   "Motion",
+   "Relevance AI",
+   "n8n",
+   "Make",
+   "Zapier",
+   "Gumloop",
+   "UiPath",
+   "Microsoft Copilot Studio",
+   "Airtable",
+   "HoneyBook",
+   "Jobber",
+   "HighLevel",
+   "HubSpot",
+   "Clay",
+   "Intercom",
+   "Salesforce Agentforce",
+   "Odoo",
+   "Codex",
+   "Hermes",
+   "OpenCode",
+   "OpenClaw",
+   "Browser Use",
+   "Firecrawl",
+   "Bardeen"
+  ],
+  "connector_caveat": "Pipeline research candidates only; no authenticated access claimed.",
+  "connector_research_categories": {
+   "crm": [
+    "HoneyBook",
+    "Bonsai",
+    "Zoho",
+    "Fireberry"
+   ],
+   "documents": [
+    "Google Drive",
+    "Sheets",
+    "Docs",
+    "Slides",
+    "Dropbox",
+    "Notion"
+   ],
+   "email_calendar": [
+    "Google",
+    "Apple",
+    "Outlook"
+   ],
+   "events": [
+    "Gia"
+   ],
+   "finance": [
+    "QuickBooks",
+    "FreshBooks",
+    "Gusto",
+    "Kick",
+    "Link"
+   ],
+   "forms": [
+    "Airtable",
+    "Google Forms",
+    "Tally",
+    "Stencil"
+   ],
+   "marketing": [
+    "LinkedIn",
+    "Instagram",
+    "Buffer",
+    "Metricool",
+    "Planoly"
+   ],
+   "meetings": [
+    "Fellow",
+    "Granola",
+    "Fathom",
+    "Omi"
+   ],
+   "messaging": [
+    "Slack",
+    "Quo"
+   ],
+   "newsletters": [
+    "Substack",
+    "Flodesk",
+    "Mixmax"
+   ],
+   "project_management": [
+    "Asana",
+    "ClickUp",
+    "Trello",
+    "Jira",
+    "Connecteam"
+   ],
+   "scheduling": [
+    "Calendly",
+    "Acuity"
+   ],
+   "wearables": [
+    "Oura"
+   ],
+   "websites": [
+    "Wix"
+   ]
+  },
+  "ergynth_business_engine_scope": [
+   "executive management",
+   "strategy/objectives",
+   "finance/accounting",
+   "accounts receivable",
+   "accounts payable",
+   "procurement",
+   "banking reconciliation",
+   "treasury",
+   "expenses",
+   "budgeting",
+   "financial reporting",
+   "tax records/exports",
+   "payroll integrations",
+   "subscriptions",
+   "multi-currency reporting",
+   "CRM",
+   "sales",
+   "marketing",
+   "quotations",
+   "contracts",
+   "customer onboarding",
+   "customer portals",
+   "customer support",
+   "reputation",
+   "inventory",
+   "manufacturing",
+   "logistics",
+   "workforce",
+   "legal records",
+   "IT",
+   "R&D",
+   "commerce",
+   "facilities",
+   "forecasting",
+   "business optimisation"
+  ],
+  "ergynth_work_package_refs": "proposed WP-082..WP-101 to be reconciled; not allocated permanent IDs here",
+  "proactive_intelligence": [
+   "continuous authorised business/operational monitoring",
+   "daily intelligent briefings",
+   "opportunity detection",
+   "lead identification",
+   "unanswered communication detection",
+   "follow-up scheduling",
+   "calendar intelligence",
+   "outstanding invoice detection",
+   "customer context",
+   "personalised communication",
+   "recurring jobs",
+   "event-driven notifications",
+   "priority ranking",
+   "conversational configuration",
+   "approval management",
+   "multichannel continuity"
+  ],
+  "scheduling": [
+   "personal/business calendars",
+   "appointment booking",
+   "resource scheduling",
+   "shift planning",
+   "equipment availability",
+   "travel buffers",
+   "time zones",
+   "recurring appointments",
+   "waiting lists",
+   "reminders",
+   "meeting preparation",
+   "cancellation/rescheduling",
+   "conflict resolution",
+   "customer booking portals",
+   "capacity forecasting",
+   "field-service dispatch",
+   "multi-company scheduling"
+  ]
+ }
 }

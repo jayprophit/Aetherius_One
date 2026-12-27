@@ -16,11 +16,11 @@
  "decided_at": "2026-12-27T00:07:39Z",
  "decision": "accepted",
  "evidence": {
-  "assurance_basis": "L2 clean-runner validation report 51956486753 + L3 automated separate review pass with fresh in-process cited test re-execution",
+  "assurance_basis": "L2 fresh clean-runner validation report 52029397537 at commit 0fe9c0912c88 (all cited tests pass) + L3 automated separate review pass with in-process cited test re-execution",
   "assurance_level": "L3",
-  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
-  "clean_runner_report_sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
-  "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "clean_runner_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
   "criteria_binding": {
    "approval_record": "programme/verification/criteria/approvals/INF-081.approval.json",
    "approval_record_sha256": "6e5238ff5b23ab626ef57e9f093c16552a1df30efd71b00e9b68d67162011a1a",
@@ -56,7 +56,7 @@
     "tests_run": 1
    }
   ],
-  "test_run_id": 51956486753
+  "test_run_id": 52029397537
  },
  "findings": [],
  "outstanding_conditions": [],

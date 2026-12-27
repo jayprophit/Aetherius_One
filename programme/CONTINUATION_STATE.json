@@ -1,7 +1,7 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T00:08:01Z",
- "session": "Stage 67 \u2014 Batch A 15 acceptance decisions published (25/620 accepted), Stage66 security hardening, MyCo research work-package registry; continue from here",
+ "generated_at": "2026-12-27T00:28:01Z",
+ "session": "Stage 68 \u2014 25 accepted decisions rebound to fresh clean-runner report 52029397537 at 0fe9c091; DNS rebinding guard; detailed research handoff; continue from here",
  "repository_heads": {
   "Aetherius_One": "Stage 67 on top of Stage 66 main 9270fc1ac3c4c9d07900da064656af6239450a5a182a5833da420d5c40314639 (re-verify remote head)",
   "Genesis": "a35fd5bbd44aea83e0ee458968e981ca48bfc22c (merge of reviewed stage65/genesis-bridge-optional commit 7cba3066; post-merge CI 52027224212 success)",
@@ -58,7 +58,10 @@
   ],
   "register": "programme/verification/ACCEPTANCE_DECISIONS.v1.json",
   "report": "reports/stage67-batch-a-and-hardening.json",
-  "note": "INF-149 intentionally not accepted (distributed multi-host coordination unqualified)."
+  "note": "INF-149 intentionally not accepted (distributed multi-host coordination unqualified).",
+  "fresh_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "fresh_report_run_id": 52029397537,
+  "fresh_report_commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f"
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
@@ -497,6 +500,15 @@
    "tests in harness/tests/test_stage67_hardening.py"
   ],
   "research_registry": "registry/MYCO_AND_COMPETITOR_CAPABILITY_INTEGRATION.json (18 candidate work packages; provenance limited to directive summary; full attachment not present; dedupe/IDs pending)",
+  "additional_spend_gbp": 0
+ },
+ "stage68_delivery": {
+  "fresh_clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "fresh_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "decisions_rebound": 25,
+  "dns_rebinding_guard": true,
+  "supplementary_research_handoff": true,
+  "report": "reports/stage68-fresh-evidence-and-research.json",
   "additional_spend_gbp": 0
  }
 }

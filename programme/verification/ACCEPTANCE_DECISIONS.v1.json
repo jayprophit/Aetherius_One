@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-decisions/v1",
- "generated_at": "2026-12-27T00:07:39Z",
+ "generated_at": "2026-12-27T00:26:58Z",
  "packets_schema": "aetherius.acceptance-review-packets/v1",
  "reports_registry": [
   {
@@ -65,6 +65,27 @@
     "requirements_automated_checks_failed": 0,
     "requirements_accepted": 0
    }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52029397537.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+   "sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+   "run_id": 52029397537,
+   "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
   }
  ],
  "summary": {
@@ -94,7 +115,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-001.json"
   },
@@ -105,7 +126,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-002.json"
   },
@@ -116,7 +137,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-003.json"
   },
@@ -127,7 +148,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-005.json"
   },
@@ -138,7 +159,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-008.json"
   },
@@ -149,7 +170,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage47",
-   "report": "ACCEPTANCE_CHECKS_51946976564.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T13:27:29Z",
    "file": "programme/verification/decisions/INF-022.json"
   },
@@ -171,7 +192,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-025.json"
   },
@@ -182,7 +203,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-026.json"
   },
@@ -193,7 +214,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-028.json"
   },
@@ -204,7 +225,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage53",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T14:28:33Z",
    "file": "programme/verification/decisions/INF-032.json"
   },
@@ -215,7 +236,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage47",
-   "report": "ACCEPTANCE_CHECKS_51946976564.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T13:27:29Z",
    "file": "programme/verification/decisions/INF-047.json"
   },
@@ -226,7 +247,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage49",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T13:49:23Z",
    "file": "programme/verification/decisions/INF-064.json"
   },
@@ -237,7 +258,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-081.json"
   },
@@ -248,7 +269,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-133.json"
   },
@@ -259,7 +280,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-138.json"
   },
@@ -270,7 +291,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-140.json"
   },
@@ -281,7 +302,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-161.json"
   },
@@ -292,7 +313,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage49",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T13:49:23Z",
    "file": "programme/verification/decisions/INF-176.json"
   },
@@ -303,7 +324,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-202.json"
   },
@@ -314,7 +335,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage53",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T14:28:33Z",
    "file": "programme/verification/decisions/INF-296.json"
   },
@@ -325,7 +346,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
-   "report": "ACCEPTANCE_CHECKS_51956486753.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-357.json"
   },
@@ -336,7 +357,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage42",
-   "report": "ACCEPTANCE_CHECKS_51942915696.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T12:20:06Z",
    "file": "programme/verification/decisions/INF-411.json"
   },
@@ -347,7 +368,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage42",
-   "report": "ACCEPTANCE_CHECKS_51946976564.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T12:24:10Z",
    "file": "programme/verification/decisions/INF-412.json"
   },
@@ -358,7 +379,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage42",
-   "report": "ACCEPTANCE_CHECKS_51942915696.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T12:20:06Z",
    "file": "programme/verification/decisions/INF-413.json"
   },
@@ -369,7 +390,7 @@
    "active": true,
    "assurance_level": "L3",
    "reviewer": "pi-review-38848-stage42",
-   "report": "ACCEPTANCE_CHECKS_51942915696.json",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-26T12:20:06Z",
    "file": "programme/verification/decisions/INF-414.json"
   }

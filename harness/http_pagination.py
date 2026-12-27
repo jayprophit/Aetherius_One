@@ -8,9 +8,11 @@ page one and never claims exhaustive retrieval when the budget was hit.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import ipaddress
 import json
 import socket
+import ssl
 import time
 import urllib.parse
 import urllib.request
@@ -39,13 +41,18 @@ class _NextLinkParser(HTMLParser):
 
 
 
-def validate_url(url: str, *, allowed_schemes=("http", "https"), allowed_hosts=None,
-                 block_private=True) -> str:
-    """Validate an outbound URL before request/redirect (SSRF/local-file protections)."""
+def resolve_public_addresses(url: str, *, allowed_schemes=("http", "https"), allowed_hosts=None,
+                             block_private=True, resolver=None) -> tuple:
+    """Resolve and validate an outbound destination; returns (url, host, port, [validated_ips]).
+
+    ``resolver`` is injectable for deterministic tests of DNS changes/rebinding.
+    A fresh resolution/validation is required for every request and redirect.
+    """
     if not isinstance(url, str) or not url.strip():
         raise PaginationError("URL must be a non-empty string")
+    url = url.strip()
     try:
-        p = urllib.parse.urlsplit(url.strip())
+        p = urllib.parse.urlsplit(url)
     except Exception as e:
         raise PaginationError(f"invalid URL: {e}")
     if p.scheme.lower() not in {s.lower() for s in allowed_schemes}:
@@ -59,21 +66,46 @@ def validate_url(url: str, *, allowed_schemes=("http", "https"), allowed_hosts=N
         raise PaginationError(f"host not allowed: {host}")
     if host in ("localhost", "localhost.localdomain") or host.endswith(".local") or host.endswith(".internal"):
         raise PaginationError(f"local host refused: {host}")
+    port = p.port or (443 if p.scheme.lower() == "https" else 80)
     if block_private:
+        resolve = resolver or (lambda h, prt: socket.getaddrinfo(h, prt, type=socket.SOCK_STREAM))
         try:
-            infos = socket.getaddrinfo(host, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM)
+            infos = resolve(host, port)
         except Exception as e:
             raise PaginationError(f"host resolution failed: {host}: {e}")
+        validated = []
         for info in infos:
-            addr = info[4][0]
+            addr = info[4][0] if isinstance(info, tuple) and len(info) > 4 and isinstance(info[4], tuple) else str(info)
+            addr = str(addr).split("%")[0]
             try:
-                ip = ipaddress.ip_address(addr.split("%")[0])
+                ip = ipaddress.ip_address(addr)
             except ValueError:
                 raise PaginationError(f"unparseable resolved address: {addr}")
             if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved
                     or ip.is_unspecified or ip.is_multicast):
                 raise PaginationError(f"private/local/reserved destination refused: {host} -> {addr}")
-    return url.strip()
+            validated.append(addr)
+        if not validated:
+            raise PaginationError("no validated destination address")
+        return url, host, port, validated
+    return url, host, port, []
+
+
+def validate_url(url: str, *, allowed_schemes=("http", "https"), allowed_hosts=None,
+                 block_private=True, resolver=None) -> str:
+    """Validate an outbound URL before request/redirect (SSRF/local-file protections)."""
+    return resolve_public_addresses(url, allowed_schemes=allowed_schemes, allowed_hosts=allowed_hosts,
+                                    block_private=block_private, resolver=resolver)[0]
+
+
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(self, ip, port, server_hostname, timeout=20, context=None):
+        super().__init__(ip, port, timeout=timeout, context=context)
+        self._server_hostname = server_hostname
+
+    def connect(self):
+        sock = socket.create_connection((self.host, self.port), self.timeout)
+        self.sock = self._context.wrap_socket(sock, server_hostname=self._server_hostname)
 
 
 class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -99,26 +131,59 @@ def html_next_link(html: str, base_url: str):
 
 
 def _default_fetch(url, headers=None, timeout=20, retries=2, allowed_schemes=("http", "https"),
-                   allowed_hosts=None, block_private=True, max_redirects=5, max_bytes=5_000_000):
+                   allowed_hosts=None, block_private=True, max_redirects=5, max_bytes=5_000_000,
+                   resolver=None):
+    """Fetch with per-hop DNS validation and IP-pinned connection (rebinding resistant)."""
+    if max_redirects < 0 or max_redirects > 20:
+        raise PaginationError("max_redirects must be 0..20")
+    current = url
     last = None
-    validator = lambda u: validate_url(u, allowed_schemes=allowed_schemes, allowed_hosts=allowed_hosts,
-                                       block_private=block_private)
-    validator(url)
-    opener = urllib.request.build_opener(_SafeRedirectHandler(validator, max_redirects=max_redirects))
     for attempt in range(retries + 1):
+        ok = False
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,text/html;q=0.8", **(headers or {})})
-            with opener.open(req, timeout=timeout) as r:
-                raw = r.read(max_bytes + 1)
-                if len(raw) > max_bytes:
-                    raise PaginationError("response exceeds max_bytes limit")
-                return r.status, raw
+            for hop in range(max_redirects + 1):
+                # Re-resolve and validate on every hop; connect to the validated IP only.
+                cur, host, port, ips = resolve_public_addresses(
+                    current, allowed_schemes=allowed_schemes, allowed_hosts=allowed_hosts,
+                    block_private=block_private, resolver=resolver)
+                parsed = urllib.parse.urlsplit(cur)
+                path = (parsed.path or "/") + (("?" + parsed.query) if parsed.query else "")
+                req_headers = {"User-Agent": UA, "Host": host if parsed.port is None else f"{host}:{parsed.port}",
+                               "Accept": "application/json,text/html;q=0.8", "Connection": "close"}
+                req_headers.update(headers or {})
+                ip = ips[0] if ips else host
+                if parsed.scheme.lower() == "https":
+                    conn = _PinnedHTTPSConnection(ip, port, host, timeout=timeout,
+                                                  context=ssl.create_default_context())
+                else:
+                    conn = http.client.HTTPConnection(ip, port, timeout=timeout)
+                try:
+                    conn.request("GET", path, headers=req_headers)
+                    resp = conn.getresponse()
+                    status = resp.status
+                    resp_headers = dict(resp.getheaders())
+                    if status in (301, 302, 303, 307, 308) and resp_headers.get("Location") or resp_headers.get("location"):
+                        loc = resp_headers.get("Location") or resp_headers.get("location")
+                        if hop >= max_redirects:
+                            raise PaginationError("redirect limit exceeded")
+                        current = urllib.parse.urljoin(cur, loc)
+                        continue
+                    raw = resp.read(max_bytes + 1)
+                    if len(raw) > max_bytes:
+                        raise PaginationError("response exceeds max_bytes limit")
+                    ok = True
+                    return status, raw
+                finally:
+                    conn.close()
+            raise PaginationError("redirect limit exceeded")
         except PaginationError:
             raise
         except Exception as e:
             last = e
             if attempt < retries:
                 time.sleep(min(2 ** attempt, 5))
+                continue
+            break
     raise PaginationError(f"fetch failed: {last}")
 
 def _parse_body(raw):
