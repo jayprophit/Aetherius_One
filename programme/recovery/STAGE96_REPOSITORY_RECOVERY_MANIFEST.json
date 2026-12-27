@@ -248,6 +248,42 @@
     }
    ],
    "note": "Owner independently verified four push-triggered workflows for head 8bb5e204. Separate stage95 apply workflow remains unverified and is not counted. Subsequent Genesis Stage96 commit cbfde94372a13bd1475289b45de0bcf8278dc310 recorded separately."
+  },
+  {
+   "stage": 101,
+   "updated_at": "2026-12-27T18:37:11Z",
+   "repository": "jayprophit/Ergynth",
+   "recovered_verified_main": "4a2b7eee5730858ccdd6177fbf7b842237703542492f9e5334ede7fede8acc5f",
+   "stage101_tenant_qualification_head": "3f2eef439bae00a0f56fbd64f18860535baebd5dcc419f92851b20c6ea0002ed",
+   "resolved_historical_workflow": {
+    "name": "stage95 apply",
+    "run_id": 52144171566,
+    "head": "cf5d4f957273",
+    "status": "completed",
+    "conclusion": "success",
+    "note": "historical queued blocker closed; workflow ran on different commit than recovered main"
+   },
+   "verified_merge_commits": {
+    "pr29": "19c989fdec1b25e56bd9147fa5b067fc58823f88ea63e53aab80495364669485",
+    "pr30": "7b2f266724ae8c05fd5121b19c32abbeab4cb03971a780557f6a2ae187548368",
+    "pr31": "6e02d752451c4ca7888739ba9bf65b9e73c844c81f0caaab48c288221e68a91c"
+   },
+   "database_lifecycle_evidence": "docs/evidence/stage100-db-lifecycle.json",
+   "stage101_tenant_qualification": {
+    "workflow_run_id": 52153490896,
+    "conclusion": "success",
+    "test_file": "server/tests/test_stage101_tenant_isolation.py",
+    "validated": [
+     "session-tenant binding",
+     "cross-tenant token/identity denial",
+     "deterministic tenant-scoped export",
+     "isolated erasure and hash-only privacy receipt",
+     "backup/restore tenant preservation",
+     "concurrent tenant writes isolated",
+     "integrity audit"
+    ]
+   },
+   "note": "Stage96 stale Ergynth head/workflow status superseded; preserve history above."
   }
  ]
 }

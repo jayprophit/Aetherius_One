@@ -1,13 +1,30 @@
 {
  "schema": "aetherius.blocker-register/v1",
- "stage": 97,
- "generated_at": "2026-12-27T17:31:07Z",
+ "stage": 101,
+ "generated_at": "2026-12-27T18:37:11Z",
  "anti_stagnation": [
   {
    "workstream": "Ergynth live database/tenant/provider qualification",
    "consecutive_stages_no_functional_progress": 3,
-   "status": "OPEN",
-   "blocker": "No real database/provider runtime credentials wired into live qualification; do not substitute mocks. Next bounded package: run Ergynth schema init/tenant isolation against actual runtime in isolated environment."
+   "status": "PARTIALLY_RESOLVED",
+   "blocker": "No real database/provider runtime credentials wired into live qualification; do not substitute mocks. Next bounded package: run Ergynth schema init/tenant isolation against actual runtime in isolated environment.",
+   "root_cause": "SQLite WAL lifecycle and tenant isolation now clean-runner qualified; remaining genuine provider inference/AI feature modification and PostgreSQL scaffold",
+   "resolved_components": [
+    "SQLite schema v24 migrations",
+    "backup/restore manifest",
+    "transaction rollback/concurrency",
+    "scoped export",
+    "atomic erasure with hash-only receipt",
+    "session-tenant binding/cross-tenant denial",
+    "backup/restore tenant isolation",
+    "Stage101 clean-runner run 52153490896"
+   ],
+   "remaining": [
+    "genuine provider inference package",
+    "equipment-location AI feature",
+    "project-dependency AI feature",
+    "PostgreSQL optional backend beyond scaffold"
+   ]
   },
   {
    "workstream": "Genuine AI feature modifications",
@@ -60,6 +77,14 @@
   {
    "workstream": "Genesis Stage96 memory benchmark",
    "evidence": "Genesis commit cbfde94372a13bd1475289b45de0bcf8278dc310; docs/evidence/stage96-memory-benchmark.json"
+  },
+  {
+   "blocker": "Ergynth stage95 apply queued workflow",
+   "evidence": "run 52144171566 completed success on cf5d4f957273"
+  },
+  {
+   "blocker": "Ergynth SQLite/tenant lifecycle qualification",
+   "evidence": "Stage101 workflow run 52153490896 success; Stage100 DB evidence"
   }
  ]
 }
