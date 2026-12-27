@@ -13,15 +13,15 @@
    "sha256": "d68e064a1e8569edf3f9631d940729bf89f5f60ed485ee7d8e81a1e1f10bb5e3"
   },
   "backend/server.py": {
-   "bytes": 7975,
-   "sha256": "2a8b75b33e327d7ccb534d0f1209efae9cb620e0f92d92c9d36bec5c4cab8578"
+   "bytes": 7968,
+   "sha256": "cdc0d13bf468c67bca037ae9ec5d5e952f46007742ced38c30187f3538dd67e4"
   },
   "static/index.html": {
    "bytes": 13133,
    "sha256": "e404ab14ee4e1ef5c1b637356ff93fe70894cf9b3d8d422baa9268035bb63722"
   }
  },
- "generated_at": "2026-12-27T11:30:41Z",
+ "generated_at": "2026-12-27T11:36:25Z",
  "generator_version": "stage78-project-research-manager-v1",
  "schema": "aetherius.generation-manifest/v1",
  "spec": {
@@ -117,7 +117,7 @@
     }
    ],
    "constraints": [],
-   "created_at": "2026-12-27T11:30:41Z",
+   "created_at": "2026-12-27T11:36:25Z",
    "deliverables": [
     "working frontend",
     "backend API",

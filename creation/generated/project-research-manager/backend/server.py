@@ -52,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(500, {"error": "internal server error"})
     def _static(self, path):
         rel = "index.html" if path in ("", "/") else path.lstrip("/")
-        if ".." in rel or rel.startswith("/") or "\\\\" in rel: return self._json(404, {"error": "not found"})
+        if ".." in rel or rel.startswith("/") or "\\" in rel: return self._json(404, {"error": "not found"})
         candidate = (STATIC / rel).resolve()
         if STATIC.resolve() not in candidate.parents: return self._json(404, {"error": "not found"})
         if not candidate.is_file(): return self._json(404, {"error": "not found"})
@@ -68,10 +68,10 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/admin/users": return self._json(200, {"users": AUTH.list_users(session)})
             project_ids = AUTH.owned_ids("project", session)
             if path == "/api/projects": return self._json(200, {"projects": DATABASE.list_projects(project_ids)})
-            m = re.fullmatch(r"/api/projects/(\\d+)", path)
+            m = re.fullmatch(r"/api/projects/(\d+)", path)
             if m:
                 pid = int(m.group(1)); AUTH.require_access("project", pid, session); return self._json(200, {"project": DATABASE.get_project(pid)})
-            m = re.fullmatch(r"/api/projects/(\\d+)/notes", path)
+            m = re.fullmatch(r"/api/projects/(\d+)/notes", path)
             if m:
                 pid = int(m.group(1)); AUTH.require_access("project", pid, session); return self._json(200, {"notes": DATABASE.list_notes(pid)})
             return self._json(404, {"error": "not found"})
@@ -88,11 +88,11 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/auth/logout": AUTH.logout(self._token()); return self._json(200, {"ok": True}, self._cookie("", clear=True))
             if path == "/api/projects":
                 p = DATABASE.create_project(body.get("name"), body.get("description", "")); AUTH.claim("project", p["id"], session["id"]); AUTH.audit(session["id"], "project_created", p["id"]); return self._json(201, {"project": p})
-            m = re.fullmatch(r"/api/projects/(\\d+)/tasks", path)
+            m = re.fullmatch(r"/api/projects/(\d+)/tasks", path)
             if m:
                 pid = int(m.group(1)); AUTH.require_access("project", pid, session)
                 t = DATABASE.create_task(pid, body.get("title"), body.get("status", "todo")); AUTH.audit(session["id"], "task_created", t["id"]); return self._json(201, {"task": t, "project": DATABASE.get_project(pid)})
-            m = re.fullmatch(r"/api/projects/(\\d+)/notes", path)
+            m = re.fullmatch(r"/api/projects/(\d+)/notes", path)
             if m:
                 pid = int(m.group(1)); AUTH.require_access("project", pid, session)
                 n = DATABASE.add_note(pid, body.get("content")); AUTH.audit(session["id"], "note_created", n["id"]); return self._json(201, {"note": n})
@@ -102,7 +102,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         try:
             body = self._body(); session = self._auth(); self._require_csrf(session)
-            m = re.fullmatch(r"/api/tasks/(\\d+)", path)
+            m = re.fullmatch(r"/api/tasks/(\d+)", path)
             if not m: return self._json(404, {"error": "not found"})
             tid = int(m.group(1)); pid = DATABASE.task_project_id(tid); AUTH.require_access("project", pid, session)
             t = DATABASE.update_task(tid, status=body.get("status"), title=body.get("title")); AUTH.audit(session["id"], "task_updated", tid); return self._json(200, {"task": t, "project": DATABASE.get_project(pid)})
