@@ -13,14 +13,14 @@
    "verdict": "pass"
   }
  },
- "decided_at": "2026-12-27T02:44:14Z",
+ "decided_at": "2026-12-27T09:36:21Z",
  "decision": "accepted",
  "evidence": {
-  "assurance_basis": "L2 fresh clean-runner report 52046012633 at commit e7419766... (all 58 cited tests pass, 34/34 automated checks) + L3 automated same-family reviewer declared, not human.",
+  "assurance_basis": "L2 fresh clean-runner report 52088933010 at commit 7c49123a... (all cited tests pass; 39/39 automated checks) + L3 automated same-family reviewer declared, not human.",
   "assurance_level": "L3",
-  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52046012633.json",
-  "clean_runner_report_sha256": "33e241b35a47fe4233e2217ed13b45641898203e693d071104b35200ee5a18a7",
-  "commit": "e7419766748e252caa15eebae1cd31fdb5d0bc55c8d04ddf257b717701ed3904",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52088933010.json",
+  "clean_runner_report_sha256": "29ba638c3cb3aff858dc7a5d2cd61d06a29f6f39d209930e2ea2bb64f213564b",
+  "commit": "7c49123a6ce018ff39c8e535fbf36617384022047e1d503e7ee240396313151e",
   "criteria_binding": {
    "approval_record": "programme/verification/criteria/approvals/INF-004.approval.json",
    "approval_record_sha256": "64d43068aef2fef824ad4c85ca994d3f05b725fb1d91684707619aad738aa4ac",
@@ -31,7 +31,7 @@
   },
   "implementation_files": {
    ".github/workflows/independent-acceptance.yml": "fa559d6f68e854af0b6b9410291d9c0c732b852f8ed410b98081b762db27d401",
-   ".github/workflows/typescript-evidence.yml": "d89f89e829f4a4ab50d07f05725bf52d1cfed389c168408377a9f60ac948f9ec",
+   ".github/workflows/typescript-evidence.yml": "450f71c9affbba8480cc4de51c64c2e20a7827c09e354f193d9e4bde955000eb",
    "extensions/repo_batch.ts": "608d148203ba0b558095f244f6b5204469847c326f313c8f194fb50f22124688",
    "harness/tests/test_ts_repo_batch_runtime.py": "7a03591e94f34901665ff336e293b67375630addc82ee0c3fdfffbfcf9b78037",
    "package.json": "91f37507229e01547f5152962c06063c6f6c9a358cd1053458021a12dd2160d0",
@@ -47,7 +47,7 @@
    "pi-ai": "0.74.2",
    "tsx": "4.x"
   },
-  "test_run_id": 52046012633,
+  "test_run_id": 52088933010,
   "typescript_runtime_command": "npx --no-install tsx --test tests-ts/repo_batch.test.ts",
   "typescript_runtime_workflow_run": 52045645670
  },
