@@ -1,0 +1,59 @@
+name: inf149-multihost-qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+env:
+  INF149_BRANCH: inf149-leases-${{ github.run_id }}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create dedicated lease-state branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/inf149_prepare_branch.py
+  hosts:
+    needs: prepare
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        host: [host-a, host-b]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run multi-host lease probe on ${{ matrix.host }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/inf149_multihost_probe.py --role "${{ matrix.host }}" --out "inf149-${{ matrix.host }}.json"
+      - name: Upload host probe evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inf149-${{ matrix.host }}
+          path: inf149-${{ matrix.host }}.json
+  verify:
+    needs: hosts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download host probe evidence
+        uses: actions/download-artifact@v4
+        with:
+          pattern: inf149-host-*
+          path: inf149-results
+          merge-multiple: true
+      - name: Verify separate hosts and authoritative lease state
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          INF149_BRANCH: ${{ env.INF149_BRANCH }}
+        run: python3 tools/inf149_verify.py --results inf149-results --out inf149-report.json
+      - name: Upload qualification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: inf149-qualification-report
+          path: inf149-report.json
