@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-decisions/v1",
- "generated_at": "2026-12-27T13:53:47Z",
+ "generated_at": "2026-12-27T14:34:11Z",
  "packets_schema": "aetherius.acceptance-review-packets/v1",
  "reports_registry": [
   {
@@ -275,12 +275,33 @@
     "requirements_automated_checks_failed": 0,
     "requirements_accepted": 0
    }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52123399791.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52123399791.json",
+   "sha256": "2b234bfe8aba987ed2a57571aeaa3f63341fe0bc5ff0586d6d4ca39e59811e75",
+   "run_id": 52123399791,
+   "commit": "2300ad3b8f2c726f8ae728fd48576f14097d05218936430073b2c70f26c1510e",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 76,
+    "distinct_tests_passed": 76,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 47,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
   }
  ],
  "summary": {
-  "requirements_with_criteria": 44,
-  "decisions_recorded": 43,
-  "accepted": 43,
+  "requirements_with_criteria": 47,
+  "decisions_recorded": 46,
+  "accepted": 46,
   "accepted_with_conditions": 0,
   "returned_for_remediation": 0,
   "rejected": 0,
@@ -288,10 +309,10 @@
   "stale_decisions": 0,
   "superseded_decisions": 0,
   "invalid_decisions": 0,
-  "active_accepted": 43,
-  "historical_accepted_decisions": 43,
+  "active_accepted": 46,
+  "historical_accepted_decisions": 46,
   "decision_states": {
-   "current": 43
+   "current": 46
   },
   "requirements_total_population": 620
  },
@@ -572,6 +593,17 @@
    "file": "programme/verification/decisions/INF-120.json"
   },
   {
+   "requirement_id": "INF-122",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage88-batch5-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52123399791.json",
+   "decided_at": "2026-12-27T14:34:10Z",
+   "file": "programme/verification/decisions/INF-122.json"
+  },
+  {
    "requirement_id": "INF-133",
    "decision": "accepted",
    "state": "current",
@@ -647,6 +679,28 @@
    "report": "ACCEPTANCE_CHECKS_52029397537.json",
    "decided_at": "2026-12-27T00:07:39Z",
    "file": "programme/verification/decisions/INF-161.json"
+  },
+  {
+   "requirement_id": "INF-167",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage88-batch5-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52123399791.json",
+   "decided_at": "2026-12-27T14:34:10Z",
+   "file": "programme/verification/decisions/INF-167.json"
+  },
+  {
+   "requirement_id": "INF-168",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage88-batch5-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52123399791.json",
+   "decided_at": "2026-12-27T14:34:10Z",
+   "file": "programme/verification/decisions/INF-168.json"
   },
   {
    "requirement_id": "INF-176",

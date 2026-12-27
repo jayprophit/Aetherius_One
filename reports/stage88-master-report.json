@@ -1,0 +1,47 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 88,
+ "date": "2026-12-27T14:36:00Z",
+ "baseline_commit": "a2495eabf66d9c28e61554229d68a36841354ed04b683d1b71ea6c71f008d091",
+ "implementation_commit": "2300ad3b8f2c726f8ae728fd48576f14097d05218936430073b2c70f26c1510e",
+ "status": "Stage 88 meaningful acceptance advance 43 -> 46/620 plus Ergynth AI adapter contract implementation; live Ergynth inference integration still requires runtime/provider binding",
+ "workstreams": {
+  "Ergynth_AI_adapter": {
+   "status": "EXECUTABLE_CONTRACT_IMPLEMENTED_TESTED_NOT_LIVE_QUALIFIED",
+   "files": ["harness/ergynth_adapter.py", "harness/tests/test_ergynth_adapter.py"],
+   "implementation": [
+    "Versioned aetherius.ai-engineering/v1 service with typed dispatch, token capability authorisation, token budget/zero-additional-spend enforcement, structured errors and candidate persistence (0600)",
+    "ErgynthBackend path-based loader for actual Ergynth server.fullstack_ai.generate_fullstack_ai without copying source; preserves standalone operation; requires Ergynth-compatible SQLite connection/tenant/authorised credentials for live generation",
+    "Operations implemented: discover_capabilities, generate_project (contract/wrapper), inspect_project, validate_candidate (structural scope), promote_candidate, restore_version, retrieve_provenance; unsupported/live-dependent operations return explicit structured errors",
+    "Candidate version store with promotion and restoration; provenance persistence; unsafe generated paths rejected",
+    "Actual Ergynth main fullstack_ai.py retrieved and inspected (SHA-256 fe0f127e...); real module not executed live because runtime connection/provider credentials are not available in this execution"
+   ],
+   "tests": "4 adapter contract tests pass locally; fixture backend is explicitly fake and not claimed as genuine AI inference",
+   "limitations": ["live Ergynth provider inference not executed", "modify_project/generate_patch/execute_tests/repair_candidate live runtime binding not qualified", "model/provider discovery runtime binding not completed"]
+  },
+  "Batch5_acceptance": {
+   "status": "QUALIFIED_AND_ACCEPTED_3_REQUIREMENTS",
+   "criteria_document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_5.json",
+   "clean_runner_run_id": 52123399791,
+   "clean_runner_result": "76/76 distinct cited tests passed; 47/47 automated requirement checks passed",
+   "accepted_requirements": {
+    "INF-167": "Offline synchronisation (portable protocol scope: durable offline queues, delayed delivery, journal pagination/tombstones, migration)",
+    "INF-168": "Cross-device conflict resolution (explicit conflict refusal, newest retrieval, reconciled update; two independent device identities)",
+    "INF-122": "Permission revocation (device revocation of active/queued actions, capability escalation refusal, approval capability gate)"
+   },
+   "new_permanent_regression_test": "harness/tests/test_cross_device.py::CrossDeviceTests.test_batch5_two_device_offline_reconcile_and_handover",
+   "exclusions_recorded": ["physical devices", "native clients", "hardware-backed keys", "production transport", "automatic merge/owner resolution UI", "non-device permission revocation boundaries"],
+   "acceptance_after": {"accepted": 46, "total": 620, "percent": 7.42, "awaiting_review": 1, "awaiting_review_ids": ["INF-027"], "stale_decisions": 0, "invalid_decisions": 0}
+  },
+  "workstreams_not_executed": [
+   "Genuine AI feature-level modification of authenticated generated applications (equipment location, project dependency) not implemented",
+   "Discovery phase two AST/source validator not implemented; Stage87 discovery report preserved",
+   "Native iPadOS/Android companions and hardware-backed credentials not implemented",
+   "IDE-Workspace/Poietek/Universal-Bridge functional absorption and source retirement not advanced",
+   "Four Hive Mind runtime adapters, Agent-Bridge real cross-runtime, kernel/AUDF, Genesis, MAT not advanced"
+  ]
+ },
+ "acceptance": {"baseline": 43, "new": 3, "accepted": 46, "total": 620, "percent": 7.42, "remaining": 574},
+ "additional_expenditure_gbp": 0,
+ "assurance": {"new_acceptances": "L2 clean-runner 52123399791 + L3 automated same-family review declared not human", "not_claimed": ["live AI generation", "physical-device qualification", "milestone 62/620"]}
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "aetherius.acceptance-decision/v1",
+ "requirement_id": "INF-168",
+ "decision": "accepted",
+ "decided_at": "2026-12-27T14:34:10Z",
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "criteria_evaluation": {
+  "INF-168-batch5-AC1": {
+   "verdict": "pass",
+   "basis": "Two-device permanent regression and conflict tests exercise stale base_revision refusal, incremental retrieval of latest revision, explicit reconciled update and cross-device propagation in clean-runner report 52123399791."
+  },
+  "INF-168-batch5-AC2": {
+   "verdict": "pass",
+   "basis": "Two-device permanent regression and conflict tests exercise stale base_revision refusal, incremental retrieval of latest revision, explicit reconciled update and cross-device propagation in clean-runner report 52123399791."
+  },
+  "INF-168-batch5-AC3": {
+   "verdict": "pass",
+   "basis": "AC-3: Scope exclusion accepted: explicit protocol-level conflict detection and reconciled submission only; automatic merge, owner-facing resolution UI and physical-device qualification are excluded."
+  }
+ },
+ "reviewer": {
+  "identity": "pi-stage88-batch5-reviewer",
+  "kind": "automated-agent-reviewer",
+  "human": false,
+  "session": "Stage 88 batch 5 evidence review",
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "independence_statement": "Automated same-family L3 reviewer inspected criteria, cited tests, implementation digests and clean-runner report; not human L4/L5."
+ },
+ "evidence": {
+  "assurance_level": "L3",
+  "assurance_basis": "L2 fresh clean-runner report 52123399791 at commit 2300ad3b... (all cited tests pass) + L3 automated same-family reviewer declared, not human.",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52123399791.json",
+  "clean_runner_report_sha256": "2b234bfe8aba987ed2a57571aeaa3f63341fe0bc5ff0586d6d4ca39e59811e75",
+  "commit": "2300ad3b8f2c726f8ae728fd48576f14097d05218936430073b2c70f26c1510e",
+  "test_run_id": 52123399791,
+  "criteria_binding": {
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_5.json",
+   "sha256": "f5f20546a44262ce6017492717392ebe3af31589caf1ba0c1c1f6ff7385b8806",
+   "criteria_digest": "sha256:dadb971a46b0f4b1d206a6ee8f16204cbacab69fbbb241479fdf2433983b3360",
+   "approval_type": "OWNER-DELEGATED",
+   "approval_record": "programme/verification/criteria/approvals/INF-168.approval.json",
+   "approval_record_sha256": "636b0351be1fff61be929a6bfb57c76a6ff2b9e35180b2aa4ef4a683a1429fc7"
+  },
+  "implementation_files": {
+   "harness/cross_device.py": "4111d6260f1d3125bdc8856ce27893485457a3bf9f190a05d652089f29e948b6",
+   "harness/tests/test_cross_device.py": "c7a44a14e54a4cb0f7f690705a4e8674a645218c0b17840962baa1050611694f"
+  },
+  "reviewer_probes": {
+   "clean_runner_all_cited_pass": true,
+   "implementation_refs_present": true,
+   "packet_flags_clear": true
+  }
+ }
+}

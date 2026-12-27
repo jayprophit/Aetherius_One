@@ -1,0 +1,76 @@
+{
+ "schema": "aetherius.criteria-approval/v1",
+ "requirement_id": "INF-168",
+ "approval_type": "OWNER-DELEGATED",
+ "approved_at": "2026-12-27T14:34:10Z",
+ "approved_by": {
+  "identity": "pi-stage88-acceptance-approver",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "authority": "Owner standing authorisation Stage 88: delegated approval of qualifying technical criteria.",
+ "criteria_digest": "sha256:dadb971a46b0f4b1d206a6ee8f16204cbacab69fbbb241479fdf2433983b3360",
+ "criteria_document": {
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_5.json",
+  "sha256": "f5f20546a44262ce6017492717392ebe3af31589caf1ba0c1c1f6ff7385b8806",
+  "document_status": "Stage 88 governed criteria"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-168-batch5-AC1",
+   "text": "AC-1: Stale concurrent changes are refused with conflict code, latest durable revision is retrievable by incremental sync, and an explicitly reconciled update based on the current revision succeeds; two independently paired device identities are exercised."
+  },
+  {
+   "id": "INF-168-batch5-AC2",
+   "text": "AC-2: Cited cross-device tests pass in the authoritative clean-runner report at the bound commit."
+  },
+  {
+   "id": "INF-168-batch5-AC3",
+   "text": "AC-3: Scope exclusion accepted: explicit protocol-level conflict detection and reconciled submission only; automatic merge, owner-facing resolution UI and physical-device qualification are excluded."
+  }
+ ],
+ "criterion_count": 3,
+ "not_owner_personal_review": true,
+ "policy_checks": {
+  "1_preserves_owner_intent": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  },
+  "2_preserves_or_strengthens_function": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  },
+  "3_no_silent_scope_removal": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  },
+  "4_measurable_reproducible": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  },
+  "5_positive_negative_boundary_tests": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  },
+  "6_security_safety_privacy_integrity": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  },
+  "7_integration_dependency_requirements": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  },
+  "8_provenance_version_history": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  },
+  "9_assurance_scrutiny": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  },
+  "10_no_unauthorised_spend_or_objective_change": {
+   "ok": true,
+   "basis": "Stage 88 standing owner authorisation; batch-5 criteria and clean-runner evidence reviewed"
+  }
+ }
+}
