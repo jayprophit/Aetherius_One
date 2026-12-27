@@ -1,17 +1,17 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T03:04:12Z",
- "session": "Stage 74 \u2014 Genesis-Model functionally absorbed (14 tests/77 cases + 16 canonical pass), deleted and verified 404; Universal-Bridge licensing resolved for owner-controlled profiles; 8 profiles integrated into Agent-Bridge; 34/620 accepted; IDE/Poietek pending",
+ "generated_at": "2026-12-27T08:18:08Z",
+ "session": "Stage 75 \u2014 Agent-Bridge CI success; kernel ISA v2 bridge implemented (final run pending); evidence dependency tool; Ergynth ledger reconciliation; computer-use checkpoint/resume; Genesis LR experiment; acceptance 34/620; consolidation retirement 1/4",
  "repository_heads": {
-  "Aetherius_One": "pending Stage 74 report commit",
+  "Aetherius_One": "pending Stage75 commit",
   "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
-  "Aetherius-OS": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
+  "Aetherius-OS": "e8c76b9dc30d0436db6def37f3f3883f56d62d86",
   "Agent-Bridge": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
   "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
   "Genesis-Model": "b5a66df26582",
   "IDE-Workspace": "f6ae5725defb",
   "note": "re-verify remote heads before acting; other agents move branches",
-  "Ergynth": "01361ec38a321e5cc41c452b1ee62f9003da339a4d183ce142c181f494e6bcb2"
+  "Ergynth": "eea6d530556508968930c90279427450359a94e0c5824f78b70f0f32210e7839"
  },
  "acceptance": {
   "accepted": [
@@ -66,11 +66,11 @@
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
-  "python3 tools/acceptance_review.py --check",
-  "Genesis migration qualification workflow dispatch",
-  "Agent-Bridge: python3 -m unittest tests.test_universal_bridge_profile_registry",
-  "continue IDE-Workspace/Poietek functional migration",
-  "resolve INF-027 and next 25 batch"
+  "Verify Aetherius-OS isa-v2-kernel-qualification final run",
+  "python3 tools/evidence_dependencies.py --root .",
+  "python3 -m unittest harness.tests.test_evidence_dependencies harness.tests.test_computer_use_checkpoint harness.tests.test_computer_use_adapter",
+  "Ergynth: python3 -m unittest test_business_reconciliation test_business_multiprocess test_business_integration",
+  "resolve INF-027 and execute next 25 batch"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -643,7 +643,7 @@
   "accepted_total": 30,
   "additional_spend_gbp": 0
  },
- "stage": 74,
+ "stage": 75,
  "stage72_delivery": {
   "accepted_total": 32,
   "newly_accepted": [
@@ -695,5 +695,17 @@
   "licensing_decision": "programme/consolidation/LICENSE_DECISIONS.json",
   "registry": "programme/consolidation/STAGE73_RETIREMENT_REGISTRY.json",
   "additional_spend_gbp": 0
+ },
+ "stage75_delivery": {
+  "acceptance": 34,
+  "new_acceptance": [],
+  "agent_bridge_ci": 52047925521,
+  "ergynth_ci": 52079814393,
+  "genesis_lr_run": 52079621631,
+  "os_kernel_final_run": 52080232362,
+  "evidence_dependencies_tool": "tools/evidence_dependencies.py",
+  "ergynth_reconcile_commit": "eea6d530556508968930c90279427450359a94e0c5824f78b70f0f32210e7839",
+  "additional_spend_gbp": 0,
+  "os_kernel_ok": true
  }
 }

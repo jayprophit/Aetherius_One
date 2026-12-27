@@ -1,0 +1,11 @@
+{
+ "classification": "VIRTUAL_DISPLAY_XVFB checkpointed session; not physical desktop",
+ "generated_at": "2026-12-27T08:17:34Z",
+ "new_implementation": [
+  "tools/computer_use_session.py persistent checkpoint/resume with plan digest binding and atomic 0600 checkpoint",
+  "harness/tests/test_computer_use_checkpoint.py 3 tests"
+ ],
+ "preserved": "Stage73 Xvfb qualification run 52044835860",
+ "schema": "aetherius.stage75-computer-use-resume/v1",
+ "tests": "6 tests passed (3 checkpoint + 3 adapter) locally"
+}

@@ -1,0 +1,47 @@
+{
+ "checks": {
+  "cancel_accepted": true,
+  "cancel_polled": true,
+  "discover_kernel_backends": true,
+  "hybrid_first_is_binary": true,
+  "hybrid_second_is_quantum": true,
+  "kernel_complete_accepted": true,
+  "kernel_poll_completed": true,
+  "kernel_scheduled_running": true,
+  "kernel_submit_queued": true,
+  "quantum_simulated_completed": true,
+  "recover_polled_eio": true,
+  "recover_running_failed": true,
+  "stale_fence_rejected": true,
+  "ternary_descriptor_simulated": true,
+  "worker_ternary_executed": true
+ },
+ "classification": "NATIVE_KERNEL_HOST_HARNESS_WITH_SOFTWARE_TERNARY_WORKER",
+ "kernel_error_codes": {
+  "AETHER_EDENIED": -13,
+  "AETHER_EIO": -8
+ },
+ "kernel_sources": [
+  "native/kernel/kernel/compute.c",
+  "native/kernel/kernel/syscall.c",
+  "native/kernel/kernel/sched.c"
+ ],
+ "ok": true,
+ "physical_quantum_hardware": false,
+ "physical_ternary_hardware": false,
+ "polls": {
+  "recover_poll": [
+   "POLL_OK",
+   "503",
+   "3",
+   "11780853675247796227",
+   "0",
+   "-8",
+   "3",
+   "7"
+  ]
+ },
+ "schema": "aetherius.isa-v2-kernel-qualification/v1",
+ "timestamp": "2026-12-27T08:17:27Z",
+ "worker": "services/isa_v2_compute_worker.py"
+}

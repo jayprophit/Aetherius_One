@@ -1,0 +1,229 @@
+{
+ "acceptance": {
+  "clean_runner_report_latest": "programme/verification/ACCEPTANCE_CHECKS_52046012633.json",
+  "inf027": "unresolved",
+  "new_this_stage": [],
+  "next_25_batch": "not executed; no unsupported acceptance",
+  "percent": 5.48,
+  "population": 620,
+  "remaining": 586,
+  "total": 34
+ },
+ "agent_bridge_ci": {
+  "commit": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+  "conclusion": "success",
+  "run_id": 52047925521,
+  "status": "completed"
+ },
+ "baseline_verification": {
+  "Aetherius-OS": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
+  "Aetherius_One": "7c3b79d8611445c3be421b2243bc432fe0d0b618dd91a854359b11108f605590",
+  "Agent-Bridge": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+  "Ergynth": "01361ec38a321e5cc41c452b1ee62f9003da339a4d183ce142c181f494e6bcb2",
+  "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
+  "acceptance_before": 34,
+  "genesis_model_retired": true
+ },
+ "blockers": {
+  "remaining": [
+   "INF-027 unresolved",
+   "next 25 batch not executed",
+   "IDE-Workspace 240 unique not integrated",
+   "Poietek 891 unique not integrated",
+   "Universal-Bridge native C++ not migrated",
+   "federated independent Hive Minds not implemented",
+   "LEAD-B production-quality generation not achieved"
+  ],
+  "resolved_new": [
+   "Agent-Bridge CI verified success",
+   "Universal-Bridge owner licensing closure for profiles",
+   "Ergynth ledger reconciliation added",
+   "kernel host bridge built/wired"
+  ]
+ },
+ "consolidation": {
+  "canonical": [
+   "Ergynth",
+   "Aetherius_One",
+   "Aetherius-OS",
+   "Genesis",
+   "Agent-Bridge",
+   "Materials-Atlas-Table-Codex---MAT",
+   "hive-mind-rea-template"
+  ],
+  "deleted_count": 1,
+  "genesis_model": "deleted verified; post-delete migration qualification run 52048050157 success",
+  "ide_workspace": {
+   "functional_integration_new": 0
+  },
+  "poietek": {
+   "functional_integration_new": 0
+  },
+  "remaining_retiring": [
+   "Universal-Bridge",
+   "IDE-Workspace",
+   "Poietek"
+  ],
+  "retired": [
+   "Genesis-Model"
+  ],
+  "retirement_pct": 25.0,
+  "retiring_total": 4,
+  "universal_bridge": {
+   "ci": "Agent-Bridge ci 52047925521 success",
+   "integrated": [
+    "8 profile/platform contracts",
+    "profile_registry.py",
+    "3 tests"
+   ],
+   "license": "owner-controlled profile/protocol data relicensed for consolidation; original notice retained",
+   "native_cpp": "still pending per-file rights audit and functional migration"
+  }
+ },
+ "evidence_dependencies": {
+  "auto_accept": false,
+  "current_accepted": 34,
+  "current_affected": 0,
+  "implemented": true,
+  "tests": 5
+ },
+ "generated_at": "2026-12-27T08:18:08Z",
+ "hive_mind": {
+  "independent_hive_minds_required": [
+   "Genesis",
+   "Aetherius_One",
+   "Aetherius-OS",
+   "Ergynth"
+  ],
+  "new_implementation": [],
+  "shared_repo": "hive-mind-rea-template",
+  "status": "architectural requirement preserved; no federated Hive Mind implementation completed this stage"
+ },
+ "kernel_isa_v2": {
+  "contract_checks": [
+   "DISCOVER 3 backends",
+   "ternary descriptor simulated flags",
+   "submit queued",
+   "next running",
+   "worker dot execution",
+   "complete/poll",
+   "stale fence denied",
+   "cancel",
+   "recover EIO -8",
+   "binary/quantum-simulated hybrid ordering"
+  ],
+  "hardware_claims": {
+   "physical_quantum": false,
+   "physical_ternary": false
+  },
+  "implementation": "native/kernel/tests/kernel_compute_bridge.c + tools/isa_v2_kernel_qualification.py"
+ },
+ "knowledge": {
+  "bytes_scanned": 18139695,
+  "documents_scanned": 382,
+  "exact_duplicate_groups": 2,
+  "myco": {
+   "allocated_permanent_ids": 0,
+   "candidate_count": 18,
+   "dedupe_status_counts": {
+    "partial_stage66_67_hardening": 1,
+    "partial_stage66_http_pagination": 1,
+    "pending": 15,
+    "pending_against_INF_and_atomic_candidates": 1
+   },
+   "missing_original_attachment_preserved": true,
+   "sha256": "886ec1c04d18a48484ab5f2dd47b16d59955d5ecb0c3821fcda5e5afb6792bd3",
+   "source": "registry/MYCO_AND_COMPETITOR_CAPABILITY_INTEGRATION.json"
+  },
+  "near_duplicate_groups": 10,
+  "references": 684,
+  "unregistered_requirement_references": 0
+ },
+ "leads": {
+  "LEAD-A": {
+   "new": [
+    "automatic evidence dependency analysis tool + 5 tests",
+    "knowledge false-positive bug fix"
+   ],
+   "preserved": [
+    "34 accepted decisions"
+   ]
+  },
+  "LEAD-B": {
+   "conclusion": "lower LR underperformed; generation still degraded; qualification only",
+   "new": [
+    "controlled learning-rate experiment run 52079621631 at fixed 600 steps: LR 7.5e-4 ppl 69.63 vs 1.5e-3 ppl 50.28; checkpoint f1cae13c..."
+   ],
+   "preserved": [
+    "all prior qualification baselines"
+   ]
+  },
+  "LEAD-C": {
+   "new": [
+    "persistent checkpoint/resume session runner with action-plan digest and atomic 0600 checkpoint",
+    "3 checkpoint tests + existing adapter tests pass"
+   ],
+   "preserved": [
+    "Xvfb qualification run 52044835860"
+   ]
+  },
+  "LEAD-D": {
+   "new": [
+    "read-only authoritative business ledger reconciliation (duplicate sales, paid/balance mismatches, overpayments) exposed via /api/business/action reconcile",
+    "2 tests; local bridge suite 19 tests pass",
+    "Ergynth CI run 52079814393 success on eea6d530..."
+   ],
+   "preserved": [
+    "flock multiprocess lock and business APIs"
+   ]
+  },
+  "LEAD-E": {
+   "classification": "native kernel host harness + software ternary worker; no physical ternary/quantum hardware",
+   "kernel_bridge_commit": "e8c76b9dc30d0436db6def37f3f3883f56d62d86",
+   "new": [
+    "native kernel compute bridge compiled from real compute.c/syscall.c/sched.c and kernel-issued line protocol",
+    "ISA v2 ternary software worker execution through kernel submit/next/complete/poll/cancel/fence/recover/hybrid scheduling qualification workflow"
+   ],
+   "qualification_report": "reports/stage75-isa-v2-kernel-qualification.json",
+   "qualification_run": 52080232362,
+   "status": "qualified: workflow 52080232362 success on commit e8c76b9dc30d0436db6def37f3f3883f56d62d86; 15/15 checks true"
+  },
+  "LEAD-F": {
+   "new": [
+    "fixed CAP-INF capability IDs being misclassified as requirement refs; reports excluded from self-scan",
+    "rerun knowledge report: 382 docs, 684 references, 0 unregistered requirement refs, 2 exact and 10 near-duplicate groups",
+    "MyCo 18 candidates tracked, 0 permanent IDs; original attachment missing"
+   ],
+   "report": "reports/stage75-knowledge-reconciliation.json"
+  }
+ },
+ "next_priorities": [
+  "Verify final kernel ISA v2 workflow pass and preserve report",
+  "Migrate Universal-Bridge native components after per-file rights audit",
+  "Functionally migrate IDE-Workspace workspace groups",
+  "Execute next 25 requirements and INF-027",
+  "Implement federated independent Hive Mind contracts in four canonical projects",
+  "Advance Genesis tokenisation/data/instruction evaluation"
+ ],
+ "provider": {
+  "additional_spend_gbp": 0,
+  "usage_stage74": {
+   "monthly": 44,
+   "rolling": 11,
+   "weekly": 75
+  }
+ },
+ "schema": "aetherius.stage75-master-report/v1",
+ "stage": 75,
+ "tests": {
+  "aetherius_one": "final validate pending commit",
+  "agent_bridge_ci": "success 52047925521",
+  "ergynth_ci": "success 52079814393",
+  "genesis_lr": "run 52079621631 success",
+  "local_computer_use": "6/6",
+  "local_ergynth_bridge": "19/19",
+  "local_evidence_dependencies": "5/5",
+  "local_knowledge": "1/1",
+  "os_kernel_isa_v2": "workflow 52080232362 success; report ok=True"
+ }
+}

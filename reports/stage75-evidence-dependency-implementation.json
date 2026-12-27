@@ -1,0 +1,19 @@
+{
+ "current_analysis": {
+  "affected": 0,
+  "changed_files": 0,
+  "current": 34,
+  "missing_files": 0
+ },
+ "generated_at": "2026-12-27T08:17:34Z",
+ "implemented": [
+  "tools/evidence_dependencies.py requirement-to-file/report graph",
+  "changed/missing implementation/test file and report detection",
+  "impact_of_changes for supplied path sets",
+  "renew_binding validation of fresh report digest without auto-acceptance",
+  "CLI JSON report"
+ ],
+ "policy": "Analysis only. Never auto-accepts; preserves historical decisions and requires fresh clean-runner evidence + review for rebinding.",
+ "schema": "aetherius.stage75-evidence-dependency-implementation/v1",
+ "tests": "5/5 unit tests pass: unrelated change preserved; relevant impl/test change affected; deleted evidence; renewal digest check; deterministic concurrent changes"
+}

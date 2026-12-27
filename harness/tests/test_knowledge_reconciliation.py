@@ -28,6 +28,8 @@ class KnowledgeReconciliationTests(unittest.TestCase):
             self.assertTrue(rec["INF-001"]["registered_in_crosswalk"])
             self.assertFalse(rec["INF-999"]["registered_in_crosswalk"])
             self.assertIn("No source discarded", r["policy"])
+            # CAP-INF-0007 is a capability id, not a requirement reference
+            self.assertNotIn("INF-0007", r["unregistered_requirement_references"])
 
 if __name__ == "__main__":
     unittest.main()

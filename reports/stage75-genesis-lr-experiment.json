@@ -1,0 +1,37 @@
+{
+ "commit": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
+ "comparison": {
+  "stage72_loss": 3.4378,
+  "stage72_lr_1.5e-3_600_steps_perplexity": 50.2778,
+  "stage75_loss": 3.985,
+  "stage75_lr_7.5e-4_600_steps_perplexity": 69.6295
+ },
+ "conclusion": "Lower LR at fixed 600 steps underperformed the 1.5e-3 baseline (perplexity 69.63 vs 50.28; bits/byte 2.819 vs 2.602); generation remains degraded token-level text. Qualification model only, not production weights.",
+ "controlled_variable": "learning_rate (7.5e-4 vs 1.5e-3)",
+ "fixed": {
+  "corpus": "seed",
+  "d_ff": 172,
+  "d_model": 64,
+  "n_heads": 4,
+  "n_kv_heads": 2,
+  "n_layers": 2,
+  "parameters": 156480,
+  "steps": 600,
+  "tokens_seen": 38400
+ },
+ "generated_at": "2026-12-27T08:17:34Z",
+ "repository": "jayprophit/Genesis",
+ "result": {
+  "bits": 2.81859,
+  "ckpt": "f1cae13c0c74193ea3a403b3312252381d91fe38549e331d01fb5ba62f202f2b",
+  "completion": "\ufffd\u0004\ufffd?\ufffd\ufffd\ufffd\ufffd\u0004\u0004\ufffd\ufffd^?\ufffd\ufffd\f\f\u2500\u2500\u2500\u2500\u0220\ufffd\ufffd\ufffd\ufffd\ufffd$<\u001d\u0017\ufffd\ufffd",
+  "loss_last": 3.985,
+  "ls_lr": 0.00075,
+  "parameters": 156480,
+  "ppl": 69.6295,
+  "steps": 600,
+  "tokens": 38400
+ },
+ "schema": "aetherius.stage75-genesis-lr-experiment/v1",
+ "workflow_run_id": 52079621631
+}

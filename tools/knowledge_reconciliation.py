@@ -19,7 +19,7 @@ from pathlib import Path
 SCHEMA = "aetherius.knowledge-reconciliation/v1"
 TEXT_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml"}
 SKIP_DIRS = {".git", ".harness-state", ".work", "node_modules", "__pycache__", ".pi", "dist", "build"}
-REQ_RE = re.compile(r"\bINF-\d{3,4}\b")
+REQ_RE = re.compile(r"(?<!CAP-)\bINF-\d{3,4}\b")
 CAP_RE = re.compile(r"\bCAP-[A-Z]+-\d{4}\b")
 MAX_BYTES = 2_000_000
 
@@ -54,6 +54,8 @@ def scan_files(root: Path, dirs):
             if not p.is_file() or p.suffix.lower() not in TEXT_SUFFIXES:
                 continue
             if any(part in SKIP_DIRS for part in p.parts):
+                continue
+            if "knowledge-reconciliation" in p.name:
                 continue
             raw = p.read_bytes()
             if len(raw) > MAX_BYTES:
