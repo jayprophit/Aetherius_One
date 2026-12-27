@@ -1,0 +1,139 @@
+{
+ "canonical_repositories": [
+  {
+   "branch": "main",
+   "id": 1512322770,
+   "license": "MIT",
+   "name": "Ergynth"
+  },
+  {
+   "branch": "main",
+   "id": 1503436834,
+   "license": "AGPL-3.0",
+   "name": "Aetherius_One"
+  },
+  {
+   "branch": "master",
+   "id": 1097191957,
+   "license": "AGPL-3.0",
+   "name": "Aetherius-OS"
+  },
+  {
+   "branch": "main",
+   "id": 1353874301,
+   "license": "AGPL-3.0",
+   "name": "Genesis"
+  },
+  {
+   "branch": "main",
+   "id": 1366437060,
+   "license": "AGPL-3.0",
+   "name": "Agent-Bridge"
+  },
+  {
+   "branch": "main",
+   "canonical_alias": "MAT",
+   "id": 1359598022,
+   "license": "AGPL-3.0",
+   "name": "Materials-Atlas-Table-Codex---MAT"
+  },
+  {
+   "branch": "main",
+   "canonical_alias": "Hive Mind",
+   "id": 1454420236,
+   "identity_note": "Only Hive Mind named repository; description Hive Mind REA Template; retention verified by owner directive",
+   "license": "AGPL-3.0",
+   "name": "hive-mind-rea-template"
+  }
+ ],
+ "deletion_status": {
+  "Genesis-Model": "not_deleted_pending_retirement_gates",
+  "IDE-Workspace": "not_deleted_pending_retirement_gates",
+  "Poietek": "not_deleted_pending_retirement_gates",
+  "Universal-Bridge": "not_deleted_pending_retirement_gates"
+ },
+ "generated_at": "2026-12-27T02:33:30Z",
+ "registry_path": "programme/consolidation/STAGE73_RETIREMENT_REGISTRY.json",
+ "retiring_summaries": {
+  "Genesis-Model": {
+   "blockers": [
+    "unique components not yet functionally migrated",
+    "integration tests/independent verification pending",
+    "deletion gate not passed"
+   ],
+   "branch": "main",
+   "component_count": 139,
+   "conflicting_superseded": 7,
+   "duplicate_content_elsewhere": 1,
+   "exact_duplicate_existing": 110,
+   "integrated_count": 0,
+   "migrated_count": 0,
+   "preserved_history_status": "bundles_metadata_requested",
+   "retirement_readiness_pct": 0,
+   "tree_sha": "b5a66df265826c27ba45424827699f6139ff47bd",
+   "unique_migration_pending": 21,
+   "unique_pending": 21
+  },
+  "IDE-Workspace": {
+   "blockers": [
+    "unique components not yet functionally migrated",
+    "integration tests/independent verification pending",
+    "deletion gate not passed"
+   ],
+   "branch": "master",
+   "component_count": 289,
+   "conflicting_superseded": 8,
+   "duplicate_content_elsewhere": 8,
+   "exact_duplicate_existing": 33,
+   "integrated_count": 0,
+   "migrated_count": 0,
+   "preserved_history_status": "bundles_metadata_requested",
+   "retirement_readiness_pct": 0,
+   "tree_sha": "f6ae5725defb0c50590ad6078839296505b7183f",
+   "unique_migration_pending": 240,
+   "unique_pending": 240
+  },
+  "Poietek": {
+   "blockers": [
+    "unique components not yet functionally migrated",
+    "integration tests/independent verification pending",
+    "deletion gate not passed"
+   ],
+   "branch": "main",
+   "component_count": 955,
+   "conflicting_superseded": 17,
+   "duplicate_content_elsewhere": 39,
+   "exact_duplicate_existing": 8,
+   "integrated_count": 0,
+   "migrated_count": 0,
+   "preserved_history_status": "bundles_metadata_requested",
+   "retirement_readiness_pct": 0,
+   "tree_sha": "6917206379a47740cc9559a349006b0d12a52b35",
+   "unique_migration_pending": 891,
+   "unique_pending": 891
+  },
+  "Universal-Bridge": {
+   "blockers": [
+    "NOASSERTION/proprietary licence requires compatibility clarification",
+    "unique components not yet functionally migrated",
+    "integration tests/independent verification pending",
+    "deletion gate not passed"
+   ],
+   "branch": "main",
+   "component_count": 157,
+   "conflicting_superseded": 7,
+   "duplicate_content_elsewhere": 3,
+   "exact_duplicate_existing": 7,
+   "integrated_count": 0,
+   "migrated_count": 0,
+   "preserved_history_status": "bundles_metadata_requested",
+   "retirement_readiness_pct": 0,
+   "tree_sha": "c7be53bfbd03206daaac39194fe0c44e24032519",
+   "unique_migration_pending": 140,
+   "unique_pending": 140
+  }
+ },
+ "schema": "aetherius.consolidation-discovery/v1",
+ "stage": 73,
+ "total_components": 1540
+}

@@ -71,11 +71,13 @@ def sha256_file(p):
 
 
 def git_env(token):
-    # Authorization header keeps the token out of cloned remote URLs.
-    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
-    env["GIT_CONFIG_COUNT"] = "1"
-    env["GIT_CONFIG_KEY_0"] = "http.https://github.com/.extraheader"
-    env["GIT_CONFIG_VALUE_0"] = "Authorization: Bearer " + token
+    # GIT_ASKPASS supplies credentials without placing the token in URLs or logs.
+    helper = Path("consolidation-work/git-askpass.sh")
+    helper.parent.mkdir(parents=True, exist_ok=True)
+    helper.write_text('#!/bin/sh\ncase "$1" in\n  Username*) echo x-access-token ;;\n  *) echo "$GITHUB_TOKEN" ;;\nesac\n')
+    helper.chmod(0o700)
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_ASKPASS=str(helper.resolve()),
+               GITHUB_TOKEN=token)
     return env
 
 

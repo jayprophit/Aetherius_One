@@ -1,0 +1,6 @@
+{"at": "2026-12-27T02:32:15Z", "action": "click", "ok": true, "detail": {"x": 205, "y": 252, "button": 1}, "classification": "VIRTUAL_DISPLAY_XVFB"}
+{"at": "2026-12-27T02:32:16Z", "action": "click", "ok": true, "detail": {"x": 205, "y": 252, "button": 1}, "classification": "VIRTUAL_DISPLAY_XVFB"}
+{"at": "2026-12-27T02:32:16Z", "action": "click", "ok": true, "detail": {"x": 280, "y": 185, "button": 1}, "classification": "VIRTUAL_DISPLAY_XVFB"}
+{"at": "2026-12-27T02:32:16Z", "action": "type", "ok": true, "detail": {"typed_chars": 7}, "classification": "VIRTUAL_DISPLAY_XVFB"}
+{"at": "2026-12-27T02:32:17Z", "action": "click", "ok": true, "detail": {"x": 385, "y": 252, "button": 1}, "classification": "VIRTUAL_DISPLAY_XVFB"}
+{"at": "2026-12-27T02:32:17Z", "action": "screenshot", "ok": true, "detail": {"path": "computer-use-out/final.png", "bytes": 14341}, "classification": "VIRTUAL_DISPLAY_XVFB"}
