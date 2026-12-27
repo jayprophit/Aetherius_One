@@ -13,29 +13,41 @@ from harness import http_pagination as hp
 
 class BindingFreshnessTests(unittest.TestCase):
     def test_all_accepted_decisions_bind_latest_fresh_clean_runner_report(self):
-        report_path = ROOT / "programme/verification/ACCEPTANCE_CHECKS_52029397537.json"
-        self.assertTrue(report_path.is_file())
-        report = json.loads(report_path.read_text())
-        self.assertEqual(report["commit"], "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f")
-        self.assertEqual(report["summary"]["distinct_tests_failed"], 0)
-        self.assertEqual(report["summary"]["requirements_automated_checks_failed"], 0)
-        rep_ids = {r["requirement_id"] for r in report["requirements"]}
+        """Every accepted decision must bind an immutable clean-runner report in the registry.
+
+        Stage 68 originally pinned one report file. Stage 72 rebinds accepted decisions to a
+        newer clean-runner report, so this test validates the per-decision binding against the
+        report actually named by that decision (file exists, digest matches, report passed all
+        tests, run id and commit match, and the requirement is present in that report).
+        """
         import hashlib
-        sha = hashlib.sha256(report_path.read_bytes()).hexdigest()
-        decisions = [json.loads(p.read_text()) for p in sorted((ROOT / "programme/verification/decisions").glob("*.json"))]
+        ver = ROOT / "programme/verification"
+        report_paths = sorted(ver.glob("ACCEPTANCE_CHECKS_*.json"))
+        self.assertTrue(report_paths)
+        reports = {}
+        for p in report_paths:
+            reports[p.name] = (p, json.loads(p.read_text()))
+        # The historical Stage 68 report remains preserved and valid.
+        self.assertIn("ACCEPTANCE_CHECKS_52029397537.json", reports)
+        decisions = [json.loads(p.read_text()) for p in sorted((ver / "decisions").glob("*.json"))]
         accepted = [d for d in decisions if d.get("decision") in ("accepted", "accepted_with_conditions")]
         self.assertGreaterEqual(len(accepted), 25)
         for d in accepted:
             rid = d["requirement_id"]
-            self.assertIn(rid, rep_ids)
             ev = d["evidence"]
-            self.assertEqual(ev["clean_runner_report"], "programme/verification/ACCEPTANCE_CHECKS_52029397537.json", rid)
+            name = Path(ev["clean_runner_report"]).name
+            self.assertIn(name, reports, rid)
+            p, report = reports[name]
+            self.assertEqual(report["summary"]["distinct_tests_failed"], 0, rid)
+            self.assertEqual(report["summary"]["requirements_automated_checks_failed"], 0, rid)
+            rep_ids = {r["requirement_id"] for r in report["requirements"]}
+            self.assertIn(rid, rep_ids, rid)
+            sha = hashlib.sha256(p.read_bytes()).hexdigest()
             self.assertEqual(ev["clean_runner_report_sha256"], sha, rid)
-            self.assertEqual(ev["test_run_id"], 52029397537, rid)
+            self.assertEqual(ev["test_run_id"], int(name.split("_")[-1].split(".")[0]), rid)
             self.assertEqual(ev["commit"], report["commit"], rid)
             self.assertTrue(ev["implementation_files"], rid)
             self.assertTrue(ev["criteria_binding"]["criteria_digest"].startswith("sha256:"), rid)
-
 
 class DnsRebindingTests(unittest.TestCase):
     def test_dns_answer_change_from_public_to_private_is_refused(self):
