@@ -98,7 +98,7 @@ test("typescript exporter runtime gates, secret scan, policy and publish", async
   assert.match(resultText(outside), /outside the workspace/);
   const noApprove = await run(tool, { dry_run: false, repo: "Pi-Agent", branch: "foundation-hardening", expected_head: baseHead }, ws);
   assert.match(resultText(noApprove), /approve must equal/);
-  const stale = await run(tool, { dry_run: false, repo: "Pi-Agent", branch: "foundation-hardening", approve: preview.approval_phrase, expected_head: "c".repeat(40) }, ws);
+  const stale = await run(tool, { dry_run: false, repo: "Pi-Agent", branch: "foundation-hardening", message: "test export", approve: preview.approval_phrase, expected_head: "c".repeat(40) }, ws);
   assert.match(resultText(stale), /stale head/);
 
   // secret scan refusal before any write
