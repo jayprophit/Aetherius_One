@@ -32,8 +32,16 @@
   "project_research_manager_auth": "run 52102888467 success; 44/44 checks",
   "ide_workspace_correction": "run 52102041528 success; Aetherius-OS commit 2b6d13efcd6035090fa80f7cc77ab6d4ff3226df"
  },
+ "functional_work": {
+  "cross_device_protocol_foundation": {
+   "status": "implemented and locally tested; clean-runner qualification workflow dispatched",
+   "files": ["harness/cross_device.py", "harness/tests/test_cross_device.py", ".github/workflows/cross-device-qualification.yml"],
+   "capabilities": ["single-use expiring pairing codes", "hashed device tokens", "HMAC-signed requests", "timestamp and nonce replay protection", "device revocation", "capability-scoped operations", "offline queued signed intentions", "monotonic record revisions and conflict refusal requiring owner resolution", "bound-digest approval decisions"],
+   "limitations": ["portable Python protocol foundation only; no native Android/iPad client UI", "no hardware-backed key storage", "not yet accepted as INF-027; acceptance requires native companion delivery or formal scope decision"]
+  }
+ },
  "remaining_p0": [
-  "INF-027 cross-device communication: exact original requirement remains blocked on native iPad UI and Android companion; no protocol implementation claimed as complete in Stage 82",
+  "INF-027 cross-device communication: protocol foundation implemented; native iPad UI and Android companion still absent, so INF-027 is not accepted",
   "genuine AI feature-level engineering change engine: bounded replace_text remains; equipment location feature not implemented",
   "four independent Hive Mind runtime adapters not implemented",
   "batch-3 pending 20 requirements remain; mapping/implementation/acceptance audit continues",
