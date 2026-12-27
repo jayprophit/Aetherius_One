@@ -1,0 +1,97 @@
+{
+ "api_evidence": [
+  {
+   "path": "/api/auth/login",
+   "status": 200,
+   "user": {
+    "email": "alice@example.test",
+    "id": 2,
+    "role": "user"
+   }
+  },
+  {
+   "body": {
+    "item": {
+     "category_id": 1,
+     "category_name": "Sensors",
+     "created_at": "2026-12-27T11:21:12Z",
+     "id": 1,
+     "low_stock": false,
+     "low_stock_threshold": 2,
+     "movements": [],
+     "name": "Temperature sensor",
+     "quantity": 5,
+     "sku": "SN-001",
+     "unit": "units",
+     "updated_at": "2026-12-27T11:21:12Z"
+    }
+   },
+   "method": "POST",
+   "path": "/api/items",
+   "status": 201
+  }
+ ],
+ "app_dir": "/home/runner/work/Aetherius_One/Aetherius_One/dist/inventory-equipment-manager",
+ "auth_included": true,
+ "checks": {
+  "admin_can_access_item": true,
+  "admin_login": true,
+  "admin_users_allowed": true,
+  "after_logout_refused": true,
+  "auth_me": true,
+  "browser_ui_interaction": true,
+  "category_filter": true,
+  "create_category_1": true,
+  "create_category_2": true,
+  "create_item": true,
+  "create_second_item": true,
+  "cross_user_item_forbidden": true,
+  "cross_user_movement_forbidden": true,
+  "csrf_required": true,
+  "dashboard_summary": true,
+  "duplicate_category_rejected": true,
+  "duplicate_registration_rejected": true,
+  "duplicate_sku_rejected": true,
+  "expired_session_refused": true,
+  "expiry_login": true,
+  "frontend_has_login": true,
+  "health": true,
+  "initial_items_empty": true,
+  "invalid_category_rejected": true,
+  "invalid_login_rejected": true,
+  "invalid_registration_rejected": true,
+  "login_user2": true,
+  "logout_success": true,
+  "low_stock_filter": true,
+  "movement_not_applied_on_rejection": true,
+  "negative_quantity_rejected": true,
+  "negative_stock_rejected": true,
+  "path_traversal_refused": true,
+  "register_user": true,
+  "register_user2": true,
+  "regular_user_admin_forbidden": true,
+  "relogin_after_restart": true,
+  "restart_dashboard": true,
+  "restart_persistence": true,
+  "search_filter": true,
+  "stock_add": true,
+  "stock_remove": true,
+  "unauthenticated_api_refused": true,
+  "user2_sees_no_user1_items": true,
+  "valid_login": true,
+  "zero_movement_rejected": true
+ },
+ "classification": "LOCAL_REAL_PROCESS_HTTP_BROWSER_AUTH_RBAC_CSRF_OWNERSHIP",
+ "limitations": [
+  "controlled local qualification, not production security certification",
+  "public deployment still gated/refused"
+ ],
+ "ok": true,
+ "public_deployment_allowed": false,
+ "schema": "aetherius.secure-inventory-qualification/v1",
+ "screenshots": [
+  "dist/inventory-screenshots/01-secure-inventory-dashboard.png",
+  "dist/inventory-screenshots/02-secure-inventory-movement.png"
+ ],
+ "timestamp": "2026-12-27T11:21:16Z"
+}

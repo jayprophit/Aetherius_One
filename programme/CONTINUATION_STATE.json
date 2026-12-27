@@ -1,7 +1,7 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T10:21:36Z",
- "session": "Stage 79 \u2014 inventory app qualified 27/27 via shared primitives; GLM plan applied bounded; change manager/deployment gate/auth foundation/protocol v3; Poietek+Universal-Bridge canonical parent corrected to Aetherius-OS",
+ "generated_at": "2026-12-27T11:22:47Z",
+ "session": "Stage 80 \u2014 Inventory app auth/RBAC/ownership/CSRF/session/expiry/browser qualified 46/46; creation runtime integrated; deployment refusal path; Poietek+UB canonical OS workflows pass; project-manager auth and remaining migration pending",
  "repository_heads": {
   "Aetherius_One": "pending Stage78 report commit",
   "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
@@ -601,7 +601,7 @@
   "accepted_total": 30,
   "additional_spend_gbp": 0
  },
- "stage": 79,
+ "stage": 80,
  "stage72_delivery": {
   "accepted_total": 32,
   "newly_accepted": [
@@ -724,6 +724,17 @@
   "ucr_families": 32,
   "ucr_nested": 17,
   "consolidation_correction": "Poietek+UB canonical Aetherius-OS",
+  "acceptance": 39,
+  "additional_spend_gbp": 0
+ },
+ "stage80_delivery": {
+  "secure_inventory_run": 52100800065,
+  "checks": "46/46",
+  "creation_runtime_tests": "3/3",
+  "project_manager_auth": false,
+  "sources_deleted": false,
+  "remaining_poietek_unique": 890,
+  "remaining_universal_bridge_unique": 130,
   "acceptance": 39,
   "additional_spend_gbp": 0
  }

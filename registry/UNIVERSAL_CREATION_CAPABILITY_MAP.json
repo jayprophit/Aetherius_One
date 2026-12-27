@@ -448,9 +448,10 @@
    "provenance": "Stage79 owner consolidation correction"
   }
  ],
- "generated_at": "2026-12-27T10:20:23Z",
- "nested_component_count": 17,
+ "generated_at": "2026-12-27T11:22:47Z",
+ "nested_component_count": 28,
  "nested_component_registry": "registry/UCR_NESTED_COMPONENTS_STAGE79.json",
+ "nested_component_registry_stage80": "registry/UCR_NESTED_COMPONENTS_STAGE80.json",
  "new_expansion_ids_registered_separately": 30,
  "original_baseline_requirements": 620,
  "policy": "Expansion IDs UCR-* are separate from the original 620 INF baseline. Implementation status is conservative; qualified_bounded does not mean production complete.",

@@ -1,0 +1,62 @@
+{
+ "blockers": [
+  {
+   "component": "generated app auth/public deployment",
+   "id": "BLK-023",
+   "note": "Inventory app auth qualified 46/46; project manager auth still missing; public deployment gate refuses",
+   "status": "partially_resolved"
+  },
+  {
+   "id": "BLK-006",
+   "requirement": "INF-027",
+   "status": "unresolved"
+  },
+  {
+   "component": "INF-027",
+   "id": "BLK-021",
+   "status": "open"
+  },
+  {
+   "component": "Universal-Bridge",
+   "id": "BLK-011",
+   "note": "10/157",
+   "status": "partially_resolved"
+  },
+  {
+   "component": "Poietek",
+   "id": "BLK-014",
+   "note": "1/955",
+   "status": "partially_in_progress"
+  },
+  {
+   "component": "batch 3",
+   "id": "BLK-016",
+   "note": "5/25 accepted;20 pending",
+   "status": "in_progress"
+  },
+  {
+   "component": "AUDF F001-F046",
+   "id": "BLK-019",
+   "status": "open"
+  },
+  {
+   "component": "visual editor/IDE loop/multi-project registry",
+   "id": "BLK-027",
+   "status": "open"
+  },
+  {
+   "component": "feature-level AI-assisted change",
+   "id": "BLK-030",
+   "note": "only bounded text replace qualified",
+   "status": "partially_implemented"
+  },
+  {
+   "component": "Project & Research Manager authentication integration",
+   "id": "BLK-031",
+   "status": "open"
+  }
+ ],
+ "generated_at": "2026-12-27T11:22:47Z",
+ "schema": "aetherius.blocker-register/v1",
+ "stage": 80
+}
