@@ -59,6 +59,9 @@ function makeWorkspace(files: Record<string, string>, extra = "") {
 function resultPayload(r: any) {
   return JSON.parse(r.content[0].text);
 }
+function resultText(r: any): string {
+  return String(r?.content?.[0]?.text ?? "");
+}
 async function run(tool: any, params: any, cwd: string) {
   return tool.execute("test-call", params, AbortSignal.timeout(10000), {}, { cwd });
 }
@@ -87,16 +90,16 @@ test("typescript exporter runtime gates, secret scan, policy and publish", async
   assert.equal(preview.approval_phrase, `APPROVE ${preview.manifest_digest}`);
 
   // policy refusals: repo allowlist, branch main, containment, missing/incorrect approval, stale head
-  const badRepo = resultPayload(await run(tool, { dry_run: true, repo: "Other", branch: "foundation-hardening" }, ws));
-  assert.match(badRepo.repo_batch ?? badRepo.content?.[0]?.text ?? JSON.stringify(badRepo), /not in allowlist/);
-  const mainBranch = resultPayload(await run(tool, { dry_run: true, repo: "Pi-Agent", branch: "main" }, ws));
-  assert.match(mainBranch.content?.[0]?.text ?? JSON.stringify(mainBranch), /not permitted|forbids/);
+  const badRepo = await run(tool, { dry_run: true, repo: "Other", branch: "foundation-hardening" }, ws);
+  assert.match(resultText(badRepo), /not in allowlist/);
+  const mainBranch = await run(tool, { dry_run: true, repo: "Pi-Agent", branch: "main" }, ws);
+  assert.match(resultText(mainBranch), /not permitted|forbids/);
   const outside = await run(tool, { dry_run: true, repo: "Pi-Agent", branch: "foundation-hardening", src_dir: ".." }, ws);
-  assert.match(outside.content[0].text, /outside the workspace/);
-  const noApprove = resultPayload(await run(tool, { dry_run: false, repo: "Pi-Agent", branch: "foundation-hardening", expected_head: baseHead }, ws));
-  assert.match(noApprove.content?.[0]?.text ?? JSON.stringify(noApprove), /approve must equal/);
-  const stale = resultPayload(await run(tool, { dry_run: false, repo: "Pi-Agent", branch: "foundation-hardening", approve: preview.approval_phrase, expected_head: "c".repeat(40) }, ws));
-  assert.match(stale.content?.[0]?.text ?? JSON.stringify(stale), /stale head/);
+  assert.match(resultText(outside), /outside the workspace/);
+  const noApprove = await run(tool, { dry_run: false, repo: "Pi-Agent", branch: "foundation-hardening", expected_head: baseHead }, ws);
+  assert.match(resultText(noApprove), /approve must equal/);
+  const stale = await run(tool, { dry_run: false, repo: "Pi-Agent", branch: "foundation-hardening", approve: preview.approval_phrase, expected_head: "c".repeat(40) }, ws);
+  assert.match(resultText(stale), /stale head/);
 
   // secret scan refusal before any write
   const secretWs = makeWorkspace({ "leak.txt": "ghp_" + "A".repeat(30) }).ws;
