@@ -12,6 +12,10 @@ on:
         description: "Execution timeout seconds (1..120)"
         required: false
         default: "30"
+      materialize_repo:
+        description: "Materialize Aetherius_One snapshot at /work/repo (1) or not (0)"
+        required: false
+        default: "0"
 permissions:
   contents: read
 jobs:
@@ -38,6 +42,19 @@ jobs:
           if not (1 <= timeout <= 120):
               print("invalid timeout", file=sys.stderr); raise SystemExit(2)
           PY
+      - name: Optionally materialize repository snapshot
+        shell: bash
+        env:
+          MATERIALIZE_REPO: ${{ inputs.materialize_repo }}
+        run: |
+          set -euo pipefail
+          if [ "$MATERIALIZE_REPO" = "1" ]; then
+            curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o work/repo.tar.gz
+            mkdir -p work/repo
+            tar -xzf work/repo.tar.gz --strip-components=1 -C work/repo
+            rm -f work/repo.tar.gz
+          fi
       - name: Run command in network-disabled limited container
         shell: bash
         env:
@@ -51,7 +68,7 @@ jobs:
             -v "$PWD/work:/work:rw" -w /work \
             -e HOME=/tmp -e TMPDIR=/tmp \
             -e PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-            python:3.12-slim sh /work/command.sh \
+            python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 sh /work/command.sh \
             > work/stdout.txt 2> work/stderr.txt
           RC=$?
           set -e

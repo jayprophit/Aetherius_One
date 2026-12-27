@@ -223,6 +223,19 @@ def default_registry() -> CapabilityRegistry:
         environments=["isolated_remote_or_posix_host"], backend="harness.command_executor",
         security_classification="remote_isolated", result_format="json",
         evidence_requirements=["process_id", "signal_policy"], status="available")
+    add(name="remote_terminal_isolated", capabilities=["terminal.remote", "process.execute", "filesystem.remote", "artifact.retrieval"],
+        input_schema={"type": "object", "required": ["command"]}, required_permissions=["terminal.execute"],
+        environments=["github_actions_isolated_container"], backend="extensions/remote_terminal.ts + .github/workflows/remote-terminal.yml",
+        security_classification="remote_isolated", result_format="json",
+        evidence_requirements=["run_id", "artifact_id", "container_network_none", "credentials_absent"],
+        resource_requirements={"timeout_seconds_max": 120, "cpus": 1, "memory_mb": 512, "pids_limit": 128},
+        status="available")
+    add(name="browser_webkit_control", capabilities=["browser.navigate", "browser.dom", "browser.accessibility", "browser.click", "browser.type", "browser.forms", "browser.screenshot", "browser.pagination"],
+        input_schema={"type": "object"}, required_permissions=["browser.control"],
+        environments=["pi_app_browser"], backend="Pi app WebKit browser tools (controlled fixture qualified)",
+        security_classification="read_only_external", result_format="json",
+        evidence_requirements=["action_log", "snapshot_evidence", "screenshot_capture"],
+        status="available")
     add(name="browser_http_paginate", capabilities=["browser.fetch", "pagination.http", "web.research"],
         input_schema={"type": "object", "required": ["source"]}, required_permissions=["network.read"],
         environments=["any"], backend="harness.http_pagination", security_classification="read_only_external",
