@@ -93,9 +93,8 @@ def audit():
     cw = json.loads((ROOT / "registry/REQUIREMENT_CROSSWALK.json").read_text())
     reqs = cw["requirements"]
     crit_ids = set()
-    for p in (OUT / "criteria").glob("*.json"):
-        if p.name == "ACCEPTANCE_CRITERIA_BATCH_1.json":
-            crit_ids |= {c["requirement_id"] for c in json.loads(p.read_text())["criteria"]}
+    for p in sorted((OUT / "criteria").glob("ACCEPTANCE_CRITERIA_BATCH_*.json")):
+        crit_ids |= {c["requirement_id"] for c in json.loads(p.read_text()).get("criteria", [])}
     repo_crit = ROOT / "registry/REQUIREMENT_CRITERIA.json"
     if repo_crit.is_file():
         crit_ids |= {c["requirement_id"] for c in json.loads(repo_crit.read_text())["requirements"]}

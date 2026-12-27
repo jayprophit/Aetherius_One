@@ -1,24 +1,24 @@
 {
  "schema": "aetherius.evidence-audit/v1",
- "generated_at": "2026-12-27T09:07:33Z",
+ "generated_at": "2026-12-27T12:42:58Z",
  "population": 620,
- "crosswalk_sha256": "11cdad9939ad52a1731dcf2aed2245270bac653fa1b393e27a49429f1aacb22a",
+ "crosswalk_sha256": "d7d3286bcd7a759694597cf1a7d68791dcac084fbee8358eb7d0537356c36f52",
  "note": "Static evidence-binding audit only. A missing citation is not proof of missing functionality; a valid citation is not proof of satisfaction. Dynamic verification is the clean-runner report + reviewer decision.",
  "summary": {
   "requirements": 620,
-  "with_implementation_mapping": 40,
-  "with_test_citations": 39,
-  "with_acceptance_criteria": 35,
-  "without_implementation_mapping": 580,
-  "without_test_citation": 581,
-  "without_acceptance_criteria": 585,
-  "fully_static_clean": 28,
+  "with_implementation_mapping": 44,
+  "with_test_citations": 43,
+  "with_acceptance_criteria": 44,
+  "without_implementation_mapping": 576,
+  "without_test_citation": 577,
+  "without_acceptance_criteria": 576,
+  "fully_static_clean": 37,
   "static_defect_codes": 4,
-  "requirements_with_any_static_defect": 592
+  "requirements_with_any_static_defect": 583
  },
  "defect_counts": {
   "no_test_citation": {
-   "count": 581,
+   "count": 577,
    "examples": [
     "INF-006",
     "INF-007",
@@ -69,16 +69,22 @@
   "INF-003",
   "INF-005",
   "INF-008",
+  "INF-016",
   "INF-022",
   "INF-023",
   "INF-025",
   "INF-026",
   "INF-028",
   "INF-032",
+  "INF-039",
   "INF-047",
   "INF-049",
   "INF-064",
+  "INF-069",
   "INF-081",
+  "INF-084",
+  "INF-098",
+  "INF-120",
   "INF-133",
   "INF-138",
   "INF-140",
@@ -87,7 +93,10 @@
   "INF-176",
   "INF-202",
   "INF-296",
+  "INF-349",
+  "INF-356",
   "INF-357",
+  "INF-393",
   "INF-411",
   "INF-412",
   "INF-413",
@@ -255,12 +264,10 @@
   {
    "requirement_id": "INF-016",
    "name": "Computer-use automation",
-   "criteria": false,
+   "criteria": true,
    "impl_refs": 1,
    "test_citations": 1,
-   "static_defects": [
-    "no_acceptance_criteria"
-   ]
+   "static_defects": []
   },
   {
    "requirement_id": "INF-017",
@@ -500,12 +507,10 @@
   {
    "requirement_id": "INF-039",
    "name": "Knowledge graphs",
-   "criteria": false,
+   "criteria": true,
    "impl_refs": 1,
    "test_citations": 1,
-   "static_defects": [
-    "no_acceptance_criteria"
-   ]
+   "static_defects": []
   },
   {
    "requirement_id": "INF-040",
@@ -845,12 +850,10 @@
   {
    "requirement_id": "INF-069",
    "name": "Universal Capability Engine",
-   "criteria": false,
+   "criteria": true,
    "impl_refs": 1,
    "test_citations": 1,
-   "static_defects": [
-    "no_acceptance_criteria"
-   ]
+   "static_defects": []
   },
   {
    "requirement_id": "INF-070",
@@ -1019,12 +1022,10 @@
   {
    "requirement_id": "INF-084",
    "name": "Intelligent capability discovery",
-   "criteria": false,
+   "criteria": true,
    "impl_refs": 1,
    "test_citations": 1,
-   "static_defects": [
-    "no_acceptance_criteria"
-   ]
+   "static_defects": []
   },
   {
    "requirement_id": "INF-085",
@@ -1185,14 +1186,10 @@
   {
    "requirement_id": "INF-098",
    "name": "Capability rollback",
-   "criteria": false,
-   "impl_refs": 0,
-   "test_citations": 0,
-   "static_defects": [
-    "no_implementation_mapping",
-    "no_test_citation",
-    "no_acceptance_criteria"
-   ]
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
   },
   {
    "requirement_id": "INF-099",
@@ -1449,12 +1446,10 @@
   {
    "requirement_id": "INF-120",
    "name": "Granular resource permissions",
-   "criteria": false,
+   "criteria": true,
    "impl_refs": 1,
    "test_citations": 1,
-   "static_defects": [
-    "no_acceptance_criteria"
-   ]
+   "static_defects": []
   },
   {
    "requirement_id": "INF-121",
@@ -4161,14 +4156,10 @@
   {
    "requirement_id": "INF-349",
    "name": "Application security",
-   "criteria": false,
-   "impl_refs": 0,
-   "test_citations": 0,
-   "static_defects": [
-    "no_implementation_mapping",
-    "no_test_citation",
-    "no_acceptance_criteria"
-   ]
+   "criteria": true,
+   "impl_refs": 3,
+   "test_citations": 1,
+   "static_defects": []
   },
   {
    "requirement_id": "INF-350",
@@ -4245,14 +4236,10 @@
   {
    "requirement_id": "INF-356",
    "name": "Agent circuit breakers",
-   "criteria": false,
-   "impl_refs": 0,
-   "test_citations": 0,
-   "static_defects": [
-    "no_implementation_mapping",
-    "no_test_citation",
-    "no_acceptance_criteria"
-   ]
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
   },
   {
    "requirement_id": "INF-357",
@@ -4685,14 +4672,10 @@
   {
    "requirement_id": "INF-393",
    "name": "Security regression testing",
-   "criteria": false,
-   "impl_refs": 0,
-   "test_citations": 0,
-   "static_defects": [
-    "no_implementation_mapping",
-    "no_test_citation",
-    "no_acceptance_criteria"
-   ]
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 1,
+   "static_defects": []
   },
   {
    "requirement_id": "INF-394",

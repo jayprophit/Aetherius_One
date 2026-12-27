@@ -76,7 +76,7 @@ class AcceptanceReviewTests(unittest.TestCase):
         s = self.register["summary"]
         self.assertEqual(s["decisions_recorded"], len(self.decisions))
         self.assertEqual(s["accepted_with_conditions"] + s["accepted"] + s["returned_for_remediation"] + s["rejected"], len(self.decisions))
-        self.assertEqual(s["requirements_with_criteria"], 40)
+        self.assertEqual(s["requirements_with_criteria"], 44)
         self.assertEqual(s["requirements_total_population"], 620)
 
     def test_no_human_acceptance_claimed(self):
