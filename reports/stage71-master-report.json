@@ -1,0 +1,116 @@
+{
+ "baseline_verified": {
+  "Aetherius_OS": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
+  "Aetherius_One_stage70": "8bceb8b531a7e34d60ea83db7f387a0c068cde4586c6fbe2854166f981f1e0c7",
+  "Ergynth": "3d574d930777f1000aaa1adee406b52bd81fc97e7c8aa18e0973e0b1f68ca4f2",
+  "Genesis_stage70": "935ed640ab424aed262ea5de8efa165db6ad725c",
+  "accepted_baseline": 30
+ },
+ "completion": {
+  "AUDF": "0/46",
+  "TriCompute": "0/25",
+  "atomic_classified": "1056/2422 (43.60%)",
+  "formal_acceptance": "30/620 (4.84%)",
+  "independent_findings": "8/8 (100%)",
+  "initial_criteria_batch": "30/35 (85.71%)",
+  "note": "implementation/qualified capabilities tracked separately from formal acceptance",
+  "programme_tasks": "14/173 (8.09%)",
+  "requirements_with_criteria": "35/620 (5.65%)"
+ },
+ "generated_at": "2026-12-27T01:18:44Z",
+ "handoff": {
+  "continuation_state": "programme/CONTINUATION_STATE.json",
+  "next_actions": [
+   "resolve INF-004/023/027/049/149 or delegate evidence work",
+   "continue Ergynth production integration",
+   "native computer-use/remote desktop backend",
+   "advanced Genesis training/model quality + quantisation/low-bit",
+   "Aetherius OS native compute/HAL/AUDF/TriCompute",
+   "MyCo dedupe and 25-requirement batch"
+  ]
+ },
+ "lead_results": {
+  "LEAD-A": {
+   "accepted": 30,
+   "next": "resolve evidence/implementation defects; INF-149 genuine multi-host qualification; next 25 batch",
+   "remaining": [
+    "INF-004",
+    "INF-023",
+    "INF-027",
+    "INF-049",
+    "INF-149"
+   ],
+   "status": "no new acceptance decisions this stage"
+  },
+  "LEAD-B": {
+   "checkpoint_sha256": "1229f20f7a7b90ba07c1879724343edbee1667870c32e17fdb1ea362df79041e",
+   "commit": "43153c0e424cae42beac56b89dfc476051f5dffd",
+   "limitations": "tiny qualification model; output still degraded; no GPU; not production weights",
+   "loss_final": 4.7606,
+   "parameters": 156480,
+   "perplexity": 94.1964,
+   "prior_perplexity": 385.0595,
+   "report": "reports/stage71-genesis-quality.json",
+   "run_id": 52036786253,
+   "status": "improved genuine training/inference quality",
+   "steps": 300,
+   "tokens_seen": 19200
+  },
+  "LEAD-C": {
+   "browser_autonomous": "qualified: live GLM plan, controlled fixture, 6 records exactly once, form Agent/B submitted, screenshot",
+   "native_computer_use": "pending",
+   "persistent_multi_step_fault_tolerant_team": "pending",
+   "remote_terminal_autonomous": "qualified: run 52035267043 with live GLM tool request, repo materialized, 3 tests OK, network none, no credentials"
+  },
+  "LEAD-D": {
+   "production_integration": "pending: connect to planner/job queue/db/ledger/approvals/UI without duplicate ledger",
+   "standalone_business_journey": "commit 3d574d9, 2/2 tests; all Ergynth CI workflows success"
+  },
+  "LEAD-E": {
+   "AUDF_TriCompute": "pending",
+   "isa_v2_worker": "implemented in Aetherius-OS commit f3d4954; 5/5 worker tests + HAL tests passed",
+   "kernel_native": "native C compute.c unchanged; no physical ternary/quantum hardware claim",
+   "scope": "software emulation; physical_hardware false"
+  },
+  "LEAD-F": {
+   "atomic_reconciliation": "1056/2422 classified, 1366 unresolved",
+   "myco_original_attachment": "still not available; supplementary handoff registered, 18 candidate WP, IDs pending"
+  }
+ },
+ "model_results": {
+  "checkpoint_reload_fresh_process": true,
+  "checkpoint_sha256": "1229f20f7a7b90ba07c1879724343edbee1667870c32e17fdb1ea362df79041e",
+  "completion_sample": ".\n--- ** ** ** ** ** ** ** ** ** ** ** ** ** **AAAAAAAAAAAAA",
+  "genuine_inference": true,
+  "genuine_training": true,
+  "heldout_perplexity": 94.1964,
+  "parameters": 156480
+ },
+ "outstanding_blockers": [
+  "INF-149 multi-host distributed leasing unqualified",
+  "Ergynth production architecture integration pending",
+  "native desktop computer use pending",
+  "production Genesis model/GPU/HiveMind pending",
+  "Aetherius OS native kernel compute execution and AUDF/Tri-Compute qualification pending",
+  "MyCo original attachment ingestion/dedupe pending",
+  "unattended continuous execution partial"
+ ],
+ "provider": {
+  "additional_spend_gbp": 0,
+  "monthly_percent": 43,
+  "opencode_go_rolling_percent": 5,
+  "weekly_percent": 72
+ },
+ "remote_ci": {
+  "Aetherius_OS": "pending push checks",
+  "Aetherius_One": "verify final Stage71 report commit",
+  "Genesis_qualification_run": 52036786253
+ },
+ "schema": "aetherius.stage71-master-report/v1",
+ "stage": 71,
+ "tests": {
+  "aetherius_local_stage69_70": 6,
+  "aetherius_os_worker": 5,
+  "notes": "additional existing suites preserved"
+ }
+}

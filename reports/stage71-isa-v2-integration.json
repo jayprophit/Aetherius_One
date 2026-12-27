@@ -1,0 +1,29 @@
+{
+ "branch": "master",
+ "commit": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
+ "cross_repo_note": "ISA v2 virtual worker connects to Aetherius OS compute-worker contract and HAL discovery; native C kernel compute.c unchanged and no physical kernel execution is claimed.",
+ "explicit_scope": "SIMULATED_SOFTWARE / software_emulation; physical_hardware=false; not native kernel ternary hardware",
+ "files": [
+  "services/isa_v2_compute_worker.py",
+  "tests/test_isa_v2_compute_worker.py",
+  "research/build86/hal/hal.py"
+ ],
+ "generated_at": "2026-12-27T01:18:44Z",
+ "implemented": [
+  "ISA v2 virtual ternary compute worker with ABI/version/limits matching native/kernel/include/aether/compute.h",
+  "packed bitmask ternary dot and linear using Python integer popcounts",
+  "queued/running/completed/failed/cancelled lifecycle",
+  "fencing tokens and sequence numbers",
+  "duplicate task rejection",
+  "cancellation",
+  "crash recovery marks running tasks failed EIO",
+  "capability discovery/backend descriptor",
+  "HAL discovery device ternary_isa_v2_worker0"
+ ],
+ "repository": "jayprophit/Aetherius-OS",
+ "schema": "aetherius.stage71-isa-v2-integration/v1",
+ "tests": {
+  "hal": "ALL HAL TESTS PASSED",
+  "local": "5/5 unittest passed"
+ }
+}
