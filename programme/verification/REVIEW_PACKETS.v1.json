@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-review-packets/v1",
- "generated_at": "2026-12-26T15:30:18Z",
+ "generated_at": "2026-12-27T00:07:39Z",
  "reports_registry": [
   {
    "file": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -97,7 +97,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-001.approval.json",
+    "sha256": "979e7586d7a96dba59846bd2d2530253b62f6715acfc3962422e4ab99f1196e7",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:b8a64977b2ba20dc2fb803f9da8b496da51e3aa95dfc92e4d657949c4eb7ea0b",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/tasks.py:TaskBoard",
@@ -177,7 +184,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-002.approval.json",
+    "sha256": "8ea1ecb3354e16a3b86b897b315dbb64e236bff6c1f00b6c2ffb6fffc49df49b",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:022292506a04a73f63af43cda8f6f07311b2dcbd819b4c20d6de7c13ff3e94e1",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/planner.py:plan",
@@ -258,7 +272,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-003.approval.json",
+    "sha256": "596d66dc70ec703e408f3dd8fdfbd9e7687ef00f899c4d4d90d2f23a304bc2e2",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:654c206492365433a507169579ee023d2da80e0fd49f19b1f11b292786da7c07",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/workers.py:AgentBridge",
@@ -410,7 +431,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-005.approval.json",
+    "sha256": "ca8862bb3deb3be263d709290b5853faf2243fb4788554b4c5b098bf8382f4eb",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:ea8d49d996862324c867fd7b22573f55a8f1df2015e8c39b02a415b04da33e20",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/workflow.py:run",
@@ -483,7 +511,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-008.approval.json",
+    "sha256": "a6049ccc77536f0328e628a95d3742799f317c7f02ab492b447587c44d274ce3",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:fa3c93fdb26760f05b6f37ca5f4cb0b0aade4dfb14f870d731e988fbfab028d4",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/store.py:JsonStore",
@@ -886,7 +921,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-025.approval.json",
+    "sha256": "0ce6b2f75b238a5df578afce366461fd83263d1bd1a638a9e2ce7cf3e20d5714",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:80724f23c068d4aa5cb4d67ae19f545f32441adcf3ab0609745460fdc4e26ce3",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/providers.py:ProviderRegistry",
@@ -977,7 +1019,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-026.approval.json",
+    "sha256": "1f408fc23311f37645fcd8d92fbd4e4b4cf25942408ed026ade0e28426f92be2",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:5a6031666c76227c9a3d54b7ca76ec9d6f44f0ea024a7f05e06e03338fd7dcf1",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/policy.py",
@@ -1117,7 +1166,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-028.approval.json",
+    "sha256": "f4c94809e2e1a270280377a308fb95b65aa4619c729762abdea85abc5bac5434",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:7fe115b2501f9af13ed87f22114bf25fe2f6709bfea2a324ea5773244d3d159d",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/vault.py",
@@ -1635,7 +1691,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-081.approval.json",
+    "sha256": "6e5238ff5b23ab626ef57e9f093c16552a1df30efd71b00e9b68d67162011a1a",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:8c9533bd8bdd5a59ece6071d6ab07c9a6bcbaf4064397bc54b4d9c0b07eb4adf",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/mcp.py:build_plugin_manifest",
@@ -1726,7 +1789,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-133.approval.json",
+    "sha256": "c715e79ba20f792af3391c77b3fb7ee2b75f3cdea166f1d1845abc63a1149099",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:13e9ab2871cf9d72970aebccaac5386f8cd2b4b492aba78ef48146583bdad366",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/agent_runtime.py:AgentRuntime",
@@ -1800,7 +1870,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-138.approval.json",
+    "sha256": "6d95f0bf7418c6b7361677d6df2b3bdd214f3834f401378ab9e80df058f2ab99",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:baec7cfcae579107ce6db57de96f806ff4c6b8cac85c6e269ece2283a5116c2c",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/llm.py:route_and_call",
@@ -1883,7 +1960,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-140.approval.json",
+    "sha256": "5b0190513a7448c949e2fe5799ade4ec395c937c8438b8902b11f5fc35381be9",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:8f389b334aa33b1acdad53096fbd00645629bf75bb8534ae43f97b952a25b8c3",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/workflow.py:WorkflowEngine",
@@ -2246,7 +2330,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-161.approval.json",
+    "sha256": "c4ca6ddfee8a3709aa3b03824ae72eff1fff873d0aa66ef285be2cd1cb310de7",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:603d5c7f3b8cde50c17bcf52e0f390b231d9520d84801bff741b1c2b500b03cb",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/ide.py:IDEView",
@@ -2435,7 +2526,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-202.approval.json",
+    "sha256": "552a470794b24b416d799fd4cead92321e38cb11d4d3d760e70ecd1354bbee7f",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:92499f914d84df08b29cacedf13d62dfb0eb8b2133ea65c6abb08ddbf26fbfa4",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/memory.py:MemoryStore",
@@ -2591,7 +2689,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-357.approval.json",
+    "sha256": "b4f7950cc5d70fff02ac91bdda6ce992603cfff51588ebb263090d70e40fedf1",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:5333ea9357f6761885b7dd9fe36128e0cc107509dd8333434a97e171d3c63b74",
+    "approved_at": "2026-12-27T00:07:39Z",
+    "approved_by": "pi-stage67-batch-a-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/sandbox.py:ToolSandbox",

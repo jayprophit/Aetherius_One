@@ -1,0 +1,78 @@
+{
+ "criteria_evaluation": {
+  "INF-026-batch1-AC1": {
+   "basis": "Authoritative cited tests re-executed in-process on current tree: all passed; reviewer inspected implementation references: harness/policy.py, harness/budgets.py:BudgetService, harness/provider_gate.py:ProviderGate, harness/approvals.py",
+   "verdict": "pass"
+  },
+  "INF-026-batch1-AC2": {
+   "basis": "Clean-runner report ACCEPTANCE_CHECKS_51956486753.json (run 51956486753, commit f31b25d9dbb6) reports all cited tests passed; reviewer in-process re-execution passed.",
+   "verdict": "pass"
+  },
+  "INF-026-batch1-AC3": {
+   "basis": "Recorded known limitations accepted as scope exclusions under owner-delegated batch approval: owner authority is configured secret comparison, not Secure Enclave challenge-response; no isolated worker",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T00:07:39Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 clean-runner validation report 51956486753 + L3 automated separate review pass with fresh in-process cited test re-execution",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+  "clean_runner_report_sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+  "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-026.approval.json",
+   "approval_record_sha256": "1f408fc23311f37645fcd8d92fbd4e4b4cf25942408ed026ade0e28426f92be2",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:5a6031666c76227c9a3d54b7ca76ec9d6f44f0ea024a7f05e06e03338fd7dcf1",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/approvals.py": "8ba1bf5d0961a8cc0ca51fe4f989bafff501c1a51a883d6f205f53b0239e0637",
+   "harness/budgets.py": "1e6e2e6ff1ef62fa68777f2d2d379e2e0e19ce20bcab7a3777efee72a2b9b156",
+   "harness/policy.py": "daabb7e8ab0c1b41ef6111d8779d9daf3cb6fc457e9d383f608794b8d561d988",
+   "harness/provider_gate.py": "0d38f32c13b5958bd5d8eaf73aea60be5e0402e9d8dcb69b7c18a3eb022c8438",
+   "harness/tests/test_round8.py": "b971daf8002fd623d4a5c52935aef47f51b8754dc6e7bf5801abf93c28efac01",
+   "harness/tests/test_round9.py": "f0af764f40f98e8c10f68fb3770b09638c6e28b922de4fcc57b75f0e2535c6cd"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_inprocess": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_round8.TestBudgetAuthority.test_overrun_reported_and_suspends",
+    "tests_run": 1
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_round9.R9.test_python_transport_requires_real_bound_one_use_authorisation",
+    "tests_run": 1
+   }
+  ],
+  "test_run_id": 51956486753
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-026",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage67-batch-a-reviewer",
+  "independence_statement": "Automated reviewer pass over review packet, implementation references, clean-runner evidence and fresh in-process re-execution of every cited test; same AI system family as implementer (declared), not human.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 67 Batch A consolidated review pass (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

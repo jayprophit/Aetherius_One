@@ -1,0 +1,67 @@
+{
+ "criteria_evaluation": {
+  "INF-140-batch1-AC1": {
+   "basis": "Authoritative cited tests re-executed in-process on current tree: all passed; reviewer inspected implementation references: harness/workflow.py:WorkflowEngine, harness/workflow.py:run",
+   "verdict": "pass"
+  },
+  "INF-140-batch1-AC2": {
+   "basis": "Clean-runner report ACCEPTANCE_CHECKS_51956486753.json (run 51956486753, commit f31b25d9dbb6) reports all cited tests passed; reviewer in-process re-execution passed.",
+   "verdict": "pass"
+  },
+  "INF-140-batch1-AC3": {
+   "basis": "Recorded known limitations accepted as scope exclusions under owner-delegated batch approval: single-device durable state; no distributed saga/compensation layer",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T00:07:39Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 clean-runner validation report 51956486753 + L3 automated separate review pass with fresh in-process cited test re-execution",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+  "clean_runner_report_sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+  "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-140.approval.json",
+   "approval_record_sha256": "5b0190513a7448c949e2fe5799ade4ec395c937c8438b8902b11f5fc35381be9",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:8f389b334aa33b1acdad53096fbd00645629bf75bb8534ae43f97b952a25b8c3",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/tests/test_round22.py": "1620ce29b64373cda82a6059a2bd51a4d18c1688bd2ffaeafc24276816983ded",
+   "harness/workflow.py": "0a775ee100ef4dbc6a69a362ba2dd6e99534f9ccbc7b7dfbada76130b7413c5d"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_inprocess": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_round22.TestPCELifecycle.test_workflow_recovery_after_interruption_and_reinitialisation",
+    "tests_run": 1
+   }
+  ],
+  "test_run_id": 51956486753
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-140",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage67-batch-a-reviewer",
+  "independence_statement": "Automated reviewer pass over review packet, implementation references, clean-runner evidence and fresh in-process re-execution of every cited test; same AI system family as implementer (declared), not human.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 67 Batch A consolidated review pass (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

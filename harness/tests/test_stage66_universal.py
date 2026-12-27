@@ -27,19 +27,26 @@ class CapabilityRegistryTests(unittest.TestCase):
         self.assertIn("browser.automation", inv["capabilities"])
         self.assertIn("pending", inv["status_counts"])
         self.assertTrue(any(t["name"] == "run_terminal_command" for t in inv["tools"]))
-        reg.register({
+        with self.assertRaises(cr.CapabilityError):
+            reg.register({"name": "unauthorised_tool", "capabilities": ["x"], "input_schema": {},
+                          "required_permissions": ["x.use"], "environments": ["any"], "backend": "t",
+                          "security_classification": "trusted_local", "result_format": "json",
+                          "evidence_requirements": ["a"], "status": "available"})
+        token = object()
+        dyn = cr.CapabilityRegistry(registration_authority=token)
+        dyn.register({
             "name": "custom_tool", "capabilities": ["custom.capability"],
             "input_schema": {"type": "object"}, "required_permissions": ["custom.use"],
             "environments": ["any"], "backend": "test", "security_classification": "trusted_local",
             "result_format": "json", "evidence_requirements": ["audit"], "status": "experimental",
-        })
-        found = reg.discover(capability="custom.capability", environment="any")
+        }, registrar=token)
+        found = dyn.discover(capability="custom.capability", environment="any")
         self.assertEqual([t["name"] for t in found], ["custom_tool"])
-        self.assertEqual(reg.discover(permission="custom.use")[0]["name"], "custom_tool")
+        self.assertEqual(dyn.discover(permission="custom.use")[0]["name"], "custom_tool")
         with self.assertRaises(cr.CapabilityError):
-            reg.register({"name": "custom_tool"})
+            dyn.register({"name": "custom_tool"})
         with self.assertRaises(cr.CapabilityError):
-            reg.register({**reg.get("read_file"), "name": "badstatus", "status": "bogus"})
+            dyn.register({**dyn.get("custom_tool"), "name": "badstatus", "status": "bogus"}, registrar=token)
 
     def test_request_enforces_environment_permissions_and_untrusted_boundary(self):
         reg = cr.default_registry()

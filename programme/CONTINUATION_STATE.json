@@ -1,9 +1,9 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-26T23:52:25Z",
- "session": "Stage 66 \u2014 Genesis review branch independently reviewed and merged; F008 disposition resolved; universal capability registry, safe filesystem, pagination and terminal backend adapters added; continue from here",
+ "generated_at": "2026-12-27T00:08:01Z",
+ "session": "Stage 67 \u2014 Batch A 15 acceptance decisions published (25/620 accepted), Stage66 security hardening, MyCo research work-package registry; continue from here",
  "repository_heads": {
-  "Aetherius_One": "Stage 66 implementation on top of Stage 65 main 12678ad031af0f825b4f0b67f8cf0ef4fdc574c4cfd1fbfa6eedb09424a3bd0e (re-verify remote head)",
+  "Aetherius_One": "Stage 67 on top of Stage 66 main 9270fc1ac3c4c9d07900da064656af6239450a5a182a5833da420d5c40314639 (re-verify remote head)",
   "Genesis": "a35fd5bbd44aea83e0ee458968e981ca48bfc22c (merge of reviewed stage65/genesis-bridge-optional commit 7cba3066; post-merge CI 52027224212 success)",
   "Aetherius-OS": "4139a4d53b5f (last observed)",
   "Agent-Bridge": "5c700d658454 (last observed)",
@@ -23,13 +23,7 @@
    "INF-411",
    "INF-412",
    "INF-413",
-   "INF-414"
-  ],
-  "returned": [
-   "INF-023"
-  ],
-  "awaiting_total": 24,
-  "awaiting_flag_clean": [
+   "INF-414",
    "INF-001",
    "INF-002",
    "INF-003",
@@ -42,45 +36,38 @@
    "INF-133",
    "INF-138",
    "INF-140",
-   "INF-149",
    "INF-161",
    "INF-202",
    "INF-357"
   ],
-  "awaiting_flagged": [
+  "returned": [
+   "INF-023"
+  ],
+  "accepted_total": 25,
+  "awaiting_total": 9,
+  "awaiting_ids": [
+   "INF-004",
    "INF-017",
    "INF-024",
+   "INF-027",
    "INF-049",
    "INF-067",
    "INF-142",
-   "INF-147"
-  ],
-  "awaiting_no_tests": [
-   "INF-004",
-   "INF-027"
+   "INF-147",
+   "INF-149"
   ],
   "register": "programme/verification/ACCEPTANCE_DECISIONS.v1.json",
-  "packets": "programme/verification/REVIEW_PACKETS.v1.json",
-  "latest_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json (58/58; commit f31b25d9)",
-  "reports_count": 3,
-  "validator": "Stage 62 strengthened validator (F004-F006); baseline recalculated: 10 current accepted of 11 decisions, 0 stale/superseded/invalid, 24 awaiting",
-  "active_accepted": 10,
-  "decision_states": {
-   "current": 10,
-   "returned_for_remediation": 1
-  },
-  "next_batch_note": "16 flag-clean awaiting requirements remain; corrected validation now required before new acceptances"
+  "report": "reports/stage67-batch-a-and-hardening.json",
+  "note": "INF-149 intentionally not accepted (distributed multi-host coordination unqualified)."
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
-  "cd Aetherius_One; python3 -m unittest harness.tests.test_stage66_universal harness.tests.test_stage65_delegation harness.tests.test_stage64_closed_loop harness.tests.test_stage63_live_workers",
-  "python3 tools/acceptance_review.py --check",
-  "configure qualified remote isolated runner for arbitrary terminal/browser/computer tasks; keep iOS unsupported explicit",
-  "process Batch A 16 acceptance candidates (LEAD-A)",
-  "Genesis model loading/inference/Hive Mind qualification (LEAD-B)",
-  "Aetherius OS ISA v2 compute-worker integration + AUDF/Tri-Compute (LEAD-C)",
-  "ecosystem integration: Agent Bridge/Aetherius ONE/IDE/MAT/Ergynth standalone+integrated (LEAD-D)",
-  "INF-149 distributed multi-host coordination qualification"
+  "cd Aetherius_One; python3 tools/acceptance_review.py --check",
+  "python3 -m unittest harness.tests.test_stage67_hardening harness.tests.test_stage66_universal harness.tests.test_acceptance_review harness.tests.test_stage65_delegation",
+  "ingest complete MyCo attachment when available and dedupe 18 MYCO-WP candidates against INF/atomic/Ergynth registers",
+  "qualify remote isolated browser/terminal/computer-use backend and route iOS-unsupported capabilities",
+  "resolve remaining 9 awaiting items incl INF-149 distributed coordination",
+  "continue Genesis model inference/Hive Mind, Aetherius OS ISA v2, AUDF/Tri-Compute, Ergynth end-to-end business journey"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -492,6 +479,24 @@
    "AUDF F001-F046, Tri-Compute, TASK-SYNC and broad functional waves pending",
    "Genesis actual model loading/inference/Hive Mind runtime qualification pending"
   ],
+  "additional_spend_gbp": 0
+ },
+ "stage67_delivery": {
+  "batch_a": {
+   "accepted_count": 15,
+   "new_accepted_total": 25,
+   "excluded": [
+    "INF-149"
+   ],
+   "report": "reports/stage67-batch-a-and-hardening.json"
+  },
+  "security_hardening": [
+   "registry registration authority + permission escalation denial",
+   "protected/quarantined deletion + archive expansion limits/nested refusal",
+   "URL/SSRF validation + safe redirect validation + time budget",
+   "tests in harness/tests/test_stage67_hardening.py"
+  ],
+  "research_registry": "registry/MYCO_AND_COMPETITOR_CAPABILITY_INTEGRATION.json (18 candidate work packages; provenance limited to directive summary; full attachment not present; dedupe/IDs pending)",
   "additional_spend_gbp": 0
  }
 }

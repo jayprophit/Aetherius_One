@@ -19,9 +19,18 @@ class FilesystemToolError(ValueError):
 
 
 class SafeWorkspace:
-    def __init__(self, root, authorised_paths=None):
+    def __init__(self, root, authorised_paths=None, protected_paths=None,
+                 recovery_dir=None, max_archive_members=1000,
+                 max_archive_bytes=100_000_000, max_single_member_bytes=50_000_000,
+                 reject_nested_archives=True):
         self.root = Path(os.path.realpath(os.path.abspath(str(root))))
         self.authorised_paths = list(authorised_paths or [])
+        self.protected_paths = [str(p).strip("/") for p in (protected_paths if protected_paths is not None else [".git", ".github", ".gitmodules"])]
+        self.recovery_dir = recovery_dir or ".harness-trash"
+        self.max_archive_members = int(max_archive_members)
+        self.max_archive_bytes = int(max_archive_bytes)
+        self.max_single_member_bytes = int(max_single_member_bytes)
+        self.reject_nested_archives = bool(reject_nested_archives)
 
     def _in_scope(self, rel: str) -> bool:
         if not isinstance(rel, str) or not rel or rel.startswith("/") or "\\" in rel:
@@ -79,15 +88,35 @@ class SafeWorkspace:
         shutil.move(str(src), str(dst))
         return {"ok": True, "source": source, "destination": destination}
 
-    def delete_path(self, path, *, recursive=False) -> dict:
+    def _is_protected(self, rel: str) -> bool:
+        for protected in self.protected_paths:
+            if rel == protected or rel.startswith(protected + "/"):
+                return True
+        return False
+
+    def delete_path(self, path, *, recursive=False, permanent=False) -> dict:
+        if self._is_protected(path):
+            raise FilesystemToolError(f"protected path refuses deletion: {path!r}")
         target = self.resolve(path)
-        if target.is_dir():
-            if not recursive:
-                raise FilesystemToolError("directory deletion requires recursive authorisation")
-            shutil.rmtree(target)
+        if target.is_dir() and not recursive:
+            raise FilesystemToolError("directory deletion requires recursive authorisation")
+        recovery_rel = None
+        if not permanent:
+            import time as _time
+            trash_root = self.root / self.recovery_dir
+            if not trash_root.exists():
+                trash_root.mkdir(parents=True, exist_ok=True)
+            stamp = _time.strftime("%Y%m%dT%H%M%SZ", _time.gmtime())
+            dest = trash_root / (stamp + "-" + str(_time.time_ns() % 1_000_000_000) + "-" + target.name)
+            shutil.move(str(target), str(dest))
+            recovery_rel = str(dest.relative_to(self.root)).replace(os.sep, "/")
         else:
-            target.unlink()
+            if target.is_dir():
+                shutil.rmtree(target)
+            else:
+                target.unlink()
         return {"ok": True, "deleted": path, "recursive": bool(recursive),
+                "permanent": bool(permanent), "recovery_path": recovery_rel,
                 "audit": "delete_within_authorised_scope"}
 
     def hash_file(self, path, algorithm="sha256") -> dict:
@@ -156,13 +185,26 @@ class SafeWorkspace:
         return {"ok": True, "archive": archive, "entries": len(added),
                 "sha256": self.hash_file(archive)["sha256"]}
 
-    def archive_extract(self, archive, destination) -> dict:
+    def archive_extract(self, archive, destination, *, allow_nested_archives=False) -> dict:
         arch = self.resolve(archive)
         dest = self.resolve(destination, allow_missing_leaf=True)
         dest.mkdir(parents=True, exist_ok=True)
         extracted = []
+        nested_exts = (".zip", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".7z", ".rar", ".jar")
         with zipfile.ZipFile(arch) as zf:
-            for info in zf.infolist():
+            infos = zf.infolist()
+            if len(infos) > self.max_archive_members:
+                raise FilesystemToolError("archive exceeds maximum member count")
+            declared_total = 0
+            for info in infos:
+                if info.file_size > self.max_single_member_bytes:
+                    raise FilesystemToolError("archive member exceeds maximum single-file size")
+                declared_total += max(0, int(info.file_size))
+                if declared_total > self.max_archive_bytes:
+                    raise FilesystemToolError("archive exceeds maximum total decompressed size")
+                if self.reject_nested_archives and not allow_nested_archives and info.filename.lower().endswith(nested_exts):
+                    raise FilesystemToolError(f"nested archive member refused: {info.filename!r}")
+            for info in infos:
                 name = info.filename
                 if name.startswith("/") or "\\" in name or ".." in name.split("/"):
                     raise FilesystemToolError(f"unsafe archive member path: {name!r}")

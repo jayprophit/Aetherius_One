@@ -8,7 +8,9 @@ page one and never claims exhaustive retrieval when the budget was hit.
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
+import socket
 import time
 import urllib.parse
 import urllib.request
@@ -36,6 +38,58 @@ class _NextLinkParser(HTMLParser):
             self.next_href = d.get("href")
 
 
+
+def validate_url(url: str, *, allowed_schemes=("http", "https"), allowed_hosts=None,
+                 block_private=True) -> str:
+    """Validate an outbound URL before request/redirect (SSRF/local-file protections)."""
+    if not isinstance(url, str) or not url.strip():
+        raise PaginationError("URL must be a non-empty string")
+    try:
+        p = urllib.parse.urlsplit(url.strip())
+    except Exception as e:
+        raise PaginationError(f"invalid URL: {e}")
+    if p.scheme.lower() not in {s.lower() for s in allowed_schemes}:
+        raise PaginationError(f"scheme refused: {p.scheme!r}")
+    if p.username or p.password:
+        raise PaginationError("credentials in URL are refused")
+    host = (p.hostname or "").lower()
+    if not host:
+        raise PaginationError("URL host missing")
+    if allowed_hosts is not None and host not in {h.lower() for h in allowed_hosts}:
+        raise PaginationError(f"host not allowed: {host}")
+    if host in ("localhost", "localhost.localdomain") or host.endswith(".local") or host.endswith(".internal"):
+        raise PaginationError(f"local host refused: {host}")
+    if block_private:
+        try:
+            infos = socket.getaddrinfo(host, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM)
+        except Exception as e:
+            raise PaginationError(f"host resolution failed: {host}: {e}")
+        for info in infos:
+            addr = info[4][0]
+            try:
+                ip = ipaddress.ip_address(addr.split("%")[0])
+            except ValueError:
+                raise PaginationError(f"unparseable resolved address: {addr}")
+            if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved
+                    or ip.is_unspecified or ip.is_multicast):
+                raise PaginationError(f"private/local/reserved destination refused: {host} -> {addr}")
+    return url.strip()
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def __init__(self, validator, max_redirects=5):
+        super().__init__()
+        self.validator = validator
+        self.max_redirects = max_redirects
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self.validator(newurl)
+        if getattr(self, "max_redirections", None) is None:
+            self.max_redirections = self.max_redirects
+        joined = urllib.parse.urljoin(req.full_url, newurl)
+        self.validator(joined)
+        return super().redirect_request(req, fp, code, msg, headers, joined)
+
 def html_next_link(html: str, base_url: str):
     p = _NextLinkParser()
     p.feed(html or "")
@@ -44,19 +98,28 @@ def html_next_link(html: str, base_url: str):
     return urllib.parse.urljoin(base_url, p.next_href)
 
 
-def _default_fetch(url, headers=None, timeout=20, retries=2):
+def _default_fetch(url, headers=None, timeout=20, retries=2, allowed_schemes=("http", "https"),
+                   allowed_hosts=None, block_private=True, max_redirects=5, max_bytes=5_000_000):
     last = None
+    validator = lambda u: validate_url(u, allowed_schemes=allowed_schemes, allowed_hosts=allowed_hosts,
+                                       block_private=block_private)
+    validator(url)
+    opener = urllib.request.build_opener(_SafeRedirectHandler(validator, max_redirects=max_redirects))
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,text/html;q=0.8", **(headers or {})})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, r.read(5_000_000)
+            with opener.open(req, timeout=timeout) as r:
+                raw = r.read(max_bytes + 1)
+                if len(raw) > max_bytes:
+                    raise PaginationError("response exceeds max_bytes limit")
+                return r.status, raw
+        except PaginationError:
+            raise
         except Exception as e:
             last = e
             if attempt < retries:
                 time.sleep(min(2 ** attempt, 5))
     raise PaginationError(f"fetch failed: {last}")
-
 
 def _parse_body(raw):
     if isinstance(raw, (dict, list)):
@@ -97,7 +160,7 @@ def _record_id(item, id_key="id"):
 
 def paginate(fetch_page, *, mode="offset", items_key="items", id_key="id",
              max_pages=50, max_records=5000, initial_state=None, state_mutator=None,
-             next_link_extractor=None, checkpoint=None):
+             next_link_extractor=None, checkpoint=None, max_seconds=300):
     """Generic paginator.
 
     ``fetch_page(state)`` must return either ``(status, body)`` / ``body`` / a dict
@@ -119,7 +182,12 @@ def paginate(fetch_page, *, mode="offset", items_key="items", id_key="id",
     stop_reason = None
     duplicates = 0
     provenance = []
+    started = time.monotonic()
     while pages < max_pages:
+        if max_seconds is not None and (time.monotonic() - started) >= float(max_seconds):
+            stop_reason = "time_budget_reached"
+            complete = False
+            break
         status = None
         try:
             res = fetch_page(state)
@@ -218,6 +286,9 @@ def paginate(fetch_page, *, mode="offset", items_key="items", id_key="id",
     if pages >= max_pages and stop_reason is None:
         complete = False
         stop_reason = "max_pages_budget_reached"
+    if max_seconds is not None and (time.monotonic() - started) >= float(max_seconds) and stop_reason is None:
+        complete = False
+        stop_reason = "time_budget_reached"
     digest = hashlib.sha256(json.dumps([r["data"] for r in records], sort_keys=True, default=str).encode()).hexdigest()
     return {
         "schema": "aetherius.pagination-result/v1",
@@ -229,13 +300,13 @@ def paginate(fetch_page, *, mode="offset", items_key="items", id_key="id",
     }
 
 
-def make_url_fetch(url_builder, parse_json=True, headers=None, timeout=20):
+def make_url_fetch(url_builder, parse_json=True, headers=None, timeout=20, **fetch_opts):
     """Build a fetch_page callback from a state->URL function using stdlib urllib."""
     if not callable(url_builder):
         raise PaginationError("url_builder must be callable")
     def fetch_page(state):
         url = url_builder(state)
-        status, raw = _default_fetch(url, headers=headers, timeout=timeout)
+        status, raw = _default_fetch(url, headers=headers, timeout=timeout, **fetch_opts)
         if parse_json:
             data, kind = _parse_body(raw)
             return status, data

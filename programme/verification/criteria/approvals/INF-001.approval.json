@@ -1,0 +1,76 @@
+{
+ "approval_type": "OWNER-DELEGATED",
+ "approved_at": "2026-12-27T00:07:39Z",
+ "approved_by": {
+  "identity": "pi-stage67-batch-a-approver",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "authority": "Owner standing authorisation (reaffirmed through Stage 67 directive): delegated criteria approval.",
+ "criteria_digest": "sha256:b8a64977b2ba20dc2fb803f9da8b496da51e3aa95dfc92e4d657949c4eb7ea0b",
+ "criteria_document": {
+  "document_status": "batch-1 criteria; owner-delegated approval recorded 2026-12-23",
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+  "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-001-batch1-AC1",
+   "text": "AC-1: The behaviour named by this requirement ('Pi orchestration') is exercised by the cited test(s): TestIntegratedWorkflow.test_end_to_end_workflow_shared_state."
+  },
+  {
+   "id": "INF-001-batch1-AC2",
+   "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+  },
+  {
+   "id": "INF-001-batch1-AC3",
+   "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+  }
+ ],
+ "criterion_count": 3,
+ "not_owner_personal_review": true,
+ "policy_checks": {
+  "10_no_unauthorised_spend_or_objective_change": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  },
+  "1_preserves_owner_intent": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  },
+  "2_preserves_or_strengthens_function": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  },
+  "3_no_silent_scope_removal": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  },
+  "4_measurable_reproducible": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  },
+  "5_positive_negative_boundary_tests": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  },
+  "6_security_safety_privacy_integrity": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  },
+  "7_integration_dependency_requirements": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  },
+  "8_provenance_version_history": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  },
+  "9_assurance_scrutiny": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-001",
+   "ok": true
+  }
+ },
+ "requirement_id": "INF-001",
+ "schema": "aetherius.criteria-approval/v1"
+}

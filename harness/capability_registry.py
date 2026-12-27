@@ -22,12 +22,29 @@ class CapabilityError(ValueError):
     pass
 
 
+ALLOWED_PERMISSION_RE = __import__("re").compile(r"^[a-z][a-z0-9_.-]{0,63}$")
+FORBIDDEN_PERMISSIONS = {"*", "all", "unrestricted", "root", "superuser", "admin", "sudo", "capability.admin"}
+
+
 class CapabilityRegistry:
-    def __init__(self):
+    """Tool registry with authority-gated dynamic registration.
+
+    A registry created without a registration authority cannot register tools.
+    Trusted callers create their own opaque authority token and pass it to the
+    constructor; untrusted workers only call discover/request, so they cannot add
+    tools or escalate permissions.
+    """
+    def __init__(self, registration_authority=None):
         self._tools = {}
         self._audit = []
+        self._registration_authority = registration_authority
 
-    def register(self, descriptor: dict) -> dict:
+    def register(self, descriptor: dict, registrar=None) -> dict:
+        if self._registration_authority is None or registrar is not self._registration_authority:
+            raise CapabilityError("unauthorised tool registration: valid registration authority required")
+        audit_entry = {"at": __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime()),
+                       "tool": descriptor.get("name") if isinstance(descriptor, dict) else None,
+                       "authorised": True}
         if not isinstance(descriptor, dict):
             raise CapabilityError("descriptor must be an object")
         required = ("name", "capabilities", "input_schema", "required_permissions",
@@ -49,11 +66,21 @@ class CapabilityRegistry:
             raise CapabilityError("environments must be a non-empty list")
         if not isinstance(descriptor["input_schema"], dict):
             raise CapabilityError("input_schema must be an object")
+        perms = descriptor["required_permissions"]
+        if not isinstance(perms, list) or not isinstance(descriptor["evidence_requirements"], list):
+            raise CapabilityError("permissions and evidence_requirements must be lists")
+        for perm in perms:
+            if not isinstance(perm, str) or perm.lower() in FORBIDDEN_PERMISSIONS or not ALLOWED_PERMISSION_RE.fullmatch(perm):
+                raise CapabilityError(f"invalid or privileged permission refused: {perm!r}")
+        if descriptor.get("security_classification") == "untrusted_generated" and any(
+                p in ("repository.write", "github.authorised", "ai.provider.authorised") for p in perms):
+            raise CapabilityError("untrusted tool may not request repository/provider authority permissions")
         desc = copy.deepcopy(descriptor)
         desc.setdefault("resource_requirements", {})
         desc.setdefault("description", "")
         desc["registered_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         self._tools[name] = desc
+        self._audit.append(audit_entry)
         return desc
 
     def unregister(self, name: str) -> None:
@@ -112,7 +139,9 @@ class CapabilityRegistry:
         capabilities = sorted({c for t in tools for c in t["capabilities"]})
         return {"schema": SCHEMA, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "tool_count": len(tools), "status_counts": status_counts,
-                "capabilities": capabilities, "tools": tools}
+                "capabilities": capabilities, "tools": tools,
+                "dynamic_registration_requires_authority": True,
+                "registration_audit_entries": len(self._audit)}
 
 
 def default_registry() -> CapabilityRegistry:
@@ -121,11 +150,13 @@ def default_registry() -> CapabilityRegistry:
     Statuses are conservative and explicit; infrastructure is not claimed available
     on a platform where it is not qualified.
     """
-    r = CapabilityRegistry()
+    token = object()
+    r = CapabilityRegistry(registration_authority=token)
+    r._internal_registration_authority = token  # retained only for module-internal default registration
     def add(**kw):
         kw.setdefault("description", "")
         kw.setdefault("resource_requirements", {})
-        r.register(kw)
+        r.register(kw, registrar=token)
     # Existing validated implementation tools.
     for name, caps in [
         ("list_dir", ["filesystem.list", "filesystem.traverse"]),

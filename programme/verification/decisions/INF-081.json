@@ -1,0 +1,76 @@
+{
+ "criteria_evaluation": {
+  "INF-081-batch1-AC1": {
+   "basis": "Authoritative cited tests re-executed in-process on current tree: all passed; reviewer inspected implementation references: harness/mcp.py:build_plugin_manifest, harness/mcp.py:validate_message, harness/mcp_client.py:MCPHttpClient",
+   "verdict": "pass"
+  },
+  "INF-081-batch1-AC2": {
+   "basis": "Clean-runner report ACCEPTANCE_CHECKS_51956486753.json (run 51956486753, commit f31b25d9dbb6) reports all cited tests passed; reviewer in-process re-execution passed.",
+   "verdict": "pass"
+  },
+  "INF-081-batch1-AC3": {
+   "basis": "Recorded known limitations accepted as scope exclusions under owner-delegated batch approval: transport and manifest contracts tested with injected/mock HTTP; no live third-party MCP server interoperability acceptance; SSRF/security checks are partial and require independent review",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T00:07:39Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 clean-runner validation report 51956486753 + L3 automated separate review pass with fresh in-process cited test re-execution",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+  "clean_runner_report_sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+  "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-081.approval.json",
+   "approval_record_sha256": "6e5238ff5b23ab626ef57e9f093c16552a1df30efd71b00e9b68d67162011a1a",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:8c9533bd8bdd5a59ece6071d6ab07c9a6bcbaf4064397bc54b4d9c0b07eb4adf",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/mcp.py": "841dd8b349aa88043f4944b2080103309e62008e0299ca44151446bba6f63502",
+   "harness/mcp_client.py": "b82ed852f65e6b22cbbb14802b7dbcb4aa95e80ec7605b0f52986ae80f484c47",
+   "harness/tests/test_agent_bridge_integration.py": "10f8bcb2fd0e1d2877a6e9ee4a7b834a332b05899193543a1c567bed0531b2dc",
+   "harness/tests/test_skillscan_mcp.py": "73bf0ca7d0bd846928928ce08de864af63ccca42b079f32158adfcc5e5bb48e2"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_inprocess": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_skillscan_mcp.TestMCPContracts.test_mcp_tools_convert_to_safe_plugin_manifest",
+    "tests_run": 1
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_agent_bridge_integration.TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls",
+    "tests_run": 1
+   }
+  ],
+  "test_run_id": 51956486753
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-081",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage67-batch-a-reviewer",
+  "independence_statement": "Automated reviewer pass over review packet, implementation references, clean-runner evidence and fresh in-process re-execution of every cited test; same AI system family as implementer (declared), not human.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 67 Batch A consolidated review pass (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

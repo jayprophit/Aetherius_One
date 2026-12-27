@@ -1,0 +1,84 @@
+{
+ "criteria_evaluation": {
+  "INF-003-batch1-AC1": {
+   "basis": "Authoritative cited tests re-executed in-process on current tree: all passed; reviewer inspected implementation references: harness/workers.py:AgentBridge, harness/worker_adapters.py:validate_isolation_proof, harness/worker_qualification.py:validate_operational_dispatch",
+   "verdict": "pass"
+  },
+  "INF-003-batch1-AC2": {
+   "basis": "Clean-runner report ACCEPTANCE_CHECKS_51956486753.json (run 51956486753, commit f31b25d9dbb6) reports all cited tests passed; reviewer in-process re-execution passed.",
+   "verdict": "pass"
+  },
+  "INF-003-batch1-AC3": {
+   "basis": "Recorded known limitations accepted as scope exclusions under owner-delegated batch approval: durable job lifecycle and controlled dispatch are tested with local/synthetic contracts; connected remote worker execution remains disabled until valid qualification proof and owner approval; no hosted persistent Agent Bridge daemon",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T00:07:39Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 clean-runner validation report 51956486753 + L3 automated separate review pass with fresh in-process cited test re-execution",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+  "clean_runner_report_sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+  "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-003.approval.json",
+   "approval_record_sha256": "596d66dc70ec703e408f3dd8fdfbd9e7687ef00f899c4d4d90d2f23a304bc2e2",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:654c206492365433a507169579ee023d2da80e0fd49f19b1f11b292786da7c07",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/tests/test_round23.py": "1cd217e6e96824f1bdff21398d27f76e5f334e2795b87081b77cfa1fca6c8bf3",
+   "harness/tests/test_round23_isolation.py": "efc6f544264d507d9fba1e3ca01366ea31ca871f5a2d4e07efeb5bbf8a4c51d8",
+   "harness/worker_adapters.py": "94f02876701faaf7962395b77f2e46d07ccefa96eb68425bbb5d53755afb14ea",
+   "harness/worker_qualification.py": "edb37e11ce15a3497a8a93b9949afaa8ab237f517109ac8e5b9614a1b98d50eb",
+   "harness/workers.py": "ec73ea00e2b0c61f09d9658a4c8b1c860180cdbcf31acb797591de340e122214"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_inprocess": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_round23.TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle",
+    "tests_run": 1
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_round23.TestCancellationRecoveryAndControl.test_interrupted_worker_recovery_and_explicit_requeue",
+    "tests_run": 1
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_round23_isolation.TestAdapterContracts.test_bridge_dispatch_requires_valid_proof_and_owner_authorisation",
+    "tests_run": 1
+   }
+  ],
+  "test_run_id": 51956486753
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-003",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage67-batch-a-reviewer",
+  "independence_statement": "Automated reviewer pass over review packet, implementation references, clean-runner evidence and fresh in-process re-execution of every cited test; same AI system family as implementer (declared), not human.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 67 Batch A consolidated review pass (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

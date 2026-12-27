@@ -1,0 +1,76 @@
+{
+ "criteria_evaluation": {
+  "INF-025-batch1-AC1": {
+   "basis": "Authoritative cited tests re-executed in-process on current tree: all passed; reviewer inspected implementation references: harness/providers.py:ProviderRegistry, harness/llm.py:route_and_call, harness/provider_gate.py:ProviderGate",
+   "verdict": "pass"
+  },
+  "INF-025-batch1-AC2": {
+   "basis": "Clean-runner report ACCEPTANCE_CHECKS_51956486753.json (run 51956486753, commit f31b25d9dbb6) reports all cited tests passed; reviewer in-process re-execution passed.",
+   "verdict": "pass"
+  },
+  "INF-025-batch1-AC3": {
+   "basis": "Recorded known limitations accepted as scope exclusions under owner-delegated batch approval: live calls disabled; OpenCode Go is a paid subscription primary, OpenRouter free-only fallback; TypeScript gateway disabled",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T00:07:39Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 clean-runner validation report 51956486753 + L3 automated separate review pass with fresh in-process cited test re-execution",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+  "clean_runner_report_sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+  "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-025.approval.json",
+   "approval_record_sha256": "0ce6b2f75b238a5df578afce366461fd83263d1bd1a638a9e2ce7cf3e20d5714",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:80724f23c068d4aa5cb4d67ae19f545f32441adcf3ab0609745460fdc4e26ce3",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/llm.py": "49a82eee65f608d38fc1baabdbf29aaa7ddf9289d0853aec0750e8312fb5d0d2",
+   "harness/provider_gate.py": "0d38f32c13b5958bd5d8eaf73aea60be5e0402e9d8dcb69b7c18a3eb022c8438",
+   "harness/providers.py": "08f2b9271993bcb9ce5158ae6cd4fc76f29e9b7d701b11cc89aec490d52fdafe",
+   "harness/tests/test_llm.py": "6bc2ce42ed0789e729c9d3cace82a7c62f96856dafabbccd677174ac85d21dbf"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_inprocess": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_llm.TestLLM.test_quota_falls_back_to_free_only",
+    "tests_run": 1
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_llm.TestLLM.test_unknown_cost_openrouter_model_rejected",
+    "tests_run": 1
+   }
+  ],
+  "test_run_id": 51956486753
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-025",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage67-batch-a-reviewer",
+  "independence_statement": "Automated reviewer pass over review packet, implementation references, clean-runner evidence and fresh in-process re-execution of every cited test; same AI system family as implementer (declared), not human.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 67 Batch A consolidated review pass (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}
