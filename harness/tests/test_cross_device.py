@@ -182,5 +182,53 @@ class CrossDeviceTests(unittest.TestCase):
         self.assertEqual(pulled["records"][0]["value"], "legacy-value")
 
 
+    def test_stage83_genuine_queue_migrates_with_reauthorisation_and_quarantine(self):
+        import hashlib, hmac
+        reg, clock, dev = self.setup_pair()
+        server = CompanionServer(reg)
+        def legacy_env(op, payload, nonce):
+            ts = clock.t
+            fields = {"device_id": dev["device_id"], "operation": op, "payload": payload, "nonce": nonce, "timestamp": ts}
+            sig = hmac.new(dev["token"].encode(), _canon(fields), hashlib.sha256).hexdigest()
+            return {"device_id": dev["device_id"], "token": dev["token"], "operation": op, "payload": payload,
+                    "nonce": nonce, "timestamp": ts, "signature": sig}
+        root = tempfile.TemporaryDirectory(); self.addCleanup(root.cleanup)
+        qp = Path(root.name) / "stage83-queue.json"
+        qp.write_text(json.dumps({"schema": "aetherius.cross-device-offline-queue/v1", "envelopes": [
+            legacy_env("record.put", {"key": "from83", "value": "recover-me", "base_revision": 0}, "stage83-put"),
+            legacy_env("approval.decide", {"approval_id": "apr-83", "decision": "approve", "payload_digest": "d" * 64}, "stage83-approval"),
+            legacy_env("unsupported.op", {"x": 1}, "stage83-bad"),
+        ]}))
+        outcome = migrate_legacy_queue(qp)
+        self.assertGreaterEqual(outcome["credentials_removed"], 3)
+        self.assertEqual(outcome["migrated_count"], 1)
+        self.assertEqual(outcome["quarantined_count"], 2)
+        self.assertNotIn(dev["token"], qp.read_text())
+        qf = Path(outcome["quarantine_file"])
+        self.assertTrue(qf.is_file()); self.assertNotIn(dev["token"], qf.read_text())
+        qdata = json.loads(qf.read_text())
+        reasons = {x["reason"] for x in qdata["quarantined"]}
+        self.assertIn("sensitive_approval_requires_fresh_request", reasons)
+        self.assertIn("unsupported_or_unverifiable", reasons)
+        loaded = load_offline_queue(qp)
+        self.assertEqual(len(loaded), 1); self.assertTrue(loaded[0]["requires_reauth"])
+        self.assertEqual(loaded[0]["provenance"]["legacy_schema"], "aetherius.cross-device-offline-queue/v1")
+        self.assertEqual(loaded[0]["provenance"]["legacy_nonce"], "stage83-put")
+        client = CompanionClient(server, dev["device_id"], dev["token"])
+        with self.assertRaises(CrossDeviceError) as needs_reauth:
+            client.deliver(loaded[0])
+        self.assertEqual(needs_reauth.exception.code, "reauth_required")
+        fresh = client.reauthorize(loaded[0])
+        self.assertIsNotNone(fresh["provenance"].get("reauthorized_at"))
+        clock.t += 301
+        delivered = client.deliver(fresh)
+        self.assertEqual(delivered["record"]["value"], "recover-me")
+        self.assertEqual(delivered["record"]["revision"], 1)
+        again = migrate_legacy_queue(qp)
+        self.assertEqual(again["migrated_count"], 1)
+        self.assertEqual(again["quarantined_count"], 0)
+        self.assertNotIn(dev["token"], qp.read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -279,6 +279,8 @@ class CompanionServer:
         device_id = envelope.get("device_id"); operation = envelope.get("operation"); payload = envelope.get("payload")
         if operation not in self.OPERATIONS or not isinstance(payload, dict):
             raise CrossDeviceError("unsupported operation or payload", "validation")
+        if envelope.get("requires_reauth"):
+            raise CrossDeviceError("legacy intention requires fresh reauthorisation", "reauth_required")
         now = self.registry.clock(); issued_at = envelope.get("issued_at")
         try: issued = float(issued_at)
         except Exception: raise CrossDeviceError("invalid issued_at", "validation")
@@ -290,6 +292,8 @@ class CompanionServer:
         device = self.registry.authenticate(device_id, credential)
         env_fields = {"device_id": device_id, "operation": operation, "payload": payload,
                       "nonce": envelope.get("nonce"), "issued_at": issued_at}
+        if envelope.get("provenance") is not None:
+            env_fields["provenance"] = envelope.get("provenance")
         if not hmac.compare_digest(str(envelope.get("signature") or ""), self._signature(credential, env_fields)):
             raise CrossDeviceError("invalid offline intention signature", "signature")
         try: proof_ts = float(proof.get("timestamp"))
@@ -424,20 +428,45 @@ class CompanionClient:
     def _sig(self, credential, fields):
         return hmac.new(credential.encode(), _canon(fields), hashlib.sha256).hexdigest()
 
-    def queue(self, operation, payload=None, issued_at=None, nonce=None):
+    def queue(self, operation, payload=None, issued_at=None, nonce=None, provenance=None):
         self._counter += 1
         issued_at = self.server.registry.clock() if issued_at is None else issued_at
         nonce = nonce or "intent-" + secrets.token_hex(16) + ":" + str(self._counter)
         payload = payload or {}
         fields = {"device_id": self.device_id, "operation": operation, "payload": payload, "nonce": nonce, "issued_at": issued_at}
-        return {"device_id": self.device_id, "operation": operation, "payload": payload,
-                "nonce": nonce, "issued_at": issued_at, "signature": self._sig(self.token, fields)}
+        if provenance is not None: fields["provenance"] = provenance
+        env = {"device_id": self.device_id, "operation": operation, "payload": payload,
+               "nonce": nonce, "issued_at": issued_at, "signature": self._sig(self.token, fields)}
+        if provenance is not None: env["provenance"] = provenance
+        return env
+
+    def reauthorize(self, envelope, credential=None):
+        """Explicit fresh-credential reauthorisation of a migrated legacy offline intention."""
+        credential = credential or (self.credential_store.get(self.device_id) if self.credential_store is not None else self.token)
+        if envelope.get("device_id") != self.device_id:
+            raise CrossDeviceError("legacy intention belongs to another device", "forbidden")
+        if not envelope.get("requires_reauth"):
+            raise CrossDeviceError("intention does not require legacy reauthorisation", "validation")
+        op = envelope.get("operation"); payload = envelope.get("payload")
+        if op in SENSITIVE_OPERATIONS:
+            raise CrossDeviceError("sensitive legacy approval is quarantined and must be newly requested", "reauth_required")
+        if op not in CompanionServer.OPERATIONS or not isinstance(payload, dict):
+            raise CrossDeviceError("unsupported legacy intention", "validation")
+        provenance = dict(envelope.get("provenance") or {})
+        provenance["reauthorized_at"] = self.server.registry.clock()
+        self._counter += 1
+        nonce = "reauth-" + secrets.token_hex(16) + ":" + str(self._counter)
+        issued_at = self.server.registry.clock()
+        fields = {"device_id": self.device_id, "operation": op, "payload": payload, "nonce": nonce, "issued_at": issued_at, "provenance": provenance}
+        return {"device_id": self.device_id, "operation": op, "payload": payload, "nonce": nonce,
+                "issued_at": issued_at, "provenance": provenance, "signature": self._sig(credential, fields)}
 
     def deliver(self, envelope, credential=None):
         credential = credential or (self.credential_store.get(self.device_id) if self.credential_store is not None else self.token)
         now = self.server.registry.clock(); nonce = "delivery-" + secrets.token_hex(16) + ":" + str(self._counter)
         env_fields = {"device_id": envelope.get("device_id"), "operation": envelope.get("operation"), "payload": envelope.get("payload"),
                       "nonce": envelope.get("nonce"), "issued_at": envelope.get("issued_at")}
+        if envelope.get("provenance") is not None: env_fields["provenance"] = envelope.get("provenance")
         proof_fields = {"device_id": self.device_id, "envelope_digest": _digest(_canon(env_fields)), "timestamp": now, "nonce": nonce}
         proof = {"timestamp": now, "nonce": nonce, "signature": self._sig(credential, proof_fields)}
         return self.server.deliver(envelope, proof, credential)
@@ -480,14 +509,72 @@ def _write_queue_v2(path, envelopes):
 
 
 def migrate_legacy_queue(path):
-    """Remove legacy embedded credentials from a queue file and rewrite v2 safely."""
+    """Version-aware migration of legacy queues.
+
+    Strips embedded credentials, converts recoverable Stage 82/83 intentions into
+    reauthorisation-required envelopes preserving provenance, quarantines sensitive
+    approvals and unsupported/unverifiable entries, and never silently drops actions.
+    """
     p = Path(path)
-    if not p.is_file(): return []
+    if not p.is_file():
+        return {"schema": "aetherius.cross-device-migration/v1", "migrated": [], "quarantined": [],
+                "credentials_removed": 0, "outcomes": [], "migrated_count": 0, "quarantined_count": 0}
     data = json.loads(p.read_text(encoding="utf-8"))
+    schema = data.get("schema", "aetherius.cross-device-offline-queue/v1") if isinstance(data, dict) else "unknown"
     envelopes = data.get("envelopes", []) if isinstance(data, dict) else []
-    sanitized, removed = _strip_forbidden(envelopes)
-    _write_queue_v2(p, sanitized)
-    return {"envelopes": sanitized, "credentials_removed": removed, "migrated": True}
+    if not isinstance(envelopes, list):
+        raise CrossDeviceError("invalid offline queue file", "validation")
+    migrated = []; quarantined = []; outcomes = []; credentials_removed = 0
+    quarantine_path = p.with_name(p.stem + ".quarantine.json")
+    existing_quarantine = []
+    if quarantine_path.is_file():
+        try:
+            qd = json.loads(quarantine_path.read_text(encoding="utf-8"))
+            if isinstance(qd.get("quarantined"), list): existing_quarantine = qd["quarantined"]
+        except Exception:
+            existing_quarantine = []
+    for index, raw in enumerate(envelopes):
+        if not isinstance(raw, dict):
+            item = {"index": index, "reason": "unsupported_or_unverifiable", "detail": "envelope is not an object"}
+            quarantined.append(item); outcomes.append({"index": index, "status": "quarantined", **item}); continue
+        sanitized, removed = _strip_forbidden(raw); credentials_removed += removed
+        legacy = schema.endswith("/v1") or ("issued_at" not in sanitized and "timestamp" in sanitized)
+        if not legacy:
+            if sanitized.get("requires_reauth"):
+                migrated.append(sanitized); outcomes.append({"index": index, "status": "awaiting_reauth", "operation": sanitized.get("operation")})
+            else:
+                migrated.append(sanitized); outcomes.append({"index": index, "status": "already_current", "operation": sanitized.get("operation")})
+            continue
+        operation = sanitized.get("operation"); payload = sanitized.get("payload"); ts = sanitized.get("timestamp")
+        valid = operation in CompanionServer.OPERATIONS and isinstance(payload, dict) and isinstance(ts, (int, float))
+        if not valid:
+            item = {"index": index, "reason": "unsupported_or_unverifiable", "operation": operation,
+                    "legacy_schema": schema, "legacy_timestamp": ts, "envelope": sanitized}
+            quarantined.append(item); outcomes.append({"index": index, "status": "quarantined", "reason": item["reason"], "operation": operation})
+            continue
+        if operation in SENSITIVE_OPERATIONS:
+            item = {"index": index, "reason": "sensitive_approval_requires_fresh_request", "operation": operation,
+                    "legacy_schema": schema, "legacy_timestamp": ts, "envelope": sanitized}
+            quarantined.append(item); outcomes.append({"index": index, "status": "quarantined", "reason": item["reason"], "operation": operation})
+            continue
+        provenance = {"legacy_schema": schema, "legacy_timestamp": ts, "legacy_nonce": sanitized.get("nonce"),
+                      "legacy_operation": operation, "credential_fields_removed": removed > 0}
+        converted = {"device_id": sanitized.get("device_id"), "operation": operation, "payload": payload,
+                     "nonce": sanitized.get("nonce"), "issued_at": ts, "requires_reauth": True, "provenance": provenance}
+        migrated.append(converted); outcomes.append({"index": index, "status": "awaiting_reauth", "operation": operation})
+    _write_queue_v2(p, migrated)
+    if quarantined:
+        all_q = existing_quarantine + quarantined
+        _write_queue_v2(quarantine_path, all_q)
+        # quarantine format uses same atomic writer envelope wrapper; mark schema explicitly
+        qraw = {"schema": "aetherius.cross-device-quarantine/v1", "quarantined": all_q}
+        _write_queue_v2(quarantine_path, all_q)
+        qd = json.loads(quarantine_path.read_text()); qd["schema"] = "aetherius.cross-device-quarantine/v1"; qd["quarantined"] = qd.pop("envelopes")
+        quarantine_path.write_text(json.dumps(qd, sort_keys=True)); os.chmod(quarantine_path, 0o600)
+    return {"schema": "aetherius.cross-device-migration/v1", "migrated": migrated, "quarantined": quarantined,
+            "credentials_removed": credentials_removed, "outcomes": outcomes,
+            "migrated_count": len(migrated), "quarantined_count": len(quarantined),
+            "quarantine_file": str(quarantine_path) if quarantined else None, "migrated": migrated}
 
 
 def load_offline_queue(path):
