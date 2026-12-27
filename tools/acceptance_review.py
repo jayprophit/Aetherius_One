@@ -164,6 +164,7 @@ def load_criteria():
                              for i, t in enumerate(c["acceptance_criteria"])],
                 "criteria_status": c.get("criteria_status", ""),
                 "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+                "historical_assessment": {k: c.get(k) for k in ("criteria_met_now", "cited_tests", "all_cited_tests_pass", "evidence_status", "acceptance_result") if k in c},
             }
     b2 = VER / "criteria" / "ACCEPTANCE_CRITERIA_BATCH_2.json"
     if b2.is_file():
@@ -265,20 +266,68 @@ def build_packets(crosswalk, criteria, reports):
             flags.append("no_negative_assertions_in_cited_tests")
         if recent and recent["automated_checks"] != "pass":
             flags.append("clean_runner_automated_checks_failed")
+        clean = None if not (latest and recent) else {
+            "report": latest["path"], "report_sha256": latest["sha256"], "run_id": latest["run_id"],
+            "commit": latest["commit"], "tests_passed": recent["tests_passed"],
+            "tests_failed": recent["tests_failed"], "automated_checks": recent["automated_checks"],
+        }
+        # Current evidence assessment is derived separately from immutable historical criteria text.
+        criteria_entry = criteria[rid]
+        hist_texts = [c.get("text", "") for c in (criteria_entry.get("criteria") or [])]
+        impl_present = bool(impl) and all(x.get("present") for x in impl)
+        cited_count = len(tests)
+        tests_passed = bool(clean and clean.get("automated_checks") == "pass" and recent and recent.get("tests_failed") == 0)
+        current_criteria = []
+        contradictions = []
+        for c in (criteria_entry.get("criteria") or []):
+            text = c.get("text", "")
+            low = text.lower()
+            if "not met" in low or "no test cited" in low or "none cited" in low:
+                historical_defect = True
+            else:
+                historical_defect = False
+            satisfied = False; basis = "historical criterion preserved as written"
+            if historical_defect:
+                if "test" in low and cited_count > 0 and tests_passed:
+                    satisfied = True; basis = f"superseded by current evidence: {cited_count} cited tests passed in clean-runner report"
+                elif ("implementation" in low or "working implementation" in low) and impl_present:
+                    satisfied = True; basis = "superseded by current evidence: implementation references present"
+                else:
+                    basis = "historical criterion not satisfied by current evidence"
+                if satisfied:
+                    contradictions.append(c.get("id"))
+            current_criteria.append({
+                "id": c.get("id"),
+                "historical_text_preserved": text,
+                "current_verdict": "satisfied_by_current_evidence" if satisfied else ("historical_not_met_still_open" if historical_defect else "historical_criterion_preserved"),
+                "basis": basis,
+            })
+        current_assessment = {
+            "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+            "implementation_present": impl_present,
+            "implementation_refs": len(impl),
+            "cited_tests": cited_count,
+            "cited_tests_passed": (recent or {}).get("tests_passed") if recent else 0,
+            "automated_checks": (recent or {}).get("automated_checks", "pending") if recent else "pending",
+            "clean_runner_report": clean.get("report") if clean else None,
+            "criteria_reassessment": current_criteria,
+            "historical_criteria_contradictions_detected": contradictions,
+            "assessment_status": "historical_criteria_text_outdated_current_evidence_recorded" if contradictions else "consistent",
+            "outstanding_qualification": list(r.get("known_limitations") or []),
+            "final_acceptance": "not_granted_by_packet_requires_acceptance_review",
+        }
         packets.append({
             "requirement_id": rid, "name": r.get("name"),
             "evidence_status_in_registry": r.get("evidence_status"),
             "integration_status": r.get("integration_status"),
             "known_limitations": r.get("known_limitations") or [],
-            "criteria": criteria[rid],
+            "criteria": criteria_entry,
+            "historical_criteria_preserved": True,
+            "current_assessment": current_assessment,
             "delegated_criteria_approval": approval_for(rid),
             "implementation_refs": impl,
             "cited_tests": tests,
-            "clean_runner": None if not (latest and recent) else {
-                "report": latest["path"], "report_sha256": latest["sha256"], "run_id": latest["run_id"],
-                "commit": latest["commit"], "tests_passed": recent["tests_passed"],
-                "tests_failed": recent["tests_failed"], "automated_checks": recent["automated_checks"],
-            },
+            "clean_runner": clean,
             "reports_available": [r["file"] for r in reports],
             "automated_flags": flags,
         })

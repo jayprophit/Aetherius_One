@@ -1,0 +1,52 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 87,
+ "date": "2026-12-27T14:12:00Z",
+ "baseline_commit": "2d2fc48649f2edbcc112b8c8f9b65b557d37a8e4de7eed4c66c435c5e989cfe5",
+ "status": "S87-F001 historical/current criteria separation implemented; 576-requirement discovery pipeline executed; Ergynth integration and AI feature engineering not completed in this execution",
+ "workstreams": {
+  "S87-F001_historical_criteria_reconciliation": {
+   "status": "FIXED_AND_QUALIFIED_LOCALLY",
+   "implementation": [
+    "Review packet generator now preserves immutable historical Batch-1 criteria and historical assessment fields, and adds a separate current_assessment derived from authoritative crosswalk implementation refs + latest clean-runner report",
+    "Current assessment records per-criterion historical text, current verdict and basis; detects contradictions where historical NOT MET/no-test text is superseded by current evidence",
+    "INF-027 packet retains historical NOT MET/no-cited-tests criteria unchanged, while current assessment records 5 implementation refs, 10 cited tests passed, automated checks pass, outstanding native/hardware/transport limitations, and final acceptance not granted by packet",
+    "Acceptance decisions and digest bindings remain valid; acceptance_review --check passes with 43 active accepted and INF-027 awaiting review",
+    "New regression test asserts historical preservation + separate current assessment"
+   ],
+   "tests": "2 new tests in harness/tests/test_stage87_evidence.py; local pass; CI validate/dispatch pending at report creation"
+  },
+  "requirement_discovery": {
+   "status": "PIPELINE_IMPLEMENTED_AND_EXECUTED",
+   "implementation": "tools/requirement_discovery.py scans source/tests for token/path/test-name candidates for all unmapped original requirements; never mutates crosswalk or auto-accepts",
+   "results": {
+    "unmapped_investigated": 576,
+    "candidate_evidence_requires_validation": 382,
+    "candidate_evidence_incomplete_requires_validation": 164,
+    "investigated_absent_in_current_evidence_index": 30,
+    "automatic_mappings": 0,
+    "auto_acceptances": 0,
+    "crosswalk_mutated": false
+   },
+   "report": "reports/stage87-requirement-discovery.json",
+   "caveat": "Token/path matches are candidate evidence only and are not implementation proof; all 576 require manual validation before mapping or acceptance."
+  }
+ },
+ "acceptance": {
+  "accepted": 43,
+  "total": 620,
+  "percent": 6.94,
+  "delta_this_stage": 0,
+  "awaiting_review": 1,
+  "awaiting_review_ids": ["INF-027"],
+  "note": "No new acceptance in Stage 87; discovery candidates are not acceptance decisions."
+ },
+ "not_completed": [
+  "Ergynth Wave 8 Batch 3 runtime integration into Aetherius ONE not implemented in this execution",
+  "Genuine AI feature-level modifications (equipment location, project dependencies) not executed",
+  "Batch-5 criteria/tests/clean-runner decisions not advanced; acceptance remains 43/620",
+  "Native companions, Hive Mind adapters, IDE-Workspace/Poietek/Universal-Bridge functional absorption, source retirement, kernel/AUDF, Genesis, MAT, Agent-Bridge not advanced"
+ ],
+ "additional_expenditure_gbp": 0,
+ "honesty": "Workstreams not given execution are explicitly listed; no simulated parallel workers claimed."
+}

@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-review-packets/v1",
- "generated_at": "2026-12-27T13:53:47Z",
+ "generated_at": "2026-12-27T14:02:18Z",
  "reports_registry": [
   {
    "file": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -305,7 +305,51 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-001-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Pi orchestration') is exercised by the cited test(s): TestIntegratedWorkflow.test_end_to_end_workflow_shared_state.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-001-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-001-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "Pi conversation UI is not replaced; ordinary Pi model access is outside the Aetherius budget ledger",
+     "execution is deterministic synthetic fixtures only"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-001.approval.json",
@@ -402,7 +446,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-002-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Multi-agent teams') is exercised by the cited test(s): R9.test_global_cycles_blocked_descendants_and_cancelled_not_done.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-002-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-002-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "subagent gateway transport is disabled in Round 9; only task/agent identities and planning are exercised"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-002.approval.json",
@@ -500,7 +587,51 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 3,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 3,
+    "cited_tests_passed": 3,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-003-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Agent Bridge') is exercised by the cited test(s): TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle, TestCancellationRecoveryAndControl.test_interrupted_worker_recovery_and_explicit_requeue, TestAdapterContracts.test_bridge_dispatch_requires_valid_proof_and_owner_authorisation.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-003-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-003-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "durable job lifecycle and controlled dispatch are tested with local/synthetic contracts; connected remote worker execution remains disabled until valid qualification proof and owner approval",
+     "no hosted persistent Agent Bridge daemon"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-003.approval.json",
@@ -620,6 +751,43 @@
     "criteria_status": "APPROVED (Stage 73 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 73 delegated technical approval under standing owner authorisation"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 1,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-004-batch2-AC1",
+      "historical_text_preserved": "AC-1: The committed extensions/repo_batch.ts executes under a real TypeScript runtime (Node + tsx in a clean runner) and exercises dry-run preview, repository/branch allowlists, workspace containment, secret-scan refusal, approval binding and mocked publish/ref-update.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-004-batch2-AC2",
+      "historical_text_preserved": "AC-2: Every cited runtime test passes in the authoritative clean-runner report at the bound commit, including the TypeScript runtime test, with test command, runtime versions and exit code recorded.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-004-batch2-AC3",
+      "historical_text_preserved": "AC-3: Known limitations are accepted as scope exclusions: exporter targets allowlisted Pi-Agent/foundation-hardening branch and owner approval remains a manifest digest, not cryptographic identification.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "TypeScript exporter runs in clean GitHub Actions Node runner; local iPad still lacks Node",
+     "owner authentication is manifest digest, not cryptographic"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-004.approval.json",
     "sha256": "64d43068aef2fef824ad4c85ca994d3f05b725fb1d91684707619aad738aa4ac",
@@ -701,7 +869,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-005-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Centralised infrastructure') is exercised by the cited test(s): TestIntegratedWorkflow.test_end_to_end_workflow_shared_state.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-005-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-005-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "centralisation is local shared harness state, not a hosted service"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-005.approval.json",
@@ -791,7 +1002,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-008-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Local-first computing') is exercised by the cited test(s): TestProjectRegistry.test_export_import_roundtrip_and_stale_import_rejected.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-008-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-008-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "single-device local state; cross-device sync not implemented"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-008.approval.json",
@@ -883,6 +1137,42 @@
     "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 76 delegated technical approval under standing owner authorisation"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 1,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-016-batch3-AC1",
+      "historical_text_preserved": "AC-1: VirtualDisplayAdapter exposes real X11 interaction actions (screenshot/move/click/type/key/scroll), passes arguments as argv without shell evaluation, audits actions and refuses invalid inputs.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-016-batch3-AC2",
+      "historical_text_preserved": "AC-2: Cited tests pass in the authoritative clean-runner report at the bound commit.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-016-batch3-AC3",
+      "historical_text_preserved": "AC-3: Scope exclusion accepted: virtual X11/Xvfb display control only; physical and multi-OS desktop execution are not qualified.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "X11/Xvfb virtual-display control only; physical desktop and multi-OS native control not qualified"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-016.approval.json",
     "sha256": "b57a1f9f0eae45f5596655c6767525fe6a9c9b38937a6d7f7fb2e790f17dcbae",
@@ -964,7 +1254,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-017-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Browser automation and pagination') is exercised by the cited test(s): TestPaginationRound6.test_stale_second_paginator_instance_cannot_reprocess, TestPaginationRound6.test_concurrent_worker_lock_blocks_second.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-017-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-017-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "no live browser automation driver; pagination is a state/transaction contract only"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-017.approval.json",
@@ -1064,7 +1397,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-022-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Knowledge and capability registry') is exercised by the cited test(s): TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-022-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-022-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "most requirements remain evidence-unmapped; registry records include historical and superseded claims"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-022.approval.json",
@@ -1163,6 +1539,42 @@
     "criteria_status": "APPROVED (Stage 73 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 73 delegated technical approval under standing owner authorisation"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-023-batch2-AC1",
+      "historical_text_preserved": "AC-1: The cited test exercises harness/validation.py:validate_checkpoint, demonstrating checkpoint gate acceptance and refusal after patch or staging tampering.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-023-batch2-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes and passes in the recorded clean-runner runtime at the bound commit.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-023-batch2-AC3",
+      "historical_text_preserved": "AC-3: Known limitation is accepted as a scope exclusion: improvement remains human/reviewer-driven and no autonomous self-modification is claimed.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "improvement is human/reviewer-driven; no autonomous self-modification is implemented"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-023.approval.json",
     "sha256": "2e93ec80457b7a9ee3ff87261c6782dec5b43f07a812dad6a1ba3722ebd6de03",
@@ -1252,7 +1664,51 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-024-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Independent verification') is exercised by the cited test(s): TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-024-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-024-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "PCE reviewer is deterministic self-review; Kai's external review is a separate manual process",
+     "status staleness across dashboard is structurally checked, not proven for every UI"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-024.approval.json",
@@ -1351,7 +1807,52 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-025-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Free-paid-hybrid routing') is exercised by the cited test(s): TestLLM.test_quota_falls_back_to_free_only, TestLLM.test_unknown_cost_openrouter_model_rejected.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-025-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-025-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "live calls disabled",
+     "OpenCode Go is a paid subscription primary, OpenRouter free-only fallback",
+     "TypeScript gateway disabled"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-025.approval.json",
@@ -1459,7 +1960,51 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 4,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-026-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Security and governance') is exercised by the cited test(s): TestBudgetAuthority.test_overrun_reported_and_suspends, R9.test_python_transport_requires_real_bound_one_use_authorisation.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-026-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-026-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "owner authority is configured secret comparison, not Secure Enclave challenge-response",
+     "no isolated worker"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-026.approval.json",
@@ -1572,7 +2117,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 0,
+     "all_cited_tests_pass": false,
+     "evidence_status": "not_implemented",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 5,
+    "cited_tests": 10,
+    "cited_tests_passed": 10,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-027-batch1-AC1",
+      "historical_text_preserved": "AC-1: A working implementation exists and is demonstrated \u2014 NOT MET (recorded as not_implemented / design only).",
+      "current_verdict": "satisfied_by_current_evidence",
+      "basis": "superseded by current evidence: implementation references present"
+     },
+     {
+      "id": "INF-027-batch1-AC2",
+      "historical_text_preserved": "AC-4: At least one test exercising this requirement is cited and passes \u2014 NOT MET (no test cited).",
+      "current_verdict": "satisfied_by_current_evidence",
+      "basis": "superseded by current evidence: 10 cited tests passed in clean-runner report"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [
+     "INF-027-batch1-AC1",
+     "INF-027-batch1-AC2"
+    ],
+    "assessment_status": "historical_criteria_text_outdated_current_evidence_recorded",
+    "outstanding_qualification": [
+     "portable protocol/runtime only: pairing, signed offline intentions, approvals, project ACLs, sync journal and transactional migration are executable and tested",
+     "native SwiftUI iPadOS and Kotlin/Compose Android clients are absent",
+     "hardware-backed Keychain/StrongBox credential storage and production transport are not implemented or qualified",
+     "physical-device qualification and real remote governance runtime integration are outstanding"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": null,
    "implementation_refs": [
@@ -1766,7 +2354,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "experimental",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-028-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Backup and disaster recovery') is exercised by the cited test(s): TestBackupRestore.test_restore_roundtrip_hashes_match, TestBackupRestore.test_tampered_archive_rejected.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-028-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-028-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "custom ChaCha20-Poly1305/scrypt vault is experimental and unaudited; no scheduled off-device backup"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-028.approval.json",
@@ -1866,7 +2497,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 1,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-032-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('System observability') is exercised by the cited test(s): TestMemoryObservabilityQueueSDK.test_tracer_metrics_alerts_and_export.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-032-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-032-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "local tracer/metrics/alerts/export only; no operational deployment monitoring or external telemetry backend"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-032.approval.json",
@@ -1951,6 +2625,42 @@
     "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 76 delegated technical approval under standing owner authorisation"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 1,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-039-batch3-AC1",
+      "historical_text_preserved": "AC-1: MemoryStore persists documents, graph edges and citations in SQLite; search retrieves the relevant node and citations exposes graph relations.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-039-batch3-AC2",
+      "historical_text_preserved": "AC-2: Cited test passes in the authoritative clean-runner report at the bound commit.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-039-batch3-AC3",
+      "historical_text_preserved": "AC-3: Scope exclusion accepted: local knowledge graph store only; distributed/federated graph not claimed.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "local SQLite vector/graph memory store; no distributed knowledge graph or semantic evaluation"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-039.approval.json",
     "sha256": "faed503145a736b0dbfa277689b5325f849f426dfb81e75a66baee7f384dd16c",
@@ -2032,7 +2742,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-047-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Evidence and provenance tracking') is exercised by the cited test(s): test_invalid_or_mismatched_evidence_rejection.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-047-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-047-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "hash-bound evidence/change proposals; not every event cryptographically receipted"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-047.approval.json",
@@ -2122,7 +2875,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 4,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 4,
+    "cited_tests_passed": 4,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-049-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Resource and budget monitoring') is exercised by the cited test(s): test_over_budget_reservation_fails, test_unified_round21_accounting_remains_authoritative, test_enforces_aggregate_request_token_and_session_limits, test_standing_policy_uses_canonical_execution_store_and_authority.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-049-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-049-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "live provider cost telemetry disabled; synthetic/mock usage only"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-049.approval.json",
@@ -2242,7 +3038,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-064-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Universal command interface') is exercised by the cited test(s): test_req_status_and_evidence.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-064-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-064-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "bounded local CLI slice only: req-status/req-evidence; original registry contains title/status only, no complete universal command interface spec; trusted-test execution was Pi-assisted with injected authenticator, not independent security acceptance"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-064.approval.json",
@@ -2333,7 +3172,51 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 3,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 3,
+    "cited_tests_passed": 3,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-067-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Emergency stop mechanism') is exercised by the cited test(s): test_cancellation_and_emergency_stop_enforcement, TestContinuousControllerControls.test_stop_between_packages_is_persisted, TestContinuousControllerControls.test_stop_during_selection_prevents_dispatch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-067-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-067-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "local budget and cooperative batch stop only; no preemption of an already dispatched package",
+     "not a validated distributed or physical emergency stop"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-067.approval.json",
@@ -2445,6 +3328,42 @@
     "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 76 delegated technical approval under standing owner authorisation"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 1,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-069-batch3-AC1",
+      "historical_text_preserved": "AC-1: CapabilityRegistry loads default tools, validates registration authority/schema/status and supports dynamic registration and inventory.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-069-batch3-AC2",
+      "historical_text_preserved": "AC-2: Cited test passes in the authoritative clean-runner report at the bound commit.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-069-batch3-AC3",
+      "historical_text_preserved": "AC-3: Scope exclusion accepted: native live third-party backends are not required; registry and permission gate only.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "registry and permission gate only; live third-party capability backends not qualified"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-069.approval.json",
     "sha256": "80f8e7223672557dc33034777bd01a1454c8c6a97bc681bc75bff85a8e4f6959",
@@ -2527,7 +3446,51 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-081-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('MCP integration') is exercised by the cited test(s): TestMCPContracts.test_mcp_tools_convert_to_safe_plugin_manifest, TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-081-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-081-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "transport and manifest contracts tested with injected/mock HTTP; no live third-party MCP server interoperability acceptance",
+     "SSRF/security checks are partial and require independent review"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-081.approval.json",
@@ -2636,6 +3599,42 @@
     "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 76 delegated technical approval under standing owner authorisation"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 1,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-084-batch3-AC1",
+      "historical_text_preserved": "AC-1: CapabilityRegistry discovers tools filtered by capability, environment and permission and rejects duplicate/unauthorised registration.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-084-batch3-AC2",
+      "historical_text_preserved": "AC-2: Cited test passes in the authoritative clean-runner report at the bound commit.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-084-batch3-AC3",
+      "historical_text_preserved": "AC-3: Scope exclusion accepted: deterministic filtering only; semantic model-ranked discovery not claimed.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "deterministic capability/environment/permission filtering; no semantic model-ranked discovery"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-084.approval.json",
     "sha256": "8a31730dfdc3b6952da44d88227af7945871ca80556830d2a227e09911bcc263",
@@ -2718,6 +3717,42 @@
     ],
     "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 82 delegated technical approval under standing owner authorisation"
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-098-batch4-AC1",
+      "historical_text_preserved": "AC-1: Failed generated-application capability changes roll back to the pre-change state, restore checkpoints, are idempotent, and preserve application data directories.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-098-batch4-AC2",
+      "historical_text_preserved": "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-098-batch4-AC3",
+      "historical_text_preserved": "AC-3: Scope exclusion accepted: generated application file/change-set and checkpoint rollback only; runtime model-weight or distributed transaction rollback are not claimed.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "Generated app change-set/checkpoint rollback only."
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-098.approval.json",
@@ -2809,6 +3844,42 @@
     "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 76 delegated technical approval under standing owner authorisation"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 1,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-120-batch3-AC1",
+      "historical_text_preserved": "AC-1: CapabilityRegistry.request enforces required permissions, supported environment and untrusted security boundary, rejecting invalid combinations.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-120-batch3-AC2",
+      "historical_text_preserved": "AC-2: Cited test passes in the authoritative clean-runner report at the bound commit.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-120-batch3-AC3",
+      "historical_text_preserved": "AC-3: Scope exclusion accepted: capability-level permission gating only; OS-level resource isolation not claimed.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "capability environment/permission checks only; OS-level resource isolation is not provided"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-120.approval.json",
     "sha256": "8b739c1aa971df849fc159f0f0d378abe054cc7010737ac6bb2ec957254acdcf",
@@ -2891,7 +3962,51 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-133-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Agent execution loop') is exercised by the cited test(s): TestAgentRuntime.test_tool_loop_handoff_and_guardrails.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-133-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-133-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "bounded deterministic runtime/tool-loop contract only; live model-directed execution remains gated by budgets and suspension",
+     "no operational remote worker loop"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-133.approval.json",
@@ -2982,7 +4097,51 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-138-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Provider failover') is exercised by the cited test(s): TestLLM.test_quota_falls_back_to_free_only, TestLLM.test_no_keys_reports_errors_never_invents.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-138-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-138-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "failover ordering and quota fallback are covered with injected transports; no live paid failback is authorised",
+     "live provider path requires explicit budget/approval ledger"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-138.approval.json",
@@ -3082,7 +4241,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-140-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Durable workflow execution') is exercised by the cited test(s): test_workflow_recovery_after_interruption_and_reinitialisation.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-140-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-140-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "single-device durable state; no distributed saga/compensation layer"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-140.approval.json",
@@ -3172,7 +4374,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 3,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 3,
+    "cited_tests_passed": 3,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-142-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Execution checkpointing') is exercised by the cited test(s): TestContinuousControllerControls.test_normal_batch_and_pause_preserve_checkpoint, test_save_load_resume_after_disconnect, test_checkpoint_sequence_increments.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-142-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-142-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "batch-boundary checkpoint and local task recovery tests only; no atomic multi-package commit or remote crash recovery"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-142.approval.json",
@@ -3290,7 +4535,51 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 3,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 3,
+    "cited_tests_passed": 3,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-147-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Concurrency management') is exercised by the cited test(s): TestContinuousControllerControls.test_concurrent_runner_lock_fails_closed, TestContinuousControllerControls.test_runner_lock_released_on_exception, test_concurrent_workflow_attempts_no_duplicate_charge.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-147-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-147-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "exclusive local filesystem locks and budget/workflow tests; stale runner lock needs explicit recovery",
+     "no distributed consensus or multi-host exclusivity guarantee"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-147.approval.json",
@@ -3407,7 +4696,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-149-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Distributed task leasing') is exercised by the cited test(s): TestMemoryObservabilityQueueSDK.test_queue_lease_ack_nack_idempotent, TestDelegationLifecycle.test_duplicate_job_dispatch_and_concurrent_lease_rejection.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-149-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-149-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "durable local lease/ack/nack and local worker lease contracts; no operational distributed remote queue"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-149.approval.json",
@@ -3509,7 +4841,52 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-161-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Integrated development environment') is exercised by the cited test(s): TestIDESurface.test_tree_read_search_and_private_filter, TestIDESurface.test_web_routes_functional_and_read_only.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-161-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-161-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "initial read-only IDE slice only: explorer, file digest viewer and search; no code editing, terminal, git UI or authenticated project selection",
+     "web surface lacks authenticated session/project isolation",
+     "project isolation and XSS-hardening not yet independently assessed"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-161.approval.json",
@@ -3618,7 +4995,52 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-176-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Requirements traceability') is exercised by the cited test(s): TestRequirementsEngine.test_ingest_all_620_preserves_ids_and_dependency_graph, TestRequirementCommands.test_req_status_and_evidence.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-176-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-176-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "crosswalk guard verifies path/test existence but is not proof of functional or independent completion",
+     "597 requirements remain evidence-unmapped at this review",
+     "mapping eligibility does not equal full specification acceptance"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-176.approval.json",
@@ -3725,7 +5147,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 1,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-202-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Memory consolidation engine') is exercised by the cited test(s): TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-202-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-202-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "local deterministic vector/graph/citation storage; no background consolidation scheduler or independently validated memory-quality metrics"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-202.approval.json",
@@ -3815,7 +5280,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 2,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 1,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-296-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Approval inbox') is exercised by the cited test(s): test_approval_binding_and_expiry_enforcement, test_approval_expiry.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-296-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-296-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "owner identity caller/owner-key based; no Secure Enclave UI challenge in approvals path"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-296.approval.json",
@@ -3909,6 +5417,42 @@
     ],
     "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 82 delegated technical approval under standing owner authorisation"
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 3,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-349-batch4-AC1",
+      "historical_text_preserved": "AC-1: Generated application authentication enforces PBKDF2 password hashing, duplicate-account conflict, invalid-credential refusal, session authentication, CSRF validation, per-object ownership, RBAC admin denial for regular users and logout revocation.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-349-batch4-AC2",
+      "historical_text_preserved": "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit and both generated application qualification workflows report all checks passing.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-349-batch4-AC3",
+      "historical_text_preserved": "AC-3: Scope exclusion accepted: generated application-layer controls (auth, session, CSRF, RBAC, ownership, validation, headers, rate-limit code path) only; production TLS, hosting, distributed rate limiting and independent penetration test are not claimed. Public deployment remains forbidden.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "Generated application-layer controls only; public deployment refused."
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-349.approval.json",
@@ -4007,6 +5551,42 @@
     "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 82 delegated technical approval under standing owner authorisation"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-356-batch4-AC1",
+      "historical_text_preserved": "AC-1: AutonomyRuntime blocks retry after three failed attempts, requires strategy change after five stagnant attempts, refuses advancement with missing mandatory gates, rejects governance bypass/spend escalation and raises on unknown tasks.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-356-batch4-AC2",
+      "historical_text_preserved": "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-356-batch4-AC3",
+      "historical_text_preserved": "AC-3: Scope exclusion accepted: runtime control-loop circuit breakers only; hardware circuit breakers and external provider-side breaker integration are not claimed.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "Runtime control-loop circuit breakers only."
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-356.approval.json",
     "sha256": "5f590786e32d8907916b883d68bdb8c39c3c36fc0874d2d493e71f67e646235d",
@@ -4095,7 +5675,50 @@
      }
     ],
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
-    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
+    "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
+    "historical_assessment": {
+     "criteria_met_now": "NO \u2014 pending independent verification (G19); tests pass (self) where cited",
+     "cited_tests": 3,
+     "all_cited_tests_pass": true,
+     "evidence_status": "partial",
+     "acceptance_result": "PENDING_INDEPENDENT_VERIFICATION"
+    }
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 3,
+    "cited_tests_passed": 3,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-357-batch1-AC1",
+      "historical_text_preserved": "AC-1: The behaviour named by this requirement ('Tool execution security') is exercised by the cited test(s): test_path_confinement_and_operations, test_sandbox_permissions_and_output_limit, test_tool_bridge_runs_real_unittest_inprocess.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-357-batch1-AC2",
+      "historical_text_preserved": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json).",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-357-batch1-AC3",
+      "historical_text_preserved": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "logical permission/output sandbox only; not OS/container isolation for untrusted tools"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-357.approval.json",
@@ -4207,6 +5830,42 @@
     "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
     "criteria_document_status": "Stage 82 delegated technical approval under standing owner authorisation"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 1,
+    "cited_tests_passed": 1,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-393-batch4-AC1",
+      "historical_text_preserved": "AC-1: Security regression tests cover revoked and expired session refusal, login rate-limit lockout, secret redaction, forged token refusal and rate-limit enforcement in generated auth.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-393-batch4-AC2",
+      "historical_text_preserved": "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-393-batch4-AC3",
+      "historical_text_preserved": "AC-3: Scope exclusion accepted: automated regression coverage for implemented auth/session/secret controls only; full enterprise security test programme and penetration testing are not claimed.",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "Auth/session/secret regression controls only."
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-393.approval.json",
     "sha256": "a69f5de47647db5c1d224e026f898bb9b8158b157b428c6a1b44c0eb54f80a1d",
@@ -4304,6 +5963,54 @@
     ],
     "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
     "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 5,
+    "cited_tests": 3,
+    "cited_tests_passed": 3,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-411-AC01",
+      "historical_text_preserved": "Balanced encoding/decoding exactness",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-411-AC02",
+      "historical_text_preserved": "Signed addition and multiplication exactness",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-411-AC03",
+      "historical_text_preserved": "Negation, canonicalisation and immutability",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-411-AC04",
+      "historical_text_preserved": "Reject invalid trits/booleans/overflow",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-411-AC05",
+      "historical_text_preserved": "Independent arithmetic oracle and bounds",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "bounded exact Python integer arithmetic; no native ternary device, division or full instruction set"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-411.approval.json",
@@ -4444,6 +6151,54 @@
     "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
     "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 4,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-412-AC01",
+      "historical_text_preserved": "Unbalanced encoding/decoding exactness",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-412-AC02",
+      "historical_text_preserved": "Unsigned addition and multiplication exactness",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-412-AC03",
+      "historical_text_preserved": "Canonicalisation and carry",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-412-AC04",
+      "historical_text_preserved": "Invalid/overflow rejection",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-412-AC05",
+      "historical_text_preserved": "Independent unsigned arithmetic oracle (0..728 exhaustive, strict ints, immutability)",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "nonnegative bounded integer software reference only; no native processor"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-412.approval.json",
     "sha256": "025a76093d9fef6c9a6d7cc3b6779fa975eea4ba5e131ca96725393fb0c11cef",
@@ -4562,6 +6317,48 @@
     "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
     "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
    },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 2,
+    "cited_tests": 2,
+    "cited_tests_passed": 2,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-413-AC01",
+      "historical_text_preserved": "Strong-Kleene NOT truth table (3 cases)",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-413-AC02",
+      "historical_text_preserved": "Strong-Kleene AND truth table (9 cases)",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-413-AC03",
+      "historical_text_preserved": "Strong-Kleene OR truth table (9 cases)",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-413-AC04",
+      "historical_text_preserved": "Strict operand/operation/backend validation and algebraic laws",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "scalar strong Kleene three-valued logic only; no general-purpose programmable logic engine or hardware"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
+   },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-413.approval.json",
     "sha256": "59d1b19f0e305f59c5897a2d6b3dbf443dd4e8f5f3f078a4746c02dd768bcb69",
@@ -4665,6 +6462,48 @@
     ],
     "criteria_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
     "criteria_document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING"
+   },
+   "historical_criteria_preserved": true,
+   "current_assessment": {
+    "derived_from": "authoritative crosswalk references + latest clean-runner packet only",
+    "implementation_present": true,
+    "implementation_refs": 7,
+    "cited_tests": 4,
+    "cited_tests_passed": 4,
+    "automated_checks": "pass",
+    "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+    "criteria_reassessment": [
+     {
+      "id": "INF-414-AC01",
+      "historical_text_preserved": "Binary two's-complement encode/decode against independent reference",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-414-AC02",
+      "historical_text_preserved": "Cross-format conversion (all nine compatible directions)",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-414-AC03",
+      "historical_text_preserved": "Incompatible format and overflow rejection",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     },
+     {
+      "id": "INF-414-AC04",
+      "historical_text_preserved": "Deterministic receipt, independent digest, non-mutation",
+      "current_verdict": "historical_criterion_preserved",
+      "basis": "historical criterion preserved as written"
+     }
+    ],
+    "historical_criteria_contradictions_detected": [],
+    "assessment_status": "consistent",
+    "outstanding_qualification": [
+     "bounded exact classical software conversion; signed two's-complement and canonical ternary digit arrays only"
+    ],
+    "final_acceptance": "not_granted_by_packet_requires_acceptance_review"
    },
    "delegated_criteria_approval": {
     "path": "programme/verification/criteria/approvals/INF-414.approval.json",
