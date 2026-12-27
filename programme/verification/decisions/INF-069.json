@@ -1,0 +1,58 @@
+{
+ "criteria_evaluation": {
+  "INF-069-batch3-AC1": {
+   "basis": "CapabilityRegistry default inventory, dynamic registration authority and status validation exercised by test_default_inventory_and_dynamic_registration.",
+   "verdict": "pass"
+  },
+  "INF-069-batch3-AC2": {
+   "basis": "Cited test passes in clean-runner report 52085805270.",
+   "verdict": "pass"
+  },
+  "INF-069-batch3-AC3": {
+   "basis": "Scope exclusion: registry/permission gate only; no live third-party backends.",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T09:09:02Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner report 52085805270 at commit 58b324325d00... (60? cited tests pass; 39? automated checks) + L3 automated same-family reviewer declared, not human.",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52085805270.json",
+  "clean_runner_report_sha256": "fb271fc66b5b46c5d8134994101c49efba0fb84d3183d6a16d26554492014054",
+  "commit": "58b324325d00718aeaa37d87c5bd079afda37d719704ae9c3b849be01b6d7af8",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-069.approval.json",
+   "approval_record_sha256": "80f8e7223672557dc33034777bd01a1454c8c6a97bc681bc75bff85a8e4f6959",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:71c332b621bba75dcd3f50792ae8fa745c59dfad4aa28d117ba8b6ddc11eafe3",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_3.json",
+   "sha256": "09aa5ffc9f2ea50e4882797324a543901c98852ba20079d0b56fa011f866df73"
+  },
+  "implementation_files": {
+   "harness/capability_registry.py": "eda22998c75b92952c8adcb0bb189257f3d49dcc85c050233e00ecac8c9c6eaf",
+   "harness/tests/test_stage66_universal.py": "e7cd4138e614dfc6c373483813261c0714d43152030854823ebcb6078bbb4c56"
+  },
+  "reviewer_probes": {
+   "clean_runner_all_cited_pass": true,
+   "implementation_refs_present": true,
+   "packet_flags_clear": true
+  },
+  "test_run_id": 52085805270
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-069",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage76-batch3-reviewer",
+  "independence_statement": "Automated same-family reviewer inspected criteria, cited tests, implementation digests and clean-runner report; not human L4/L5.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 76 batch 3 evidence review"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

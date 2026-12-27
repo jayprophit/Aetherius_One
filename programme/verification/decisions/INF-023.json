@@ -13,14 +13,14 @@
    "verdict": "pass"
   }
  },
- "decided_at": "2026-12-27T02:44:14Z",
+ "decided_at": "2026-12-27T09:09:02Z",
  "decision": "accepted",
  "evidence": {
   "assurance_basis": "L2 fresh clean-runner report 52046012633 at commit e7419766... (all 58 cited tests pass, 34/34 automated checks) + L3 automated same-family reviewer declared, not human.",
   "assurance_level": "L3",
-  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52046012633.json",
-  "clean_runner_report_sha256": "33e241b35a47fe4233e2217ed13b45641898203e693d071104b35200ee5a18a7",
-  "commit": "e7419766748e252caa15eebae1cd31fdb5d0bc55c8d04ddf257b717701ed3904",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52085805270.json",
+  "clean_runner_report_sha256": "fb271fc66b5b46c5d8134994101c49efba0fb84d3183d6a16d26554492014054",
+  "commit": "58b324325d00718aeaa37d87c5bd079afda37d719704ae9c3b849be01b6d7af8",
   "criteria_binding": {
    "approval_record": "programme/verification/criteria/approvals/INF-023.approval.json",
    "approval_record_sha256": "2e93ec80457b7a9ee3ff87261c6782dec5b43f07a812dad6a1ba3722ebd6de03",
@@ -30,17 +30,17 @@
    "sha256": "ad054067487456c35657a0c64174a597e77da465bd124b3c90431efea2571691"
   },
   "implementation_files": {
-   "harness/crosswalk.py": "99413924938edf4246c25480ccf43c9f2cfafac61e346c1df3e6a4207dc088ca",
+   "harness/crosswalk.py": "7c614b2b69c0c9665d402843504e5320cee0637c434de52c9e6ed955905a0c5a",
    "harness/tests/test_round8.py": "b971daf8002fd623d4a5c52935aef47f51b8754dc6e7bf5801abf93c28efac01",
    "harness/validation.py": "ffcda5a653ac4a12dce38c32d3a5b699744184a5f0c7ae55976bcc4c82c4cb3c",
-   "registry/REQUIREMENT_CROSSWALK.json": "78d781da8066999d6f322e9ffea239f6482a954c201496c09c0660aea2435e43"
+   "registry/REQUIREMENT_CROSSWALK.json": "11cdad9939ad52a1731dcf2aed2245270bac653fa1b393e27a49429f1aacb22a"
   },
   "reviewer_probes": {
    "clean_runner_all_cited_pass": true,
    "implementation_refs_present": true,
    "packet_flags_cleared": true
   },
-  "test_run_id": 52046012633
+  "test_run_id": 52085805270
  },
  "findings": [],
  "outstanding_conditions": [],
