@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-review-packets/v1",
- "generated_at": "2026-12-27T12:27:46Z",
+ "generated_at": "2026-12-27T12:38:19Z",
  "reports_registry": [
   {
    "file": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -3723,11 +3723,11 @@
    },
    "implementation_refs": [
     {
-     "ref": "harness/generated_auth_source.py:AUTH_SOURCE",
-     "path": "harness/generated_auth_source.py",
-     "symbol": "AUTH_SOURCE",
+     "ref": "harness/app_security.py:hash_password",
+     "path": "harness/app_security.py",
+     "symbol": "hash_password",
      "present": true,
-     "how": "ast_assignment"
+     "how": "ast_definition"
     },
     {
      "ref": "harness/app_security.py:authorize",

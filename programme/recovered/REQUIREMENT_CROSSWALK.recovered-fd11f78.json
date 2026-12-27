@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 40,
+    "evidence_mapped": 44,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 580
+    "unmapped_or_unverified": 576
   },
   "evidence_note": "A mapping is partial evidence at the stated reviewed revision; it is not a claim of full implementation or operational status.",
   "mapping_round": "Continuous evidence reconciliation (partial; unmapped preserved)",
@@ -1627,15 +1627,32 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "implemented_evidence_pending_acceptance",
+      "implementation_evidence": [
+        "harness/app_change_manager.py:restore_checkpoint",
+        "harness/tests/test_stage82_acceptance.py:TestCapabilityRollbackAcceptance"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "clean_runner_qualified_pending_review",
+      "known_limitations": [
+        "Generated app change-set/checkpoint rollback only."
+      ],
       "name": "Capability rollback",
+      "next_action": "Stage 82 clean-runner acceptance and L3 automated review",
+      "outstanding_blockers": [
+        "runtime model-weight/distributed transaction rollback not claimed"
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-098",
-      "test_evidence": []
+      "reviewed_source_revision": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_stage82_acceptance.py",
+          "test": "TestCapabilityRollbackAcceptance.test_capability_rollback_and_checkpoint_restore"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -4665,15 +4682,33 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "implemented_evidence_pending_acceptance",
+      "implementation_evidence": [
+        "harness/app_security.py:hash_password",
+        "harness/app_security.py:authorize",
+        "harness/tests/test_stage82_acceptance.py:TestApplicationSecurityAcceptance"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "clean_runner_qualified_pending_review",
+      "known_limitations": [
+        "Generated application-layer controls only; public deployment refused."
+      ],
       "name": "Application security",
+      "next_action": "Stage 82 clean-runner acceptance and L3 automated review",
+      "outstanding_blockers": [
+        "production TLS/hosting and independent penetration test not claimed; public deployment refused"
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-349",
-      "test_evidence": []
+      "reviewed_source_revision": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_stage82_acceptance.py",
+          "test": "TestApplicationSecurityAcceptance.test_application_security_controls"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -4742,15 +4777,32 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "implemented_evidence_pending_acceptance",
+      "implementation_evidence": [
+        "harness/autonomy_protocol.py:AutonomyRuntime",
+        "harness/tests/test_stage82_acceptance.py:TestAgentCircuitBreakerAcceptance"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "clean_runner_qualified_pending_review",
+      "known_limitations": [
+        "Runtime control-loop circuit breakers only."
+      ],
       "name": "Agent circuit breakers",
+      "next_action": "Stage 82 clean-runner acceptance and L3 automated review",
+      "outstanding_blockers": [
+        "hardware/provider-side breaker integration not claimed"
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-356",
-      "test_evidence": []
+      "reviewed_source_revision": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_stage82_acceptance.py",
+          "test": "TestAgentCircuitBreakerAcceptance.test_agent_circuit_breakers"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
@@ -5177,15 +5229,32 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "implemented_evidence_pending_acceptance",
+      "implementation_evidence": [
+        "harness/app_security.py:SessionStore",
+        "harness/tests/test_stage82_acceptance.py:TestSecurityRegressionAcceptance"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "clean_runner_qualified_pending_review",
+      "known_limitations": [
+        "Auth/session/secret regression controls only."
+      ],
       "name": "Security regression testing",
+      "next_action": "Stage 82 clean-runner acceptance and L3 automated review",
+      "outstanding_blockers": [
+        "broader enterprise security programme and penetration test not claimed"
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-393",
-      "test_evidence": []
+      "reviewed_source_revision": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_stage82_acceptance.py",
+          "test": "TestSecurityRegressionAcceptance.test_security_regressions_refused"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
