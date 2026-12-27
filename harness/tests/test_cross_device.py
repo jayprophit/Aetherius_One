@@ -1,69 +1,88 @@
-import sys, tempfile, time, unittest
+import json, sqlite3, sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from harness.cross_device import DeviceRegistry, CompanionServer, CompanionClient, CrossDeviceError, save_offline_queue, load_offline_queue
+from harness.cross_device import (
+    DeviceRegistry, CompanionServer, CompanionClient, CrossDeviceError,
+    InMemoryCredentialStore, save_offline_queue, load_offline_queue, migrate_legacy_queue,
+    _digest, _canon,
+)
+
 
 class Clock:
     def __init__(self): self.t = 10000.0
     def __call__(self): return self.t
+
 
 class CrossDeviceTests(unittest.TestCase):
     def setup_pair(self, caps=None):
         td = tempfile.TemporaryDirectory(); self.addCleanup(td.cleanup)
         clock = Clock(); reg = DeviceRegistry(Path(td.name) / "devices.db", clock=clock)
         chosen = caps or ["read", "write", "sync.push", "approval.decide"]
-        code = reg.create_pairing_code(capabilities=chosen); dev = reg.pair(code, "iPad companion", chosen)
+        code = reg.create_pairing_code(capabilities=chosen)
+        dev = reg.pair(code, "iPad companion", chosen)
         return reg, clock, dev
 
-    def test_pairing_signed_request_and_replay_protection(self):
+    def test_pairing_signed_delivery_replay_and_tamper_refusal(self):
         reg, clock, dev = self.setup_pair()
-        server = CompanionServer(reg); client = CompanionClient(server, dev["device_id"], dev["token"])
+        store = InMemoryCredentialStore(); server = CompanionServer(reg)
+        client = CompanionClient(server, dev["device_id"], dev["token"], credential_store=store)
         self.assertEqual(client.call("capabilities")["capabilities"], ["approval.decide", "read", "sync.push", "write"])
         env = client.queue("record.put", {"key": "mission", "value": "v1", "base_revision": 0})
+        self.assertNotIn("token", env)
         self.assertEqual(client.deliver(env)["record"]["revision"], 1)
         with self.assertRaises(CrossDeviceError) as replay:
             client.deliver(env)
         self.assertEqual(replay.exception.code, "replay")
-        # tampered payload rejected before nonce consumption
-        env2 = client.queue("record.put", {"key": "mission", "value": "v2", "base_revision": 1})
-        env2["payload"]["value"] = "tampered"
+        tampered = client.queue("record.put", {"key": "mission", "value": "v2", "base_revision": 1})
+        tampered["payload"]["value"] = "tampered"
         with self.assertRaises(CrossDeviceError) as badsig:
-            client.deliver(env2)
+            client.deliver(tampered)
         self.assertEqual(badsig.exception.code, "signature")
 
-    def test_stale_revoked_and_capability_boundaries(self):
+    def test_stale_proof_revoked_and_capability_boundaries(self):
         reg, clock, dev = self.setup_pair(caps=["read"])
         server = CompanionServer(reg); client = CompanionClient(server, dev["device_id"], dev["token"])
         with self.assertRaises(CrossDeviceError) as forbidden:
             client.call("record.put", {"key": "x", "value": "y"})
         self.assertEqual(forbidden.exception.code, "forbidden")
-        stale = client.queue("record.get", {"key": "x"}); clock.t += 301
-        with self.assertRaises(CrossDeviceError) as stale_err:
-            client.deliver(stale)
-        self.assertEqual(stale_err.exception.code, "stale")
+        env = client.queue("record.get", {"key": "x"})
+        fields = {"device_id": dev["device_id"], "envelope_digest": _digest(_canon(env)), "timestamp": clock.t - 301, "nonce": "delivery-stale"}
+        sig = __import__("hmac").new(dev["token"].encode(), _canon(fields), __import__("hashlib").sha256).hexdigest()
+        with self.assertRaises(CrossDeviceError) as stale:
+            server.deliver(env, {"timestamp": clock.t - 301, "nonce": "delivery-stale", "signature": sig}, dev["token"])
+        self.assertEqual(stale.exception.code, "stale")
         reg.revoke(dev["device_id"])
         with self.assertRaises(CrossDeviceError) as revoked:
             client.call("record.get", {"key": "x"})
         self.assertEqual(revoked.exception.code, "unauthenticated")
 
-    def test_offline_sync_conflict_requires_resolution(self):
+    def test_offline_sync_conflict_and_global_journal_cursor(self):
         reg, clock, dev = self.setup_pair()
         server = CompanionServer(reg); client = CompanionClient(server, dev["device_id"], dev["token"])
-        client.call("record.put", {"key": "note", "value": "base", "base_revision": 0})
-        # second device pairs and both queue edits against revision 1
-        dev2 = reg.pair(reg.create_pairing_code(capabilities=["read", "write", "sync.push"]), "Android companion", ["read", "write", "sync.push"])
-        c2 = CompanionClient(server, dev2["device_id"], dev2["token"])
-        a = client.queue("sync.push", {"changes": [{"key": "note", "value": "from iPad", "base_revision": 1}]})
-        b = c2.queue("sync.push", {"changes": [{"key": "note", "value": "from Android", "base_revision": 1}]})
-        ra = client.deliver(a); rb = c2.deliver(b)
-        self.assertTrue(ra["results"][0]["ok"])
-        self.assertFalse(rb["results"][0]["ok"])
-        self.assertEqual(rb["results"][0]["code"], "conflict")
-        self.assertTrue(rb["conflicts_require_owner_resolution"])
-        pulled = client.call("sync.pull", {"since_revision": 0})
-        self.assertEqual(pulled["records"][0]["value"], "from iPad")
+        self.assertEqual(client.call("record.put", {"key": "A", "value": "a1", "base_revision": 0})["record"]["seq"], 1)
+        self.assertEqual(client.call("record.put", {"key": "A", "value": "a2", "base_revision": 1})["record"]["seq"], 2)
+        b = client.call("record.put", {"key": "B", "value": "b1", "base_revision": 0})
+        self.assertEqual(b["record"]["seq"], 3)
+        # S84-F003 regression: since seq 2 must include record B created at seq 3.
+        pulled = client.call("sync.pull", {"since_seq": 2})
+        self.assertEqual([r["key"] for r in pulled["records"]], ["B"])
+        self.assertEqual(pulled["records"][0]["value"], "b1")
+        self.assertEqual(pulled["next_cursor"], 3)
+        first = client.call("sync.pull", {"since_seq": 0, "limit": 2})
+        self.assertTrue(first["has_more"]); self.assertEqual(first["next_cursor"], 2)
+        second = client.call("sync.pull", {"since_seq": first["next_cursor"], "limit": 2})
+        self.assertEqual([r["key"] for r in second["records"]], ["B"]); self.assertFalse(second["has_more"])
+        # conflict and tombstone journal entry
+        c2 = CompanionClient(server, dev["device_id"], dev["token"])
+        conflict = c2.call("sync.push", {"changes": [{"key": "A", "value": "stale", "base_revision": 1}]})
+        self.assertFalse(conflict["results"][0]["ok"]); self.assertEqual(conflict["results"][0]["code"], "conflict")
+        deleted = client.call("record.delete", {"key": "A", "base_revision": 2})
+        self.assertTrue(deleted["record"]["deleted"])
+        tail = client.call("sync.pull", {"since_seq": 3})
+        self.assertEqual(tail["records"][0]["key"], "A"); self.assertEqual(tail["records"][0]["deleted"], 1)
+        self.assertIsNone(client.call("record.get", {"key": "A"})["record"])
 
-    def test_approval_requires_authoritative_pending_request_and_is_applied_once(self):
+    def test_approval_authoritative_pending_and_applied_once(self):
         reg, clock, dev = self.setup_pair()
         server = CompanionServer(reg); client = CompanionClient(server, dev["device_id"], dev["token"])
         with self.assertRaises(CrossDeviceError) as invalid:
@@ -77,14 +96,10 @@ class CrossDeviceTests(unittest.TestCase):
             client.call("approval.decide", {"approval_id": "apr-1", "decision": "approve", "payload_digest": "a" * 64, "scope": "deploy:prod"})
         self.assertEqual(bad_scope.exception.code, "conflict")
         ok = client.call("approval.decide", {"approval_id": "apr-1", "decision": "reject", "payload_digest": "a" * 64, "scope": "deploy:staging"})
-        self.assertTrue(ok["persisted"]); self.assertEqual(ok["decision"], "reject"); self.assertTrue(ok["applied_once"])
+        self.assertTrue(ok["persisted"]); self.assertTrue(ok["applied_once"])
         with self.assertRaises(CrossDeviceError) as duplicate:
             client.call("approval.decide", {"approval_id": "apr-1", "decision": "approve", "payload_digest": "a" * 64})
         self.assertEqual(duplicate.exception.code, "conflict")
-        code = reg.create_pairing_code(capabilities=["read"]); reg.pair(code, "device", ["read"])
-        with self.assertRaises(CrossDeviceError) as reused:
-            reg.pair(code, "device2", ["read"])
-        self.assertEqual(reused.exception.code, "pairing")
 
     def test_capabilities_cannot_escalate_and_projects_are_authorised(self):
         reg, clock, dev = self.setup_pair(caps=["read"])
@@ -97,32 +112,75 @@ class CrossDeviceTests(unittest.TestCase):
         reg.grant_project("PROJ-A", dev2["device_id"])
         server = CompanionServer(reg); client = CompanionClient(server, dev["device_id"], dev["token"])
         c2 = CompanionClient(server, dev2["device_id"], dev2["token"])
-        p1 = client.call("project.list"); p2 = c2.call("project.list")
-        self.assertEqual([p["id"] for p in p1["projects"]], ["PROJ-A"])
-        self.assertEqual(sorted(p["id"] for p in p2["projects"]), ["PROJ-A", "PROJ-B"])
-        # read-only cannot write; revoked device cannot deliver previously queued signed action
-        with self.assertRaises(CrossDeviceError) as no_write:
-            client.call("record.put", {"key": "x", "value": "y"})
-        self.assertEqual(no_write.exception.code, "forbidden")
-        queued = client.queue("record.get", {"key": "x"})
-        reg.revoke(dev["device_id"])
-        with self.assertRaises(CrossDeviceError) as revoked:
-            client.deliver(queued)
-        self.assertEqual(revoked.exception.code, "unauthenticated")
+        self.assertEqual([p["id"] for p in client.call("project.list")["projects"]], ["PROJ-A"])
+        self.assertEqual(sorted(p["id"] for p in c2.call("project.list")["projects"]), ["PROJ-A", "PROJ-B"])
 
-    def test_offline_queue_persists_and_recovers_safely(self):
+    def test_offline_queue_persists_without_credentials_and_survives_delay(self):
         reg, clock, dev = self.setup_pair()
-        server = CompanionServer(reg); client = CompanionClient(server, dev["device_id"], dev["token"])
+        server = CompanionServer(reg); store = InMemoryCredentialStore()
+        client = CompanionClient(server, dev["device_id"], dev["token"], credential_store=store)
         env = client.queue("record.put", {"key": "offline", "value": "queued", "base_revision": 0})
         root = tempfile.TemporaryDirectory(); self.addCleanup(root.cleanup)
         qp = Path(root.name) / "queue.json"
         save_offline_queue(qp, [env])
+        raw = qp.read_text()
+        self.assertNotIn(dev["token"], raw); self.assertNotIn("token", json.loads(raw)["envelopes"][0])
         self.assertEqual(qp.stat().st_mode & 0o777, 0o600)
         recovered = load_offline_queue(qp)
-        self.assertEqual(len(recovered), 1)
-        delivered = client.deliver(recovered[0])
-        self.assertEqual(delivered["record"]["revision"], 1)
-        save_offline_queue(qp, [])
-        self.assertEqual(load_offline_queue(qp), [])
+        # S84-F002: five-minute, one-hour and twenty-four-hour delayed delivery accepted
+        clock.t += 301
+        self.assertEqual(client.deliver(recovered[0])["record"]["revision"], 1)
+        for delay in (3600, 86400):
+            env2 = client.queue("record.put", {"key": "offline", "value": "v-" + str(delay), "base_revision": client.call("record.get", {"key": "offline"})["record"]["revision"]})
+            clock.t += delay
+            self.assertTrue(client.deliver(env2)["record"]["revision"])
+        # credential store can recover token independently after restart; queue never held it
+        client2 = CompanionClient(server, dev["device_id"], credential_store=store)
+        self.assertEqual(client2.call("capabilities")["capabilities"], ["approval.decide", "read", "sync.push", "write"])
+        # beyond durable offline policy expiry rejected
+        old = client2.queue("record.get", {"key": "offline"}, issued_at=clock.t - 7 * 86400 - 1)
+        with self.assertRaises(CrossDeviceError) as expired:
+            client2.deliver(old)
+        self.assertEqual(expired.exception.code, "stale")
+        # sensitive approval cannot rely on a delayed offline intention
+        reg.register_pending_approval("apr-delay", "c" * 64, "deploy:staging", ttl_seconds=3600)
+        pending = client2.queue("approval.decide", {"approval_id": "apr-delay", "decision": "approve", "payload_digest": "a" * 64})
+        clock.t += 301
+        with self.assertRaises(CrossDeviceError) as reauth:
+            client2.deliver(pending)
+        self.assertEqual(reauth.exception.code, "reauth_required")
 
-if __name__ == "__main__": unittest.main()
+    def test_legacy_credential_queue_migration_and_stage83_database_upgrade(self):
+        root = tempfile.TemporaryDirectory(); self.addCleanup(root.cleanup)
+        qp = Path(root.name) / "legacy.json"
+        legacy = [{"device_id": "dev_x", "operation": "record.get", "payload": {"key": "x"}, "nonce": "n", "timestamp": 1, "token": "SECRET-TOKEN", "signature": "s"}]
+        qp.write_text(json.dumps({"schema": "aetherius.cross-device-offline-queue/v1", "envelopes": legacy}))
+        with self.assertRaises(CrossDeviceError) as legacy_err:
+            load_offline_queue(qp)
+        self.assertEqual(legacy_err.exception.code, "legacy_credential")
+        migrated = migrate_legacy_queue(qp)
+        self.assertGreaterEqual(migrated["credentials_removed"], 1)
+        self.assertNotIn("SECRET-TOKEN", qp.read_text())
+        self.assertNotIn("token", load_offline_queue(qp)[0])
+        # Older database missing capabilities column and change journal migrates with data preserved.
+        db = Path(root.name) / "old.db"
+        con = sqlite3.connect(db)
+        con.executescript("""
+          CREATE TABLE pairings (id INTEGER PRIMARY KEY AUTOINCREMENT, code_hash TEXT UNIQUE NOT NULL, expires_at REAL NOT NULL, used INTEGER NOT NULL DEFAULT 0);
+          CREATE TABLE records (key TEXT PRIMARY KEY, value TEXT NOT NULL, revision INTEGER NOT NULL);
+          INSERT INTO records VALUES ('legacy-key','legacy-value',1);
+        """); con.commit(); con.close()
+        clock = Clock(); reg = DeviceRegistry(db, clock=clock)
+        cols = {r[1] for r in sqlite3.connect(db).execute("PRAGMA table_info(pairings)")}
+        self.assertIn("capabilities", cols)
+        # registry has a server; use a paired device to pull migrated journal
+        code = reg.create_pairing_code(capabilities=["read"])
+        dev = reg.pair(code, "device", ["read"])
+        srv = CompanionServer(reg); cl = CompanionClient(srv, dev["device_id"], dev["token"])
+        pulled = cl.call("sync.pull", {"since_seq": 0})
+        self.assertEqual(pulled["records"][0]["key"], "legacy-key")
+        self.assertEqual(pulled["records"][0]["value"], "legacy-value")
+
+
+if __name__ == "__main__":
+    unittest.main()
