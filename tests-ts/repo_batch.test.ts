@@ -79,7 +79,7 @@ test("typescript exporter runtime gates, secret scan, policy and publish", async
   };
   installFetch(baseRemote);
   process.env.GITHUB_TOKEN = "test-token-not-real";
-  const dry = await run(tool, { dry_run: true, repo: "Pi-Agent", branch: "foundation-hardening" }, ws);
+  const dry = await run(tool, { dry_run: true, repo: "Pi-Agent", branch: "foundation-hardening", message: "test export" }, ws);
   const preview = resultPayload(dry);
   assert.equal(preview.dry_run, true);
   assert.equal(preview.secret_scan, "clean");
