@@ -218,5 +218,36 @@
    "INF-027"
   ]
  },
- "additional_expenditure_gbp": 0
+ "additional_expenditure_gbp": 0,
+ "post_recovery_updates": [
+  {
+   "stage": 97,
+   "updated_at": "2026-12-27T17:31:07Z",
+   "repository": "jayprophit/Ergynth",
+   "verified_head": "8bb5e2040f3b72462a7e1982838b788f0fb20f6e1a38be9490e24f4392328993",
+   "verified_push_workflows": [
+    {
+     "name": "CI",
+     "run_id": 52142335006,
+     "conclusion": "success"
+    },
+    {
+     "name": "Quality checks",
+     "run_id": 52142334971,
+     "conclusion": "success"
+    },
+    {
+     "name": "Backend E2E",
+     "run_id": 52142335127,
+     "conclusion": "success"
+    },
+    {
+     "name": "GitHub Pages deployment",
+     "run_id": 52142335069,
+     "conclusion": "success"
+    }
+   ],
+   "note": "Owner independently verified four push-triggered workflows for head 8bb5e204. Separate stage95 apply workflow remains unverified and is not counted. Subsequent Genesis Stage96 commit cbfde94372a13bd1475289b45de0bcf8278dc310 recorded separately."
+  }
+ ]
 }
