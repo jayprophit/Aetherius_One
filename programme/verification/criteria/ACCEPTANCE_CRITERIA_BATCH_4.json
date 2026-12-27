@@ -1,0 +1,48 @@
+{
+ "schema": "aetherius.acceptance-criteria/v1",
+ "date": "2026-12-27",
+ "approval_basis": "Owner standing authorisation; delegated technical approval",
+ "scope": "Stage 82 evidence-backed acceptance batch 4: application security, security regression, agent circuit breakers, capability rollback; scoped exclusions explicit",
+ "criteria": [
+  {
+   "requirement_id": "INF-349",
+   "name": "Application security",
+   "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
+   "acceptance_criteria": [
+    "AC-1: Generated application authentication enforces PBKDF2 password hashing, duplicate-account conflict, invalid-credential refusal, session authentication, CSRF validation, per-object ownership, RBAC admin denial for regular users and logout revocation.",
+    "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit and both generated application qualification workflows report all checks passing.",
+    "AC-3: Scope exclusion accepted: generated application-layer controls (auth, session, CSRF, RBAC, ownership, validation, headers, rate-limit code path) only; production TLS, hosting, distributed rate limiting and independent penetration test are not claimed. Public deployment remains forbidden."
+   ]
+  },
+  {
+   "requirement_id": "INF-393",
+   "name": "Security regression testing",
+   "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
+   "acceptance_criteria": [
+    "AC-1: Security regression tests cover revoked and expired session refusal, login rate-limit lockout, secret redaction, forged token refusal and rate-limit enforcement in generated auth.",
+    "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: automated regression coverage for implemented auth/session/secret controls only; full enterprise security test programme and penetration testing are not claimed."
+   ]
+  },
+  {
+   "requirement_id": "INF-356",
+   "name": "Agent circuit breakers",
+   "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
+   "acceptance_criteria": [
+    "AC-1: AutonomyRuntime blocks retry after three failed attempts, requires strategy change after five stagnant attempts, refuses advancement with missing mandatory gates, rejects governance bypass/spend escalation and raises on unknown tasks.",
+    "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: runtime control-loop circuit breakers only; hardware circuit breakers and external provider-side breaker integration are not claimed."
+   ]
+  },
+  {
+   "requirement_id": "INF-098",
+   "name": "Capability rollback",
+   "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
+   "acceptance_criteria": [
+    "AC-1: Failed generated-application capability changes roll back to the pre-change state, restore checkpoints, are idempotent, and preserve application data directories.",
+    "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: generated application file/change-set and checkpoint rollback only; runtime model-weight or distributed transaction rollback are not claimed."
+   ]
+  }
+ ]
+}
