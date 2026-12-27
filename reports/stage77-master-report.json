@@ -1,0 +1,499 @@
+{
+ "acceptance": {
+  "clean_runner_run": 52085805270,
+  "new_this_stage": [],
+  "note": "No new formal acceptance in Stage77; 20 batch-3 requirements remain work packages.",
+  "percent": 6.29,
+  "population": 620,
+  "remaining": 581,
+  "total": 39
+ },
+ "artifacts": {
+  "ide": {
+   "commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+   "destination": "Aetherius_One/ide/workspace_state.ts",
+   "generated_at": "2026-12-27T09:32:43Z",
+   "group": "Group A workspace foundation: canonical Chat/Work shared state, layout presets, panels, serialization/recovery",
+   "ide_total_inventoried": 289,
+   "ide_unique": 240,
+   "integration": "TypeScript module + Node runtime test tests-ts/workspace_state.test.ts; clean-runner typescript-evidence run 52088519111 success",
+   "original_components_integrated": 1,
+   "schema": "aetherius.stage77-ide-workspace-migration/v1",
+   "scope": "First functional IDE-Workspace group; not full IDE; no new UI build yet",
+   "source_file": "workspace/app/src/workspace/state.ts",
+   "source_repository": "jayprophit/IDE-Workspace"
+  },
+  "mat": {
+   "capability": "Authoritative material property query over records data/properties YAML; returns value/unit/reference conditions/uncertainty/provenance/review status; never fabricates missing properties; unit-mismatch comparison refused",
+   "commit": "3b68842f993a31f8385579b47ad3f1d800c8e669",
+   "example": "MAT:0011 state_transition.melting_point = 97.794 degC, SRC-000226, NEEDS-SCIENTIFIC-REVIEW",
+   "generated_at": "2026-12-27T09:32:43Z",
+   "report": "MAT commit 3b68842; workflow 52088519190 success",
+   "repository": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+   "schema": "aetherius.stage77-mat-material-query/v1",
+   "tests": "node --test scripts/tests/material-query.test.mjs; 2 tests passed on clean Node 24 runner",
+   "workflow_run": 52088519190
+  },
+  "myco": {
+   "allocated_permanent_ids": 0,
+   "candidate_count": 18,
+   "candidates": [
+    {
+     "candidate_key": "MYCO-WP-01",
+     "dedupe_status": "pending_against_INF_and_atomic_candidates",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Universal communications",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Agent Bridge",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-02",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Proactive intelligence",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Genesis",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-03",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Persistent context",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Genesis",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-04",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Connector architecture",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Agent Bridge",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-05",
+     "dedupe_status": "partial_stage66_http_pagination",
+     "disposition": "partially_implemented_owner_existing",
+     "existing_mapping": "harness/http_pagination.py + Stage68 DNS rebinding hardening",
+     "implementation_status": "partial",
+     "name": "Advanced research and extraction",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Shared",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-06",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Autonomous scheduling",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Aetherius ONE",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-07",
+     "dedupe_status": "partial_stage66_67_hardening",
+     "disposition": "partially_implemented_owner_existing",
+     "existing_mapping": "harness/capability_registry.py + Stage67 protected delete/SSRF/hardening",
+     "implementation_status": "partial",
+     "name": "Execution security",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Shared",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-08",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Workflow engine",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Aetherius ONE",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-09",
+     "dedupe_status": "pending",
+     "disposition": "blocked_requires_remote_environment",
+     "existing_mapping": "Xvfb virtual-display stage only; physical/multi-OS not qualified",
+     "implementation_status": "requires_remote",
+     "name": "Universal computer use",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Aetherius OS",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-10",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Visual workflow editor",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "IDE Workspace",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-11",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Intelligent briefings",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Genesis",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-12",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Universal inbox",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Agent Bridge",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-13",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Human-agent collaboration",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Shared",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-14",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Application builder",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "IDE Workspace",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-15",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Automation marketplace",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Aetherius ONE",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-16",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Self-improvement",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Genesis",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-17",
+     "dedupe_status": "pending",
+     "disposition": "partially_implemented_unverified",
+     "existing_mapping": "capability-level or component partial evidence; requires executable integration tests",
+     "implementation_status": "partial",
+     "name": "Offline independence and portability",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Shared",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    },
+    {
+     "candidate_key": "MYCO-WP-18",
+     "dedupe_status": "pending",
+     "disposition": "unique_pending_implementation",
+     "existing_mapping": "no authoritative implementation mapped yet",
+     "implementation_status": "not_started",
+     "name": "Forecasting and optimisation",
+     "next_action": "obtain source content/provenance; hash; compare to baseline INF/atomic candidates; then allocate and implement",
+     "permanent_id": null,
+     "primary_owner": "Ergynth",
+     "provenance_status": "supplementary_handoff_only; original missing; content hash not established",
+     "reason_no_id": "provenance/content not verified as unique authoritative requirement; no fabricated permanent ID"
+    }
+   ],
+   "disposition_counts": {
+    "blocked_requires_remote_environment": 1,
+    "partially_implemented_owner_existing": 2,
+    "partially_implemented_unverified": 1,
+    "unique_pending_implementation": 14
+   },
+   "generated_at": "2026-12-27T09:29:19Z",
+   "missing_original_attachment_preserved": true,
+   "original_attachment_status": "unavailable; supplementary material not treated as replacement",
+   "schema": "aetherius.myco-candidate-dispositions/v1"
+  },
+  "poietek": {
+   "commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+   "destination": "Aetherius_One/creative/sound_recipes.ts",
+   "functional_group": "Creative workspace original sound-design briefing catalogue and summary function",
+   "generated_at": "2026-12-27T09:32:43Z",
+   "integration": "TypeScript module + tests-ts/sound_recipes.test.ts; clean-runner typescript-evidence run 52088519111 success; provenance retained",
+   "original_components_integrated": 1,
+   "poietek_total_inventoried": 955,
+   "poietek_unique": 891,
+   "schema": "aetherius.stage77-poietek-migration/v1",
+   "scope": "First functional Poietek group; no audio DSP/DAW engine migrated yet",
+   "source_file": "src/poietek/library/soundRecipes.ts",
+   "source_repository": "jayprophit/Poietek"
+  }
+ },
+ "baseline_verification": {
+  "Aetherius-OS": "e8c76b9dc30d0436db6def37f3f3883f56d62d86",
+  "Aetherius_One": "83555f05bcffafd6fc3a28a7c4fbc1e9142f447a0c7ae2edd11019c1c765945c",
+  "Agent-Bridge": "25f855080f2ce994141b328119f144fbe3a2b0fe",
+  "Ergynth": "eea6d530556508968930c90279427450359a94e0c5824f78b70f0f32210e7839",
+  "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
+  "HiveMind": "9164084c245eddb5091fba97df93ee5b231f0904",
+  "acceptance": 39,
+  "retired": [
+   "Genesis-Model"
+  ],
+  "spend_gbp": 0
+ },
+ "batch3_pending_20": {
+  "newly_accepted_this_stage": 0,
+  "processed_into_packages_before": 20,
+  "status": "remaining pending; no fabricated acceptance"
+ },
+ "blockers": {
+  "remaining": [
+   "INF-027",
+   "remaining 20 batch-3 requirements",
+   "four per-project Hive Mind integrations",
+   "Universal-Bridge 130 unique components",
+   "IDE-Workspace remaining unique components",
+   "Poietek remaining unique components",
+   "AUDF F001-F046 and booted-kernel execution",
+   "MyCo original attachment and permanent IDs",
+   "Genesis production-quality generation",
+   "MAT integration into broader estate"
+  ],
+  "resolved": [
+   "first IDE-Workspace functional group",
+   "first Poietek functional group",
+   "MAT material query capability",
+   "PR evidence dependency workflow",
+   "MyCo 18-candidate dispositions"
+  ]
+ },
+ "evidence_automation": {
+  "pr_workflow": "runs on pull_request and relevant paths; uploads impact report; never auto-accepts",
+  "pr_workflow_runs": "52088296944 success on ea1be3ee; 52088509204 success on 2fa61005",
+  "tests": "5/5 evidence dependency tests",
+  "validate_step": "added Stage76"
+ },
+ "generated_at": "2026-12-27T09:32:43Z",
+ "genesis_model": {
+  "new_experiment": false,
+  "preserved": [
+   "ppl 50.28 at 600 steps lr1.5e-3",
+   "ppl 69.63 lr7.5e-4",
+   "403k capacity experiment ppl 156.23"
+  ],
+  "production_generation_quality": "still unqualified"
+ },
+ "hive_mind": {
+  "new_this_stage": [],
+  "note": "Four-production-runtime integration target not met; Stage76 shared protocol remains only qualification.",
+  "per_project_runtime_integration": {
+   "Aetherius-OS": false,
+   "Aetherius_One": false,
+   "Ergynth": false,
+   "Genesis": false
+  },
+  "shared_two_process_qualification": {
+   "run": 52086047631,
+   "status": "preserved"
+  }
+ },
+ "ide_workspace": {
+  "commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+  "destination": "Aetherius_One/ide/workspace_state.ts",
+  "generated_at": "2026-12-27T09:32:43Z",
+  "group": "Group A workspace foundation: canonical Chat/Work shared state, layout presets, panels, serialization/recovery",
+  "ide_total_inventoried": 289,
+  "ide_unique": 240,
+  "integration": "TypeScript module + Node runtime test tests-ts/workspace_state.test.ts; clean-runner typescript-evidence run 52088519111 success",
+  "original_components_integrated": 1,
+  "schema": "aetherius.stage77-ide-workspace-migration/v1",
+  "scope": "First functional IDE-Workspace group; not full IDE; no new UI build yet",
+  "source_file": "workspace/app/src/workspace/state.ts",
+  "source_repository": "jayprophit/IDE-Workspace"
+ },
+ "inf027": {
+  "attempted": "None completed this stage; remains critical blocker",
+  "status": "unresolved"
+ },
+ "lead_progress": {
+  "LEAD-A": {
+   "new": [
+    "evidence PR workflow implemented; batch-3 status maintained 39/620"
+   ],
+   "pending": "20 batch-3 packages & INF-027"
+  },
+  "LEAD-B": {
+   "new": [],
+   "preserved": true
+  },
+  "LEAD-C": {
+   "new": [
+    "IDE workspace state & Poietek sound recipes integrated/tested in Aetherius ONE"
+   ],
+   "preserved": [
+    "computer use checkpoint/resume; federation protocol"
+   ]
+  },
+  "LEAD-D": {
+   "new": [],
+   "preserved": [
+    "ledger reconciliation/flock/19 local tests; CI 52079814393"
+   ]
+  },
+  "LEAD-E": {
+   "new": [],
+   "preserved": [
+    "kernel host ISA v2 15/15 run 52080232362; booted kernel and AUDF still pending"
+   ]
+  },
+  "LEAD-F": {
+   "new": [
+    "18 MyCo candidate dispositions recorded with provenance/missing originals and no fabricated IDs"
+   ],
+   "preserved": [
+    "knowledge reconciliation 382 docs / 684 refs / 0 unregistered"
+   ]
+  }
+ },
+ "mat": {
+  "capability": "Authoritative material property query over records data/properties YAML; returns value/unit/reference conditions/uncertainty/provenance/review status; never fabricates missing properties; unit-mismatch comparison refused",
+  "commit": "3b68842f993a31f8385579b47ad3f1d800c8e669",
+  "example": "MAT:0011 state_transition.melting_point = 97.794 degC, SRC-000226, NEEDS-SCIENTIFIC-REVIEW",
+  "generated_at": "2026-12-27T09:32:43Z",
+  "report": "MAT commit 3b68842; workflow 52088519190 success",
+  "repository": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+  "schema": "aetherius.stage77-mat-material-query/v1",
+  "tests": "node --test scripts/tests/material-query.test.mjs; 2 tests passed on clean Node 24 runner",
+  "workflow_run": 52088519190
+ },
+ "next_priorities": [
+  "Integrate federation adapters into four real project runtimes",
+  "Expand IDE/Poietek migrated groups and wire into remote workers",
+  "Continue Universal-Bridge native groups",
+  "Resolve INF-027 and execute batch-3 pending implementations",
+  "Advance AUDF and booted kernel"
+ ],
+ "poietek": {
+  "commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+  "destination": "Aetherius_One/creative/sound_recipes.ts",
+  "functional_group": "Creative workspace original sound-design briefing catalogue and summary function",
+  "generated_at": "2026-12-27T09:32:43Z",
+  "integration": "TypeScript module + tests-ts/sound_recipes.test.ts; clean-runner typescript-evidence run 52088519111 success; provenance retained",
+  "original_components_integrated": 1,
+  "poietek_total_inventoried": 955,
+  "poietek_unique": 891,
+  "schema": "aetherius.stage77-poietek-migration/v1",
+  "scope": "First functional Poietek group; no audio DSP/DAW engine migrated yet",
+  "source_file": "src/poietek/library/soundRecipes.ts",
+  "source_repository": "jayprophit/Poietek"
+ },
+ "provider": {
+  "additional_spend_gbp": 0,
+  "stage76_usage": {
+   "monthly": 45,
+   "rolling": 3,
+   "weekly": 76
+  }
+ },
+ "schema": "aetherius.stage77-master-report/v1",
+ "source_retirement": {
+  "deleted_this_stage": [],
+  "remaining": [
+   "Universal-Bridge",
+   "IDE-Workspace",
+   "Poietek"
+  ],
+  "retired": [
+   "Genesis-Model"
+  ],
+  "retirement_pct": 25.0
+ },
+ "stage": 77,
+ "tests": {
+  "Aetherius_One": "validate pending final commit; evidence-dependencies workflow success",
+  "Agent_Bridge_native": "run 52086047481 success",
+  "Ergynth_CI": "run 52079814393 success",
+  "Hive_federation": "run 52086047631 success",
+  "MAT": "run 52088519190 success: 2 material query tests",
+  "OS_kernel": "run 52080232362 success",
+  "typescript_evidence": "run 52088519111 success: repo_batch + workspace_state + sound_recipes tests"
+ },
+ "universal_bridge": {
+  "integrated_original_components": 10,
+  "native_cpp_components": 2,
+  "new_this_stage": 0,
+  "remaining": "130 unique components; per-file rights audit pending",
+  "total_original": 157
+ }
+}

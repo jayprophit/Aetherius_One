@@ -1,13 +1,13 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T09:11:49Z",
- "session": "Stage 76 \u2014 acceptance 39/620 (+5 batch3); Universal-Bridge native C++ integrated/tested; federated Hive two-process qualification; evidence dependency CLI wired into validate; IDE/Poietek functional migration still pending",
+ "generated_at": "2026-12-27T09:32:43Z",
+ "session": "Stage 77 \u2014 first IDE-Workspace and Poietek functional groups integrated/tested; MAT material query delivered; PR evidence workflow success; acceptance 39/620; Hive per-project integration and INF-027 still pending",
  "repository_heads": {
-  "Aetherius_One": "pending Stage76 report commit",
+  "Aetherius_One": "pending Stage77 report commit",
   "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
   "Aetherius-OS": "e8c76b9dc30d0436db6def37f3f3883f56d62d86",
   "Agent-Bridge": "25f855080f2ce994141b328119f144fbe3a2b0fe",
-  "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
+  "Materials-Atlas-Table-Codex---MAT": "3b68842f993a31f8385579b47ad3f1d800c8e669",
   "Genesis-Model": "b5a66df26582",
   "IDE-Workspace": "f6ae5725defb",
   "note": "re-verify remote heads before acting; other agents move branches",
@@ -601,7 +601,7 @@
   "accepted_total": 30,
   "additional_spend_gbp": 0
  },
- "stage": 76,
+ "stage": 77,
  "stage72_delivery": {
   "accepted_total": 32,
   "newly_accepted": [
@@ -681,6 +681,20 @@
   "hive_federation_run": 52086047631,
   "deleted_repositories": [
    "Genesis-Model"
+  ],
+  "additional_spend_gbp": 0
+ },
+ "stage77_delivery": {
+  "acceptance": 39,
+  "new_acceptance": [],
+  "ide_migration_commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+  "poietek_migration_commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+  "ts_evidence_run": 52088519111,
+  "mat_commit": "3b68842f993a31f8385579b47ad3f1d800c8e669",
+  "mat_run": 52088519190,
+  "evidence_pr_workflow_runs": [
+   52088296944,
+   52088509204
   ],
   "additional_spend_gbp": 0
  }

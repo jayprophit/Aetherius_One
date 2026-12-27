@@ -1,0 +1,14 @@
+{
+ "commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+ "destination": "Aetherius_One/ide/workspace_state.ts",
+ "generated_at": "2026-12-27T09:32:43Z",
+ "group": "Group A workspace foundation: canonical Chat/Work shared state, layout presets, panels, serialization/recovery",
+ "ide_total_inventoried": 289,
+ "ide_unique": 240,
+ "integration": "TypeScript module + Node runtime test tests-ts/workspace_state.test.ts; clean-runner typescript-evidence run 52088519111 success",
+ "original_components_integrated": 1,
+ "schema": "aetherius.stage77-ide-workspace-migration/v1",
+ "scope": "First functional IDE-Workspace group; not full IDE; no new UI build yet",
+ "source_file": "workspace/app/src/workspace/state.ts",
+ "source_repository": "jayprophit/IDE-Workspace"
+}
