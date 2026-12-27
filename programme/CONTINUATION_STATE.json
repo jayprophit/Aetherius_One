@@ -1,11 +1,11 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T09:54:05Z",
- "session": "Stage 78 \u2014 first complete idea-to-full-stack application qualified: generated frontend/backend/SQLite app, 19/19 checks incl browser UI + restart persistence; acceptance 39/620; INF-027 and 20 batch items pending",
+ "generated_at": "2026-12-27T10:21:36Z",
+ "session": "Stage 79 \u2014 inventory app qualified 27/27 via shared primitives; GLM plan applied bounded; change manager/deployment gate/auth foundation/protocol v3; Poietek+Universal-Bridge canonical parent corrected to Aetherius-OS",
  "repository_heads": {
   "Aetherius_One": "pending Stage78 report commit",
   "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
-  "Aetherius-OS": "e8c76b9dc30d0436db6def37f3f3883f56d62d86",
+  "Aetherius-OS": "600b069b778da72176f5053d40b820f65c08bf43",
   "Agent-Bridge": "25f855080f2ce994141b328119f144fbe3a2b0fe",
   "Materials-Atlas-Table-Codex---MAT": "3b68842f993a31f8385579b47ad3f1d800c8e669",
   "Genesis-Model": "b5a66df26582",
@@ -601,7 +601,7 @@
   "accepted_total": 30,
   "additional_spend_gbp": 0
  },
- "stage": 78,
+ "stage": 79,
  "stage72_delivery": {
   "accepted_total": 32,
   "newly_accepted": [
@@ -713,6 +713,17 @@
   "checks_total": 19,
   "browser_ui": true,
   "auth_included": false,
+  "acceptance": 39,
+  "additional_spend_gbp": 0
+ },
+ "stage79_delivery": {
+  "inventory_workflow_run": 52093233969,
+  "inventory_checks_passed": 27,
+  "inventory_checks_total": 27,
+  "ai_modification": "applied_bounded",
+  "ucr_families": 32,
+  "ucr_nested": 17,
+  "consolidation_correction": "Poietek+UB canonical Aetherius-OS",
   "acceptance": 39,
   "additional_spend_gbp": 0
  }

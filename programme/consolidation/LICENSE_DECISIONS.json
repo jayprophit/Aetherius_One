@@ -1,15 +1,19 @@
 {
  "decisions": [
   {
+   "consumer_adapter": "Agent-Bridge keeps universal_bridge/* and native/universal_bridge as compatibility consumer; canonical parent is Aetherius-OS",
    "decision": "Owner-controlled profiles/protocol data relicensed for internal consolidation under destination AGPL-3.0; original notice and attribution preserved; third-party components excluded and remain under their own licences",
-   "destination": "Agent-Bridge",
-   "destination_commit": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+   "destination": "Aetherius-OS",
+   "destination_commit": "600b069b778da72176f5053d40b820f65c08bf43",
    "integrated_files": [
-    "universal_bridge/profiles/*.json (8 files)",
-    "universal_bridge/profile_registry.py",
-    "universal_bridge/LICENSE-UNIVERSAL-BRIDGE.txt",
-    "universal_bridge/LICENSE_DECISION.md",
-    "tests/test_universal_bridge_profile_registry.py"
+    "absorbed/universal_bridge/profiles/*.json (8 files)",
+    "absorbed/universal_bridge/profile_registry.py",
+    "absorbed/universal_bridge/native/include/ubridge/core/protocol_capabilities.hpp",
+    "absorbed/universal_bridge/native/src/core/protocol_capabilities.cpp",
+    "absorbed/universal_bridge/native tests/probe",
+    "absorbed/universal_bridge/LICENSE-UNIVERSAL-BRIDGE.txt",
+    "absorbed/universal_bridge/LICENSE_DECISION.md",
+    "tests/test_universal_bridge_absorbed.py"
    ],
    "obligations": [
     "retain original Universal-Bridge notice",
@@ -18,6 +22,7 @@
     "no commercial distribution without approved EULA"
    ],
    "owner": "jayprophit",
+   "previous_destination": "Agent-Bridge",
    "remaining": [
     "per-file provenance/licence audit before copying native C++/third-party references"
    ],
@@ -34,7 +39,7 @@
    "standing_authority": "Stage 74 owner authorisation for licensing remediation of owner-controlled IP"
   }
  ],
- "generated_at": "2026-12-27T03:03:37Z",
+ "generated_at": "2026-12-27T10:19:49Z",
  "licensing_blocker_status": "resolved_for_owner_controlled_profiles; native/third-party components require per-file audit",
  "schema": "aetherius.consolidation-license-decisions/v1"
 }

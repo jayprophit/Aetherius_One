@@ -1,0 +1,120 @@
+{
+ "components": [
+  {
+   "component": "Shared generation primitives",
+   "evidence": "harness/generation_primitives.py",
+   "id": "UCR-010.13",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Second app type inventory/equipment",
+   "evidence": "run 52093233969 27/27 checks; commit 17d63257",
+   "id": "UCR-010.14",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Safe regeneration/merge/conflict/rollback/idempotency",
+   "evidence": "app_change_manager 7/7 tests",
+   "id": "UCR-010.15",
+   "parent": "UCR-010",
+   "status": "implemented_tested"
+  },
+  {
+   "component": "AI-assisted modification (constrained replace_text)",
+   "evidence": "GLM plan reports/stage79-ai-change-plan.json; applied reports/stage79-ai-modification-result.json",
+   "id": "UCR-010.16",
+   "parent": "UCR-010",
+   "status": "qualified_bounded_ai_plan"
+  },
+  {
+   "component": "Auth/RBAC/session security foundation",
+   "evidence": "app_security 4/4 tests; not wired into generated apps",
+   "id": "UCR-010.17",
+   "parent": "UCR-010",
+   "status": "implemented_not_integrated"
+  },
+  {
+   "component": "Deployment readiness gates",
+   "evidence": "deployment_gate 3/3 tests; public deployment refused",
+   "id": "UCR-010.18",
+   "parent": "UCR-010",
+   "status": "implemented_tested"
+  },
+  {
+   "component": "Visual editing / canvas",
+   "id": "UCR-010.19",
+   "parent": "UCR-010",
+   "status": "not_implemented"
+  },
+  {
+   "component": "Integrated editor/terminal/preview control plane",
+   "id": "UCR-010.20",
+   "parent": "UCR-010",
+   "status": "not_implemented"
+  },
+  {
+   "component": "Multi-project persistent registry/isolation",
+   "id": "UCR-010.21",
+   "parent": "UCR-010",
+   "status": "not_implemented"
+  },
+  {
+   "component": "Adaptive modes runtime",
+   "evidence": "autonomy_protocol 4/4 tests",
+   "id": "UCR-031.01",
+   "parent": "UCR-031",
+   "status": "implemented_core"
+  },
+  {
+   "component": "Retry/gate/stagnation policy controls",
+   "evidence": "default policy exact; bypass prohibited",
+   "id": "UCR-031.02",
+   "parent": "UCR-031",
+   "status": "implemented_core"
+  },
+  {
+   "component": "UI settings for policy",
+   "id": "UCR-031.03",
+   "parent": "UCR-031",
+   "status": "not_implemented"
+  },
+  {
+   "component": "Correction loop integrated with builders/tests",
+   "evidence": "change manager rollback separate",
+   "id": "UCR-031.04",
+   "parent": "UCR-031",
+   "status": "partial"
+  },
+  {
+   "component": "App authentication qualified end-to-end",
+   "id": "UCR-010.22",
+   "parent": "UCR-010",
+   "status": "not_implemented_blocked"
+  },
+  {
+   "component": "Inventory browser UI qualification",
+   "evidence": "Playwright true; screenshots",
+   "id": "UCR-010.23",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Canonical Aetherius OS absorption of Universal-Bridge profiles/native + Poietek creative catalogue",
+   "evidence": "Aetherius-OS commit 600b069; workflows dispatched",
+   "id": "UCR-032.01",
+   "parent": "UCR-032",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Remaining Poietek/Universal-Bridge unique functional integration",
+   "evidence": "UB 130 unique, Poietek 890 unique pending",
+   "id": "UCR-032.02",
+   "parent": "UCR-032",
+   "status": "not_implemented"
+  }
+ ],
+ "generated_at": "2026-12-27T10:20:23Z",
+ "schema": "aetherius.ucr-nested-components/v1"
+}

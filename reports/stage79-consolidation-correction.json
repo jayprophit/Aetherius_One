@@ -1,0 +1,36 @@
+{
+ "applied": [
+  "Registry destination_repository updated to Aetherius-OS for all Poietek and Universal-Bridge components",
+  "Canonical copies integrated into Aetherius-OS absorbed/universal_bridge and absorbed/poietek with tests/workflows",
+  "Previous Agent-Bridge and Aetherius_One copies retained as compatibility consumers; no unique functionality removed",
+  "License decision destination updated"
+ ],
+ "canonical_destination": {
+  "Genesis-Model": "Genesis (retired)",
+  "IDE-Workspace": "Aetherius_One",
+  "Poietek": "Aetherius-OS",
+  "Universal-Bridge": "Aetherius-OS"
+ },
+ "generated_at": "2026-12-27T10:19:49Z",
+ "identity_verified": {
+  "Aetherius-OS": 1097191957,
+  "Poietek": 1330894680,
+  "Universal-Bridge": 1348733671
+ },
+ "integrated_in_aetherius_os": {
+  "Poietek": 1,
+  "Universal-Bridge": 10
+ },
+ "owner_directive": "Poietek and Universal-Bridge must be absorbed directly into Aetherius-OS and original repos deleted after gates",
+ "policy": "No source deletion without complete functional integration, test/CI and independent verification gates.",
+ "remaining": {
+  "Poietek_unique": 890,
+  "Universal-Bridge_unique": 130
+ },
+ "retirement_status": {
+  "Poietek": "not_deleted_remaining_functional_integration_gates",
+  "Universal-Bridge": "not_deleted_remaining_functional_integration_gates"
+ },
+ "schema": "aetherius.consolidation-destination-correction/v1",
+ "stage": 79
+}
