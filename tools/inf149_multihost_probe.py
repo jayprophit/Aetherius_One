@@ -126,9 +126,15 @@ def main():
         fence_ok = checks["fence_incremented"] and checks["recovery_after_expiry"]
     ok = bool(checks["shared_lease_acquired"] and checks["heartbeat_renewal"] and
               (checks["task_completed"] or checks["duplicate_prevention"]) and fence_ok)
+    try:
+        machine_id = Path("/etc/machine-id").read_text().strip()[:64]
+    except OSError:
+        machine_id = ""
     result = {
         "schema": "aetherius.inf149-host-probe/v1", "role": role, "ok": ok,
         "host": {"host_id": host_id, "runner_name": os.environ.get("RUNNER_NAME"),
+                 "runner_tracking_id": os.environ.get("RUNNER_TRACKING_ID"),
+                 "machine_id": machine_id,
                  "hostname": socket.gethostname(), "platform": platform.platform(),
                  "image_os": os.environ.get("ImageOS"), "runner_arch": os.environ.get("RUNNER_ARCH")},
         "run": {"repository": repo, "run_id": os.environ.get("GITHUB_RUN_ID"),

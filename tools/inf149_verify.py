@@ -38,8 +38,13 @@ def main():
             if v is True and k in all_checks:
                 all_checks[k] = True
     host_ids = sorted({h["host"]["host_id"] for h in hosts})
+    machine_ids = sorted({h["host"].get("machine_id") for h in hosts if h["host"].get("machine_id")})
     if len(hosts) < 2 or len(host_ids) < 2:
         problems.append("fewer than two genuine separate hosts evidenced")
+    if machine_ids and len(machine_ids) < 2:
+        problems.append("host machine-id evidence is not distinct")
+    if any(h["host"].get("machine_id") for h in hosts) and len(machine_ids) < len(hosts):
+        problems.append("some host machine-id values are missing or duplicated")
     for k, v in all_checks.items():
         if not v:
             problems.append("combined check not evidenced: " + k)
@@ -89,6 +94,7 @@ def main():
         "branch": os.environ.get("INF149_BRANCH"),
         "hosts": [h.get("host") for h in hosts],
         "host_count": len(hosts), "distinct_host_count": len(host_ids),
+        "distinct_machine_ids": machine_ids,
         "combined_checks": all_checks,
         "host_results": hosts,
         "authoritative_state": state_summary,
@@ -100,6 +106,7 @@ def main():
     outp.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     print(json.dumps({"qualification_status": report["qualification_status"],
                       "host_count": len(hosts), "distinct_host_count": len(host_ids),
+        "distinct_machine_ids": machine_ids,
                       "problems": problems}, sort_keys=True))
     return 0 if not problems else 1
 

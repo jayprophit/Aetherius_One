@@ -26,8 +26,12 @@ jobs:
       max-parallel: 2
       fail-fast: false
       matrix:
-        host: [host-a, host-b]
-    runs-on: ubuntu-latest
+        include:
+          - host: host-a
+            runner: ubuntu-latest
+          - host: host-b
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
     steps:
       - name: Materialize repository archive via API
         run: |
