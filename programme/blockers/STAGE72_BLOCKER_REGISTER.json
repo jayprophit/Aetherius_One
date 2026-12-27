@@ -1,0 +1,156 @@
+{
+ "blockers": [
+  {
+   "attempted_remediation": [
+    "Implemented CAS lease manager with fencing, renewal, expiry takeover, stale rejection, duplicate prevention",
+    "Implemented GitHub Contents conditional-write shared store and two-host GitHub Actions workflow",
+    "Run 52040235841 failed at actions/checkout due to SHA-256 repository format; replaced checkout with API tarball materialization",
+    "Run 52040703253 passed two jobs; strengthened evidence with distinct machine-id and distinct runner images",
+    "Run 52040881674 passed with two distinct runner instances/machine-ids, all seven checks true, zero problems"
+   ],
+   "component": "Distributed task leasing",
+   "evidence": [
+    "reports/stage72-inf149-multihost-report.json",
+    "run 52040881674",
+    "commit f20545e722389cd272d09eedec664da1cb09de489c3b97a3519f4b6b2fe4fc31"
+   ],
+   "id": "BLK-001",
+   "next_recovery_action": "Accept INF-149 under criteria batch 1 after fresh clean-runner report and reviewer decision; retain evidence binding",
+   "repository": "Aetherius_One",
+   "requirement": "INF-149",
+   "root_cause": "No operational multi-host lease qualification using separate hosts and authoritative CAS store",
+   "severity": "high",
+   "status": "resolved_pending_acceptance_decision"
+  },
+  {
+   "attempted_remediation": [
+    "Added app/bridge/business_api.py allowlisted action boundary with confirmation gates and write lock",
+    "Wired /api/business/action and /api/business/report into server ROUTES, capability forwarding, existing token/origin/idempotency/audit",
+    "Local bridge suite 17 tests pass incl 4 integration tests"
+   ],
+   "component": "BusinessJourney production bridge",
+   "evidence": [
+    "commit 4a7d853cf8d4787ca7b6b05828accb349dfe08b99ded9cfab19a65967a600e39"
+   ],
+   "id": "BLK-002",
+   "next_recovery_action": "Confirm remote Ergynth workflows for 4a7d853; then update requirement mapping/evidence",
+   "repository": "Ergynth",
+   "requirement": "business integration",
+   "root_cause": "Standalone journey disconnected from production bridge routes, audit, idempotency, token/origin controls",
+   "severity": "high",
+   "status": "implemented_ci_verification_pending"
+  },
+  {
+   "attempted_remediation": [
+    "Reviewed exact approved criteria and cited test evidence",
+    "Planned fresh clean-runner report and reviewer scope-exclusion decision for stated limitation"
+   ],
+   "component": "Resource and budget monitoring",
+   "id": "BLK-003",
+   "next_recovery_action": "Bind fresh clean-runner report and accept or accept_with_conditions; do not claim live telemetry",
+   "repository": "Aetherius_One",
+   "requirement": "INF-049",
+   "root_cause": "Acceptance pending despite cited tests passing; live provider telemetry disabled (mock/synthetic usage)",
+   "severity": "medium",
+   "status": "remediation_available"
+  },
+  {
+   "attempted_remediation": [
+    "Confirmed existing implementation ref but no cited test; local iOS has no Node/npm"
+   ],
+   "component": "GitHub extension",
+   "id": "BLK-004",
+   "next_recovery_action": "Add a clean-runner Node test job or deterministic non-Node behavioural test against committed exporter; re-elaborate criteria through governed process",
+   "repository": "Aetherius_One",
+   "requirement": "INF-004",
+   "root_cause": "No executable test for extensions/repo_batch.ts on clean runner; TS test environment absent on iPad",
+   "severity": "medium",
+   "status": "unresolved"
+  },
+  {
+   "attempted_remediation": [
+    "Located existing test_round8 validate_checkpoint tests but criteria/crosswalk binding requires governed re-elaboration",
+    "Avoided silent crosswalk or criteria edits that would invalidate 30 accepted bindings"
+   ],
+   "component": "Continuous improvement",
+   "id": "BLK-005",
+   "next_recovery_action": "Governed criteria/crosswalk update to cite validate_checkpoint test and rebind affected decisions",
+   "repository": "Aetherius_One",
+   "requirement": "INF-023",
+   "root_cause": "Prior review returned for remediation: cited test exercises budget reservation not validate_checkpoint",
+   "severity": "medium",
+   "status": "unresolved"
+  },
+  {
+   "attempted_remediation": [
+    "No authorised executable Android environment found in this session"
+   ],
+   "component": "Cross-device communication",
+   "id": "BLK-006",
+   "next_recovery_action": "Implement pairing protocol/transport core with tests as first vertical slice; preserve design-only status until client demonstrated",
+   "repository": "Aetherius_One",
+   "requirement": "INF-027",
+   "root_cause": "Design-only; no Android companion/client and native pairing transport absent",
+   "severity": "medium",
+   "status": "unresolved"
+  },
+  {
+   "attempted_remediation": [
+    "Existing remote terminal and WebKit browser fixtures remain qualified; no native desktop backend available locally"
+   ],
+   "component": "Native desktop control",
+   "id": "BLK-007",
+   "next_recovery_action": "Connect authorised Linux desktop/VNC container runner and implement adapter; keep browser vs desktop distinct",
+   "repository": "Aetherius_One",
+   "requirement": "LEAD-C native computer use",
+   "root_cause": "No host desktop/remote desktop execution environment authorised/connected to iPad session",
+   "severity": "medium",
+   "status": "unresolved"
+  },
+  {
+   "attempted_remediation": [
+    "Stage 71 improved held-out perplexity 385.06 -> 94.20 with 300 steps; preserved baseline",
+    "No free GPU/accelerator identified and connected in this stage"
+   ],
+   "component": "Genesis production weights",
+   "id": "BLK-008",
+   "next_recovery_action": "Continue CPU-budget experiments and data/tokenizer improvements; investigate authorised free accelerator",
+   "repository": "Genesis",
+   "requirement": "LEAD-B production model",
+   "root_cause": "No production dataset/weights/training accelerator; tiny 156k qualification model only",
+   "severity": "high",
+   "status": "partially_mitigated"
+  },
+  {
+   "attempted_remediation": [
+    "Native kernel boot workflow 52036985295 completed success",
+    "ISA v2 worker + HAL device present; 5 worker tests and HAL tests pass"
+   ],
+   "component": "Native kernel ternary/quantum",
+   "id": "BLK-009",
+   "next_recovery_action": "Connect software-emulated worker to kernel compute interface and qualify hybrid scheduling; do not claim physical execution",
+   "repository": "Aetherius-OS",
+   "requirement": "Tri-Compute / AUDF",
+   "root_cause": "ISA v2 worker is explicit software emulation; no physical ternary/quantum hardware; kernel boot works",
+   "severity": "medium",
+   "status": "partially_mitigated"
+  },
+  {
+   "attempted_remediation": [
+    "Preserved missing-attachment provenance item; no fabricated replacement"
+   ],
+   "component": "MyCo attachment ingestion",
+   "id": "BLK-010",
+   "next_recovery_action": "Recover original via owner re-attachment or hash match; dedupe supplementary candidates independently",
+   "repository": "Aetherius_One",
+   "requirement": "LEAD-F MyCo",
+   "root_cause": "Original attachment not present/valid; supplementary candidates lack provenance match",
+   "severity": "medium",
+   "status": "unresolved"
+  }
+ ],
+ "generated_at": "2026-12-27T01:56:31Z",
+ "owner_authorisation": "Stage 72 standing owner authorisation for proactive technical blocker resolution; no fabricated evidence, no unauthorised spend",
+ "schema": "aetherius.blocker-register/v1",
+ "stage": 72
+}

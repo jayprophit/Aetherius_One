@@ -1,0 +1,345 @@
+{
+ "authoritative_state": {
+  "event_count": 13,
+  "event_hosts": [
+   "GitHub Actions 1000013181|runnervmee2he",
+   "GitHub Actions 1000013182|runnervmdxvd2"
+  ],
+  "event_types": [
+   "LEASE_ACQUIRED",
+   "LEASE_EXPIRED_TAKEOVER",
+   "LEASE_REACQUIRED",
+   "LEASE_RELEASED",
+   "LEASE_RENEWED",
+   "TASK_COMPLETED",
+   "TASK_STARTED"
+  ],
+  "executions": {
+   "TASK-CONTEND-1": {
+    "completed_at": 1798336513.5472822,
+    "fence": 1,
+    "host": "GitHub Actions 1000013182|runnervmdxvd2",
+    "lease_key": "lease:shared",
+    "owner": "host-b",
+    "started_at": 1798336511.6235018,
+    "state": "COMPLETED",
+    "task_id": "TASK-CONTEND-1"
+   },
+   "TASK-FENCE-1": {
+    "completed_at": 1798336524.723608,
+    "fence": 4,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "lease_key": "lease:fence",
+    "owner": "host-a",
+    "started_at": 1798336523.3847914,
+    "state": "COMPLETED",
+    "task_id": "TASK-FENCE-1"
+   }
+  },
+  "final_fence": 4,
+  "leases": {
+   "lease:fence": {
+    "acquired_at": 1798336521.8508751,
+    "expires_at": 1798336525.8508751,
+    "fence": 4,
+    "heartbeat_at": 1798336521.8508751,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "key": "lease:fence",
+    "owner": "host-a",
+    "previous_fence": 2,
+    "previous_host": "GitHub Actions 1000013182|runnervmdxvd2",
+    "previous_owner": "host-b",
+    "released_at": 1798336526.0634792,
+    "status": "RELEASED"
+   },
+   "lease:shared": {
+    "acquired_at": 1798336516.2063305,
+    "expires_at": 1798336530.854144,
+    "fence": 3,
+    "heartbeat_at": 1798336518.854144,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "key": "lease:shared",
+    "owner": "host-a",
+    "previous_fence": 1,
+    "previous_host": "GitHub Actions 1000013182|runnervmdxvd2",
+    "previous_owner": "host-b",
+    "released_at": 1798336520.5066304,
+    "status": "RELEASED"
+   }
+  },
+  "recent_events": [
+   {
+    "at": 1798336509.267777,
+    "fence": 1,
+    "host": "GitHub Actions 1000013182|runnervmdxvd2",
+    "lease_key": "lease:shared",
+    "owner": "host-b",
+    "type": "LEASE_ACQUIRED"
+   },
+   {
+    "at": 1798336510.49135,
+    "expires_at": 1798336522.4913504,
+    "fence": 1,
+    "host": "GitHub Actions 1000013182|runnervmdxvd2",
+    "lease_key": "lease:shared",
+    "owner": "host-b",
+    "type": "LEASE_RENEWED"
+   },
+   {
+    "at": 1798336511.623502,
+    "fence": 1,
+    "host": "GitHub Actions 1000013182|runnervmdxvd2",
+    "lease_key": "lease:shared",
+    "owner": "host-b",
+    "task_id": "TASK-CONTEND-1",
+    "type": "TASK_STARTED"
+   },
+   {
+    "at": 1798336513.547282,
+    "fence": 1,
+    "host": "GitHub Actions 1000013182|runnervmdxvd2",
+    "lease_key": "lease:shared",
+    "owner": "host-b",
+    "task_id": "TASK-CONTEND-1",
+    "type": "TASK_COMPLETED"
+   },
+   {
+    "at": 1798336514.738715,
+    "fence": 1,
+    "host": "GitHub Actions 1000013182|runnervmdxvd2",
+    "lease_key": "lease:shared",
+    "owner": "host-b",
+    "type": "LEASE_RELEASED"
+   },
+   {
+    "at": 1798336515.947053,
+    "fence": 2,
+    "host": "GitHub Actions 1000013182|runnervmdxvd2",
+    "lease_key": "lease:fence",
+    "owner": "host-b",
+    "type": "LEASE_ACQUIRED"
+   },
+   {
+    "at": 1798336516.206331,
+    "fence": 3,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "lease_key": "lease:shared",
+    "owner": "host-a",
+    "type": "LEASE_REACQUIRED"
+   },
+   {
+    "at": 1798336518.854144,
+    "expires_at": 1798336530.854144,
+    "fence": 3,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "lease_key": "lease:shared",
+    "owner": "host-a",
+    "type": "LEASE_RENEWED"
+   },
+   {
+    "at": 1798336520.50663,
+    "fence": 3,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "lease_key": "lease:shared",
+    "owner": "host-a",
+    "type": "LEASE_RELEASED"
+   },
+   {
+    "at": 1798336521.850875,
+    "fence": 4,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "lease_key": "lease:fence",
+    "owner": "host-a",
+    "previous_fence": 2,
+    "previous_owner": "host-b",
+    "type": "LEASE_EXPIRED_TAKEOVER"
+   },
+   {
+    "at": 1798336523.384791,
+    "fence": 4,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "lease_key": "lease:fence",
+    "owner": "host-a",
+    "task_id": "TASK-FENCE-1",
+    "type": "TASK_STARTED"
+   },
+   {
+    "at": 1798336524.723608,
+    "fence": 4,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "lease_key": "lease:fence",
+    "owner": "host-a",
+    "task_id": "TASK-FENCE-1",
+    "type": "TASK_COMPLETED"
+   },
+   {
+    "at": 1798336526.063479,
+    "fence": 4,
+    "host": "GitHub Actions 1000013181|runnervmee2he",
+    "lease_key": "lease:fence",
+    "owner": "host-a",
+    "type": "LEASE_RELEASED"
+   }
+  ],
+  "sha": "358bf7d1924ea8659c3b5d8a6b8e325cb91e84c880b8dd05a27c88979f48b1cf"
+ },
+ "branch": "inf149-leases-52040881674",
+ "combined_checks": {
+  "duplicate_prevention": true,
+  "fence_incremented": true,
+  "heartbeat_renewal": true,
+  "recovery_after_expiry": true,
+  "stale_complete_rejected": true,
+  "stale_renew_rejected": true,
+  "task_completed": true
+ },
+ "commit": "f20545e722389cd272d09eedec664da1cb09de489c3b97a3519f4b6b2fe4fc31",
+ "distinct_host_count": 2,
+ "distinct_machine_ids": [
+  "5ccdd1910c0641b2af53aac32049f007",
+  "be9edcddf9c84e0ab10a0a8cdad2edf7"
+ ],
+ "generated_at": "2026-12-27T01:55:42Z",
+ "host_count": 2,
+ "host_results": [
+  {
+   "checks": {
+    "duplicate_prevention": true,
+    "fence_incremented": true,
+    "fence_lease_acquired": true,
+    "heartbeat_renewal": true,
+    "recovery_after_expiry": true,
+    "recovery_task_completed": true,
+    "shared_lease_acquired": true,
+    "stale_complete_rejected": false,
+    "stale_renew_rejected": false,
+    "task_completed": false
+   },
+   "details": {
+    "contention_role": "duplicate-prevented",
+    "fence_lease": {
+     "acquired_at": 1798336521.8508751,
+     "expires_at": 1798336525.8508751,
+     "fence": 4,
+     "heartbeat_at": 1798336521.8508751,
+     "host": "GitHub Actions 1000013181|runnervmee2he",
+     "key": "lease:fence",
+     "owner": "host-a",
+     "previous_fence": 2,
+     "previous_host": "GitHub Actions 1000013182|runnervmdxvd2",
+     "previous_owner": "host-b",
+     "status": "ACTIVE"
+    },
+    "fence_role": "recovery-worker",
+    "shared_attempts": 3,
+    "shared_conflicts": 2,
+    "shared_fence": 3
+   },
+   "elapsed_seconds": 12.68,
+   "finished_at": "2026-12-27T01:55:27Z",
+   "host": {
+    "host_id": "GitHub Actions 1000013181|runnervmee2he",
+    "hostname": "runnervmee2he",
+    "image_os": "ubuntu26",
+    "machine_id": "5ccdd1910c0641b2af53aac32049f007",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "runner_arch": "X64",
+    "runner_name": "GitHub Actions 1000013181",
+    "runner_tracking_id": "github_1329872b-b12d-4d3c-9581-2e1d5fbdea97"
+   },
+   "ok": true,
+   "role": "host-a",
+   "run": {
+    "repository": "jayprophit/Aetherius_One",
+    "run_attempt": "1",
+    "run_id": "52040881674",
+    "sha": "f20545e722389cd272d09eedec664da1cb09de489c3b97a3519f4b6b2fe4fc31"
+   },
+   "schema": "aetherius.inf149-host-probe/v1",
+   "started_at": "2026-12-27T01:55:14Z"
+  },
+  {
+   "checks": {
+    "duplicate_prevention": false,
+    "fence_incremented": false,
+    "fence_lease_acquired": true,
+    "heartbeat_renewal": true,
+    "recovery_after_expiry": false,
+    "shared_lease_acquired": true,
+    "stale_complete_rejected": true,
+    "stale_renew_rejected": true,
+    "task_completed": true
+   },
+   "details": {
+    "contention_role": "first-executor",
+    "fence_lease": {
+     "acquired_at": 1798336515.9470527,
+     "expires_at": 1798336519.9470527,
+     "fence": 2,
+     "heartbeat_at": 1798336515.9470527,
+     "host": "GitHub Actions 1000013182|runnervmdxvd2",
+     "key": "lease:fence",
+     "owner": "host-b",
+     "previous_fence": 0,
+     "previous_host": null,
+     "previous_owner": null,
+     "status": "ACTIVE"
+    },
+    "fence_role": "stale-worker",
+    "shared_attempts": 1,
+    "shared_conflicts": 0,
+    "shared_fence": 1
+   },
+   "elapsed_seconds": 15.21,
+   "finished_at": "2026-12-27T01:55:24Z",
+   "host": {
+    "host_id": "GitHub Actions 1000013182|runnervmdxvd2",
+    "hostname": "runnervmdxvd2",
+    "image_os": "ubuntu24",
+    "machine_id": "be9edcddf9c84e0ab10a0a8cdad2edf7",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "runner_arch": "X64",
+    "runner_name": "GitHub Actions 1000013182",
+    "runner_tracking_id": "github_7e76d4a7-c34f-43ec-829b-bda0fcda44a0"
+   },
+   "ok": true,
+   "role": "host-b",
+   "run": {
+    "repository": "jayprophit/Aetherius_One",
+    "run_attempt": "1",
+    "run_id": "52040881674",
+    "sha": "f20545e722389cd272d09eedec664da1cb09de489c3b97a3519f4b6b2fe4fc31"
+   },
+   "schema": "aetherius.inf149-host-probe/v1",
+   "started_at": "2026-12-27T01:55:09Z"
+  }
+ ],
+ "hosts": [
+  {
+   "host_id": "GitHub Actions 1000013181|runnervmee2he",
+   "hostname": "runnervmee2he",
+   "image_os": "ubuntu26",
+   "machine_id": "5ccdd1910c0641b2af53aac32049f007",
+   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "runner_arch": "X64",
+   "runner_name": "GitHub Actions 1000013181",
+   "runner_tracking_id": "github_1329872b-b12d-4d3c-9581-2e1d5fbdea97"
+  },
+  {
+   "host_id": "GitHub Actions 1000013182|runnervmdxvd2",
+   "hostname": "runnervmdxvd2",
+   "image_os": "ubuntu24",
+   "machine_id": "be9edcddf9c84e0ab10a0a8cdad2edf7",
+   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+   "runner_arch": "X64",
+   "runner_name": "GitHub Actions 1000013182",
+   "runner_tracking_id": "github_7e76d4a7-c34f-43ec-829b-bda0fcda44a0"
+  }
+ ],
+ "problems": [],
+ "qualification_status": "pass",
+ "repository": "jayprophit/Aetherius_One",
+ "schema": "aetherius.inf149-multihost-qualification/v1",
+ "workflow_run_attempt": "1",
+ "workflow_run_id": "52040881674"
+}
