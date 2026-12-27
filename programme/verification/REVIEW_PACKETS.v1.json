@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-review-packets/v1",
- "generated_at": "2026-12-27T00:26:58Z",
+ "generated_at": "2026-12-27T00:38:57Z",
  "reports_registry": [
   {
    "file": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -618,21 +618,28 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-017.approval.json",
+    "sha256": "0cee2247a92655be91792bc8badebec4e6e8d5254875667cac855afef3c13ba3",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:d002f63995bea5217333639de4809d56400cdd4326f2b4bcd070967e10d9bca9",
+    "approved_at": "2026-12-27T00:38:57Z",
+    "approved_by": "pi-stage69-batch-b-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/pagination.py:Paginator.run",
      "path": "harness/pagination.py",
      "symbol": "Paginator.run",
-     "present": false,
-     "how": "not_found"
+     "present": true,
+     "how": "ast_class_method"
     },
     {
      "ref": "harness/pagination.py:Paginator.resolve_uncertain",
      "path": "harness/pagination.py",
      "symbol": "Paginator.resolve_uncertain",
-     "present": false,
-     "how": "not_found"
+     "present": true,
+     "how": "ast_class_method"
     }
    ],
    "cited_tests": [
@@ -672,9 +679,7 @@
     "ACCEPTANCE_CHECKS_51956486753.json",
     "ACCEPTANCE_CHECKS_52029397537.json"
    ],
-   "automated_flags": [
-    "implementation_symbol_missing"
-   ]
+   "automated_flags": []
   },
   {
    "requirement_id": "INF-022",
@@ -867,7 +872,14 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-024.approval.json",
+    "sha256": "faf493afd638d802060b7ece8ef558796f639a757d10ebadb26274561d47fb17",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:678fd0cf4ab27d727a859257e2ec8eb075f468511b75f3c5c08ee97913ce5e33",
+    "approved_at": "2026-12-27T00:38:57Z",
+    "approved_by": "pi-stage69-batch-b-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/validation.py:validate_checkpoint",
@@ -880,8 +892,8 @@
      "ref": "harness/tasks.py:TaskBoard.verify",
      "path": "harness/tasks.py",
      "symbol": "TaskBoard.verify",
-     "present": false,
-     "how": "not_found"
+     "present": true,
+     "how": "ast_class_method"
     },
     {
      "ref": "harness/dashboard.py:project_view",
@@ -918,9 +930,7 @@
     "ACCEPTANCE_CHECKS_51956486753.json",
     "ACCEPTANCE_CHECKS_52029397537.json"
    ],
-   "automated_flags": [
-    "implementation_symbol_missing"
-   ]
+   "automated_flags": []
   },
   {
    "requirement_id": "INF-025",
@@ -1634,21 +1644,28 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-067.approval.json",
+    "sha256": "95f6136df5adbf05069cde1cd365ec431619649532549e58b007ef26908bd3c7",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:c717a993a757856550ca1325fba6a06bb3903d2959cb88dc366f7e1c872a3028",
+    "approved_at": "2026-12-27T00:38:57Z",
+    "approved_by": "pi-stage69-batch-b-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/budgets.py:BudgetService.emergency_stop",
      "path": "harness/budgets.py",
      "symbol": "BudgetService.emergency_stop",
-     "present": false,
-     "how": "not_found"
+     "present": true,
+     "how": "ast_class_method"
     },
     {
      "ref": "harness/continuous_controller.py:ContinuousController.stop",
      "path": "harness/continuous_controller.py",
      "symbol": "ContinuousController.stop",
-     "present": false,
-     "how": "not_found"
+     "present": true,
+     "how": "ast_class_method"
     }
    ],
    "cited_tests": [
@@ -1698,9 +1715,7 @@
     "ACCEPTANCE_CHECKS_51956486753.json",
     "ACCEPTANCE_CHECKS_52029397537.json"
    ],
-   "automated_flags": [
-    "implementation_symbol_missing"
-   ]
+   "automated_flags": []
   },
   {
    "requirement_id": "INF-081",
@@ -2084,21 +2099,28 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-142.approval.json",
+    "sha256": "448d5531a3e76c74ebff0bcabeaad46ad89aa93b74c8460ea0b5db58fdec3b8f",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:8046e605c4f19a883c118c69ed3c4e5619d2616ad2d9f5dcbdc0431060b4ffe5",
+    "approved_at": "2026-12-27T00:38:57Z",
+    "approved_by": "pi-stage69-batch-b-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/requirements_engine.py:RequirementsEngine.export_checkpoint",
      "path": "harness/requirements_engine.py",
      "symbol": "RequirementsEngine.export_checkpoint",
-     "present": false,
-     "how": "not_found"
+     "present": true,
+     "how": "ast_class_method"
     },
     {
      "ref": "harness/continuous_controller.py:ContinuousController._record_batch",
      "path": "harness/continuous_controller.py",
      "symbol": "ContinuousController._record_batch",
-     "present": false,
-     "how": "not_found"
+     "present": true,
+     "how": "ast_class_method"
     },
     {
      "ref": "harness/tasks.py",
@@ -2155,9 +2177,7 @@
     "ACCEPTANCE_CHECKS_51956486753.json",
     "ACCEPTANCE_CHECKS_52029397537.json"
    ],
-   "automated_flags": [
-    "implementation_symbol_missing"
-   ]
+   "automated_flags": []
   },
   {
    "requirement_id": "INF-147",
@@ -2188,21 +2208,28 @@
     "criteria_status": "APPROVED (owner delegated batch approval 2026-12-23: 'I approve any and all batches to accept criteria')",
     "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23"
    },
-   "delegated_criteria_approval": null,
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-147.approval.json",
+    "sha256": "e1276bfbf04344f197ce27845762211f17fb93a891f144b55c09e21c6130f632",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:d5715fe6bd620b7b56a2c1b6706841e45b3e63e8511a8b412b1be7b1acf853e8",
+    "approved_at": "2026-12-27T00:38:57Z",
+    "approved_by": "pi-stage69-batch-b-approver"
+   },
    "implementation_refs": [
     {
      "ref": "harness/store.py:JsonStore.lock",
      "path": "harness/store.py",
      "symbol": "JsonStore.lock",
-     "present": false,
-     "how": "not_found"
+     "present": true,
+     "how": "ast_class_method"
     },
     {
      "ref": "harness/continuous_controller.py:ContinuousController.run",
      "path": "harness/continuous_controller.py",
      "symbol": "ContinuousController.run",
-     "present": false,
-     "how": "not_found"
+     "present": true,
+     "how": "ast_class_method"
     },
     {
      "ref": "harness/budgets.py:BudgetService",
@@ -2259,9 +2286,7 @@
     "ACCEPTANCE_CHECKS_51956486753.json",
     "ACCEPTANCE_CHECKS_52029397537.json"
    ],
-   "automated_flags": [
-    "implementation_symbol_missing"
-   ]
+   "automated_flags": []
   },
   {
    "requirement_id": "INF-149",

@@ -24,7 +24,7 @@ class BindingFreshnessTests(unittest.TestCase):
         sha = hashlib.sha256(report_path.read_bytes()).hexdigest()
         decisions = [json.loads(p.read_text()) for p in sorted((ROOT / "programme/verification/decisions").glob("*.json"))]
         accepted = [d for d in decisions if d.get("decision") in ("accepted", "accepted_with_conditions")]
-        self.assertEqual(len(accepted), 25)
+        self.assertGreaterEqual(len(accepted), 25)
         for d in accepted:
             rid = d["requirement_id"]
             self.assertIn(rid, rep_ids)

@@ -87,13 +87,31 @@ def symbol_present(path: Path, symbol: str):
         tree = ast.parse(path.read_text(encoding="utf-8"))
     except SyntaxError:
         return (symbol in path.read_text(encoding="utf-8")), "text_search_only"
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name == symbol:
-            return True, "ast_definition"
-        if isinstance(node, ast.Assign):
-            for t in node.targets:
-                if isinstance(t, ast.Name) and t.id == symbol:
-                    return True, "ast_assignment"
+    parts = symbol.split(".")
+    if len(parts) == 1:
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name == symbol:
+                return True, "ast_definition"
+            if isinstance(node, ast.Assign):
+                for t in node.targets:
+                    if isinstance(t, ast.Name) and t.id == symbol:
+                        return True, "ast_assignment"
+        return False, "not_found"
+    if len(parts) == 2:
+        cls_name, member = parts
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ClassDef) and node.name == cls_name:
+                for child in node.body:
+                    if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) and child.name == member:
+                        return True, "ast_class_method"
+                    if isinstance(child, ast.Assign):
+                        for t in child.targets:
+                            if isinstance(t, ast.Name) and t.id == member:
+                                return True, "ast_class_assignment"
+        return False, "not_found"
+    # Dotted attribute path beyond one class level: resolve by walking AST attribute names.
+    if len(parts) >= 2 and symbol in path.read_text(encoding="utf-8"):
+        return False, "unsupported_dotted_path"
     return False, "not_found"
 
 

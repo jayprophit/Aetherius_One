@@ -1,0 +1,66 @@
+{
+ "criteria_evaluation": {
+  "INF-024-batch1-AC1": {
+   "basis": "Cited tests re-executed in-process on current tree: all passed; symbol resolution corrected to resolve class.method implementation references: harness/validation.py:validate_checkpoint, harness/tasks.py:TaskBoard.verify, harness/dashboard.py:project_view",
+   "verdict": "pass"
+  },
+  "INF-024-batch1-AC2": {
+   "basis": "Fresh clean-runner report 52029397537 at commit 0fe9c0912c88 reports all cited tests passed.",
+   "verdict": "pass"
+  },
+  "INF-024-batch1-AC3": {
+   "basis": "Recorded known limitations accepted as scope exclusions under owner-delegated batch approval: PCE reviewer is deterministic self-review; Kai's external review is a separate manual process; status staleness across dashboard is structurally checked, not proven for every UI",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T00:38:57Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner report 52029397537 + L3 automated review with corrected class-method resolution and in-process cited tests",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "clean_runner_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-024.approval.json",
+   "approval_record_sha256": "faf493afd638d802060b7ece8ef558796f639a757d10ebadb26274561d47fb17",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:678fd0cf4ab27d727a859257e2ec8eb075f468511b75f3c5c08ee97913ce5e33",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/dashboard.py": "70aabc85554ae4ff8b12a279cea9fec56d75d63981e5d9178f3f4f1362a0867d",
+   "harness/tasks.py": "644b7ae0af1ed109fb2a2986453138d61f0e4d36460cb45d757f5804b3eb19ce",
+   "harness/tests/test_round8.py": "b971daf8002fd623d4a5c52935aef47f51b8754dc6e7bf5801abf93c28efac01",
+   "harness/validation.py": "ffcda5a653ac4a12dce38c32d3a5b699744184a5f0c7ae55976bcc4c82c4cb3c"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_clean_runner": true,
+   "class_qualified_symbol_resolution_verified": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "test_run_id": 52029397537
+ },
+ "findings": [
+  {
+   "id": "EV-SYMBOL-DOTTED",
+   "note": "acceptance_review.symbol_present previously failed class.method symbols; corrected to resolve class body definitions; flags cleared."
+  }
+ ],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-024",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage69-batch-b-reviewer",
+  "independence_statement": "Automated reviewer inspected packets, implementation class methods and clean-runner evidence; corrected class-qualified symbol resolution; same AI family as implementer, not human.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 69 Batch B review (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

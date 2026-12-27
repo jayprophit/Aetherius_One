@@ -1,0 +1,83 @@
+# Stage 69: explicitly dispatched isolated remote terminal qualification/execution.
+# The command runs inside a network-disabled resource-limited container with only
+# /work mounted; no provider or repository credentials are passed into the container.
+name: remote-terminal
+on:
+  workflow_dispatch:
+    inputs:
+      command_b64:
+        description: "Base64-encoded shell command (max 10000 decoded bytes)"
+        required: true
+      timeout_seconds:
+        description: "Execution timeout seconds (1..120)"
+        required: false
+        default: "30"
+permissions:
+  contents: read
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Prepare bounded command
+        shell: bash
+        env:
+          COMMAND_B64: ${{ inputs.command_b64 }}
+          TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        run: |
+          set -euo pipefail
+          rm -rf work && mkdir -p work
+          python3 - <<'PY'
+          import base64, os, sys
+          cmd = base64.b64decode(os.environ["COMMAND_B64"], validate=True)
+          if len(cmd) > 10000:
+              print("command too large", file=sys.stderr); raise SystemExit(2)
+          with open("work/command.sh", "wb") as fh:
+              fh.write(cmd)
+          timeout = int(os.environ.get("TIMEOUT_SECONDS", "30"))
+          if not (1 <= timeout <= 120):
+              print("invalid timeout", file=sys.stderr); raise SystemExit(2)
+          PY
+      - name: Run command in network-disabled limited container
+        shell: bash
+        env:
+          TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        run: |
+          set -uo pipefail
+          set +e
+          timeout "$TIMEOUT_SECONDS" docker run --rm \
+            --network none --cpus 1 --memory 512m --pids-limit 128 \
+            --read-only --tmpfs /tmp:rw,size=64m \
+            -v "$PWD/work:/work:rw" -w /work \
+            -e HOME=/tmp -e TMPDIR=/tmp \
+            -e PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            python:3.12-slim sh /work/command.sh \
+            > work/stdout.txt 2> work/stderr.txt
+          RC=$?
+          set -e
+          python3 - "$RC" <<'PY'
+          import hashlib, json, sys, time
+          rc = int(sys.argv[1])
+          def read(path):
+              try:
+                  b = open(path, "rb").read()
+              except OSError:
+                  b = b""
+              return b
+          out, err = read("work/stdout.txt"), read("work/stderr.txt")
+          result = {"schema":"aetherius.remote-terminal-result/v1","generated_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
+                    "exit_code":rc,"timed_out":rc==124,"stdout_tail":out[-4000:].decode("utf-8","replace"),
+                    "stderr_tail":err[-4000:].decode("utf-8","replace"),
+                    "stdout_sha256":"sha256:"+hashlib.sha256(out).hexdigest(),
+                    "stderr_sha256":"sha256:"+hashlib.sha256(err).hexdigest(),
+                    "isolation":{"container":True,"network":"none","cpus":1,"memory_mb":512,"pids_limit":128,
+                                 "read_only_root":True,"work_mount_writable":True,"credentials_passed":False}}
+          open("work/result.json","w").write(json.dumps(result,indent=1,sort_keys=True)+"\n")
+          print(json.dumps({k:v for k,v in result.items() if k not in ("stdout_tail","stderr_tail")}))
+          PY
+      - name: Upload remote terminal evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: remote-terminal-result
+          path: work/
