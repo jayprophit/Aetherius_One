@@ -1,0 +1,57 @@
+{
+ "artifact_id": 17945567876,
+ "credentials_passed": false,
+ "generated_at": "2026-12-27T01:07:34Z",
+ "image": "python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+ "isolation": {
+  "container": true,
+  "cpus": 1,
+  "credentials_passed": false,
+  "memory_mb": 512,
+  "network": "none",
+  "pids_limit": 128,
+  "read_only_root": true,
+  "work_mount_writable": true
+ },
+ "model": "glm-5.3-flash",
+ "model_finish_summary": "Remote run 52035267043 completed: exit_code 0, stdout empty, stderr Ran 3 tests in 0.000s OK. Network none, credentials_passed false.",
+ "model_tool_request": {
+  "action": "tool",
+  "args": {
+   "command": "cd /work/repo && python3 -m unittest harness.tests.test_stage69_products",
+   "materialize_repo": true,
+   "timeout_seconds": 45
+  },
+  "tool": "remote_terminal_run"
+ },
+ "provider": "opencode-go",
+ "repo_materialized": true,
+ "result": {
+  "exit_code": 0,
+  "generated_at": "2026-12-27T01:02:29Z",
+  "isolation": {
+   "container": true,
+   "cpus": 1,
+   "credentials_passed": false,
+   "memory_mb": 512,
+   "network": "none",
+   "pids_limit": 128,
+   "read_only_root": true,
+   "work_mount_writable": true
+  },
+  "schema": "aetherius.remote-terminal-result/v1",
+  "stderr_sha256": "sha256:dade6b6b0a58885e69ec9c28ddda3c1b75d47cf54df6785db4bd7ecfde41918c",
+  "stderr_tail": "Unable to find image 'python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76' locally\ndocker.io/library/python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76: Pulling from library/python\n7e491ac8ab84: Pulling fs layer\n95e67d9a68c4: Pulling fs layer\na60f705b6f2b: Pulling fs layer\n00bfd61f23e6: Pulling fs layer\n7e491ac8ab84: Download complete\na60f705b6f2b: Download complete\n00bfd61f23e6: Download complete\n95e67d9a68c4: Download complete\nc5129b17a259: Download complete\n1e126481ce9f: Download complete\na60f705b6f2b: Pull complete\n95e67d9a68c4: Pull complete\n7e491ac8ab84: Pull complete\n00bfd61f23e6: Pull complete\nDigest: sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nStatus: Downloaded newer image for python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\n...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+  "stdout_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_tail": "",
+  "timed_out": false
+ },
+ "run_conclusion": "success",
+ "run_id": 52035267043,
+ "schema": "aetherius.stage70-autonomous-remote-terminal/v1",
+ "tests_observed": {
+  "result": "Ran 3 tests OK",
+  "target": "harness.tests.test_stage69_products"
+ },
+ "workflow": "remote-terminal"
+}
