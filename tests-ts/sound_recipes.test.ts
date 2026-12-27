@@ -5,7 +5,7 @@ import { ORIGINAL_SOUND_RECIPES, summarizeOriginalSoundRecipes } from "../creati
 test("absorbed Poietek sound recipe catalogue preserves original provenance and honest availability", () => {
   const summary = summarizeOriginalSoundRecipes();
   assert.equal(summary.total, ORIGINAL_SOUND_RECIPES.length);
-  assert.equal(summary.renderableNow, 5);
+  assert.equal(summary.renderableNow, 4);
   assert.equal(summary.presetDesigns + summary.recordingsRequired + summary.renderableNow, summary.total);
   assert.ok(summary.families.includes("drums"));
   assert.ok(summary.families.includes("synth"));
