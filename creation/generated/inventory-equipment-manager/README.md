@@ -13,5 +13,6 @@ python3 backend/server.py --port 8788
 # open http://127.0.0.1:8788
 ```
 
-Explicit limitations: no authentication/RBAC; do not expose publicly. Bounded
-local/controlled qualification; not a production inventory ERP.
+Authentication/RBAC/session cookie/CSRF/ownership scoping are included. Public
+deployment remains refused until security review/staging/approval/cost gates pass.
+Bounded local/controlled qualification; not a production inventory ERP.

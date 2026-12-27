@@ -1,8 +1,8 @@
 {
  "files": {
   "README.md": {
-   "bytes": 651,
-   "sha256": "93f535a29a9aea036ebe0d25895b5df04289a90efbe1f705da7f62812d65bc7e"
+   "bytes": 743,
+   "sha256": "2b12ae71b39c9d7233a8d6aae3e34fa8b617a2663bdf2deeae05f1fa83755aad"
   },
   "backend/auth.py": {
    "bytes": 10209,
@@ -13,15 +13,15 @@
    "sha256": "b317b4021b0bea7d6e20c62ad13b2bd6dc5bbbf7f9785c9d87b1c6c57d071444"
   },
   "backend/server.py": {
-   "bytes": 7853,
-   "sha256": "db897aaa9d49d37d7df9952fb18db317f2cf8f8de3f7a3df34cd77492dade661"
+   "bytes": 7987,
+   "sha256": "97ec7292edd1683f7d905f99eed79186d0873b0fba318640b88d70af39126f9d"
   },
   "static/index.html": {
    "bytes": 14728,
    "sha256": "e753c3e5ea470b6338c9650a6368fca5963bbf98970a5e10e6299955965fac91"
   }
  },
- "generated_at": "2026-12-27T11:17:51Z",
+ "generated_at": "2026-12-27T11:20:15Z",
  "generator_version": "stage79-inventory-equipment-manager-v1",
  "schema": "aetherius.generation-manifest/v1",
  "spec": {
@@ -117,7 +117,7 @@
     }
    ],
    "constraints": [],
-   "created_at": "2026-12-27T11:17:51Z",
+   "created_at": "2026-12-27T11:20:15Z",
    "deliverables": [
     "working frontend",
     "backend API",

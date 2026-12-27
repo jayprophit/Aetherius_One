@@ -377,8 +377,9 @@ python3 backend/server.py --port 8788
 # open http://127.0.0.1:8788
 ```
 
-Explicit limitations: no authentication/RBAC; do not expose publicly. Bounded
-local/controlled qualification; not a production inventory ERP.
+Authentication/RBAC/session cookie/CSRF/ownership scoping are included. Public
+deployment remains refused until security review/staging/approval/cost gates pass.
+Bounded local/controlled qualification; not a production inventory ERP.
 """
 
 def generate_inventory_application(spec: dict, out_dir, force: bool = False):
@@ -449,7 +450,11 @@ class Handler(BaseHTTPRequestHandler):
     def _err(self, e):
         code = getattr(e, "code", "error")
         if isinstance(e, auth.AuthError):
-            status = 401 if code in ("unauthenticated", "invalid_credentials", "csrf") else (429 if code == "rate_limit" else 403)
+            if code == "validation": status = 400
+            elif code == "conflict": status = 409
+            elif code == "rate_limit": status = 429
+            elif code in ("unauthenticated", "invalid_credentials"): status = 401
+            else: status = 403
             return self._json(status, {"error": str(e), "code": code})
         if isinstance(e, db.NotFoundError): return self._json(404, {"error": str(e)})
         if isinstance(e, db.ConflictError): return self._json(409, {"error": str(e)})
