@@ -17,6 +17,6 @@ jobs:
         with:
           node-version: '22'
       - name: Install TypeScript test runtime only
-        run: npm install --no-save --no-package-lock tsx@4 @earendil-works/pi-ai@1.12.0
+        run: npm install --no-save --no-package-lock tsx@4 @earendil-works/pi-ai@0.74.2
       - name: Run genuine TypeScript repo_batch runtime tests
         run: npx --no-install tsx --test tests-ts/repo_batch.test.ts

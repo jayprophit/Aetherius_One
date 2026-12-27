@@ -35,5 +35,7 @@ inc = tk.Button(root, text="Increment", command=increment, font=("TkDefaultFont"
 inc.place(x=30, y=130, width=150, height=44)
 sub = tk.Button(root, text="Submit", command=submit, font=("TkDefaultFont", 14))
 sub.place(x=210, y=130, width=150, height=44)
-root.after(15000, root.destroy)
+root.after(120000, root.destroy)
+root.update_idletasks()
+root.focus_force()
 root.mainloop()

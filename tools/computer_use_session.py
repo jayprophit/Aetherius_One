@@ -37,7 +37,11 @@ def main():
     try:
         app = subprocess.Popen([sys.executable, str(ROOT / "tools/gui_fixture_app.py")],
                                stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env=env)
-        time.sleep(1.2)
+        time.sleep(1.5)
+        # Without a window manager, explicitly focus the fixture window for keyboard input.
+        subprocess.run(["xdotool", "search", "--name", "Aetherius Desktop Qualification Fixture", "windowfocus"],
+                       env=env, capture_output=True, text=True, timeout=10)
+        time.sleep(0.3)
         adapter = VirtualDisplayAdapter(args.display, out / "computer-use-audit.jsonl")
         for action in actions:
             if isinstance(action, dict) and action.get("action") == "screenshot":

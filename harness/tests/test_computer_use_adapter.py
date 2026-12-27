@@ -19,7 +19,7 @@ class AdapterTests(unittest.TestCase):
     def test_actions_are_argv_only_and_audited(self):
         r = self.ad.execute({"action": "click", "x": 200, "y": 200})
         self.assertTrue(r["ok"])
-        self.assertIn(["xdotool", "mousemove", "--sync", "200", "200"], self.runner.calls)
+        self.assertIn(["xdotool", "mousemove", "200", "200"], self.runner.calls)
         self.assertIn(["xdotool", "click", "1"], self.runner.calls)
         self.assertTrue(self.ad.execute({"action": "type", "text": "qualification"})["ok"])
         self.assertTrue(self.ad.execute({"action": "key", "key": "Return"})["ok"])

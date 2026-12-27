@@ -85,7 +85,7 @@ class VirtualDisplayAdapter:
 
     def move(self, x, y):
         self._require("xdotool")
-        p = self.runner(["xdotool", "mousemove", "--sync", str(x), str(y)])
+        p = self.runner(["xdotool", "mousemove", str(x), str(y)])
         if p.returncode != 0:
             raise ComputerUseError("move failed")
         return {"x": x, "y": y}
