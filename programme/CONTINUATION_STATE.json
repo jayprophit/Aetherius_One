@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T09:32:43Z",
+ "generated_at": "2026-12-27T09:41:57Z",
  "session": "Stage 77 \u2014 first IDE-Workspace and Poietek functional groups integrated/tested; MAT material query delivered; PR evidence workflow success; acceptance 39/620; Hive per-project integration and INF-027 still pending",
  "repository_heads": {
   "Aetherius_One": "pending Stage77 report commit",
@@ -697,5 +697,13 @@
    52088509204
   ],
   "additional_spend_gbp": 0
+ },
+ "universal_expansion": {
+  "capability_map": "registry/UNIVERSAL_CREATION_CAPABILITY_MAP.json",
+  "records": 30,
+  "idea_engine": "harness/idea_engine.py",
+  "idea_engine_tests": "3/3",
+  "baseline_620_preserved": true,
+  "delivery_status": "discovery/mapping registered; deterministic idea planning core implemented; full creation modalities pending"
  }
 }

@@ -13,14 +13,14 @@
    "verdict": "pass"
   }
  },
- "decided_at": "2026-12-27T00:07:39Z",
+ "decided_at": "2026-12-27T09:40:50Z",
  "decision": "accepted",
  "evidence": {
   "assurance_basis": "L2 fresh clean-runner validation report 52029397537 at commit 0fe9c0912c88 (all cited tests pass) + L3 automated separate review pass with in-process cited test re-execution",
   "assurance_level": "L3",
-  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
-  "clean_runner_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
-  "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
+  "clean_runner_report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
+  "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
   "criteria_binding": {
    "approval_record": "programme/verification/criteria/approvals/INF-003.approval.json",
    "approval_record_sha256": "596d66dc70ec703e408f3dd8fdfbd9e7687ef00f899c4d4d90d2f23a304bc2e2",
@@ -30,7 +30,7 @@
    "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
   },
   "implementation_files": {
-   "harness/tests/test_round23.py": "1cd217e6e96824f1bdff21398d27f76e5f334e2795b87081b77cfa1fca6c8bf3",
+   "harness/tests/test_round23.py": "291ec3ed73cd25459eab35ae57625f76c34ad0ebeb4986a9775ee671e59431a9",
    "harness/tests/test_round23_isolation.py": "efc6f544264d507d9fba1e3ca01366ea31ca871f5a2d4e07efeb5bbf8a4c51d8",
    "harness/worker_adapters.py": "94f02876701faaf7962395b77f2e46d07ccefa96eb68425bbb5d53755afb14ea",
    "harness/worker_qualification.py": "edb37e11ce15a3497a8a93b9949afaa8ab237f517109ac8e5b9614a1b98d50eb",
@@ -64,7 +64,7 @@
     "tests_run": 1
    }
   ],
-  "test_run_id": 52029397537
+  "test_run_id": 52089385965
  },
  "findings": [],
  "outstanding_conditions": [],

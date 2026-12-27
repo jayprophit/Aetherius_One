@@ -1,0 +1,437 @@
+{
+ "capabilities": [
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "harness/idea_engine.py"
+   ],
+   "family": "Intelligence",
+   "gaps": "Live provider-backed clarification, user UI forms and voice intake not integrated",
+   "id": "UCR-001",
+   "implementation_status": "implemented_core",
+   "name": "Idea intake and structured planning",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Genesis",
+   "existing_refs": [
+    "harness/budgets.py:BudgetService",
+    "harness/llm.py",
+    "registry/REQUIREMENTS crosswalk INF-025"
+   ],
+   "family": "Intelligence",
+   "gaps": "Provider-neutral full multimodal routing and production model quality unqualified",
+   "id": "UCR-002",
+   "implementation_status": "partial",
+   "name": "Provider-independent model routing",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Genesis",
+   "existing_refs": [
+    "harness/memory.py:MemoryStore",
+    "harness/hive_mind?"
+   ],
+   "family": "Intelligence",
+   "gaps": "Federated shared memory across four project runtimes not integrated",
+   "id": "UCR-003",
+   "implementation_status": "partial",
+   "name": "Long-term/shared memory",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "HiveMind",
+   "existing_refs": [
+    "hive-mind-rea-template/federation",
+    "Genesis Hive Mind modules"
+   ],
+   "family": "Agents",
+   "gaps": "Four production project-runtime adapters and worker replacement not complete",
+   "id": "UCR-004",
+   "implementation_status": "partial",
+   "name": "Autonomous specialist teams",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "HiveMind",
+   "existing_refs": [
+    "hive-mind-rea-template/federation/node.py",
+    "run 52086047631"
+   ],
+   "family": "Agents",
+   "gaps": "Per-project integration and multi-host production broker pending",
+   "id": "UCR-005",
+   "implementation_status": "qualified_bounded",
+   "name": "Task delegation and federation",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "tools/computer_use_session.py checkpoints",
+    "harness/workers.py"
+   ],
+   "family": "Agents",
+   "gaps": "Worker lease integration across project runtimes pending",
+   "id": "UCR-006",
+   "implementation_status": "partial",
+   "name": "Persistent workers and recovery",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "extensions/live_workers.ts",
+    "harness/implementation_executor.py",
+    "tools/production_worker.py"
+   ],
+   "family": "Development",
+   "gaps": "Full IDE action loop with file editor/build/test pipeline not integrated",
+   "id": "UCR-007",
+   "implementation_status": "partial",
+   "name": "Repository-aware coding agent",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "ide/workspace_state.ts (IDE-Workspace Group A)"
+   ],
+   "family": "IDE",
+   "gaps": "Editor UI, terminal, LSP, debugger, git UI not migrated yet",
+   "id": "UCR-008",
+   "implementation_status": "partial_migrated",
+   "name": "IDE workspace state and persistence",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "harness/idea_engine.py generates plans only"
+   ],
+   "family": "NoCodeLowCode",
+   "gaps": "Code generation, backend/db provisioning, preview, deployment not built",
+   "id": "UCR-009",
+   "implementation_status": "missing_beyond_plan",
+   "name": "Natural-language full-stack app builder",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "none authoritative"
+   ],
+   "family": "NoCodeLowCode",
+   "gaps": "Canvas/form/workflow visual editors pending",
+   "id": "UCR-010",
+   "implementation_status": "missing",
+   "name": "Visual no-code/low-code builder",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "ide/workspace_state.ts layout contracts",
+    "creative/sound_recipes.ts"
+   ],
+   "family": "Design",
+   "gaps": "Design canvas, tokens, previews and original Aetherius design language implementation pending",
+   "id": "UCR-011",
+   "implementation_status": "partial",
+   "name": "Original UI/UX design system",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "tools/computer_use_adapter.py",
+    "browser tools"
+   ],
+   "family": "Design",
+   "gaps": "Integrated app preview/log/network/state inspector pending",
+   "id": "UCR-012",
+   "implementation_status": "partial",
+   "name": "Live preview and runtime inspection",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Ergynth",
+   "existing_refs": [
+    "app/bridge business store/ledger/API",
+    "SQLite"
+   ],
+   "family": "Backend",
+   "gaps": "General prompt-to-backend/database/migrations service not built",
+   "id": "UCR-013",
+   "implementation_status": "partial",
+   "name": "Backend and database creation",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Ergynth",
+   "existing_refs": [
+    "business confirmation gates",
+    "token/origin controls"
+   ],
+   "family": "Security",
+   "gaps": "Universal SSO/OAuth/MFA/RBAC/tenant framework pending",
+   "id": "UCR-014",
+   "implementation_status": "partial",
+   "name": "Identity, auth and tenant security",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Agent_Bridge",
+   "existing_refs": [
+    "harness/mcp.py",
+    "harness/mcp_client.py",
+    "universal_bridge profile registry/native C++"
+   ],
+   "family": "Integration",
+   "gaps": "General plugin SDK/marketplace/review lifecycle pending",
+   "id": "UCR-015",
+   "implementation_status": "partial",
+   "name": "API, MCP, connector and plugin platform",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "HiveMind",
+   "existing_refs": [
+    "federation tasks",
+    "workflow tests in harness"
+   ],
+   "family": "Automation",
+   "gaps": "Visual workflow designer, triggers and durable scheduler pending",
+   "id": "UCR-016",
+   "implementation_status": "partial",
+   "name": "Visual and code workflow automation",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "tools/computer_use_adapter.py",
+    "run 52044835860"
+   ],
+   "family": "ComputerUse",
+   "gaps": "Physical multi-OS desktop qualification pending",
+   "id": "UCR-017",
+   "implementation_status": "qualified_bounded_virtual",
+   "name": "Native, virtual and browser computer use",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "MAT/Genesis",
+   "existing_refs": [
+    "harness/knowledge_reconciliation.py",
+    "MAT scripts/material-query.mjs"
+   ],
+   "family": "Science",
+   "gaps": "Hypothesis/experiment tracking, literature adapters, statistical and simulation pipeline pending",
+   "id": "UCR-018",
+   "implementation_status": "partial",
+   "name": "Scientific research and evidence engine",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "MAT",
+   "existing_refs": [
+    "MAT records + scripts/material-query.mjs",
+    "Poietek marks not materials"
+   ],
+   "family": "PhysicalEngineering",
+   "gaps": "CAD/CAE/PCB/robotics/manufacturing integrations and simulation qualification pending",
+   "id": "UCR-019",
+   "implementation_status": "partial",
+   "name": "Materials, manufacturing and physical product engine",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "creative/sound_recipes.ts (Poietek Group 1)"
+   ],
+   "family": "Creative",
+   "gaps": "Audio rendering, image/video/3D/game pipelines and project assets pending",
+   "id": "UCR-020",
+   "implementation_status": "partial_migrated",
+   "name": "Creative production engine",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Ergynth",
+   "existing_refs": [
+    "app/bridge business API/ledger/reconciliation/flock",
+    "CI 52079814393"
+   ],
+   "family": "Business",
+   "gaps": "Planner/job queue/UI/AI departments/full business journeys pending",
+   "id": "UCR-021",
+   "implementation_status": "partial",
+   "name": "Business creation and commercial operations",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_OS",
+   "existing_refs": [
+    "GitHub Actions workflows only (CI/build not product deployment)"
+   ],
+   "family": "Operations",
+   "gaps": "Portable app deployment, envs, domains, migrations, rollback pending",
+   "id": "UCR-022",
+   "implementation_status": "missing",
+   "name": "Hosting and deployment engine",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "harness/tests 816",
+    "tools/evidence_dependencies.py",
+    "acceptance review"
+   ],
+   "family": "Quality",
+   "gaps": "Cross-project integrated test runner, accessibility/performance/failure injection gates pending",
+   "id": "UCR-023",
+   "implementation_status": "partial",
+   "name": "Testing and continuous improvement",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "ide/workspace_state.ts UI state/layout contracts",
+    "policy files"
+   ],
+   "family": "Platform",
+   "gaps": "Unified per-user/project/agent/org settings inheritance pending",
+   "id": "UCR-024",
+   "implementation_status": "partial",
+   "name": "Universal settings and configuration",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "HiveMind/Agent_Bridge",
+   "existing_refs": [
+    "registry already governs capability/package metadata conceptually"
+   ],
+   "family": "Platform",
+   "gaps": "Distribution, signing, updates, permissions and review marketplace pending",
+   "id": "UCR-025",
+   "implementation_status": "missing",
+   "name": "Marketplace and component ecosystem",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "ide/workspace_state.ts layout/state foundation"
+   ],
+   "family": "UX",
+   "gaps": "Actual multi-panel application UI connected to real runtimes pending",
+   "id": "UCR-026",
+   "implementation_status": "partial_concept",
+   "name": "Adaptive original Aetherius UX",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "HiveMind",
+   "existing_refs": [
+    "federation two-process run 52086047631"
+   ],
+   "family": "Agents",
+   "gaps": "Genesis/Aetherius_ONE/Aetherius_OS/Ergynth runtime integration pending",
+   "id": "UCR-027",
+   "implementation_status": "qualified_bounded_shared",
+   "name": "Federated independent Hives",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "registry/UNIVERSAL_CREATION_CAPABILITY_MAP.json",
+    "registry tracking infrastructure"
+   ],
+   "family": "Governance",
+   "gaps": "Automatic sync across all seven repositories pending",
+   "id": "UCR-028",
+   "implementation_status": "implemented",
+   "name": "Master capability registry and traceability",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_OS",
+   "existing_refs": [
+    "native kernel host bridge 15/15 run 52080232362"
+   ],
+   "family": "OS",
+   "gaps": "Booted kernel workloads, AUDF F001-F046, quantum hardware adapters pending",
+   "id": "UCR-029",
+   "implementation_status": "partial_host_harness",
+   "name": "Universal native OS execution / Tri-Compute",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  },
+  {
+   "canonical_owner": "Aetherius_One",
+   "existing_refs": [
+    "programme/consolidation registry",
+    "preservation release",
+    "knowledge reconciliation"
+   ],
+   "family": "Knowledge",
+   "gaps": "IDE-Workspace/Poietek/Universal-Bridge remaining unique components pending",
+   "id": "UCR-030",
+   "implementation_status": "partial",
+   "name": "Repository consolidation and knowledge provenance",
+   "original_baseline_separate": true,
+   "provenance": "Stage77 universal idea-to-reality expansion directive"
+  }
+ ],
+ "generated_at": "2026-12-27T09:41:47Z",
+ "new_expansion_ids_registered_separately": 30,
+ "original_baseline_requirements": 620,
+ "policy": "Expansion IDs UCR-* are separate from the original 620 INF baseline. Implementation status is conservative; qualified_bounded does not mean production complete.",
+ "schema": "aetherius.universal-creation-capability-map/v1",
+ "status_counts": {
+  "implemented": 1,
+  "implemented_core": 1,
+  "missing": 3,
+  "missing_beyond_plan": 1,
+  "partial": 17,
+  "partial_concept": 1,
+  "partial_host_harness": 1,
+  "partial_migrated": 2,
+  "qualified_bounded": 1,
+  "qualified_bounded_shared": 1,
+  "qualified_bounded_virtual": 1
+ }
+}

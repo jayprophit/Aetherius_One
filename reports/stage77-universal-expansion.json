@@ -1,0 +1,29 @@
+{
+ "baseline_preserved": 620,
+ "capability_map": "registry/UNIVERSAL_CREATION_CAPABILITY_MAP.json",
+ "directive": "Universal idea-to-reality platform permanent expansion",
+ "generated_at": "2026-12-27T09:41:57Z",
+ "limitations": [
+  "No live provider-backed scholar/LLM calls in the deterministic planner core",
+  "No full prompt-to-app generator/visual builder/deployment yet",
+  "Physical product design remains planning and MAT property query only; no CAD/CAE/PCB/robotics execution",
+  "No fabricated feasibility/experimental claims"
+ ],
+ "new_capability_records": 30,
+ "new_implementation": "harness/idea_engine.py deterministic idea-to-plan engine with modes, requirements/constraints extraction, risks, missing information, capability mapping, traceable work packages, atomic 0600 persistence",
+ "schema": "aetherius.stage77-universal-expansion/v1",
+ "status_counts": {
+  "implemented": 1,
+  "implemented_core": 1,
+  "missing": 3,
+  "missing_beyond_plan": 1,
+  "partial": 17,
+  "partial_concept": 1,
+  "partial_host_harness": 1,
+  "partial_migrated": 2,
+  "qualified_bounded": 1,
+  "qualified_bounded_shared": 1,
+  "qualified_bounded_virtual": 1
+ },
+ "tests": "harness/tests/test_idea_engine.py 3/3 passed"
+}
