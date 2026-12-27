@@ -1,9 +1,9 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T01:18:44Z",
- "session": "Stage 71 \u2014 improved Genesis qualification (300 steps, perplexity 94.2), Aetherius OS ISA v2 virtual ternary worker+HAL, all-lead status; continue from here",
+ "generated_at": "2026-12-27T02:01:00Z",
+ "session": "Stage 72 \u2014 INF-149 genuine two-host qualification and INF-049 accepted (32/620); Ergynth bridge integrated; blocker register; continue Stage 73",
  "repository_heads": {
-  "Aetherius_One": "c5981607db42adbd27b9bcca046326b1983122398a232ef25df027089f8b34f5 (remote terminal extension/workflow) + Stage70 reports/state commit",
+  "Aetherius_One": "pending Stage 72 report commit",
   "Genesis": "43153c0e424cae42beac56b89dfc476051f5dffd",
   "Aetherius-OS": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
   "Agent-Bridge": "5c700d658454 (last observed)",
@@ -11,7 +11,7 @@
   "Genesis-Model": "b5a66df26582",
   "IDE-Workspace": "f6ae5725defb",
   "note": "re-verify remote heads before acting; other agents move branches",
-  "Ergynth": "3d574d930777f1000aaa1adee406b52bd81fc97e7c8aa18e0973e0b1f68ca4f2"
+  "Ergynth": "ea202a169492fa1468a3f365e29e167238832cccbb2a47b374b300a96d9dbf8f"
  },
  "acceptance": {
   "accepted": [
@@ -66,12 +66,12 @@
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
-  "cd Aetherius_One; python3 tools/acceptance_review.py --check",
-  "Genesis qualification: rerun workflow with additional capacity/quality experiments after Stage71 baseline",
-  "Aetherius-OS: run tests/test_isa_v2_compute_worker.py and research/build86/hal/test_hal.py in CI; extend native kernel boundary separately",
-  "Ergynth: wire business_journey into production planner/db/ledger/approvals/UI without duplicate ledger",
-  "resolve INF-004/023/027/049 and qualify INF-149 distributed multi-host leases",
-  "continue next 25-requirement batch and MyCo dedupe"
+  "python3 tools/acceptance_review.py --check",
+  "python3 -m unittest harness.tests.test_distributed_leases harness.tests.test_targeted_requirement_slice",
+  "Ergynth bridge: cd app/bridge && python3 -m unittest test_business_integration test_business_journey test_http",
+  "Genesis qualification workflow input steps=600 result check",
+  "go_usage monitor; maintain \u00a30 spend",
+  "resolve INF-004/023/027; next criteria batch; MyCo; native computer use"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -642,6 +642,27 @@
   },
   "master_report": "reports/stage71-master-report.json",
   "accepted_total": 30,
+  "additional_spend_gbp": 0
+ },
+ "stage": 72,
+ "stage72_delivery": {
+  "accepted_total": 32,
+  "newly_accepted": [
+   "INF-049",
+   "INF-149"
+  ],
+  "re_reviewed": [
+   "INF-357"
+  ],
+  "reports": [
+   "reports/stage72-master-report.json",
+   "reports/stage72-inf149-multihost-report.json",
+   "reports/stage72-ergynth-integration.json",
+   "programme/blockers/STAGE72_BLOCKER_REGISTER.json"
+  ],
+  "inf149_run": 52040881674,
+  "acceptance_report": 52041259730,
+  "ergynth_commit": "4a7d853cf8d4787ca7b6b05828accb349dfe08b99ded9cfab19a65967a600e39",
   "additional_spend_gbp": 0
  }
 }

@@ -1,0 +1,87 @@
+{
+ "criteria_evaluation": {
+  "INF-049-batch1-AC1": {
+   "basis": "AC-1: cited tests exercise BudgetService reservation/reconciliation, canonical JsonExecutionStore authority and standing-policy aggregate limits; the Stage 72 added test test_budget_service_reconciles_provider_usage_in_canonical_execution_store exercises budget and storage integration directly; all re-executed in clean runner.",
+   "verdict": "pass"
+  },
+  "INF-049-batch1-AC2": {
+   "basis": "AC-2: clean runner report 52041259730 reports all cited tests pass (58/58 distinct; 33/33 requirement automated checks).",
+   "verdict": "pass"
+  },
+  "INF-049-batch1-AC3": {
+   "basis": "AC-3: recorded limitation accepted as scope exclusion: live provider cost telemetry is disabled; budget/usage tests use synthetic/mock provider usage and the external OpenCode usage endpoint is not wired into BudgetService. No claim of live provider cost telemetry.",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T02:00:27Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner report 52041259730 at commit ad2630b26be64a90e611a74868f0dbe86d6345a8ce96f4b60c3e13798e100927 (all 58 cited tests pass) + L3 automated separate reviewer pass with in-process cited-test re-execution and evidence probes",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52041259730.json",
+  "clean_runner_report_sha256": "d7969df850488fde2fa99206f90e6dd92e573486c09f0e12fc6a1cfa8fca50f7",
+  "commit": "ad2630b26be64a90e611a74868f0dbe86d6345a8ce96f4b60c3e13798e100927",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-049.approval.json",
+   "approval_record_sha256": "cf02332ce63f722493d93edc33eb421c6d8ace8e7983738cd569ed7e5c55e99f",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:c52c9368103506ace433403bed9110c7ff25e892799f58e1f0365d9bf6a138a2",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/budgets.py": "1e6e2e6ff1ef62fa68777f2d2d379e2e0e19ce20bcab7a3777efee72a2b9b156",
+   "harness/storage.py": "9a804a5e98ee89e6015c963d0782e3df846e9cbf89adb108736c84c3ffae2a77",
+   "harness/tests/test_round22.py": "1620ce29b64373cda82a6059a2bd51a4d18c1688bd2ffaeafc24276816983ded",
+   "harness/tests/test_round7.py": "9b2dc4deeed9c5f6d76460034efa43162ae6e6a7a911815a503aeac7ecc1bf19",
+   "harness/tests/test_targeted_requirement_slice.py": "94116df4cea0fbfb88520ea9504c1cb43b2bbe47f793f989915032b5e79135a2"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_inprocess": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_round7.TestBudgets.test_over_budget_reservation_fails"
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_round22.TestControlsAndChangeProduction.test_unified_round21_accounting_remains_authoritative"
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_targeted_requirement_slice.TestStandingPolicyAggregate.test_enforces_aggregate_request_token_and_session_limits"
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_targeted_requirement_slice.TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority"
+   }
+  ],
+  "test_run_id": 52041259730
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-049",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage72-blocker-elimination-reviewer",
+  "independence_statement": "Automated reviewer pass over review packets, fresh clean-runner report, implementation/test digests, in-process cited test re-execution and multi-host evidence; same AI family as implementer (declared), not a human reviewer.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 72 blocker elimination review (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

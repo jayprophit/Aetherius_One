@@ -18,9 +18,14 @@
    "next_recovery_action": "Accept INF-149 under criteria batch 1 after fresh clean-runner report and reviewer decision; retain evidence binding",
    "repository": "Aetherius_One",
    "requirement": "INF-149",
+   "resolution": {
+    "accepted_at": "2026-12-27T02:01:00Z",
+    "accepted_decision": "programme/verification/decisions/INF-149.json",
+    "evidence": "Two separate GitHub-hosted runners (distinct machine-ids and images) passed 7/7 lease checks; accepted under criteria batch 1 with limitations recorded."
+   },
    "root_cause": "No operational multi-host lease qualification using separate hosts and authoritative CAS store",
    "severity": "high",
-   "status": "resolved_pending_acceptance_decision"
+   "status": "resolved_accepted"
   },
   {
    "attempted_remediation": [
@@ -36,9 +41,13 @@
    "next_recovery_action": "Confirm remote Ergynth workflows for 4a7d853; then update requirement mapping/evidence",
    "repository": "Ergynth",
    "requirement": "business integration",
+   "resolution": {
+    "local_tests": "17 bridge tests passed (13 pre-existing + 4 new integration tests).",
+    "note": "Ergynth main advanced concurrently to ea202a16 (P0 tool-boundary/sandbox repair) preserving the Stage 72 bridge integration commit 4a7d853c; latest Ergynth workflows ci 52040703271, quality, pages, e2e, e2e-backend all success."
+   },
    "root_cause": "Standalone journey disconnected from production bridge routes, audit, idempotency, token/origin controls",
    "severity": "high",
-   "status": "implemented_ci_verification_pending"
+   "status": "resolved_ci_verified"
   },
   {
    "attempted_remediation": [
@@ -50,9 +59,14 @@
    "next_recovery_action": "Bind fresh clean-runner report and accept or accept_with_conditions; do not claim live telemetry",
    "repository": "Aetherius_One",
    "requirement": "INF-049",
+   "resolution": {
+    "accepted_at": "2026-12-27T02:01:00Z",
+    "accepted_decision": "programme/verification/decisions/INF-049.json",
+    "evidence": "Fresh clean-runner report 52041259730; cited tests pass; added budget/storage integration test; live provider telemetry remains an explicitly recorded scope exclusion."
+   },
    "root_cause": "Acceptance pending despite cited tests passing; live provider telemetry disabled (mock/synthetic usage)",
    "severity": "medium",
-   "status": "remediation_available"
+   "status": "resolved_accepted"
   },
   {
    "attempted_remediation": [
@@ -149,7 +163,7 @@
    "status": "unresolved"
   }
  ],
- "generated_at": "2026-12-27T01:56:31Z",
+ "generated_at": "2026-12-27T02:01:00Z",
  "owner_authorisation": "Stage 72 standing owner authorisation for proactive technical blocker resolution; no fabricated evidence, no unauthorised spend",
  "schema": "aetherius.blocker-register/v1",
  "stage": 72
