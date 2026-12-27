@@ -1,16 +1,17 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T00:28:01Z",
- "session": "Stage 68 \u2014 25 accepted decisions rebound to fresh clean-runner report 52029397537 at 0fe9c091; DNS rebinding guard; detailed research handoff; continue from here",
+ "generated_at": "2026-12-27T00:45:23Z",
+ "session": "Stage 69 \u2014 30/620 accepted; operational remote terminal and browser qualification; Ergynth standalone business journey; all four lead workstreams partially active; continue from here",
  "repository_heads": {
-  "Aetherius_One": "Stage 67 on top of Stage 66 main 9270fc1ac3c4c9d07900da064656af6239450a5a182a5833da420d5c40314639 (re-verify remote head)",
+  "Aetherius_One": "Stage 69 on top of 9ad79019d1b642542f1466e0d7aa79a031ae3ce80b33e4b7a46d75ce50db305a then Stage69 reports/state commit (re-verify remote head)",
   "Genesis": "a35fd5bbd44aea83e0ee458968e981ca48bfc22c (merge of reviewed stage65/genesis-bridge-optional commit 7cba3066; post-merge CI 52027224212 success)",
   "Aetherius-OS": "4139a4d53b5f (last observed)",
   "Agent-Bridge": "5c700d658454 (last observed)",
   "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
   "Genesis-Model": "b5a66df26582",
   "IDE-Workspace": "f6ae5725defb",
-  "note": "re-verify remote heads before acting; other agents move branches"
+  "note": "re-verify remote heads before acting; other agents move branches",
+  "Ergynth": "3d574d930777f1000aaa1adee406b52bd81fc97e7c8aa18e0973e0b1f68ca4f2 (business_journey + tests)"
  },
  "acceptance": {
   "accepted": [
@@ -38,27 +39,27 @@
    "INF-140",
    "INF-161",
    "INF-202",
-   "INF-357"
+   "INF-357",
+   "INF-017",
+   "INF-024",
+   "INF-067",
+   "INF-142",
+   "INF-147"
   ],
   "returned": [
    "INF-023"
   ],
-  "accepted_total": 25,
-  "awaiting_total": 9,
+  "accepted_total": 30,
+  "awaiting_total": 4,
   "awaiting_ids": [
    "INF-004",
-   "INF-017",
-   "INF-024",
    "INF-027",
    "INF-049",
-   "INF-067",
-   "INF-142",
-   "INF-147",
    "INF-149"
   ],
   "register": "programme/verification/ACCEPTANCE_DECISIONS.v1.json",
   "report": "reports/stage67-batch-a-and-hardening.json",
-  "note": "INF-149 intentionally not accepted (distributed multi-host coordination unqualified).",
+  "note": "30/620 accepted; fresh report 52029397537 at 0fe9c091 bound to all accepted decisions; 5 new accepted after class-method AST symbol fix. INF-149 intentionally unaccepted.",
   "fresh_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
   "fresh_report_run_id": 52029397537,
   "fresh_report_commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f"
@@ -66,11 +67,12 @@
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
   "cd Aetherius_One; python3 tools/acceptance_review.py --check",
-  "python3 -m unittest harness.tests.test_stage67_hardening harness.tests.test_stage66_universal harness.tests.test_acceptance_review harness.tests.test_stage65_delegation",
-  "ingest complete MyCo attachment when available and dedupe 18 MYCO-WP candidates against INF/atomic/Ergynth registers",
-  "qualify remote isolated browser/terminal/computer-use backend and route iOS-unsupported capabilities",
-  "resolve remaining 9 awaiting items incl INF-149 distributed coordination",
-  "continue Genesis model inference/Hive Mind, Aetherius OS ISA v2, AUDF/Tri-Compute, Ergynth end-to-end business journey"
+  "python3 -m unittest harness.tests.test_stage69_products harness.tests.test_stage68_delivery harness.tests.test_stage67_hardening harness.tests.test_acceptance_review",
+  "resolve remaining INF-004/023/027/049 and distributed INF-149",
+  "Genesis actual inference: provision torch/numpy + weights or qualified remote GPU/CPU runner",
+  "Aetherius OS ISA v2 compute-worker integration; AUDF F001-F046; Tri-Compute qualification",
+  "LEAD-D cross-repo contracts and Ergynth standalone/integrated deployment qualification",
+  "continue TASK-REQ-BATCH-001..024 and MyCo research dedupe"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -509,6 +511,56 @@
   "dns_rebinding_guard": true,
   "supplementary_research_handoff": true,
   "report": "reports/stage68-fresh-evidence-and-research.json",
+  "additional_spend_gbp": 0
+ },
+ "stage69_delivery": {
+  "LEAD_A": {
+   "new_accepted": [
+    "INF-017",
+    "INF-024",
+    "INF-067",
+    "INF-142",
+    "INF-147"
+   ],
+   "accepted_total": 30,
+   "remaining": [
+    "INF-004",
+    "INF-023",
+    "INF-027",
+    "INF-049",
+    "INF-149"
+   ],
+   "fix": "class.method AST resolution in tools/acceptance_review.py"
+  },
+  "LEAD_B": {
+   "actual_inference": false,
+   "blocker": "no torch/numpy and no model weights in repo; stdlib GenesisRuntime demo verified",
+   "report": "reports/stage69-lead-delivery.json"
+  },
+  "LEAD_C": {
+   "remote_terminal": {
+    "status": "operational qualified",
+    "run_id": 52033095874,
+    "artifact_id": 17944869087,
+    "isolation": "network none, read-only root, 1cpu/512MB/128pid, no credentials",
+    "report": "reports/stage69-remote-terminal-result.json"
+   },
+   "browser": {
+    "status": "operational qualified on pi-app-webkit controlled fixture",
+    "exactly_once": true,
+    "report": "reports/stage69-browser-qualification.json"
+   },
+   "Aetherius_OS_ISA_v2": "pending"
+  },
+  "LEAD_D": {
+   "ergynth_business_journey": {
+    "repo": "jayprophit/Ergynth",
+    "commit": "3d574d930777f1000aaa1adee406b52bd81fc97e7c8aa18e0973e0b1f68ca4f2",
+    "tests": "2/2 pass",
+    "standalone": true
+   },
+   "report": "reports/stage69-lead-delivery.json"
+  },
   "additional_spend_gbp": 0
  }
 }

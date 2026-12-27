@@ -1,0 +1,53 @@
+{
+ "LEAD-A": {
+  "accepted_of_620": 30,
+  "accepted_total": 30,
+  "fix": "acceptance_review.symbol_present now resolves class.method AST definitions clearing implementation_symbol_missing evidence defects",
+  "new_accepted": [
+   "INF-017",
+   "INF-024",
+   "INF-067",
+   "INF-142",
+   "INF-147"
+  ],
+  "remaining_unresolved": [
+   "INF-004",
+   "INF-023",
+   "INF-027",
+   "INF-049",
+   "INF-149"
+  ]
+ },
+ "LEAD-B": {
+  "actual_neural_model_inference": false,
+  "exact_prerequisites": [
+   "torch>=2.2",
+   "numpy>=1.24",
+   "trained Genesis checkpoint weights or authorised remote compute environment with model artifacts"
+  ],
+  "reason": "runtime has no torch (None) or numpy (None) and repository contains no trained model checkpoints/weights",
+  "verified_available": "GenesisRuntime stdlib demo identity/memory/graph/lowbit/protocol/embodied/ghost passes; migrated package import and runtime tests pass"
+ },
+ "LEAD-C": {
+  "AUDF_TriCompute": "not completed",
+  "Aetherius_OS_ISA_v2": "not completed; existing ternary/compute modules remain local/reference not connected to OS kernel compute-worker",
+  "browser": "operational qualified via app WebKit against controlled Project Pages fixture",
+  "remote_terminal": "operational qualified via GitHub Actions isolated container run 52033095874"
+ },
+ "LEAD-D": {
+  "Ergynth_business_journey": {
+   "commit": "3d574d930777f1000aaa1adee406b52bd81fc97e7c8aa18e0973e0b1f68ca4f2",
+   "files": [
+    "app/bridge/business_journey.py",
+    "app/bridge/test_business_journey.py"
+   ],
+   "repository": "jayprophit/Ergynth",
+   "scope": "stdlib standalone enquiry->customer->quote->approval->delivery->scheduling conflict check->job->invoice/accounting->payments->feedback->report; controlled test deliveries only",
+   "tests": "2/2 passed locally"
+  },
+  "cross_repo": "not yet expanded beyond Genesis/Ergynth plus Aetherius_One harness"
+ },
+ "additional_spend_gbp": 0,
+ "generated_at": "2026-12-27T00:45:11Z",
+ "schema": "aetherius.stage69-lead-delivery/v1"
+}
