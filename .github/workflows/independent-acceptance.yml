@@ -22,6 +22,8 @@ jobs:
   acceptance-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      AETHERIUS_TS_DEPS_READY: "1"
     steps:
       - name: Materialize exact-commit archive
         run: |
@@ -34,6 +36,11 @@ jobs:
           echo "ARCHIVE_SHA=$(sha256sum repo.tar.gz | awk '{print $1}')" >> "$GITHUB_ENV"
           tar -xzf repo.tar.gz --strip-components=1
           rm -f repo.tar.gz
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install TypeScript test runtime for cited TS evidence
+        run: npm install --no-save --no-package-lock tsx@4 @earendil-works/pi-ai@1.12.0
       - name: Run cited-test acceptance checks
         run: |
           set +e

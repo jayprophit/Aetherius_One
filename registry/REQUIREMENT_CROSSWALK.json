@@ -135,7 +135,7 @@
       "independent_verification": false,
       "integration_status": "restricted/manual",
       "known_limitations": [
-        "TypeScript exporter negative suite cannot execute on iPad; Kai mocked verification only",
+        "TypeScript exporter runs in clean GitHub Actions Node runner; local iPad still lacks Node",
         "owner authentication is manifest digest, not cryptographic"
       ],
       "name": "GitHub",
@@ -147,7 +147,12 @@
       "registry_status": "proposed",
       "requirement_id": "INF-004",
       "reviewed_source_revision": "7e3ef72788e2dafab1190c7a94ec0c143bb1d61e",
-      "test_evidence": []
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_ts_repo_batch_runtime.py",
+          "test": "RepoBatchTSRuntimeTest.test_typescript_exporter_runtime_gates"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
@@ -463,8 +468,8 @@
       "reviewed_source_revision": "7e3ef72788e2dafab1190c7a94ec0c143bb1d61e",
       "test_evidence": [
         {
-          "path": "harness/tests/test_round9.py",
-          "test": "R9.test_recovery_reservation_before_execution_and_no_free_completion"
+          "path": "harness/tests/test_round8.py",
+          "test": "TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task"
         }
       ]
     },
