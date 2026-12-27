@@ -135,12 +135,12 @@ def main():
             clone_mirror("https://github.com/%s/%s.git" % (OWNER, name), mirror, env)
             refs, count = refs_and_count(mirror)
             (dist / (name + ".refs.txt")).write_text("\n".join(refs) + "\n")
-            bundle = dist / (name + ".bundle")
+            bundle = (dist / (name + ".bundle")).resolve()
             run(["git", "bundle", "create", str(bundle), "--all"], cwd=mirror, env=env, timeout=1200)
             verify = work / (name + ".verify.git")
             if verify.exists():
                 shutil.rmtree(verify)
-            run(["git", "clone", "--mirror", str(bundle), str(verify)], env=env, timeout=1200)
+            run(["git", "clone", "--mirror", str(bundle.resolve()), str(verify.resolve())], env=env, timeout=1200)
             vrefs, vcount = refs_and_count(verify)
             fsck = run(["git", "fsck", "--full"], cwd=verify, check=False, timeout=1200)
             entry.update({
@@ -162,7 +162,7 @@ def main():
             p_wiki = run(["git", "clone", "--mirror", "https://github.com/%s/%s.wiki.git" % (OWNER, name), str(wiki_mirror)],
                          env=env, check=False, timeout=600)
             if p_wiki.returncode == 0 and (wiki_mirror / "HEAD").exists():
-                wiki_bundle = dist / (name + ".wiki.bundle")
+                wiki_bundle = (dist / (name + ".wiki.bundle")).resolve()
                 run(["git", "bundle", "create", str(wiki_bundle), "--all"], cwd=wiki_mirror, env=env, timeout=600)
                 entry["wiki_bundle"] = wiki_bundle.name
                 entry["wiki_bundle_sha256"] = sha256_file(wiki_bundle)
@@ -175,7 +175,7 @@ def main():
             if lfs.returncode == 0 and lfs_lines:
                 run(["git", "lfs", "fetch", "--all"], cwd=mirror, env=env, check=False, timeout=1200)
                 lfs_dir = mirror / ".git" / "lfs" / "objects"
-                lfs_tar = dist / (name + ".lfs.tar.gz")
+                lfs_tar = (dist / (name + ".lfs.tar.gz")).resolve()
                 with tarfile.open(lfs_tar, "w:gz") as tf:
                     if lfs_dir.exists():
                         tf.add(lfs_dir, arcname="lfs-objects")
