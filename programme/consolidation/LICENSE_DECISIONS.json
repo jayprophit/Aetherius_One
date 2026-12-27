@@ -1,0 +1,40 @@
+{
+ "decisions": [
+  {
+   "decision": "Owner-controlled profiles/protocol data relicensed for internal consolidation under destination AGPL-3.0; original notice and attribution preserved; third-party components excluded and remain under their own licences",
+   "destination": "Agent-Bridge",
+   "destination_commit": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+   "integrated_files": [
+    "universal_bridge/profiles/*.json (8 files)",
+    "universal_bridge/profile_registry.py",
+    "universal_bridge/LICENSE-UNIVERSAL-BRIDGE.txt",
+    "universal_bridge/LICENSE_DECISION.md",
+    "tests/test_universal_bridge_profile_registry.py"
+   ],
+   "obligations": [
+    "retain original Universal-Bridge notice",
+    "retain legacy CC0 notice for legacy baseline",
+    "do not relicense third-party code",
+    "no commercial distribution without approved EULA"
+   ],
+   "owner": "jayprophit",
+   "remaining": [
+    "per-file provenance/licence audit before copying native C++/third-party references"
+   ],
+   "repository": "Universal-Bridge",
+   "repository_id": 1348733671,
+   "rights_evidence": {
+    "contributors_api": "jayprophit (47 contributions) and automation bot only",
+    "eula": "no production EULA approved; no commercial distribution made",
+    "legacy": "v0.4.0-legacy-cc0 remains CC0; preserved in bundle",
+    "license_original": "proprietary/all rights reserved",
+    "readme_ai_disclosure": "AI tools are not authors or copyright holders; human author/owner Jonathan Powell",
+    "upstream_provenance": "PROVENANCE_INGESTED_NOT_VENDORED; third-party dependencies remain external and separate"
+   },
+   "standing_authority": "Stage 74 owner authorisation for licensing remediation of owner-controlled IP"
+  }
+ ],
+ "generated_at": "2026-12-27T03:03:37Z",
+ "licensing_blocker_status": "resolved_for_owner_controlled_profiles; native/third-party components require per-file audit",
+ "schema": "aetherius.consolidation-license-decisions/v1"
+}

@@ -1,12 +1,12 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T02:45:22Z",
- "session": "Stage 73 \u2014 acceptance 34/620 (INF-004/INF-023 accepted); Xvfb computer-use qualified; consolidation preservation release verified (4 bundles, 17 assets); Genesis-Model 22 files migrated; retirement gates pending",
+ "generated_at": "2026-12-27T03:04:12Z",
+ "session": "Stage 74 \u2014 Genesis-Model functionally absorbed (14 tests/77 cases + 16 canonical pass), deleted and verified 404; Universal-Bridge licensing resolved for owner-controlled profiles; 8 profiles integrated into Agent-Bridge; 34/620 accepted; IDE/Poietek pending",
  "repository_heads": {
-  "Aetherius_One": "pending Stage 73 report/decision commit",
-  "Genesis": "fbd47d7afd659630db13a3b31c110ea0d359477c",
+  "Aetherius_One": "pending Stage 74 report commit",
+  "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
   "Aetherius-OS": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
-  "Agent-Bridge": "5c700d658454 (last observed)",
+  "Agent-Bridge": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
   "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
   "Genesis-Model": "b5a66df26582",
   "IDE-Workspace": "f6ae5725defb",
@@ -67,10 +67,10 @@
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
   "python3 tools/acceptance_review.py --check",
-  "Ergynth: cd app/bridge && python3 -m unittest test_business_multiprocess test_business_integration test_business_journey test_http",
-  "python3 tools/evidence_audit.py",
-  "python3 tools/consolidation_preserve.py (CI only)",
-  "resolve INF-027; execute next 25 batch; migrate unique components before deletion"
+  "Genesis migration qualification workflow dispatch",
+  "Agent-Bridge: python3 -m unittest tests.test_universal_bridge_profile_registry",
+  "continue IDE-Workspace/Poietek functional migration",
+  "resolve INF-027 and next 25 batch"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -643,7 +643,7 @@
   "accepted_total": 30,
   "additional_spend_gbp": 0
  },
- "stage": 73,
+ "stage": 74,
  "stage72_delivery": {
   "accepted_total": 32,
   "newly_accepted": [
@@ -681,6 +681,19 @@
   "consolidation_registry": "programme/consolidation/STAGE73_RETIREMENT_REGISTRY.json",
   "genesis_migration_commit": "fbd47d7afd659630db13a3b31c110ea0d359477c",
   "ergynth_commit": "01361ec38a321e5cc41c452b1ee62f9003da339a4d183ce142c181f494e6bcb2",
+  "additional_spend_gbp": 0
+ },
+ "stage74_delivery": {
+  "acceptance": 34,
+  "deleted_repositories": [
+   "Genesis-Model"
+  ],
+  "genesis_model_deletion_verified": true,
+  "genesis_migration_run": 52047697368,
+  "genesis_post_delete_run": 52048050157,
+  "agent_bridge_commit": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+  "licensing_decision": "programme/consolidation/LICENSE_DECISIONS.json",
+  "registry": "programme/consolidation/STAGE73_RETIREMENT_REGISTRY.json",
   "additional_spend_gbp": 0
  }
 }
