@@ -18,9 +18,9 @@ class EvidenceAuditTests(unittest.TestCase):
         s = self.rep["summary"]
         self.assertEqual(self.rep["population"], 620)
         self.assertEqual(s["requirements"], 620)
-        self.assertEqual(s["with_test_citations"], 33)
+        self.assertEqual(s["with_test_citations"], 34)
         self.assertEqual(s["with_acceptance_criteria"], 35)
-        self.assertEqual(s["without_test_citation"], 620 - 33)
+        self.assertEqual(s["without_test_citation"], 620 - 34)
         self.assertEqual(len(self.rep["records"]), 620)
 
     def test_audit_is_static_only_and_honest(self):
@@ -42,7 +42,7 @@ class EvidenceAuditTests(unittest.TestCase):
         self.assertIn("bare_method_test_citation", codes)
         self.assertIn("implementation_symbol_missing", codes)
         self.assertGreaterEqual(codes["no_test_citation"]["count"], 585)
-        self.assertIn("INF-004", codes["no_test_citation"]["examples"])
+        self.assertIn("INF-006", codes["no_test_citation"]["examples"])
 
     def test_audit_check_returns_nonzero_when_evidenced_requirements_have_defects(self):
         rc = EA.main(["--check"])

@@ -165,6 +165,18 @@ def load_criteria():
                 "criteria_status": c.get("criteria_status", ""),
                 "criteria_document_status": "owner-delegated batch approval recorded 2026-12-23",
             }
+    b2 = VER / "criteria" / "ACCEPTANCE_CRITERIA_BATCH_2.json"
+    if b2.is_file():
+        d = json.loads(b2.read_text())
+        for c in d["criteria"]:
+            out[c["requirement_id"]] = {
+                "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_2.json",
+                "document_sha256": sha256_file(b2),
+                "criteria": [{"id": f"{c['requirement_id']}-batch2-AC{i+1}", "text": t}
+                             for i, t in enumerate(c["acceptance_criteria"])],
+                "criteria_status": c.get("criteria_status", ""),
+                "criteria_document_status": "Stage 73 delegated technical approval under standing owner authorisation",
+            }
     repo = ROOT / "registry" / "REQUIREMENT_CRITERIA.json"
     if repo.is_file():
         d = json.loads(repo.read_text())

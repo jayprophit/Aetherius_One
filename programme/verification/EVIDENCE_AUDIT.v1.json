@@ -1,33 +1,33 @@
 {
  "schema": "aetherius.evidence-audit/v1",
- "generated_at": "2026-12-26T13:50:04Z",
+ "generated_at": "2026-12-27T02:23:50Z",
  "population": 620,
- "crosswalk_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+ "crosswalk_sha256": "78d781da8066999d6f322e9ffea239f6482a954c201496c09c0660aea2435e43",
  "note": "Static evidence-binding audit only. A missing citation is not proof of missing functionality; a valid citation is not proof of satisfaction. Dynamic verification is the clean-runner report + reviewer decision.",
  "summary": {
   "requirements": 620,
   "with_implementation_mapping": 35,
-  "with_test_citations": 33,
+  "with_test_citations": 34,
   "with_acceptance_criteria": 35,
   "without_implementation_mapping": 585,
-  "without_test_citation": 587,
+  "without_test_citation": 586,
   "without_acceptance_criteria": 585,
   "fully_static_clean": 28,
-  "static_defect_codes": 4,
+  "static_defect_codes": 5,
   "requirements_with_any_static_defect": 592
  },
  "defect_counts": {
   "no_test_citation": {
-   "count": 587,
+   "count": 586,
    "examples": [
-    "INF-004",
     "INF-006",
     "INF-007",
     "INF-009",
     "INF-010",
     "INF-011",
     "INF-012",
-    "INF-013"
+    "INF-013",
+    "INF-014"
    ]
   },
   "bare_method_test_citation": {
@@ -57,6 +57,12 @@
    ]
   },
   "implementation_path_missing_or_unparsable": {
+   "count": 1,
+   "examples": [
+    "INF-004"
+   ]
+  },
+  "no_negative_assertions_in_cited_tests": {
    "count": 1,
    "examples": [
     "INF-004"
@@ -123,10 +129,10 @@
    "name": "GitHub",
    "criteria": true,
    "impl_refs": 1,
-   "test_citations": 0,
+   "test_citations": 1,
    "static_defects": [
     "implementation_path_missing_or_unparsable",
-    "no_test_citation"
+    "no_negative_assertions_in_cited_tests"
    ]
   },
   {

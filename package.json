@@ -1,0 +1,6 @@
+{
+  "name": "aetherius-one-typescript-tests",
+  "private": true,
+  "type": "module",
+  "description": "Runtime harness metadata for TypeScript extension tests; Python remains the primary harness runtime."
+}
