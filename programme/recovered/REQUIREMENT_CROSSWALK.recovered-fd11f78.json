@@ -605,28 +605,79 @@
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
-      "blocker": "native iPad UI and Android companion absent",
+      "blocker": "native iPadOS/Android companion and hardware-backed credential storage absent",
       "capability_refs": [
         "CAP-GOV-0010"
       ],
-      "evidence_status": "not_implemented",
+      "evidence_status": "partial",
       "implementation_evidence": [
-        "docs/ANDROID_COMPANION_INTERFACE.md"
+        "harness/cross_device.py:DeviceRegistry",
+        "harness/cross_device.py:CompanionServer",
+        "harness/cross_device.py:CompanionClient",
+        "harness/cross_device.py:migrate_legacy_queue",
+        "harness/cross_device.py:save_offline_queue"
       ],
       "independent_verification": false,
-      "integration_status": "design_only",
+      "integration_status": "self-tested",
       "known_limitations": [
-        "design document only; no pairing, transport, Android client or sync implementation"
+        "portable protocol/runtime only: pairing, signed offline intentions, approvals, project ACLs, sync journal and transactional migration are executable and tested",
+        "native SwiftUI iPadOS and Kotlin/Compose Android clients are absent",
+        "hardware-backed Keychain/StrongBox credential storage and production transport are not implemented or qualified",
+        "physical-device qualification and real remote governance runtime integration are outstanding"
       ],
       "name": "Cross-device communication",
-      "next_action": "owner selects implementation round after Round 10 review",
+      "next_action": "implement native companions and hardware-backed credentials; keep INF-027 unaccepted until applicable criteria pass",
       "outstanding_blockers": [
-        "native iPad UI and Android companion absent"
+        "native iPadOS and Android companion clients absent",
+        "hardware-backed credential storage not qualified",
+        "production transport not implemented",
+        "physical-device qualification absent"
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-027",
-      "reviewed_source_revision": "7e3ef72788e2dafab1190c7a94ec0c143bb1d61e",
-      "test_evidence": []
+      "reviewed_source_revision": "417b0fb46309a2b2d56e68c0673012e1be798789a12c3d4e9e5c2aa69840966d",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_pairing_signed_delivery_replay_and_tamper_refusal"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_stale_proof_revoked_and_capability_boundaries"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_offline_sync_conflict_and_global_journal_cursor"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_approval_authoritative_pending_and_applied_once"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_capabilities_cannot_escalate_and_projects_are_authorised"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_offline_queue_persists_without_credentials_and_survives_delay"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_legacy_credential_queue_migration_and_stage83_database_upgrade"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_stage83_genuine_queue_migrates_with_reauthorisation_and_quarantine"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_s86_f001_interrupted_quarantine_and_queue_writes_recover_without_loss"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_s86_f001_corrupt_migration_state_fails_safely"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",

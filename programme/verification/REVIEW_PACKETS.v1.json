@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-review-packets/v1",
- "generated_at": "2026-12-27T12:38:19Z",
+ "generated_at": "2026-12-27T13:52:27Z",
  "reports_registry": [
   {
    "file": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -1516,10 +1516,13 @@
   {
    "requirement_id": "INF-027",
    "name": "Cross-device communication",
-   "evidence_status_in_registry": "not_implemented",
-   "integration_status": "design_only",
+   "evidence_status_in_registry": "partial",
+   "integration_status": "self-tested",
    "known_limitations": [
-    "design document only; no pairing, transport, Android client or sync implementation"
+    "portable protocol/runtime only: pairing, signed offline intentions, approvals, project ACLs, sync journal and transactional migration are executable and tested",
+    "native SwiftUI iPadOS and Kotlin/Compose Android clients are absent",
+    "hardware-backed Keychain/StrongBox credential storage and production transport are not implemented or qualified",
+    "physical-device qualification and real remote governance runtime integration are outstanding"
    ],
    "criteria": {
     "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
@@ -1540,14 +1543,143 @@
    "delegated_criteria_approval": null,
    "implementation_refs": [
     {
-     "ref": "docs/ANDROID_COMPANION_INTERFACE.md",
-     "path": "docs/ANDROID_COMPANION_INTERFACE.md",
-     "symbol": null,
+     "ref": "harness/cross_device.py:DeviceRegistry",
+     "path": "harness/cross_device.py",
+     "symbol": "DeviceRegistry",
      "present": true,
-     "how": "file_exists"
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/cross_device.py:CompanionServer",
+     "path": "harness/cross_device.py",
+     "symbol": "CompanionServer",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/cross_device.py:CompanionClient",
+     "path": "harness/cross_device.py",
+     "symbol": "CompanionClient",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/cross_device.py:migrate_legacy_queue",
+     "path": "harness/cross_device.py",
+     "symbol": "migrate_legacy_queue",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/cross_device.py:save_offline_queue",
+     "path": "harness/cross_device.py",
+     "symbol": "save_offline_queue",
+     "present": true,
+     "how": "ast_definition"
     }
    ],
-   "cited_tests": [],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_pairing_signed_delivery_replay_and_tamper_refusal",
+     "resolved_node": "CrossDeviceTests.test_pairing_signed_delivery_replay_and_tamper_refusal",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_stale_proof_revoked_and_capability_boundaries",
+     "resolved_node": "CrossDeviceTests.test_stale_proof_revoked_and_capability_boundaries",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_offline_sync_conflict_and_global_journal_cursor",
+     "resolved_node": "CrossDeviceTests.test_offline_sync_conflict_and_global_journal_cursor",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_approval_authoritative_pending_and_applied_once",
+     "resolved_node": "CrossDeviceTests.test_approval_authoritative_pending_and_applied_once",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_capabilities_cannot_escalate_and_projects_are_authorised",
+     "resolved_node": "CrossDeviceTests.test_capabilities_cannot_escalate_and_projects_are_authorised",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_offline_queue_persists_without_credentials_and_survives_delay",
+     "resolved_node": "CrossDeviceTests.test_offline_queue_persists_without_credentials_and_survives_delay",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_legacy_credential_queue_migration_and_stage83_database_upgrade",
+     "resolved_node": "CrossDeviceTests.test_legacy_credential_queue_migration_and_stage83_database_upgrade",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_stage83_genuine_queue_migrates_with_reauthorisation_and_quarantine",
+     "resolved_node": "CrossDeviceTests.test_stage83_genuine_queue_migrates_with_reauthorisation_and_quarantine",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_s86_f001_interrupted_quarantine_and_queue_writes_recover_without_loss",
+     "resolved_node": "CrossDeviceTests.test_s86_f001_interrupted_quarantine_and_queue_writes_recover_without_loss",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    },
+    {
+     "path": "harness/tests/test_cross_device.py",
+     "cited_as": "CrossDeviceTests.test_s86_f001_corrupt_migration_state_fails_safely",
+     "resolved_node": "CrossDeviceTests.test_s86_f001_corrupt_migration_state_fails_safely",
+     "resolution": "class_qualified",
+     "assert_calls": 99,
+     "assert_raises_calls": 16,
+     "negative_named_test_methods": 2,
+     "links_implementation_module": true
+    }
+   ],
    "clean_runner": null,
    "reports_available": [
     "ACCEPTANCE_CHECKS_51942915696.json",

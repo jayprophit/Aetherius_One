@@ -508,14 +508,113 @@ def _write_queue_v2(path, envelopes):
         raise
 
 
-def migrate_legacy_queue(path):
-    """Version-aware migration of legacy queues.
+def _write_json_atomic(path, obj, mode=0o600):
+    p = Path(path); p.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".txn-", dir=str(p.parent))
+    try:
+        os.chmod(tmp, mode)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(obj, f, sort_keys=True); f.flush(); os.fsync(f.fileno())
+        os.replace(tmp, p); os.chmod(p, mode)
+    except Exception:
+        try: os.unlink(tmp)
+        except OSError: pass
+        raise
 
-    Strips embedded credentials, converts recoverable Stage 82/83 intentions into
-    reauthorisation-required envelopes preserving provenance, quarantines sensitive
-    approvals and unsupported/unverifiable entries, and never silently drops actions.
+
+def _migration_state_path(path):
+    return Path(str(path) + ".migration-state.db")
+
+
+def _migration_state_connect(db_path):
+    con = sqlite3.connect(str(db_path), timeout=10)
+    con.row_factory = sqlite3.Row
+    os.chmod(str(db_path), 0o600)
+    con.execute("""CREATE TABLE IF NOT EXISTS migration_state(
+      id INTEGER PRIMARY KEY CHECK(id=1), status TEXT NOT NULL, original_json TEXT NOT NULL,
+      migrated_json TEXT NOT NULL, quarantined_json TEXT NOT NULL, quarantine_path TEXT,
+      outcomes_json TEXT NOT NULL, credentials_removed INTEGER NOT NULL,
+      migrated_count INTEGER NOT NULL, quarantined_count INTEGER NOT NULL)""")
+    return con
+
+
+def _read_migration_state(db_path):
+    if not db_path.is_file(): return None
+    try:
+        con = sqlite3.connect(str(db_path), timeout=10); con.row_factory = sqlite3.Row
+        row = con.execute("SELECT * FROM migration_state WHERE id=1").fetchone()
+        result = dict(row) if row else None
+        con.close()
+    except sqlite3.DatabaseError as exc:
+        raise CrossDeviceError("corrupt migration state; original queue left untouched", "migration_state_corrupt") from exc
+    except Exception as exc:
+        raise CrossDeviceError("unreadable migration state; original queue left untouched", "migration_state_corrupt") from exc
+    if result is None:
+        raise CrossDeviceError("invalid migration state; original queue left untouched", "migration_state_corrupt")
+    return result
+
+
+def _apply_migration_state(path, state):
+    """Publish validated quarantine then active queue; safe to repeat after interruption."""
+    quarantine = json.loads(state["quarantined_json"]); migrated = json.loads(state["migrated_json"])
+    if _has_forbidden_key(quarantine) or _has_forbidden_key(migrated):
+        raise CrossDeviceError("refusing to publish credentials in migration output", "validation")
+    if quarantine:
+        qp = Path(state["quarantine_path"])
+        _write_json_atomic(qp, {"schema": "aetherius.cross-device-quarantine/v1", "quarantined": quarantine}, 0o600)
+    _write_json_atomic(Path(path), {"schema": "aetherius.cross-device-offline-queue/v2", "envelopes": migrated}, 0o600)
+
+
+def _finish_migration_state(db_path, state):
+    con = sqlite3.connect(str(db_path), timeout=10)
+    try:
+        con.execute("UPDATE migration_state SET status='complete' WHERE id=1"); con.commit()
+    finally:
+        con.close()
+    for suffix in ("", "-journal", "-wal", "-shm"):
+        try: os.unlink(str(db_path) + suffix)
+        except OSError: pass
+
+
+def _result_from_state(state):
+    migrated = json.loads(state["migrated_json"]); quarantined = json.loads(state["quarantined_json"])
+    return {"schema": "aetherius.cross-device-migration/v1", "migrated": migrated, "quarantined": quarantined,
+            "credentials_removed": int(state["credentials_removed"]),
+            "outcomes": json.loads(state["outcomes_json"]),
+            "migrated_count": int(state["migrated_count"]),
+            "quarantined_count": int(state["quarantined_count"]),
+            "quarantine_file": state.get("quarantine_path") if quarantined else None,
+            "recovered_interrupted_migration": True}
+
+
+def recover_migration(path):
+    """Complete an interrupted prepared migration from durable sanitized state."""
+    dbp = _migration_state_path(path)
+    state = _read_migration_state(dbp)
+    if state is None: return None
+    if state["status"] not in ("prepared", "complete"):
+        raise CrossDeviceError("invalid migration state status", "migration_state_corrupt")
+    _apply_migration_state(path, state)
+    result = _result_from_state(state)
+    _finish_migration_state(dbp, state)
+    return result
+
+
+def migrate_legacy_queue(path):
+    """Crash-consistent, credential-sanitising legacy queue migration.
+
+    Original sanitized bytes and computed outputs are durably recorded in a 0600 SQLite
+    migration-state journal before either output file is replaced. Every retry replays
+    from that journal until quarantine and active queue are published, then removes it.
     """
     p = Path(path)
+    dbp = _migration_state_path(p)
+    # Recover any previously interrupted migration first (including after restart).
+    if dbp.is_file():
+        recovered = recover_migration(p)
+        if recovered is not None:
+            # If original call had no queue file this should not happen; otherwise return recovery outcome.
+            return recovered
     if not p.is_file():
         return {"schema": "aetherius.cross-device-migration/v1", "migrated": [], "quarantined": [],
                 "credentials_removed": 0, "outcomes": [], "migrated_count": 0, "quarantined_count": 0}
@@ -525,6 +624,7 @@ def migrate_legacy_queue(path):
     if not isinstance(envelopes, list):
         raise CrossDeviceError("invalid offline queue file", "validation")
     migrated = []; quarantined = []; outcomes = []; credentials_removed = 0
+    sanitized_originals = []
     quarantine_path = p.with_name(p.stem + ".quarantine.json")
     existing_quarantine = []
     if quarantine_path.is_file():
@@ -535,9 +635,11 @@ def migrate_legacy_queue(path):
             existing_quarantine = []
     for index, raw in enumerate(envelopes):
         if not isinstance(raw, dict):
+            sanitized_originals.append({"index": index, "invalid": True})
             item = {"index": index, "reason": "unsupported_or_unverifiable", "detail": "envelope is not an object"}
             quarantined.append(item); outcomes.append({"index": index, "status": "quarantined", **item}); continue
         sanitized, removed = _strip_forbidden(raw); credentials_removed += removed
+        sanitized_originals.append(sanitized)
         legacy = schema.endswith("/v1") or ("issued_at" not in sanitized and "timestamp" in sanitized)
         if not legacy:
             if sanitized.get("requires_reauth"):
@@ -562,19 +664,24 @@ def migrate_legacy_queue(path):
         converted = {"device_id": sanitized.get("device_id"), "operation": operation, "payload": payload,
                      "nonce": sanitized.get("nonce"), "issued_at": ts, "requires_reauth": True, "provenance": provenance}
         migrated.append(converted); outcomes.append({"index": index, "status": "awaiting_reauth", "operation": operation})
-    _write_queue_v2(p, migrated)
-    if quarantined:
-        all_q = existing_quarantine + quarantined
-        _write_queue_v2(quarantine_path, all_q)
-        # quarantine format uses same atomic writer envelope wrapper; mark schema explicitly
-        qraw = {"schema": "aetherius.cross-device-quarantine/v1", "quarantined": all_q}
-        _write_queue_v2(quarantine_path, all_q)
-        qd = json.loads(quarantine_path.read_text()); qd["schema"] = "aetherius.cross-device-quarantine/v1"; qd["quarantined"] = qd.pop("envelopes")
-        quarantine_path.write_text(json.dumps(qd, sort_keys=True)); os.chmod(quarantine_path, 0o600)
-    return {"schema": "aetherius.cross-device-migration/v1", "migrated": migrated, "quarantined": quarantined,
-            "credentials_removed": credentials_removed, "outcomes": outcomes,
-            "migrated_count": len(migrated), "quarantined_count": len(quarantined),
-            "quarantine_file": str(quarantine_path) if quarantined else None, "migrated": migrated}
+    all_quarantine = existing_quarantine + quarantined
+    if _has_forbidden_key(all_quarantine) or _has_forbidden_key(migrated):
+        raise CrossDeviceError("credential sanitisation failure before migration publication", "validation")
+    # Persist durable migration state before touching output files (sanitized originals only).
+    con = _migration_state_connect(dbp)
+    try:
+        con.execute("INSERT OR REPLACE INTO migration_state(id,status,original_json,migrated_json,quarantined_json,quarantine_path,outcomes_json,credentials_removed,migrated_count,quarantined_count) VALUES (1,'prepared',?,?,?,?,?,?,?,?)",
+                    (json.dumps(sanitized_originals, sort_keys=True), json.dumps(migrated, sort_keys=True),
+                     json.dumps(all_quarantine, sort_keys=True), str(quarantine_path), json.dumps(outcomes, sort_keys=True),
+                     credentials_removed, len(migrated), len(quarantined)))
+        con.commit()
+    finally:
+        con.close()
+    state = _read_migration_state(dbp)
+    _apply_migration_state(p, state)
+    result = _result_from_state(state); result["recovered_interrupted_migration"] = False
+    _finish_migration_state(dbp, state)
+    return result
 
 
 def load_offline_queue(path):

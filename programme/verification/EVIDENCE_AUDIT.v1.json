@@ -1,24 +1,24 @@
 {
  "schema": "aetherius.evidence-audit/v1",
- "generated_at": "2026-12-27T12:42:58Z",
+ "generated_at": "2026-12-27T13:52:16Z",
  "population": 620,
- "crosswalk_sha256": "d7d3286bcd7a759694597cf1a7d68791dcac084fbee8358eb7d0537356c36f52",
+ "crosswalk_sha256": "5014bfe6bd52ba5744e54d027e323738c813045b66c96888c12b3dfb3d8b0d96",
  "note": "Static evidence-binding audit only. A missing citation is not proof of missing functionality; a valid citation is not proof of satisfaction. Dynamic verification is the clean-runner report + reviewer decision.",
  "summary": {
   "requirements": 620,
   "with_implementation_mapping": 44,
-  "with_test_citations": 43,
+  "with_test_citations": 44,
   "with_acceptance_criteria": 44,
   "without_implementation_mapping": 576,
-  "without_test_citation": 577,
+  "without_test_citation": 576,
   "without_acceptance_criteria": 576,
-  "fully_static_clean": 37,
+  "fully_static_clean": 38,
   "static_defect_codes": 4,
-  "requirements_with_any_static_defect": 583
+  "requirements_with_any_static_defect": 582
  },
  "defect_counts": {
   "no_test_citation": {
-   "count": 577,
+   "count": 576,
    "examples": [
     "INF-006",
     "INF-007",
@@ -74,6 +74,7 @@
   "INF-023",
   "INF-025",
   "INF-026",
+  "INF-027",
   "INF-028",
   "INF-032",
   "INF-039",
@@ -374,11 +375,9 @@
    "requirement_id": "INF-027",
    "name": "Cross-device communication",
    "criteria": true,
-   "impl_refs": 1,
-   "test_citations": 0,
-   "static_defects": [
-    "no_test_citation"
-   ]
+   "impl_refs": 5,
+   "test_citations": 10,
+   "static_defects": []
   },
   {
    "requirement_id": "INF-028",

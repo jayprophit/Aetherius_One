@@ -51,7 +51,7 @@ class TestRound10(unittest.TestCase):
             self.assertFalse(m["independent_verification"])
             self.assertNotEqual(m["integration_status"], "operational")
             self.assertIn("Pi-assisted", m["attribution"])
-        self.assertEqual(reqs["INF-027"]["integration_status"], "design_only")
+        self.assertEqual(reqs["INF-027"]["integration_status"], "self-tested")
         self.assertEqual(reqs["INF-028"]["evidence_status"], "experimental")
         unmapped = [r for r in d["requirements"] if not r.get("implementation_evidence")]
         self.assertEqual(len(unmapped), 620 - len(mapped))

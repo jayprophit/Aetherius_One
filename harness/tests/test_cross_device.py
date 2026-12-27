@@ -230,5 +230,66 @@ class CrossDeviceTests(unittest.TestCase):
         self.assertNotIn(dev["token"], qp.read_text())
 
 
+    def test_s86_f001_interrupted_quarantine_and_queue_writes_recover_without_loss(self):
+        import hashlib, hmac
+        from unittest import mock
+        import harness.cross_device as cd
+        reg, clock, dev = self.setup_pair()
+        root = tempfile.TemporaryDirectory(); self.addCleanup(root.cleanup)
+        def stage83_file(name):
+            def legacy_env(op, payload, nonce):
+                ts = clock.t
+                fields = {"device_id": dev["device_id"], "operation": op, "payload": payload, "nonce": nonce, "timestamp": ts}
+                sig = hmac.new(dev["token"].encode(), _canon(fields), hashlib.sha256).hexdigest()
+                return {"device_id": dev["device_id"], "token": dev["token"], "operation": op, "payload": payload,
+                        "nonce": nonce, "timestamp": ts, "signature": sig}
+            qp = Path(root.name) / name
+            qp.write_text(json.dumps({"schema": "aetherius.cross-device-offline-queue/v1", "envelopes": [
+                legacy_env("record.put", {"key": "k", "value": "v", "base_revision": 0}, "recover-1"),
+                legacy_env("approval.decide", {"approval_id": "a", "decision": "approve", "payload_digest": "e" * 64}, "sensitive-1"),
+            ]}))
+            return qp
+        for fail_name, target_suffix in (("q-quarantine-fail.json", ".quarantine.json"), ("q-queue-fail.json", "q-queue-fail.json")):
+            qp = stage83_file(fail_name); original_bytes = qp.read_bytes()
+            real_write = cd._write_json_atomic
+            def flaky(path, obj, mode=0o600):
+                if str(path).endswith(target_suffix):
+                    raise OSError("simulated storage failure")
+                return real_write(path, obj, mode)
+            with mock.patch.object(cd, "_write_json_atomic", side_effect=flaky):
+                with self.assertRaises(OSError):
+                    cd.migrate_legacy_queue(qp)
+            # Neither input loss nor credential persistence allowed; queued action still recoverable from state.
+            if target_suffix == ".quarantine.json":
+                self.assertEqual(qp.read_bytes(), original_bytes)
+            self.assertTrue(Path(str(qp) + ".migration-state.db").is_file())
+            self.assertNotIn(dev["token"], Path(str(qp) + ".migration-state.db").read_bytes().decode("latin1"))
+            outcome = cd.migrate_legacy_queue(qp)
+            self.assertTrue(outcome.get("recovered_interrupted_migration"))
+            self.assertEqual(outcome["migrated_count"], 1)
+            self.assertEqual(outcome["quarantined_count"], 1)
+            self.assertEqual(len(outcome["outcomes"]), 2)
+            self.assertEqual({o["status"] for o in outcome["outcomes"]}, {"awaiting_reauth", "quarantined"})
+            qf = Path(outcome["quarantine_file"])
+            self.assertTrue(qf.is_file()); self.assertNotIn(dev["token"], qp.read_text()); self.assertNotIn(dev["token"], qf.read_text())
+            self.assertEqual(len(load_offline_queue(qp)), 1)
+            self.assertFalse(Path(str(qp) + ".migration-state.db").exists())
+
+    def test_s86_f001_corrupt_migration_state_fails_safely(self):
+        import harness.cross_device as cd
+        reg, clock, dev = self.setup_pair()
+        root = tempfile.TemporaryDirectory(); self.addCleanup(root.cleanup)
+        qp = Path(root.name) / "q.json"
+        qp.write_text(json.dumps({"schema": "aetherius.cross-device-offline-queue/v1", "envelopes": [
+            {"device_id": dev["device_id"], "token": dev["token"], "operation": "record.get", "payload": {"key": "x"}, "nonce": "n", "timestamp": clock.t, "signature": "s"}]}))
+        before = qp.read_bytes()
+        Path(str(qp) + ".migration-state.db").write_bytes(b"corrupt state bytes")
+        with self.assertRaises(CrossDeviceError) as err:
+            cd.migrate_legacy_queue(qp)
+        self.assertEqual(err.exception.code, "migration_state_corrupt")
+        self.assertEqual(qp.read_bytes(), before)
+        self.assertTrue(Path(str(qp) + ".migration-state.db").is_file())
+
+
 if __name__ == "__main__":
     unittest.main()
