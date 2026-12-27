@@ -1,0 +1,147 @@
+{
+ "components": [
+  {
+   "component": "Natural-language idea intake and validation",
+   "evidence": "harness/idea_engine.py; tests/test_idea_engine.py",
+   "id": "UCR-001.01",
+   "parent": "UCR-001",
+   "status": "implemented_bounded"
+  },
+  {
+   "component": "Creation mode selection + deterministic fallback",
+   "evidence": "harness/idea_engine.py classify_mode",
+   "id": "UCR-001.02",
+   "parent": "UCR-001",
+   "status": "implemented_bounded"
+  },
+  {
+   "component": "Application specification contract",
+   "evidence": "harness/application_builder.py SPEC_SCHEMA",
+   "id": "UCR-010.01",
+   "parent": "UCR-010",
+   "status": "implemented_bounded"
+  },
+  {
+   "component": "Deterministic full-stack generator",
+   "evidence": "generation run 52090843245; manifest hashes",
+   "id": "UCR-010.02",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Frontend project dashboard, forms, responsive UI",
+   "evidence": "Playwright browser UI interaction check + screenshot 01/02",
+   "id": "UCR-010.03",
+   "parent": "UCR-010",
+   "status": "qualified_bounded_browser"
+  },
+  {
+   "component": "Backend HTTP JSON API for projects/tasks/notes",
+   "evidence": "HTTP checks create/list/update/error",
+   "id": "UCR-010.04",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "SQLite schema relationships persistence",
+   "evidence": "restart_persistence true; foreign keys/CASCADE",
+   "id": "UCR-010.05",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Input validation and safe error responses",
+   "evidence": "invalid project/task/status/note rejected 400",
+   "id": "UCR-010.06",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Task status update and progress calculation",
+   "evidence": "50% then 100% progress tests",
+   "id": "UCR-010.07",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Source generation manifest and no-overwrite guard",
+   "evidence": "test_application_builder refuses overwrite unless force",
+   "id": "UCR-010.08",
+   "parent": "UCR-010",
+   "status": "implemented_tested"
+  },
+  {
+   "component": "Real process execution, health check, restart recovery",
+   "evidence": "qualify_generated_app.py; restart_persistence true",
+   "id": "UCR-010.09",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Source export/portability",
+   "evidence": "generated app source in artifact + repo",
+   "id": "UCR-010.10",
+   "parent": "UCR-010",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Authentication and public deployment",
+   "evidence": "auth_included false; public_deployment_allowed false",
+   "id": "UCR-010.11",
+   "parent": "UCR-010",
+   "status": "not_implemented_excluded"
+  },
+  {
+   "component": "AI-assisted source generation (non-template)",
+   "evidence": "generation_mode deterministic_template_from_idea_plan",
+   "id": "UCR-010.12",
+   "parent": "UCR-010",
+   "status": "not_implemented"
+  },
+  {
+   "component": "Shared federation protocol two independent nodes",
+   "evidence": "run 52086047631",
+   "id": "UCR-004.01",
+   "parent": "UCR-004",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Per-project Genesis/Aetherius_ONE/Aetherius_OS/Ergynth runtime adapters",
+   "evidence": "only shared protocol qualified",
+   "id": "UCR-004.02",
+   "parent": "UCR-004",
+   "status": "not_implemented"
+  },
+  {
+   "component": "Computer-use checkpoint/resume",
+   "evidence": "test_computer_use_checkpoint.py",
+   "id": "UCR-006.01",
+   "parent": "UCR-006",
+   "status": "implemented_tested"
+  },
+  {
+   "component": "Local app auth/RBAC/tenant isolation",
+   "evidence": "bounded first slice excludes auth",
+   "id": "UCR-014.01",
+   "parent": "UCR-014",
+   "status": "not_implemented_excluded"
+  },
+  {
+   "component": "Material property provenance query",
+   "evidence": "MAT run 52088519190",
+   "id": "UCR-018.01",
+   "parent": "UCR-018",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "CAD/CAE/PCB/robotics simulation",
+   "evidence": "no engine integrated",
+   "id": "UCR-018.02",
+   "parent": "UCR-018",
+   "status": "not_implemented"
+  }
+ ],
+ "generated_at": "2026-12-27T09:54:05Z",
+ "policy": "Nested components are tracked separately; implemented/qualified bounded is not production readiness.",
+ "schema": "aetherius.ucr-nested-components/v1"
+}

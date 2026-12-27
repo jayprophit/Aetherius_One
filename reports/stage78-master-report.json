@@ -1,0 +1,204 @@
+{
+ "acceptance": {
+  "new_this_stage": [],
+  "percent": 6.29,
+  "population": 620,
+  "remaining": 581,
+  "total": 39
+ },
+ "baseline_verification": {
+  "Aetherius_One": "7ce08266e90bc098f4d586a735d603145ae5e1eae0e09f0e314268689b7158b4",
+  "MAT": "3b68842f993a31f8385579b47ad3f1d800c8e669",
+  "acceptance": 39,
+  "retired": [
+   "Genesis-Model"
+  ],
+  "spend_gbp": 0
+ },
+ "batch3_pending": {
+  "new_implemented_acceptance": 0,
+  "note": "No original INF acceptance recorded this stage; vertical slice is separate UCR work.",
+  "remaining": 20
+ },
+ "blockers": {
+  "remaining": [
+   "INF-027",
+   "batch3 20 pending",
+   "authentication/security for generated apps",
+   "general AI app generation",
+   "four project Hive adapters",
+   "Universal-Bridge 130 unique",
+   "IDE-Workspace remaining groups",
+   "Poietek remaining groups",
+   "AUDF/booted kernel",
+   "MyCo original and IDs",
+   "Genesis production quality",
+   "Ergynth integration",
+   "MAT broader integration",
+   "visual builder/deployment platform"
+  ],
+  "resolved": [
+   "first real generated full-stack app with persistence/preview/browser test"
+  ]
+ },
+ "first_generated_application": {
+  "actual_api_evidence": "creation-report.json artifact + report api_evidence",
+  "all_checks_pass": true,
+  "authentication_included": false,
+  "checks": {
+   "browser_ui_interaction": true,
+   "create_note": true,
+   "create_project": true,
+   "create_task_1": true,
+   "create_task_2": true,
+   "frontend_served": true,
+   "health": true,
+   "initial_projects_empty": true,
+   "invalid_note_rejected": true,
+   "invalid_project_rejected": true,
+   "invalid_status_rejected": true,
+   "invalid_task_title_rejected": true,
+   "list_notes": true,
+   "list_projects": true,
+   "path_traversal_refused": true,
+   "progress_after_restart_update": true,
+   "restart_persistence": true,
+   "unknown_api_404": true,
+   "update_status_and_progress": true
+  },
+  "commit": "740b707bac69b8fe50fc42cbfb901500130fa021aeec09b0ce6ea4409ba19aef",
+  "components": {
+   "backend": "backend/server.py",
+   "database": "backend/db.py + SQLite",
+   "frontend": "static/index.html",
+   "manifest": "generation-manifest.json",
+   "readme": "README.md"
+  },
+  "evidence_report": "reports/stage78-creation-vertical-slice.json",
+  "generated_dir": "creation/generated/project-research-manager",
+  "generator": "harness/application_builder.py",
+  "idea": "Build a project and research management application that allows users to create projects, register research notes, assign tasks, update task status and track progress.",
+  "limitations": [
+   "local controlled app",
+   "no authentication/public deployment",
+   "deterministic template, not general AI code generation",
+   "no hosted deployment"
+  ],
+  "public_deployment_allowed": false,
+  "screenshots": [
+   "reports/stage78-screenshot-dashboard.png",
+   "reports/stage78-screenshot-detail.png"
+  ],
+  "spec_schema": "aetherius.application-spec/v1",
+  "workflow_run": 52090843245
+ },
+ "generated_at": "2026-12-27T09:54:05Z",
+ "hive_mind": {
+  "four_project_runtime_adapters": "not implemented this stage",
+  "shared_two_process": "qualified Stage76"
+ },
+ "inf027": "unresolved",
+ "leads": {
+  "LEAD-A": {
+   "new": [
+    "vertical slice generation/testing executed; no INF acceptance added"
+   ],
+   "pending": 20
+  },
+  "LEAD-B": {
+   "new": [],
+   "preserved": true
+  },
+  "LEAD-C": {
+   "new": [
+    "idea-to-full-stack generator + real process/browser execution qualification"
+   ],
+   "preserved": [
+    "computer use checkpoint; federation protocol"
+   ]
+  },
+  "LEAD-D": {
+   "new": [],
+   "preserved": [
+    "Ergynth ledger reconciliation etc"
+   ]
+  },
+  "LEAD-E": {
+   "new": [],
+   "preserved": [
+    "kernel host 15/15; booted/AUDF pending"
+   ]
+  },
+  "LEAD-F": {
+   "new": [],
+   "preserved": [
+    "MyCo 18 dispositions"
+   ]
+  }
+ },
+ "next_priorities": [
+  "Generalise application spec/generator to a second app type and AI-assisted edit loop",
+  "Add auth/RBAC and deployment boundary before public exposure",
+  "Connect generated app workflow to IDE workspace/editor and one-click preview UI",
+  "Continue INF batch3 and INF-027",
+  "Integrate Hive adapters and AUDF/booted kernel"
+ ],
+ "other_workstreams": {
+  "Aetherius_OS_AUDF": "no new Stage78 implementation",
+  "Ergynth": "no new Stage78 implementation",
+  "Genesis_model": "no new experiment",
+  "MAT": "query capability preserved; no new Stage78 extension",
+  "MyCo": "18 dispositions preserved; no new IDs",
+  "evidence_automation": "preserved PR dependency workflow",
+  "ide_workspace": "Group A migrated previously, vertical slice uses generated app; no new group",
+  "poietek": "soundRecipes migrated previously; no new group",
+  "universal_bridge": "10/157 integrated, no new"
+ },
+ "provider": {
+  "additional_spend_gbp": 0,
+  "stage77_usage": {
+   "monthly": 45,
+   "rolling": 6,
+   "weekly": 77
+  }
+ },
+ "schema": "aetherius.stage78-master-report/v1",
+ "source_retirement": {
+  "deleted_this_stage": [],
+  "pct": 25.0,
+  "remaining": [
+   "Universal-Bridge",
+   "IDE-Workspace",
+   "Poietek"
+  ],
+  "retired": [
+   "Genesis-Model"
+  ]
+ },
+ "stage": 78,
+ "tests": {
+  "MAT": "52088519190 success",
+  "application_builder_unit": "2/2 local",
+  "creation_workflow": {
+   "browser_ui": true,
+   "checks_total": 19,
+   "checks_true": 19,
+   "run": 52090843245,
+   "status": "success"
+  },
+  "idea_engine": "3/3",
+  "typescript_evidence": "52088519111 success"
+ },
+ "ucr_expansion": {
+  "UCR-010_status": "qualified_bounded_vertical_slice",
+  "main_records": 30,
+  "nested_components": 20,
+  "nested_registry": "registry/UCR_NESTED_COMPONENTS_STAGE78.json",
+  "not_claimed": [
+   "production general app builder",
+   "authentication/tenant security",
+   "visual no-code editor",
+   "deployment platform"
+  ]
+ }
+}
