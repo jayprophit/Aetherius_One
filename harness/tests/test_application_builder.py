@@ -10,7 +10,8 @@ class ApplicationBuilderTests(unittest.TestCase):
         spec = build_application_spec(idea)
         self.assertEqual(spec["schema"], "aetherius.application-spec/v1")
         self.assertEqual(spec["app_type"], "project-research-manager")
-        self.assertFalse(spec["authentication"]["included"])
+        self.assertTrue(spec["authentication"]["included"])
+        self.assertTrue(spec["authentication"]["ownership_scoped"])
         self.assertFalse(spec["authentication"]["public_deployment_allowed"])
         self.assertIn("projects", spec["entities"]); self.assertIn("tasks", spec["entities"]); self.assertIn("research_notes", spec["entities"])
         with tempfile.TemporaryDirectory() as td:

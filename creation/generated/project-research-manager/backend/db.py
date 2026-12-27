@@ -80,13 +80,28 @@ class Database:
             pid = cur.lastrowid
         return self.get_project(pid)
 
-    def list_projects(self):
+    def list_projects(self, allowed_ids=None):
+        if allowed_ids is not None and not allowed_ids:
+            return []
         with self.connect() as con:
-            rows = con.execute("""SELECT p.*,
+            sql = """SELECT p.*,
               (SELECT COUNT(*) FROM tasks t WHERE t.project_id=p.id) AS task_total,
               (SELECT COUNT(*) FROM tasks t WHERE t.project_id=p.id AND t.status='done') AS task_done
-              FROM projects p ORDER BY p.id DESC""").fetchall()
+              FROM projects p"""
+            params = []
+            if allowed_ids is not None:
+                ids = list(allowed_ids); sql += " WHERE p.id IN (" + ",".join("?" for _ in ids) + ")"; params = ids
+            sql += " ORDER BY p.id DESC"
+            rows = con.execute(sql, params).fetchall()
             return [self._project_row(r) for r in rows]
+
+    def task_project_id(self, task_id):
+        try: tid = int(task_id)
+        except (TypeError, ValueError): raise NotFoundError("invalid task id")
+        with self.connect() as con:
+            row = con.execute("SELECT project_id FROM tasks WHERE id=?", (tid,)).fetchone()
+            if not row: raise NotFoundError("task not found")
+            return row["project_id"]
 
     def get_project(self, project_id):
         try: pid = int(project_id)

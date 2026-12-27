@@ -4,20 +4,24 @@
    "bytes": 725,
    "sha256": "cee4d67f73df7bd8c8de15211034e8e08e1414f99c777c6cc313bfece5b279f3"
   },
+  "backend/auth.py": {
+   "bytes": 10209,
+   "sha256": "57299acf44a133b486d25bcc84aff478b38f77b9c671c2c0dba6afcd9ab946c4"
+  },
   "backend/db.py": {
-   "bytes": 7278,
-   "sha256": "d94866d369f6338a14bc9626d8ea126d0c53b4060243b1373667060704c825a3"
+   "bytes": 7985,
+   "sha256": "d68e064a1e8569edf3f9631d940729bf89f5f60ed485ee7d8e81a1e1f10bb5e3"
   },
   "backend/server.py": {
-   "bytes": 5627,
-   "sha256": "5e1602fd83e70ea93e75cd9465d8c521c92182731e59b90f0da4fcfdb2caf53c"
+   "bytes": 7975,
+   "sha256": "2a8b75b33e327d7ccb534d0f1209efae9cb620e0f92d92c9d36bec5c4cab8578"
   },
   "static/index.html": {
-   "bytes": 8313,
-   "sha256": "2870af5c9b2f4f4ae745268c7e97280a39433c407188c898b75807f3173db872"
+   "bytes": 13133,
+   "sha256": "e404ab14ee4e1ef5c1b637356ff93fe70894cf9b3d8d422baa9268035bb63722"
   }
  },
- "generated_at": "2026-12-27T09:52:02Z",
+ "generated_at": "2026-12-27T11:30:41Z",
  "generator_version": "stage78-project-research-manager-v1",
  "schema": "aetherius.generation-manifest/v1",
  "spec": {
@@ -32,8 +36,18 @@
   "ai_generated_source": false,
   "app_type": "project-research-manager",
   "authentication": {
-   "included": false,
-   "public_deployment_allowed": false
+   "included": true,
+   "methods": [
+    "password_pbkdf2",
+    "session_cookie",
+    "csrf"
+   ],
+   "ownership_scoped": true,
+   "public_deployment_allowed": false,
+   "rbac": [
+    "user",
+    "admin"
+   ]
   },
   "entities": {
    "projects": [
@@ -103,7 +117,7 @@
     }
    ],
    "constraints": [],
-   "created_at": "2026-12-27T09:52:02Z",
+   "created_at": "2026-12-27T11:30:41Z",
    "deliverables": [
     "working frontend",
     "backend API",
