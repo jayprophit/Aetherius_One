@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Research Manager</title>
+<style>
+:root{--bg:#f5f2ea;--card:#fffdf8;--ink:#1e2a32;--muted:#5c6b73;--accent:#0f6b63;--line:#d9d4c8;--danger:#a3322a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#103b38;color:#f3f0e6;padding:18px 20px}header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+main{max-width:1100px;margin:0 auto;padding:18px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(16,59,56,.06)}
+h2{font-size:1.05rem;margin:0 0 10px}label{display:block;font-size:.85rem;color:var(--muted);margin:8px 0 3px}
+input,textarea,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:74px;resize:vertical}button{border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:650;cursor:pointer;margin-top:10px}
+button.secondary{background:#e7eee9;color:var(--ink)}button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.project,.task,.note{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:#fff}
+.meta{font-size:.82rem;color:var(--muted)}.progress{height:10px;background:#e4e7e1;border-radius:99px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--accent)}
+.status{padding:2px 8px;border-radius:99px;font-size:.78rem;background:#e7eee9}.error{color:var(--danger);margin-top:8px}.ok{color:var(--accent)}
+.hidden{display:none}
+</style></head><body>
+<header><h1>Project Research Manager</h1><p>Projects, research notes, tasks and progress — local-first qualification app.</p></header>
+<main>
+<section class="card" aria-labelledby="new-project-title"><h2 id="new-project-title">Create project</h2>
+<form id="project-form"><label for="project-name">Project name</label><input id="project-name" maxlength="120" required placeholder="e.g. Battery materials review">
+<label for="project-desc">Description</label><textarea id="project-desc" maxlength="2000" placeholder="Scope and goals"></textarea>
+<button type="submit" id="create-project">Create project</button><div id="project-msg" class="meta" role="status"></div></form></section>
+<section class="card" aria-labelledby="projects-title"><h2 id="projects-title">Projects</h2><div id="project-list"><p class="meta">Loading…</p></div></section>
+<section class="card hidden" id="detail-card" aria-labelledby="detail-title"><h2 id="detail-title">Project detail</h2>
+<div id="project-detail"></div>
+<h3 style="font-size:.95rem;margin:14px 0 4px">Tasks</h3>
+<form id="task-form"><div class="row"><input id="task-title" maxlength="160" placeholder="Add task" required><select id="task-status" aria-label="Task status"><option value="todo">todo</option><option value="in_progress">in progress</option><option value="done">done</option></select></div><button type="submit" id="add-task">Add task</button></form>
+<div id="task-list"></div>
+<h3 style="font-size:.95rem;margin:14px 0 4px">Research notes</h3>
+<form id="note-form"><textarea id="note-content" maxlength="4000" placeholder="Record a research note" required></textarea><button type="submit" id="add-note">Add note</button></form>
+<div id="note-list"></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let currentProject = null;
+const STATUSES = ['todo','in_progress','done'];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, options={}) {
+  const res = await fetch(path, {headers:{'Content-Type':'application/json'}, ...options});
+  const data = await res.json().catch(()=>({error:'invalid server response'}));
+  if (!res.ok) throw new Error(data.error || ('HTTP '+res.status));
+  return data;
+}
+function renderProjects(projects) {
+  const el = $('project-list');
+  if (!projects.length) { el.innerHTML = '<p class="meta">No projects yet. Create the first one.</p>'; return; }
+  el.innerHTML = projects.map(p => `<article class="project" data-id="${p.id}">
+    <strong>${esc(p.name)}</strong> <span class="status">${p.progress_percent}%</span>
+    <div class="meta">${esc(p.description) || 'No description'}</div>
+    <div class="progress" aria-label="Progress ${p.progress_percent}%"><span style="width:${p.progress_percent}%"></span></div>
+    <div class="meta">${p.completed_tasks}/${p.task_count} tasks complete</div>
+    <button class="secondary open-project" data-id="${p.id}">Open project</button></article>`).join('');
+  document.querySelectorAll('.open-project').forEach(b => b.addEventListener('click', () => openProject(Number(b.dataset.id))));
+}
+function renderDetail(project) {
+  currentProject = project; $('detail-card').classList.remove('hidden');
+  $('detail-title').textContent = project.name;
+  $('project-detail').innerHTML = `<div class="meta">${esc(project.description)}</div>
+    <div class="progress" aria-label="Progress ${project.progress_percent}%"><span style="width:${project.progress_percent}%"></span></div>
+    <div><strong>${project.progress_percent}%</strong> complete · ${project.completed_tasks}/${project.task_count} tasks</div>`;
+  $('task-list').innerHTML = project.tasks.length ? project.tasks.map(t => `<div class="task" data-task-id="${t.id}">
+    <div class="row"><strong>${esc(t.title)}</strong><select class="task-status" data-id="${t.id}" aria-label="Status for ${esc(t.title)}">${STATUSES.map(s => `<option value="${s}" ${s===t.status?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="meta">Updated ${esc(t.updated_at)}</div></div>`).join('') : '<p class="meta">No tasks yet.</p>';
+  document.querySelectorAll('.task-status').forEach(s => s.addEventListener('change', async () => {
+    try { const out = await api('/api/tasks/'+s.dataset.id, {method:'PATCH', body:JSON.stringify({status:s.value})}); renderDetail(out.project); await refreshProjects(); }
+    catch(e) { alert(e.message); }
+  }));
+  $('note-list').innerHTML = project.notes.length ? project.notes.map(n => `<div class="note"><div>${esc(n.content)}</div><div class="meta">${esc(n.created_at)}</div></div>`).join('') : '<p class="meta">No research notes yet.</p>';
+}
+async function refreshProjects() { const d = await api('/api/projects'); renderProjects(d.projects); return d.projects; }
+async function openProject(id) { const d = await api('/api/projects/'+id); renderDetail(d.project); }
+$('project-form').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('project-msg').textContent = '';
+  try { const d = await api('/api/projects', {method:'POST', body:JSON.stringify({name:$('project-name').value, description:$('project-desc').value})});
+    $('project-form').reset(); $('project-msg').textContent = 'Project created.'; $('project-msg').className='ok';
+    await refreshProjects(); renderDetail(await api('/api/projects/'+d.project.id).then(x=>x.project));
+  } catch(err) { $('project-msg').textContent = err.message; $('project-msg').className='error'; }
+});
+$('task-form').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (!currentProject) return;
+  try { const d = await api('/api/projects/'+currentProject.id+'/tasks', {method:'POST', body:JSON.stringify({title:$('task-title').value, status:$('task-status').value})});
+    $('task-title').value=''; renderDetail(d.project); await refreshProjects(); } catch(err) { alert(err.message); }
+});
+$('note-form').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (!currentProject) return;
+  try { await api('/api/projects/'+currentProject.id+'/notes', {method:'POST', body:JSON.stringify({content:$('note-content').value})});
+    $('note-content').value=''; openProject(currentProject.id); } catch(err) { alert(err.message); }
+});
+refreshProjects().catch(e => { $('project-list').innerHTML = '<p class="error">'+esc(e.message)+'</p>'; });
+</script></body></html>

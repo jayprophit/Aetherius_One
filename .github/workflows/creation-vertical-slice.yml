@@ -1,0 +1,37 @@
+name: creation-vertical-slice
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  idea-to-app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Materialize repository archive via API
+        run: |
+          set -eu
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          tar -xzf repo.tar.gz --strip-components=1
+          rm -f repo.tar.gz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate application from controlled idea
+        run: |
+          python3 tools/generate_app.py --idea "Build a project and research management application that allows users to create projects, register research notes, assign tasks, update task status and track progress." --out dist/project-research-manager --name "Project Research Manager"
+      - name: Install Playwright Chromium for real browser interaction
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Qualify generated application over real HTTP, restart persistence and browser UI
+        run: python3 creation/qualify_generated_app.py --app-dir dist/project-research-manager --out creation-report.json --screenshots dist/screenshots
+      - name: Upload generated application, report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: creation-vertical-slice-evidence
+          path: |
+            dist/project-research-manager
+            creation-report.json
+            dist/screenshots
