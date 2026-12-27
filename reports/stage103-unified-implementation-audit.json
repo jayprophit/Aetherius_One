@@ -1,0 +1,138 @@
+{
+ "schema": "aetherius.unified-implementation-audit/v1",
+ "audit_stage": 103,
+ "generated_at": "2026-12-27T19:02:44Z",
+ "mode": "read_only_no_registry_mutation",
+ "original_requirements": {
+  "total": 620,
+  "criteria_mapped": 47,
+  "evidence_mapped": 47,
+  "unmapped_or_unverified": 573,
+  "accepted": 46,
+  "accepted_percent": 7.42,
+  "awaiting_review": 1,
+  "stale_decisions": 0,
+  "invalid_decisions": 0,
+  "note": "Accepted count comes only from authoritative acceptance decisions; implementation updates are tracked separately."
+ },
+ "registered_tasks": {
+  "total": 173,
+  "completed": 14,
+  "remaining": 159,
+  "completion_percent": 8.09,
+  "registries_generated_at": "2026-12-26T11:47:00.105013+00:00",
+  "stale_vs_recent_work": "Task registry predates Stages 98-103; recent verified increments are reported separately and have not been used to inflate task completion.",
+  "by_project": {
+   "Aetherius-OS": {
+    "total": 56,
+    "completed": 3,
+    "remaining": 53
+   },
+   "Aetherius_One": {
+    "total": 94,
+    "completed": 8,
+    "remaining": 86
+   },
+   "Agent-Bridge": {
+    "total": 7,
+    "completed": 1,
+    "remaining": 6
+   },
+   "Genesis": {
+    "total": 7,
+    "completed": 1,
+    "remaining": 6
+   },
+   "MAT": {
+    "total": 9,
+    "completed": 1,
+    "remaining": 8
+   }
+  },
+  "by_priority": {
+   "P0": {
+    "total": 18,
+    "completed": 5,
+    "remaining": 13
+   },
+   "P1": {
+    "total": 120,
+    "completed": 8,
+    "remaining": 112
+   },
+   "P2": {
+    "total": 35,
+    "completed": 1,
+    "remaining": 34
+   }
+  }
+ },
+ "verified_engineering_increments": {
+  "source": "programme/tracking/STAGE103_IMPLEMENTATION_UPDATE_LOG.json",
+  "total": 10,
+  "by_project": {
+   "Aetherius ONE": {
+    "verified_increments": 2,
+    "items": [
+     "adapter concurrency/recovery/budget contracts",
+     "repository recovery manifest and blocker register"
+    ]
+   },
+   "Aetherius OS": {
+    "verified_increments": 1,
+    "items": [
+     "Universal-Bridge C++ core, realtime buffer, session store and BridgeRuntime integration"
+    ]
+   },
+   "Agent-Bridge": {
+    "verified_increments": 1,
+    "items": [
+     "native Universal-Bridge protocol qualification"
+    ]
+   },
+   "Ergynth": {
+    "verified_increments": 3,
+    "items": [
+     "SQLite v24 lifecycle, tenant isolation and tenant export/erasure",
+     "AI-generated tenant-scoped equipment location backend",
+     "AI-generated project dependency graph backend and equipment lifecycle coverage"
+    ]
+   },
+   "Genesis": {
+    "verified_increments": 1,
+    "items": [
+     "spatial belief memory hidden-state benchmark"
+    ]
+   },
+   "Hive Mind": {
+    "verified_increments": 1,
+    "items": [
+     "two-node federation qualification"
+    ]
+   },
+   "MAT": {
+    "verified_increments": 1,
+    "items": [
+     "material query qualification"
+    ]
+   }
+  },
+  "by_status": {
+   "verified": 10
+  },
+  "note": "Counts verified implementation increments only; not a percentage of all ecosystem components."
+ },
+ "blocker_tracking": {
+  "entries": 11,
+  "resolved_or_partial": 2,
+  "unresolved": 9
+ },
+ "reporting_gaps": [
+  "Ergynth 630-requirement inventory remains separate; not merged into 620 denominator",
+  "Agent-Bridge 450-item traceability inventory completion unmeasured",
+  "Hive Mind has no central capability denominator yet",
+  "Repository functional migration percentages require complete source inventories",
+  "Task registry predates Stages 98-103 engineering"
+ ],
+ "honesty": "No speculative overall implementation percentage is produced. Denominators differ and several inventories are incomplete."
+}
