@@ -8,7 +8,7 @@ Live provider inference still requires Ergynth runtime connection, tenant and au
 provider credentials; contract tests use an explicit fake fixture backend.
 """
 from __future__ import annotations
-import hashlib, inspect, importlib, json, os, sqlite3, sys, tempfile, time
+import contextvars, hashlib, inspect, importlib, json, os, sqlite3, sys, tempfile, time
 from pathlib import Path
 
 SCHEMA = "aetherius.ai-engineering/v1"
@@ -140,8 +140,8 @@ class ErgynthBackend:
             raise EngineeringError("Ergynth generation failed", "generation_failed", {"error": str(exc)[:400]}) from exc
         return result
 
-    def generate_project_metered(self, name, idea, *, meter, model=None, max_repair_attempts=3, max_tokens=6000):
-        """Wrap Ergynth ai_runtime.chat so every provider call has a durable child reservation/settlement."""
+    def generate_project_metered(self, name, idea, *, meter, model=None, max_repair_attempts=3, max_tokens=6000, stage_plan=None):
+        """Context-local operation-scoped provider metering; no temporary global mutation races."""
         fs, info = self._load()
         if self.conn is None or not self.tenant_id:
             raise EngineeringError("live generation requires Ergynth connection and tenant_id", "live_dependency_unavailable", info)
@@ -149,28 +149,10 @@ class ErgynthBackend:
             ai_runtime = importlib.import_module("server.ai_runtime")
         except Exception as exc:
             raise EngineeringError("Ergynth ai_runtime unavailable", "backend_unavailable", {"error": str(exc)[:300]}) from exc
-        original_chat = getattr(ai_runtime, "chat")
-        def metered_chat(conn, tenant_id, messages, **kwargs):
-            stage = "provider_call"
-            if messages and isinstance(messages, list):
-                text = " ".join(str(m.get("content", "")) for m in messages if isinstance(m, dict)).lower()
-                if "architecture" in text or "architect" in text: stage = "architecture"
-                elif "backend" in text: stage = "backend"
-                elif "frontend" in text: stage = "frontend"
-                elif "test" in text: stage = "tests"
-                elif "repair" in text or "failed validation" in text: stage = "repair"
-            requested_limit = kwargs.get("max_tokens", max_tokens)
-            allowed, child_id, req = meter.before_provider_call(stage, requested_limit)
-            kwargs["max_tokens"] = allowed
-            try:
-                out = original_chat(conn, tenant_id, messages, **kwargs)
-            except Exception:
-                meter.fail_provider_call(child_id)
-                raise
-            usage = out.get("usage") if isinstance(out, dict) else None
-            meter.complete_provider_call(child_id, usage)
-            return out
-        ai_runtime.chat = metered_chat
+        _ensure_context_dispatcher(ai_runtime)
+        plan = list(stage_plan) if stage_plan else ["architecture", "backend", "tests", "frontend"]
+        state = _ProviderContext(meter, ai_runtime, plan, max_tokens)
+        token = _ACTIVE_METER_CONTEXT.set(state)
         try:
             result = fs.generate_fullstack_ai(self.conn, self.tenant_id, name, idea, model=model,
                                               max_repair_attempts=max_repair_attempts, max_tokens=max_tokens)
@@ -183,7 +165,65 @@ class ErgynthBackend:
             raise EngineeringError("Ergynth generation failed", "generation_failed",
                                    {"error": str(exc)[:400], "adapter_budget": meter.snapshot()}) from exc
         finally:
-            ai_runtime.chat = original_chat
+            _ACTIVE_METER_CONTEXT.reset(token)
+
+
+_ACTIVE_METER_CONTEXT = contextvars.ContextVar("aetherius_active_ergynth_provider_meter", default=None)
+
+
+def _heuristic_stage(messages):
+    if messages and isinstance(messages, list):
+        text = " ".join(str(m.get("content", "")) for m in messages if isinstance(m, dict)).lower()
+        if "architecture" in text or "architect" in text: return "architecture"
+        if "backend" in text: return "backend"
+        if "frontend" in text: return "frontend"
+        if "test" in text: return "tests"
+        if "repair" in text or "failed validation" in text: return "repair"
+    return "provider_call"
+
+
+class _ProviderContext:
+    """Per-operation context-local provider interceptor with explicit stage plan."""
+    def __init__(self, meter, ai_runtime, stage_plan, default_max_tokens):
+        self.meter = meter; self.ai_runtime = ai_runtime; self.stage_plan = list(stage_plan)
+        self._index = 0; self.default_max_tokens = default_max_tokens; self._lock = __import__("threading").Lock()
+
+    def _next_stage(self, messages):
+        with self._lock:
+            idx = self._index; self._index += 1
+        if idx < len(self.stage_plan):
+            return self.stage_plan[idx], "explicit_stage_plan"
+        return _heuristic_stage(messages), "prompt_heuristic_compatibility_fallback"
+
+    def call(self, original_chat, conn, tenant_id, messages, **kwargs):
+        stage, source = self._next_stage(messages)
+        requested_limit = kwargs.get("max_tokens", self.default_max_tokens)
+        allowed, child_id, req = self.meter.before_provider_call(stage, requested_limit, stage_source=source)
+        kwargs["max_tokens"] = allowed
+        self.meter.mark_dispatched(child_id)
+        try:
+            out = original_chat(conn, tenant_id, messages, **kwargs)
+        except Exception:
+            self.meter.fail_provider_call(child_id)
+            raise
+        self.meter.mark_response_received(child_id)
+        usage = out.get("usage") if isinstance(out, dict) else None
+        self.meter.complete_provider_call(child_id, usage)
+        return out
+
+
+def _ensure_context_dispatcher(ai_runtime):
+    """Install one persistent context-aware dispatcher per module; operations never mutate/restore it."""
+    if getattr(ai_runtime, "_aetherius_context_dispatcher", False):
+        return
+    original_chat = ai_runtime.chat
+    def dispatch(conn, tenant_id, messages, **kwargs):
+        state = _ACTIVE_METER_CONTEXT.get()
+        if state is None or state.ai_runtime is not ai_runtime:
+            return original_chat(conn, tenant_id, messages, **kwargs)
+        return state.call(original_chat, conn, tenant_id, messages, **kwargs)
+    ai_runtime.chat = dispatch
+    ai_runtime._aetherius_context_dispatcher = True
 
 
 class BudgetLedger:
@@ -195,8 +235,14 @@ class BudgetLedger:
         con = self._conn()
         try:
             con.execute("CREATE TABLE IF NOT EXISTS budget_account(id INTEGER PRIMARY KEY CHECK(id=1), limit_tokens INTEGER NOT NULL, used_tokens INTEGER NOT NULL DEFAULT 0, reserved_tokens INTEGER NOT NULL DEFAULT 0, exhausted INTEGER NOT NULL DEFAULT 0)")
-            con.execute("CREATE TABLE IF NOT EXISTS budget_operations(op_id TEXT PRIMARY KEY, requested INTEGER NOT NULL, actual INTEGER, status TEXT NOT NULL, created_at REAL NOT NULL, settled_at REAL)")
-            con.execute("CREATE TABLE IF NOT EXISTS budget_child_calls(child_id TEXT PRIMARY KEY, op_id TEXT NOT NULL, seq INTEGER NOT NULL, stage TEXT, requested_limit INTEGER NOT NULL, reserved_limit INTEGER NOT NULL, actual_tokens INTEGER, input_tokens INTEGER, output_tokens INTEGER, status TEXT NOT NULL, created_at REAL NOT NULL, settled_at REAL)")
+            con.execute("CREATE TABLE IF NOT EXISTS budget_operations(op_id TEXT PRIMARY KEY, requested INTEGER NOT NULL, actual INTEGER, status TEXT NOT NULL, created_at REAL NOT NULL, settled_at REAL, worker_id TEXT, lease_expires_at REAL, heartbeat_at REAL)")
+            con.execute("CREATE TABLE IF NOT EXISTS budget_child_calls(child_id TEXT PRIMARY KEY, op_id TEXT NOT NULL, seq INTEGER NOT NULL, stage TEXT, stage_source TEXT DEFAULT 'legacy_unknown', requested_limit INTEGER NOT NULL, reserved_limit INTEGER NOT NULL, actual_tokens INTEGER, input_tokens INTEGER, output_tokens INTEGER, status TEXT NOT NULL, recovery_disposition TEXT, created_at REAL NOT NULL, settled_at REAL)")
+            op_cols = {r["name"] for r in con.execute("PRAGMA table_info(budget_operations)").fetchall()}
+            for col, ddl in (("worker_id", "TEXT"), ("lease_expires_at", "REAL"), ("heartbeat_at", "REAL")):
+                if col not in op_cols: con.execute(f"ALTER TABLE budget_operations ADD COLUMN {col} {ddl}")
+            ch_cols = {r["name"] for r in con.execute("PRAGMA table_info(budget_child_calls)").fetchall()}
+            if "stage_source" not in ch_cols: con.execute("ALTER TABLE budget_child_calls ADD COLUMN stage_source TEXT DEFAULT 'legacy_unknown'")
+            if "recovery_disposition" not in ch_cols: con.execute("ALTER TABLE budget_child_calls ADD COLUMN recovery_disposition TEXT")
             row = con.execute("SELECT * FROM budget_account WHERE id=1").fetchone()
             if row is None:
                 con.execute("INSERT INTO budget_account(id,limit_tokens,used_tokens,reserved_tokens,exhausted) VALUES (1,?,0,0,0)", (self.limit,))
@@ -209,7 +255,7 @@ class BudgetLedger:
         con = sqlite3.connect(self.path, timeout=15, isolation_level=None); con.row_factory = sqlite3.Row
         con.execute("PRAGMA busy_timeout=15000"); return con
 
-    def reserve(self, requested):
+    def reserve(self, requested, worker_id=None, lease_seconds=300):
         requested = int(requested)
         if requested <= 0: raise EngineeringError("requested token budget must be positive", "budget_exceeded")
         con = self._conn()
@@ -221,9 +267,10 @@ class BudgetLedger:
                 con.execute("ROLLBACK")
                 raise EngineeringError("cumulative token budget exceeded", "budget_exceeded",
                                        {"requested": requested, "used": row["used_tokens"], "reserved": row["reserved_tokens"], "limit": row["limit_tokens"], "remaining": max(remaining, 0), "exhausted": bool(row["exhausted"])})
-            op_id = "op-" + os.urandom(12).hex()
+            op_id = "op-" + os.urandom(12).hex(); now = time.time()
             con.execute("UPDATE budget_account SET reserved_tokens=reserved_tokens+? WHERE id=1", (requested,))
-            con.execute("INSERT INTO budget_operations(op_id,requested,status,created_at) VALUES (?,?,?,?)", (op_id, requested, "reserved", time.time()))
+            con.execute("INSERT INTO budget_operations(op_id,requested,status,created_at,worker_id,lease_expires_at,heartbeat_at) VALUES (?,?,?,?,?,?,?)",
+                        (op_id, requested, "reserved", now, worker_id or "unassigned", now + max(0, lease_seconds), now))
             con.execute("COMMIT"); return op_id
         except EngineeringError:
             raise
@@ -262,15 +309,50 @@ class BudgetLedger:
             con.execute("COMMIT")
         finally: con.close()
 
-    def child_reserve(self, op_id, seq, stage, requested_limit, allowed_limit):
+    def heartbeat(self, op_id, worker_id, extend_seconds=300):
+        con = self._conn()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            now = time.time()
+            cur = con.execute("UPDATE budget_operations SET heartbeat_at=?, lease_expires_at=? WHERE op_id=? AND worker_id=? AND status='reserved'",
+                              (now, now + extend_seconds, op_id, worker_id))
+            con.execute("COMMIT")
+            if cur.rowcount != 1: raise EngineeringError("operation lease not held by worker", "forbidden")
+            return {"op_id": op_id, "lease_expires_at": now + extend_seconds}
+        except EngineeringError:
+            try: con.execute("ROLLBACK")
+            except Exception: pass
+            raise
+        except Exception:
+            try: con.execute("ROLLBACK")
+            except Exception: pass
+            raise
+        finally: con.close()
+
+    def child_reserve(self, op_id, seq, stage, requested_limit, allowed_limit, stage_source="explicit_stage_plan"):
         child_id = f"{op_id}:call{seq}"
         con = self._conn()
         try:
             con.execute("BEGIN IMMEDIATE")
-            con.execute("INSERT INTO budget_child_calls(child_id,op_id,seq,stage,requested_limit,reserved_limit,status,created_at) VALUES (?,?,?,?,?,?,?,?)",
-                        (child_id, op_id, seq, stage, int(requested_limit), int(allowed_limit), "reserved", time.time()))
+            con.execute("INSERT INTO budget_child_calls(child_id,op_id,seq,stage,stage_source,requested_limit,reserved_limit,status,created_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                        (child_id, op_id, seq, stage, stage_source, int(requested_limit), int(allowed_limit), "RESERVED", time.time()))
             con.execute("COMMIT"); return child_id
         except Exception:
+            try: con.execute("ROLLBACK")
+            except Exception: pass
+            raise
+        finally: con.close()
+
+    def child_mark(self, child_id, status):
+        allowed = {"DISPATCHING", "DISPATCHED", "RESPONSE_RECEIVED"}
+        if status not in allowed: raise EngineeringError("invalid child dispatch state", "validation")
+        con = self._conn()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            cur = con.execute("UPDATE budget_child_calls SET status=? WHERE child_id=? AND status IN ('RESERVED','DISPATCHING','DISPATCHED')", (status, child_id))
+            con.execute("COMMIT")
+            if cur.rowcount != 1: raise EngineeringError("invalid child state transition", "validation", {"child_id": child_id, "status": status})
+        except EngineeringError:
             try: con.execute("ROLLBACK")
             except Exception: pass
             raise
@@ -283,13 +365,13 @@ class BudgetLedger:
             row = con.execute("SELECT * FROM budget_child_calls WHERE child_id=?", (child_id,)).fetchone()
             if not row:
                 con.execute("ROLLBACK"); raise EngineeringError("child call reservation not found", "validation")
-            if row["status"] in ("settled", "unknown_usage", "failed") and row["actual_tokens"] is not None:
+            if row["status"] in ("SETTLED", "UNKNOWN_USAGE", "OVERRUN", "FAILED_BEFORE_DISPATCH", "FAILED_AFTER_DISPATCH", "RECOVERED", "CANCELLED") and row["actual_tokens"] is not None:
                 con.execute("COMMIT"); return dict(row)
             reserved = int(row["reserved_limit"])
             if unknown_usage or not isinstance(actual_tokens, (int, float)):
-                actual = reserved; status = "unknown_usage"
+                actual = reserved; status = "UNKNOWN_USAGE"
             else:
-                actual = int(actual_tokens); status = "overrun" if actual > int(row["requested_limit"]) or actual > reserved else "settled"
+                actual = int(actual_tokens); status = "OVERRUN" if actual > int(row["requested_limit"]) or actual > reserved else "SETTLED"
             con.execute("UPDATE budget_child_calls SET actual_tokens=?, input_tokens=?, output_tokens=?, status=?, settled_at=? WHERE child_id=?",
                         (actual, int(input_tokens or 0), int(output_tokens or 0), status, time.time(), child_id))
             row = con.execute("SELECT * FROM budget_child_calls WHERE child_id=?", (child_id,)).fetchone()
@@ -306,7 +388,14 @@ class BudgetLedger:
         con = self._conn()
         try:
             con.execute("BEGIN IMMEDIATE")
-            con.execute("UPDATE budget_child_calls SET actual_tokens=0, status='failed', settled_at=? WHERE child_id=? AND status='reserved'", (time.time(), child_id))
+            row = con.execute("SELECT * FROM budget_child_calls WHERE child_id=?", (child_id,)).fetchone()
+            if not row:
+                con.execute("COMMIT"); return
+            if row["status"] == "RESERVED":
+                new_status = "FAILED_BEFORE_DISPATCH"
+            else:
+                new_status = "FAILED_AFTER_DISPATCH"
+            con.execute("UPDATE budget_child_calls SET actual_tokens=0, status=?, settled_at=? WHERE child_id=?", (new_status, time.time(), child_id))
             con.execute("COMMIT")
         finally: con.close()
 
@@ -317,17 +406,39 @@ class BudgetLedger:
         finally: con.close()
 
     def recover_outstanding(self, older_than_seconds=0):
-        """Recover parent operations left reserved (e.g. process termination), charging durable child usage."""
-        con = self._conn(); recovered = []
+        """Idempotently recover abandoned operations; uncertain dispatched calls are conservatively charged."""
+        con = self._conn(); now = time.time()
         try:
-            rows = [dict(r) for r in con.execute("SELECT * FROM budget_operations WHERE status='reserved' AND created_at <= ?", (time.time() - older_than_seconds,)).fetchall()]
+            if older_than_seconds and older_than_seconds > 0:
+                rows = [dict(r) for r in con.execute("SELECT * FROM budget_operations WHERE status='reserved' AND (lease_expires_at <= ? OR heartbeat_at <= ?)", (now, now - older_than_seconds)).fetchall()]
+            else:
+                rows = [dict(r) for r in con.execute("SELECT * FROM budget_operations WHERE status='reserved' AND lease_expires_at <= ?", (now,)).fetchall()]
         finally: con.close()
+        recovered = []
         for op in rows:
             children = self.child_calls(op["op_id"])
-            consumed = sum(int(c.get("actual_tokens") or 0) for c in children if c.get("actual_tokens") is not None)
-            # failed/reserved children carry no reported usage; unknown_usage is already charged conservatively
+            consumed = 0; actions = []
+            for c in children:
+                status = c.get("status"); reserved = int(c.get("reserved_limit") or 0)
+                if status in ("SETTLED", "OVERRUN", "UNKNOWN_USAGE", "FAILED_BEFORE_DISPATCH", "FAILED_AFTER_DISPATCH", "RECOVERED", "CANCELLED") and c.get("actual_tokens") is not None:
+                    consumed += int(c.get("actual_tokens") or 0); actions.append({"child_id": c["child_id"], "status": status, "actual": int(c.get("actual_tokens") or 0), "disposition": "already_terminal"})
+                elif status == "RESERVED":
+                    con2 = self._conn()
+                    try:
+                        con2.execute("UPDATE budget_child_calls SET status='RECOVERED', actual_tokens=0, recovery_disposition='never_dispatched_released', settled_at=? WHERE child_id=?", (now, c["child_id"])); con2.commit()
+                    finally: con2.close()
+                    actions.append({"child_id": c["child_id"], "status": "RECOVERED", "actual": 0, "disposition": "never_dispatched_released"})
+                else:
+                    # DISPATCHING / DISPATCHED / RESPONSE_RECEIVED / RECONCILIATION_REQUIRED: may have reached provider -> conservative charge
+                    con2 = self._conn()
+                    try:
+                        con2.execute("UPDATE budget_child_calls SET status='RECOVERED', actual_tokens=?, recovery_disposition='conservative_charge_uncertain_dispatch', settled_at=? WHERE child_id=?", (reserved, now, c["child_id"])); con2.commit()
+                    finally: con2.close()
+                    consumed += reserved
+                    actions.append({"child_id": c["child_id"], "status": "RECOVERED", "actual": reserved, "disposition": "conservative_charge_uncertain_dispatch"})
             snapshot = self.settle(op["op_id"], op["requested"], consumed)
-            recovered.append({"op_id": op["op_id"], "consumed": consumed, "children": len(children), "snapshot": snapshot})
+            recovered.append({"op_id": op["op_id"], "worker_id": op.get("worker_id"), "consumed": consumed,
+                              "children": len(children), "child_actions": actions, "snapshot": snapshot})
         return recovered
 
     def snapshot(self):
@@ -343,8 +454,9 @@ class BudgetLedger:
 
 class OperationMeter:
     """Provider-call-level meter bound to a parent operation reservation."""
-    def __init__(self, ledger, op_id, requested_budget):
+    def __init__(self, ledger, op_id, requested_budget, stage_plan=None):
         self.ledger = ledger; self.op_id = op_id; self.requested_budget = int(requested_budget)
+        self.stage_plan = list(stage_plan) if stage_plan else None
         self._seq = 0; self._active = {}; self.total_consumed = 0
         self.call_records = []
 
@@ -352,7 +464,7 @@ class OperationMeter:
         active_reserved = sum(v["reserved"] for v in self._active.values())
         return self.requested_budget - self.total_consumed - active_reserved
 
-    def before_provider_call(self, stage, requested_limit):
+    def before_provider_call(self, stage, requested_limit, stage_source="explicit_stage_plan"):
         remaining = self._remaining()
         if remaining <= 0:
             raise EngineeringError("operation token allowance exhausted before provider call", "budget_exceeded",
@@ -360,9 +472,15 @@ class OperationMeter:
         req = int(requested_limit) if isinstance(requested_limit, (int, float)) and requested_limit > 0 else remaining
         allowed = min(req, remaining)
         self._seq += 1
-        child_id = self.ledger.child_reserve(self.op_id, self._seq, stage, req, allowed)
-        self._active[child_id] = {"reserved": allowed, "stage": stage, "requested": req, "seq": self._seq}
+        child_id = self.ledger.child_reserve(self.op_id, self._seq, stage, req, allowed, stage_source=stage_source)
+        self._active[child_id] = {"reserved": allowed, "stage": stage, "stage_source": stage_source, "requested": req, "seq": self._seq}
         return allowed, child_id, req
+
+    def mark_dispatched(self, child_id):
+        if child_id in self._active: self.ledger.child_mark(child_id, "DISPATCHED")
+
+    def mark_response_received(self, child_id):
+        if child_id in self._active: self.ledger.child_mark(child_id, "RESPONSE_RECEIVED")
 
     def complete_provider_call(self, child_id, usage):
         meta = self._active.pop(child_id, None)
@@ -375,7 +493,7 @@ class OperationMeter:
                                       (usage or {}).get("completion_tokens") if isinstance(usage, dict) else None, unknown_usage=unknown)
         charged = int(row.get("actual_tokens") or 0)
         self.total_consumed += charged
-        self.call_records.append({"stage": meta["stage"], "requested_limit": meta["requested"], "granted_limit": meta["reserved"],
+        self.call_records.append({"stage": meta["stage"], "stage_source": meta["stage_source"], "requested_limit": meta["requested"], "granted_limit": meta["reserved"],
                                   "actual_tokens": charged, "status": row.get("status"), "child_id": child_id})
         return row
 
@@ -383,8 +501,10 @@ class OperationMeter:
         meta = self._active.pop(child_id, None)
         if meta is None: return
         self.ledger.child_fail(child_id)
-        self.call_records.append({"stage": meta["stage"], "requested_limit": meta["requested"], "granted_limit": meta["reserved"],
-                                  "actual_tokens": 0, "status": "failed", "child_id": child_id})
+        calls = self.ledger.child_calls(self.op_id)
+        row = next((c for c in calls if c["child_id"] == child_id), {})
+        self.call_records.append({"stage": meta["stage"], "stage_source": meta["stage_source"], "requested_limit": meta["requested"], "granted_limit": meta["reserved"],
+                                  "actual_tokens": 0, "status": row.get("status", "FAILED_AFTER_DISPATCH"), "child_id": child_id})
 
     def finish_abandoned(self):
         # Any active call without reported usage is charged conservatively (unknown usage).
@@ -515,6 +635,8 @@ class EngineeringService:
             return {"schema": SCHEMA, "backend": self.backend.discover_capabilities() if hasattr(self.backend, "discover_capabilities") else {"backend": type(self.backend).__name__}}
         if operation == "retrieve_budget":
             return {"schema": SCHEMA, **self.ledger.snapshot()}
+        if operation == "heartbeat":
+            return {"schema": SCHEMA, "lease": self.ledger.heartbeat(params.get("operation_id"), params.get("worker_id"), int(params.get("extend_seconds", 300)))}
         if operation == "recover_operations":
             recovered = self.ledger.recover_outstanding(float(params.get("older_than_seconds", 0)))
             return {"schema": SCHEMA, "recovered": recovered, "budget": self.ledger.snapshot()}
@@ -527,15 +649,15 @@ class EngineeringService:
             requested = int(params.get("max_tokens", 0) or 0)
             if not params.get("name") or not params.get("idea"): raise EngineeringError("name and idea required", "validation")
             if not hasattr(self.backend, "generate_project"): raise EngineeringError("backend cannot generate", "unsupported")
-            op_id = self.ledger.reserve(requested)
-            meter = OperationMeter(self.ledger, op_id, requested)
+            op_id = self.ledger.reserve(requested, worker_id=params.get("worker_id"), lease_seconds=int(params.get("lease_seconds", 300)))
+            meter = OperationMeter(self.ledger, op_id, requested, stage_plan=params.get("stage_plan"))
             metered_backend = hasattr(self.backend, "generate_project_metered")
             settled = False
             try:
                 if metered_backend:
                     out = self.backend.generate_project_metered(params["name"], params["idea"], meter=meter, model=params.get("model"),
                                                                 max_repair_attempts=min(int(params.get("max_repair_attempts", 3)), 3),
-                                                                max_tokens=requested)
+                                                                max_tokens=requested, stage_plan=params.get("stage_plan"))
                 else:
                     out = self.backend.generate_project(params["name"], params["idea"], model=params.get("model"),
                                                         max_repair_attempts=min(int(params.get("max_repair_attempts", 3)), 3),

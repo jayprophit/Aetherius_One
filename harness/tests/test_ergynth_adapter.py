@@ -202,14 +202,16 @@ def chat(conn, tenant_id, messages, **kwargs):
             calls = [dict(r) for r in con.execute("SELECT * FROM budget_child_calls ORDER BY seq").fetchall()]; con.close()
             self.assertEqual(len(calls), 2)
             self.assertEqual(calls[0]["stage"], "architecture")
+            self.assertEqual(calls[0]["stage_source"], "explicit_stage_plan")
             self.assertEqual(calls[0]["requested_limit"], 1800)
             self.assertEqual(calls[0]["reserved_limit"], 1000)  # clamped to remaining authorised capacity
             self.assertEqual(calls[0]["actual_tokens"], 300)
-            self.assertEqual(calls[0]["status"], "settled")
+            self.assertEqual(calls[0]["status"], "SETTLED")
             self.assertEqual(calls[1]["stage"], "backend")
+            self.assertEqual(calls[1]["stage_source"], "explicit_stage_plan")
             self.assertEqual(calls[1]["reserved_limit"], 700)
             self.assertEqual(calls[1]["actual_tokens"], 0)
-            self.assertEqual(calls[1]["status"], "failed")
+            self.assertEqual(calls[1]["status"], "FAILED_AFTER_DISPATCH")
             # no failed candidate created/promoted
             self.assertFalse(sp.exists() and json.loads(sp.read_text()).get("active"))
 
@@ -232,7 +234,7 @@ def chat(conn, tenant_id, messages, **kwargs):
             bp = Path(td) / "budget.db"; sp = Path(td) / "c.json"
             svc = EngineeringService(FakeBackend(total_tokens=10), sp, max_tokens_budget=1000, budget_db_path=bp)
             svc.grant("admin", ["read", "generate_project", "recover_operations"])
-            op = svc.ledger.reserve(500)
+            op = svc.ledger.reserve(500, worker_id="dead-worker", lease_seconds=0)
             cid = svc.ledger.child_reserve(op, 1, "architecture", 400, 400)
             svc.ledger.child_settle(cid, 150)
             # new service instance simulates process restart while parent op still reserved
@@ -254,5 +256,126 @@ def chat(conn, tenant_id, messages, **kwargs):
                 svc.dispatch("generate_project", "w2", {"name": "Other", "idea": "x", "max_tokens": 200})
             self.assertEqual(over.exception.code, "budget_exceeded")
             self.assertEqual(svc.dispatch("retrieve_budget", "w2")["reserved_tokens"], 400)
+
+    def _make_concurrency_root(self, td, workers, fail_one=False):
+        root = Path(td) / ("conc_" + str(workers) + "_" + str(fail_one)); (root / "server").mkdir(parents=True)
+        (root / "server" / "__init__.py").write_text("")
+        ai = """import threading
+BARRIER = threading.Barrier(%d)
+CALLS = []
+class ProviderError(RuntimeError): pass
+def chat(conn, tenant_id, messages, **kwargs):
+    text = " ".join(str(m.get("content", "")) for m in messages).lower()
+    CALLS.append({"max_tokens": kwargs.get("max_tokens"), "text": text})
+    BARRIER.wait(timeout=5)
+    if "provider fail" in text:
+        raise ProviderError("simulated provider failure after barrier")
+    return {"usage": {"prompt_tokens": 40, "completion_tokens": 60, "total_tokens": 100}}
+""" % workers
+        (root / "server" / "ai_runtime.py").write_text(ai)
+        fs = "\n".join([
+            "from . import ai_runtime",
+            "def generate_fullstack_ai(conn, tenant_id, name, idea, *, model=None, max_repair_attempts=3, max_tokens=6000):",
+            "    ai_runtime.chat(conn, tenant_id, [{'role': 'user', 'content': idea}], max_tokens=800)",
+            "    if 'operation_after_fail' in str(idea).lower():",
+            "        raise RuntimeError('operation failed after provider success')",
+            "    return {'files': {'backend/app.py': 'print(1)'}, 'execution': {'passed': True}, 'provenance': {'usage_total': {'total_tokens': 100}}}",
+        ]) + "\n"
+        (root / "server" / "fullstack_ai.py").write_text(fs)
+        return root
+
+    def test_s91_f001_overlapping_workers_isolated_accounting_two_and_ten(self):
+        from concurrent.futures import ThreadPoolExecutor
+        for workers in (2, 10):
+            with tempfile.TemporaryDirectory() as td:
+                root = self._make_concurrency_root(td, workers)
+                b = ErgynthBackend(root=str(root), conn=object(), tenant_id="t")
+                svc = EngineeringService(b, Path(td) / "c.json", max_tokens_budget=workers * 1000)
+                svc.grant("w", ["read", "generate_project"])
+                def run(i):
+                    return svc.dispatch("generate_project", "w", {"name": f"W{i}", "idea": f"run task {i} operation_after_fail", "max_tokens": 1000, "stage_plan": ["architecture"]})
+                with ThreadPoolExecutor(max_workers=workers) as ex:
+                    futures = [ex.submit(run, i) for i in range(workers)]
+                    outcomes = [f.exception() for f in futures]
+                self.assertTrue(all(isinstance(e, EngineeringError) for e in outcomes))
+                snap = svc.dispatch("retrieve_budget", "w")
+                self.assertEqual(snap["used_tokens"], workers * 100)
+                self.assertEqual(snap["remaining_tokens"], workers * 900)
+                self.assertEqual(snap["reserved_tokens"], 0)
+
+    def test_s91_f001_concurrent_mixed_success_and_failure_isolated(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with tempfile.TemporaryDirectory() as td:
+            root = self._make_concurrency_root(td, 2, fail_one=True)
+            b = ErgynthBackend(root=str(root), conn=object(), tenant_id="t")
+            svc = EngineeringService(b, Path(td) / "c.json", max_tokens_budget=2000, budget_db_path=Path(td) / "budget.db")
+            svc.grant("w", ["read", "generate_project"])
+            def run(spec):
+                name, idea = spec
+                try:
+                    return svc.dispatch("generate_project", "w", {"name": name, "idea": idea, "max_tokens": 500, "stage_plan": ["backend"]})
+                except EngineeringError as e:
+                    return e
+            with ThreadPoolExecutor(max_workers=2) as ex:
+                results = list(ex.map(run, [("ok", "build success"), ("bad", "provider fail")]))
+            snap = svc.dispatch("retrieve_budget", "w")
+            # Successful operation consumed 100; failing provider call was before response (usage 0) -> total 100
+            self.assertEqual(snap["used_tokens"], 100)
+            self.assertEqual(snap["reserved_tokens"], 0)
+            self.assertTrue(any(isinstance(r, dict) for r in results))
+            self.assertTrue(any(isinstance(r, EngineeringError) for r in results))
+            self.assertFalse(any(isinstance(r, EngineeringError) and r.code == "budget_overrun" for r in results))
+
+    def test_s91_f002_uncertain_dispatched_calls_conservatively_charged_on_recovery(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as td:
+            bp = Path(td) / "budget.db"
+            svc = EngineeringService(FakeBackend(), Path(td) / "c.json", max_tokens_budget=2000, budget_db_path=bp)
+            svc.grant("admin", ["read", "generate_project", "recover_operations"])
+            # parent 1: child dispatched but outcome unknown after crash
+            op1 = svc.ledger.reserve(1000, worker_id="dead-1", lease_seconds=0)
+            c1 = svc.ledger.child_reserve(op1, 1, "backend", 800, 800, stage_source="explicit_stage_plan")
+            svc.ledger.child_mark(c1, "DISPATCHED")
+            # parent 2: child never dispatched -> release without charge
+            op2 = svc.ledger.reserve(500, worker_id="dead-2", lease_seconds=0)
+            c2 = svc.ledger.child_reserve(op2, 1, "architecture", 300, 300, stage_source="explicit_stage_plan")
+            # parent 3: active lease still valid -> must not be recovered prematurely
+            op3 = svc.ledger.reserve(500, worker_id="live-worker", lease_seconds=300)
+            c3 = svc.ledger.child_reserve(op3, 1, "architecture", 300, 300)
+            svc.ledger.child_mark(c3, "DISPATCHED")
+            svc2 = EngineeringService(FakeBackend(), Path(td) / "c.json", max_tokens_budget=2000, budget_db_path=bp)
+            svc2.grant("admin", ["read", "generate_project", "recover_operations"])
+            rec = svc2.dispatch("recover_operations", "admin", {"older_than_seconds": 0})
+            by_op = {x["op_id"]: x for x in rec["recovered"]}
+            self.assertIn(op1, by_op); self.assertNotIn(op3, by_op)
+            self.assertEqual(by_op[op1]["consumed"], 800)
+            self.assertEqual(by_op[op1]["child_actions"][0]["disposition"], "conservative_charge_uncertain_dispatch")
+            if op2 in by_op:
+                self.assertEqual(by_op[op2]["consumed"], 0)
+                self.assertEqual(by_op[op2]["child_actions"][0]["disposition"], "never_dispatched_released")
+            snap = svc2.dispatch("retrieve_budget", "admin")
+            self.assertEqual(snap["used_tokens"], 800)
+            self.assertGreaterEqual(snap["remaining_tokens"], 200)  # live op 500 reservation remains (and op2 released)
+            # idempotent repeated recovery must not double charge
+            rec2 = svc2.dispatch("recover_operations", "admin", {"older_than_seconds": 0})
+            self.assertEqual(rec2["recovered"], [])
+            self.assertEqual(svc2.dispatch("retrieve_budget", "admin")["used_tokens"], 800)
+            con = sqlite3.connect(bp); con.row_factory = sqlite3.Row
+            row = dict(con.execute("SELECT * FROM budget_child_calls WHERE child_id=?", (c1,)).fetchone()); con.close()
+            self.assertEqual(row["status"], "RECOVERED"); self.assertEqual(row["actual_tokens"], 800)
+
+    def test_s91_f003_explicit_stage_metadata_and_heuristic_fallback_label(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as td:
+            root = self._make_pipeline_root(td, fail_stage="frontend")
+            b = ErgynthBackend(root=str(root), conn=object(), tenant_id="t")
+            svc = EngineeringService(b, Path(td) / "c.json", max_tokens_budget=1000)
+            svc.grant("a", ["read", "generate_project"])
+            with self.assertRaises(EngineeringError):
+                svc.dispatch("generate_project", "a", {"name": "Attribution", "idea": "x", "max_tokens": 1000, "stage_plan": ["architecture", "backend", "frontend"]})
+            con = sqlite3.connect(Path(td) / "c.json.budget.db"); con.row_factory = sqlite3.Row
+            rows = [dict(r) for r in con.execute("SELECT * FROM budget_child_calls ORDER BY seq").fetchall()]; con.close()
+            self.assertEqual([r["stage"] for r in rows], ["architecture", "backend", "frontend"])
+            self.assertTrue(all(r["stage_source"] == "explicit_stage_plan" for r in rows))
 
 if __name__ == "__main__": unittest.main()
