@@ -30,8 +30,8 @@ class Stage87EvidenceTests(unittest.TestCase):
         after = hashlib.sha256(cw.read_bytes()).hexdigest()
         self.assertEqual(before, after)
         s = rep["summary"]
-        self.assertEqual(rep["records"].__len__(), 576)
-        self.assertEqual(s["unmapped_investigated"], 576)
+        self.assertEqual(len(rep["records"]), 620 - 47)
+        self.assertEqual(s["unmapped_investigated"], 620 - 47)
         self.assertEqual(s["auto_acceptances"], 0)
         self.assertFalse(s["crosswalk_mutated"])
         for r in rep["records"]:

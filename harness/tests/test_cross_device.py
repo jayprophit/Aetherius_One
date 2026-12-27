@@ -291,5 +291,24 @@ class CrossDeviceTests(unittest.TestCase):
         self.assertTrue(Path(str(qp) + ".migration-state.db").is_file())
 
 
+    def test_batch5_two_device_offline_reconcile_and_handover(self):
+        reg, clock, dev = self.setup_pair(caps=["read", "write", "sync.push", "approval.decide"])
+        dev2 = reg.pair(reg.create_pairing_code(capabilities=["read", "write", "sync.push"]), "Android companion", ["read", "write", "sync.push"])
+        server = CompanionServer(reg); a = CompanionClient(server, dev["device_id"], dev["token"]); b = CompanionClient(server, dev2["device_id"], dev2["token"])
+        created = a.call("record.put", {"key": "handover", "value": "A-v1", "base_revision": 0})
+        rev1 = created["record"]["revision"]; self.assertEqual(rev1, 1)
+        b_offline = b.queue("sync.push", {"changes": [{"key": "handover", "value": "B-stale", "base_revision": rev1}]})
+        a_update = a.call("record.put", {"key": "handover", "value": "A-v2", "base_revision": rev1})
+        self.assertEqual(a_update["record"]["revision"], 2)
+        clock.t += 3600
+        refused = b.deliver(b_offline)
+        self.assertFalse(refused["results"][0]["ok"]); self.assertEqual(refused["results"][0]["code"], "conflict")
+        latest = b.call("sync.pull", {"since_seq": created["record"]["seq"]})
+        self.assertEqual(latest["records"][-1]["value"], "A-v2")
+        reconciled = b.call("sync.push", {"changes": [{"key": "handover", "value": "B-reconciled", "base_revision": 2}]})
+        self.assertTrue(reconciled["results"][0]["ok"])
+        seen_by_a = a.call("sync.pull", {"since_seq": latest["next_cursor"]})
+        self.assertEqual(seen_by_a["records"][-1]["value"], "B-reconciled")
+
 if __name__ == "__main__":
     unittest.main()

@@ -2902,16 +2902,66 @@
       "id": "INF-122",
       "name": "Permission revocation",
       "kind": "requirement",
-      "primary_status": "UNKNOWN",
-      "reported_evidence_status": "none_recorded",
-      "integration_status": "unmapped",
+      "primary_status": "PARTIAL",
+      "reported_evidence_status": "partial",
+      "integration_status": "self-tested",
       "capability_refs": [],
-      "implementation_evidence": [],
-      "test_evidence": [],
+      "implementation_evidence": [
+        "harness/cross_device.py:DeviceRegistry",
+        "harness/cross_device.py:CompanionServer"
+      ],
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_pairing_signed_delivery_replay_and_tamper_refusal"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_stale_proof_revoked_and_capability_boundaries"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_offline_sync_conflict_and_global_journal_cursor"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_approval_authoritative_pending_and_applied_once"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_capabilities_cannot_escalate_and_projects_are_authorised"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_offline_queue_persists_without_credentials_and_survives_delay"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_legacy_credential_queue_migration_and_stage83_database_upgrade"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_stage83_genuine_queue_migrates_with_reauthorisation_and_quarantine"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_s86_f001_interrupted_quarantine_and_queue_writes_recover_without_loss"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_s86_f001_corrupt_migration_state_fails_safely"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_batch5_two_device_offline_reconcile_and_handover"
+        }
+      ],
       "independent_verification": false,
-      "known_limitations": [],
-      "blocker": "No evidence-bound mapping recorded",
-      "next_action": null,
+      "known_limitations": [
+        "cross-device device revocation/permission capability only; wider runtime permission revocation excluded"
+      ],
+      "blocker": "non-device revocation boundaries not implemented",
+      "next_action": "Stage 88 clean-runner acceptance and L3 review",
       "acceptance_criteria_approved": false,
       "acceptance_criteria_met": false,
       "reviewed_source_revision": null,
@@ -3970,16 +4020,68 @@
       "id": "INF-167",
       "name": "Offline synchronisation",
       "kind": "requirement",
-      "primary_status": "UNKNOWN",
-      "reported_evidence_status": "none_recorded",
-      "integration_status": "unmapped",
+      "primary_status": "PARTIAL",
+      "reported_evidence_status": "partial",
+      "integration_status": "self-tested",
       "capability_refs": [],
-      "implementation_evidence": [],
-      "test_evidence": [],
+      "implementation_evidence": [
+        "harness/cross_device.py:save_offline_queue",
+        "harness/cross_device.py:load_offline_queue",
+        "harness/cross_device.py:CompanionServer",
+        "harness/cross_device.py:migrate_legacy_queue"
+      ],
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_pairing_signed_delivery_replay_and_tamper_refusal"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_stale_proof_revoked_and_capability_boundaries"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_offline_sync_conflict_and_global_journal_cursor"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_approval_authoritative_pending_and_applied_once"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_capabilities_cannot_escalate_and_projects_are_authorised"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_offline_queue_persists_without_credentials_and_survives_delay"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_legacy_credential_queue_migration_and_stage83_database_upgrade"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_stage83_genuine_queue_migrates_with_reauthorisation_and_quarantine"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_s86_f001_interrupted_quarantine_and_queue_writes_recover_without_loss"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_s86_f001_corrupt_migration_state_fails_safely"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_batch5_two_device_offline_reconcile_and_handover"
+        }
+      ],
       "independent_verification": false,
-      "known_limitations": [],
-      "blocker": "No evidence-bound mapping recorded",
-      "next_action": null,
+      "known_limitations": [
+        "portable protocol-level offline queue and journal only; native apps/hardware keys/production transport excluded"
+      ],
+      "blocker": "native companions absent",
+      "next_action": "Stage 88 clean-runner acceptance and L3 review",
       "acceptance_criteria_approved": false,
       "acceptance_criteria_met": false,
       "reviewed_source_revision": null,
@@ -3991,16 +4093,66 @@
       "id": "INF-168",
       "name": "Cross-device conflict resolution",
       "kind": "requirement",
-      "primary_status": "UNKNOWN",
-      "reported_evidence_status": "none_recorded",
-      "integration_status": "unmapped",
+      "primary_status": "PARTIAL",
+      "reported_evidence_status": "partial",
+      "integration_status": "self-tested",
       "capability_refs": [],
-      "implementation_evidence": [],
-      "test_evidence": [],
+      "implementation_evidence": [
+        "harness/cross_device.py:CompanionServer",
+        "harness/cross_device.py:CompanionClient"
+      ],
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_pairing_signed_delivery_replay_and_tamper_refusal"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_stale_proof_revoked_and_capability_boundaries"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_offline_sync_conflict_and_global_journal_cursor"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_approval_authoritative_pending_and_applied_once"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_capabilities_cannot_escalate_and_projects_are_authorised"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_offline_queue_persists_without_credentials_and_survives_delay"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_legacy_credential_queue_migration_and_stage83_database_upgrade"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_stage83_genuine_queue_migrates_with_reauthorisation_and_quarantine"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_s86_f001_interrupted_quarantine_and_queue_writes_recover_without_loss"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_s86_f001_corrupt_migration_state_fails_safely"
+        },
+        {
+          "path": "harness/tests/test_cross_device.py",
+          "test": "CrossDeviceTests.test_batch5_two_device_offline_reconcile_and_handover"
+        }
+      ],
       "independent_verification": false,
-      "known_limitations": [],
-      "blocker": "No evidence-bound mapping recorded",
-      "next_action": null,
+      "known_limitations": [
+        "protocol-level explicit conflict detection/reconciliation only; automatic merge and owner UI excluded"
+      ],
+      "blocker": "owner-facing resolution workflow not implemented",
+      "next_action": "Stage 88 clean-runner acceptance and L3 review",
       "acceptance_criteria_approved": false,
       "acceptance_criteria_met": false,
       "reviewed_source_revision": null,

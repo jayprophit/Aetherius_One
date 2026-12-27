@@ -33,7 +33,7 @@
    "harness/crosswalk.py": "7c614b2b69c0c9665d402843504e5320cee0637c434de52c9e6ed955905a0c5a",
    "harness/tests/test_round8.py": "b971daf8002fd623d4a5c52935aef47f51b8754dc6e7bf5801abf93c28efac01",
    "harness/validation.py": "ffcda5a653ac4a12dce38c32d3a5b699744184a5f0c7ae55976bcc4c82c4cb3c",
-   "registry/REQUIREMENT_CROSSWALK.json": "5014bfe6bd52ba5744e54d027e323738c813045b66c96888c12b3dfb3d8b0d96"
+   "registry/REQUIREMENT_CROSSWALK.json": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393"
   },
   "reviewer_probes": {
    "clean_runner_all_cited_pass": true,

@@ -1,24 +1,24 @@
 {
  "schema": "aetherius.evidence-audit/v1",
- "generated_at": "2026-12-27T13:52:16Z",
+ "generated_at": "2026-12-27T14:32:03Z",
  "population": 620,
- "crosswalk_sha256": "5014bfe6bd52ba5744e54d027e323738c813045b66c96888c12b3dfb3d8b0d96",
+ "crosswalk_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
  "note": "Static evidence-binding audit only. A missing citation is not proof of missing functionality; a valid citation is not proof of satisfaction. Dynamic verification is the clean-runner report + reviewer decision.",
  "summary": {
   "requirements": 620,
-  "with_implementation_mapping": 44,
-  "with_test_citations": 44,
-  "with_acceptance_criteria": 44,
-  "without_implementation_mapping": 576,
-  "without_test_citation": 576,
-  "without_acceptance_criteria": 576,
-  "fully_static_clean": 38,
+  "with_implementation_mapping": 47,
+  "with_test_citations": 47,
+  "with_acceptance_criteria": 47,
+  "without_implementation_mapping": 573,
+  "without_test_citation": 573,
+  "without_acceptance_criteria": 573,
+  "fully_static_clean": 41,
   "static_defect_codes": 4,
-  "requirements_with_any_static_defect": 582
+  "requirements_with_any_static_defect": 579
  },
  "defect_counts": {
   "no_test_citation": {
-   "count": 576,
+   "count": 573,
    "examples": [
     "INF-006",
     "INF-007",
@@ -86,11 +86,14 @@
   "INF-084",
   "INF-098",
   "INF-120",
+  "INF-122",
   "INF-133",
   "INF-138",
   "INF-140",
   "INF-149",
   "INF-161",
+  "INF-167",
+  "INF-168",
   "INF-176",
   "INF-202",
   "INF-296",
@@ -1465,14 +1468,10 @@
   {
    "requirement_id": "INF-122",
    "name": "Permission revocation",
-   "criteria": false,
-   "impl_refs": 0,
-   "test_citations": 0,
-   "static_defects": [
-    "no_implementation_mapping",
-    "no_test_citation",
-    "no_acceptance_criteria"
-   ]
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 11,
+   "static_defects": []
   },
   {
    "requirement_id": "INF-123",
@@ -1983,26 +1982,18 @@
   {
    "requirement_id": "INF-167",
    "name": "Offline synchronisation",
-   "criteria": false,
-   "impl_refs": 0,
-   "test_citations": 0,
-   "static_defects": [
-    "no_implementation_mapping",
-    "no_test_citation",
-    "no_acceptance_criteria"
-   ]
+   "criteria": true,
+   "impl_refs": 4,
+   "test_citations": 11,
+   "static_defects": []
   },
   {
    "requirement_id": "INF-168",
    "name": "Cross-device conflict resolution",
-   "criteria": false,
-   "impl_refs": 0,
-   "test_citations": 0,
-   "static_defects": [
-    "no_implementation_mapping",
-    "no_test_citation",
-    "no_acceptance_criteria"
-   ]
+   "criteria": true,
+   "impl_refs": 2,
+   "test_citations": 11,
+   "static_defects": []
   },
   {
    "requirement_id": "INF-169",
