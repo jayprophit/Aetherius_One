@@ -154,4 +154,105 @@ class ErgynthAdapterTests(unittest.TestCase):
             info2 = b2.discover_capabilities()
             self.assertEqual(info2["loaded_module"]["module_digest_sha256"], __import__("hashlib").sha256(p2.read_bytes()).hexdigest())
 
+    def _make_pipeline_root(self, td, fail_stage="backend"):
+        import hashlib
+        root = Path(td) / ("ergynth_" + fail_stage); (root / "server").mkdir(parents=True)
+        (root / "server" / "__init__.py").write_text("")
+        ai = """CALLS = []
+class ProviderError(RuntimeError): pass
+def chat(conn, tenant_id, messages, **kwargs):
+    text = " ".join(str(m.get("content", "")) for m in messages).lower()
+    kind = "architecture" if "architecture" in text else ("backend" if "backend" in text else "frontend")
+    CALLS.append({"kind": kind, "max_tokens": kwargs.get("max_tokens")})
+    if kind == "%s":
+        raise ProviderError("simulated provider failure")
+    if kind == "architecture":
+        return {"usage": {"prompt_tokens": 100, "completion_tokens": 200, "total_tokens": 300}, "structured": {}}
+    return {"usage": {"prompt_tokens": 80, "completion_tokens": 120, "total_tokens": 200}, "structured": {}}
+""" % fail_stage
+        (root / "server" / "ai_runtime.py").write_text(ai)
+        fs = "\n".join([
+            "from . import ai_runtime",
+            "def generate_fullstack_ai(conn, tenant_id, name, idea, *, model=None, max_repair_attempts=3, max_tokens=6000):",
+            "    ai_runtime.chat(conn, tenant_id, [{'role': 'user', 'content': 'architecture design'}], max_tokens=1800)",
+            "    ai_runtime.chat(conn, tenant_id, [{'role': 'user', 'content': 'backend implementation'}], max_tokens=3000)",
+            "    ai_runtime.chat(conn, tenant_id, [{'role': 'user', 'content': 'frontend implementation'}], max_tokens=2500)",
+            "    return {'files': {'backend/app.py': 'print(1)'}, 'execution': {'passed': True}, 'provenance': {'usage_total': {'total_tokens': 500}}}",
+        ]) + "\n"
+        (root / "server" / "fullstack_ai.py").write_text(fs)
+        return root
+
+    def test_s90_f001_multi_stage_partial_usage_preserved_and_provider_limit_clamped(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as td:
+            root = self._make_pipeline_root(td, fail_stage="backend")
+            bp = Path(td) / "budget.db"; sp = Path(td) / "candidates.json"
+            b = ErgynthBackend(root=str(root), conn=object(), tenant_id="tenant-test")
+            svc = EngineeringService(b, sp, max_tokens_budget=1000, budget_db_path=bp)
+            svc.grant("admin", ["read", "generate_project"])
+            with self.assertRaises(EngineeringError) as err:
+                svc.dispatch("generate_project", "admin", {"name": "Pipeline", "idea": "build app", "max_tokens": 1000})
+            self.assertEqual(err.exception.code, "generation_failed")
+            self.assertTrue(err.exception.details.get("partial_usage_preserved"))
+            snap = svc.dispatch("retrieve_budget", "admin")
+            self.assertEqual(snap["used_tokens"], 300)
+            self.assertEqual(snap["remaining_tokens"], 700)
+            self.assertEqual(snap["reserved_tokens"], 0)
+            con = sqlite3.connect(bp); con.row_factory = sqlite3.Row
+            calls = [dict(r) for r in con.execute("SELECT * FROM budget_child_calls ORDER BY seq").fetchall()]; con.close()
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(calls[0]["stage"], "architecture")
+            self.assertEqual(calls[0]["requested_limit"], 1800)
+            self.assertEqual(calls[0]["reserved_limit"], 1000)  # clamped to remaining authorised capacity
+            self.assertEqual(calls[0]["actual_tokens"], 300)
+            self.assertEqual(calls[0]["status"], "settled")
+            self.assertEqual(calls[1]["stage"], "backend")
+            self.assertEqual(calls[1]["reserved_limit"], 700)
+            self.assertEqual(calls[1]["actual_tokens"], 0)
+            self.assertEqual(calls[1]["status"], "failed")
+            # no failed candidate created/promoted
+            self.assertFalse(sp.exists() and json.loads(sp.read_text()).get("active"))
+
+    def test_s90_f001_frontend_failure_after_two_successful_stages(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = self._make_pipeline_root(td, fail_stage="frontend")
+            b = ErgynthBackend(root=str(root), conn=object(), tenant_id="tenant-test")
+            svc = EngineeringService(b, Path(td) / "c.json", max_tokens_budget=1000)
+            svc.grant("admin", ["read", "generate_project"])
+            with self.assertRaises(EngineeringError) as err:
+                svc.dispatch("generate_project", "admin", {"name": "Pipeline", "idea": "build app", "max_tokens": 1000})
+            self.assertEqual(err.exception.code, "generation_failed")
+            snap = svc.dispatch("retrieve_budget", "admin")
+            self.assertEqual(snap["used_tokens"], 500)
+            self.assertEqual(snap["remaining_tokens"], 500)
+            self.assertEqual(snap["reserved_tokens"], 0)
+
+    def test_s90_f001_recovery_of_outstanding_parent_reservation_after_restart(self):
+        with tempfile.TemporaryDirectory() as td:
+            bp = Path(td) / "budget.db"; sp = Path(td) / "c.json"
+            svc = EngineeringService(FakeBackend(total_tokens=10), sp, max_tokens_budget=1000, budget_db_path=bp)
+            svc.grant("admin", ["read", "generate_project", "recover_operations"])
+            op = svc.ledger.reserve(500)
+            cid = svc.ledger.child_reserve(op, 1, "architecture", 400, 400)
+            svc.ledger.child_settle(cid, 150)
+            # new service instance simulates process restart while parent op still reserved
+            svc2 = EngineeringService(FakeBackend(total_tokens=10), sp, max_tokens_budget=1000, budget_db_path=bp)
+            svc2.grant("admin", ["read", "generate_project", "recover_operations"])
+            before = svc2.dispatch("retrieve_budget", "admin")
+            self.assertEqual(before["reserved_tokens"], 500); self.assertEqual(before["used_tokens"], 0)
+            recovered = svc2.dispatch("recover_operations", "admin", {"older_than_seconds": 0})
+            self.assertEqual(len(recovered["recovered"]), 1)
+            after = svc2.dispatch("retrieve_budget", "admin")
+            self.assertEqual(after["used_tokens"], 150); self.assertEqual(after["reserved_tokens"], 0); self.assertEqual(after["remaining_tokens"], 850)
+
+    def test_s90_f001_concurrent_parent_reservations_cannot_oversubscribe(self):
+        with tempfile.TemporaryDirectory() as td:
+            svc = EngineeringService(FakeBackend(total_tokens=100), Path(td) / "c.json", max_tokens_budget=500)
+            svc.grant("w1", ["read", "generate_project"]); svc.grant("w2", ["read", "generate_project"])
+            svc.ledger.reserve(400)  # another worker owns active parent reservation
+            with self.assertRaises(EngineeringError) as over:
+                svc.dispatch("generate_project", "w2", {"name": "Other", "idea": "x", "max_tokens": 200})
+            self.assertEqual(over.exception.code, "budget_exceeded")
+            self.assertEqual(svc.dispatch("retrieve_budget", "w2")["reserved_tokens"], 400)
+
 if __name__ == "__main__": unittest.main()

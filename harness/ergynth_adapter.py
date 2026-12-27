@@ -140,6 +140,51 @@ class ErgynthBackend:
             raise EngineeringError("Ergynth generation failed", "generation_failed", {"error": str(exc)[:400]}) from exc
         return result
 
+    def generate_project_metered(self, name, idea, *, meter, model=None, max_repair_attempts=3, max_tokens=6000):
+        """Wrap Ergynth ai_runtime.chat so every provider call has a durable child reservation/settlement."""
+        fs, info = self._load()
+        if self.conn is None or not self.tenant_id:
+            raise EngineeringError("live generation requires Ergynth connection and tenant_id", "live_dependency_unavailable", info)
+        try:
+            ai_runtime = importlib.import_module("server.ai_runtime")
+        except Exception as exc:
+            raise EngineeringError("Ergynth ai_runtime unavailable", "backend_unavailable", {"error": str(exc)[:300]}) from exc
+        original_chat = getattr(ai_runtime, "chat")
+        def metered_chat(conn, tenant_id, messages, **kwargs):
+            stage = "provider_call"
+            if messages and isinstance(messages, list):
+                text = " ".join(str(m.get("content", "")) for m in messages if isinstance(m, dict)).lower()
+                if "architecture" in text or "architect" in text: stage = "architecture"
+                elif "backend" in text: stage = "backend"
+                elif "frontend" in text: stage = "frontend"
+                elif "test" in text: stage = "tests"
+                elif "repair" in text or "failed validation" in text: stage = "repair"
+            requested_limit = kwargs.get("max_tokens", max_tokens)
+            allowed, child_id, req = meter.before_provider_call(stage, requested_limit)
+            kwargs["max_tokens"] = allowed
+            try:
+                out = original_chat(conn, tenant_id, messages, **kwargs)
+            except Exception:
+                meter.fail_provider_call(child_id)
+                raise
+            usage = out.get("usage") if isinstance(out, dict) else None
+            meter.complete_provider_call(child_id, usage)
+            return out
+        ai_runtime.chat = metered_chat
+        try:
+            result = fs.generate_fullstack_ai(self.conn, self.tenant_id, name, idea, model=model,
+                                              max_repair_attempts=max_repair_attempts, max_tokens=max_tokens)
+            if isinstance(result, dict):
+                result.setdefault("adapter_budget", meter.snapshot())
+            return result
+        except EngineeringError:
+            raise
+        except Exception as exc:
+            raise EngineeringError("Ergynth generation failed", "generation_failed",
+                                   {"error": str(exc)[:400], "adapter_budget": meter.snapshot()}) from exc
+        finally:
+            ai_runtime.chat = original_chat
+
 
 class BudgetLedger:
     """Durable SQLite cumulative token budget with atomic reservations and overrun refusal."""
@@ -151,6 +196,7 @@ class BudgetLedger:
         try:
             con.execute("CREATE TABLE IF NOT EXISTS budget_account(id INTEGER PRIMARY KEY CHECK(id=1), limit_tokens INTEGER NOT NULL, used_tokens INTEGER NOT NULL DEFAULT 0, reserved_tokens INTEGER NOT NULL DEFAULT 0, exhausted INTEGER NOT NULL DEFAULT 0)")
             con.execute("CREATE TABLE IF NOT EXISTS budget_operations(op_id TEXT PRIMARY KEY, requested INTEGER NOT NULL, actual INTEGER, status TEXT NOT NULL, created_at REAL NOT NULL, settled_at REAL)")
+            con.execute("CREATE TABLE IF NOT EXISTS budget_child_calls(child_id TEXT PRIMARY KEY, op_id TEXT NOT NULL, seq INTEGER NOT NULL, stage TEXT, requested_limit INTEGER NOT NULL, reserved_limit INTEGER NOT NULL, actual_tokens INTEGER, input_tokens INTEGER, output_tokens INTEGER, status TEXT NOT NULL, created_at REAL NOT NULL, settled_at REAL)")
             row = con.execute("SELECT * FROM budget_account WHERE id=1").fetchone()
             if row is None:
                 con.execute("INSERT INTO budget_account(id,limit_tokens,used_tokens,reserved_tokens,exhausted) VALUES (1,?,0,0,0)", (self.limit,))
@@ -216,6 +262,74 @@ class BudgetLedger:
             con.execute("COMMIT")
         finally: con.close()
 
+    def child_reserve(self, op_id, seq, stage, requested_limit, allowed_limit):
+        child_id = f"{op_id}:call{seq}"
+        con = self._conn()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            con.execute("INSERT INTO budget_child_calls(child_id,op_id,seq,stage,requested_limit,reserved_limit,status,created_at) VALUES (?,?,?,?,?,?,?,?)",
+                        (child_id, op_id, seq, stage, int(requested_limit), int(allowed_limit), "reserved", time.time()))
+            con.execute("COMMIT"); return child_id
+        except Exception:
+            try: con.execute("ROLLBACK")
+            except Exception: pass
+            raise
+        finally: con.close()
+
+    def child_settle(self, child_id, actual_tokens=None, input_tokens=None, output_tokens=None, unknown_usage=False):
+        con = self._conn()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT * FROM budget_child_calls WHERE child_id=?", (child_id,)).fetchone()
+            if not row:
+                con.execute("ROLLBACK"); raise EngineeringError("child call reservation not found", "validation")
+            if row["status"] in ("settled", "unknown_usage", "failed") and row["actual_tokens"] is not None:
+                con.execute("COMMIT"); return dict(row)
+            reserved = int(row["reserved_limit"])
+            if unknown_usage or not isinstance(actual_tokens, (int, float)):
+                actual = reserved; status = "unknown_usage"
+            else:
+                actual = int(actual_tokens); status = "overrun" if actual > int(row["requested_limit"]) or actual > reserved else "settled"
+            con.execute("UPDATE budget_child_calls SET actual_tokens=?, input_tokens=?, output_tokens=?, status=?, settled_at=? WHERE child_id=?",
+                        (actual, int(input_tokens or 0), int(output_tokens or 0), status, time.time(), child_id))
+            row = con.execute("SELECT * FROM budget_child_calls WHERE child_id=?", (child_id,)).fetchone()
+            con.execute("COMMIT"); return dict(row)
+        except EngineeringError:
+            raise
+        except Exception:
+            try: con.execute("ROLLBACK")
+            except Exception: pass
+            raise
+        finally: con.close()
+
+    def child_fail(self, child_id):
+        con = self._conn()
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            con.execute("UPDATE budget_child_calls SET actual_tokens=0, status='failed', settled_at=? WHERE child_id=? AND status='reserved'", (time.time(), child_id))
+            con.execute("COMMIT")
+        finally: con.close()
+
+    def child_calls(self, op_id):
+        con = self._conn()
+        try:
+            return [dict(r) for r in con.execute("SELECT * FROM budget_child_calls WHERE op_id=? ORDER BY seq", (op_id,)).fetchall()]
+        finally: con.close()
+
+    def recover_outstanding(self, older_than_seconds=0):
+        """Recover parent operations left reserved (e.g. process termination), charging durable child usage."""
+        con = self._conn(); recovered = []
+        try:
+            rows = [dict(r) for r in con.execute("SELECT * FROM budget_operations WHERE status='reserved' AND created_at <= ?", (time.time() - older_than_seconds,)).fetchall()]
+        finally: con.close()
+        for op in rows:
+            children = self.child_calls(op["op_id"])
+            consumed = sum(int(c.get("actual_tokens") or 0) for c in children if c.get("actual_tokens") is not None)
+            # failed/reserved children carry no reported usage; unknown_usage is already charged conservatively
+            snapshot = self.settle(op["op_id"], op["requested"], consumed)
+            recovered.append({"op_id": op["op_id"], "consumed": consumed, "children": len(children), "snapshot": snapshot})
+        return recovered
+
     def snapshot(self):
         con = self._conn()
         try:
@@ -225,6 +339,61 @@ class BudgetLedger:
                     "remaining_tokens": max(0, row["limit_tokens"] - row["used_tokens"] - row["reserved_tokens"]), "exhausted": bool(row["exhausted"]),
                     "operations": ops, "allow_additional_spend_gbp": 0}
         finally: con.close()
+
+
+class OperationMeter:
+    """Provider-call-level meter bound to a parent operation reservation."""
+    def __init__(self, ledger, op_id, requested_budget):
+        self.ledger = ledger; self.op_id = op_id; self.requested_budget = int(requested_budget)
+        self._seq = 0; self._active = {}; self.total_consumed = 0
+        self.call_records = []
+
+    def _remaining(self):
+        active_reserved = sum(v["reserved"] for v in self._active.values())
+        return self.requested_budget - self.total_consumed - active_reserved
+
+    def before_provider_call(self, stage, requested_limit):
+        remaining = self._remaining()
+        if remaining <= 0:
+            raise EngineeringError("operation token allowance exhausted before provider call", "budget_exceeded",
+                                   {"operation_id": self.op_id, "stage": stage, "remaining": max(0, remaining)})
+        req = int(requested_limit) if isinstance(requested_limit, (int, float)) and requested_limit > 0 else remaining
+        allowed = min(req, remaining)
+        self._seq += 1
+        child_id = self.ledger.child_reserve(self.op_id, self._seq, stage, req, allowed)
+        self._active[child_id] = {"reserved": allowed, "stage": stage, "requested": req, "seq": self._seq}
+        return allowed, child_id, req
+
+    def complete_provider_call(self, child_id, usage):
+        meta = self._active.pop(child_id, None)
+        if meta is None: return None
+        if isinstance(usage, dict) and isinstance(usage.get("total_tokens"), (int, float)):
+            actual = int(usage["total_tokens"]); unknown = False
+        else:
+            actual = meta["reserved"]; unknown = True
+        row = self.ledger.child_settle(child_id, actual, (usage or {}).get("prompt_tokens") if isinstance(usage, dict) else None,
+                                      (usage or {}).get("completion_tokens") if isinstance(usage, dict) else None, unknown_usage=unknown)
+        charged = int(row.get("actual_tokens") or 0)
+        self.total_consumed += charged
+        self.call_records.append({"stage": meta["stage"], "requested_limit": meta["requested"], "granted_limit": meta["reserved"],
+                                  "actual_tokens": charged, "status": row.get("status"), "child_id": child_id})
+        return row
+
+    def fail_provider_call(self, child_id):
+        meta = self._active.pop(child_id, None)
+        if meta is None: return
+        self.ledger.child_fail(child_id)
+        self.call_records.append({"stage": meta["stage"], "requested_limit": meta["requested"], "granted_limit": meta["reserved"],
+                                  "actual_tokens": 0, "status": "failed", "child_id": child_id})
+
+    def finish_abandoned(self):
+        # Any active call without reported usage is charged conservatively (unknown usage).
+        for child_id, meta in list(self._active.items()):
+            self.complete_provider_call(child_id, None)
+
+    def snapshot(self):
+        return {"operation_id": self.op_id, "requested_budget": self.requested_budget, "consumed_tokens": self.total_consumed,
+                "remaining_tokens": max(0, self.requested_budget - self.total_consumed), "calls": self.call_records}
 
 
 class CandidateStore:
@@ -346,6 +515,9 @@ class EngineeringService:
             return {"schema": SCHEMA, "backend": self.backend.discover_capabilities() if hasattr(self.backend, "discover_capabilities") else {"backend": type(self.backend).__name__}}
         if operation == "retrieve_budget":
             return {"schema": SCHEMA, **self.ledger.snapshot()}
+        if operation == "recover_operations":
+            recovered = self.ledger.recover_outstanding(float(params.get("older_than_seconds", 0)))
+            return {"schema": SCHEMA, "recovered": recovered, "budget": self.ledger.snapshot()}
         if operation == "list_providers":
             if hasattr(self.backend, "list_providers"): return {"schema": SCHEMA, "providers": self.backend.list_providers()}
             raise EngineeringError("backend does not expose provider listing", "unsupported")
@@ -356,15 +528,29 @@ class EngineeringService:
             if not params.get("name") or not params.get("idea"): raise EngineeringError("name and idea required", "validation")
             if not hasattr(self.backend, "generate_project"): raise EngineeringError("backend cannot generate", "unsupported")
             op_id = self.ledger.reserve(requested)
+            meter = OperationMeter(self.ledger, op_id, requested)
+            metered_backend = hasattr(self.backend, "generate_project_metered")
             settled = False
             try:
-                out = self.backend.generate_project(params["name"], params["idea"], model=params.get("model"),
-                                                    max_repair_attempts=min(int(params.get("max_repair_attempts", 3)), 3),
-                                                    max_tokens=requested)
+                if metered_backend:
+                    out = self.backend.generate_project_metered(params["name"], params["idea"], meter=meter, model=params.get("model"),
+                                                                max_repair_attempts=min(int(params.get("max_repair_attempts", 3)), 3),
+                                                                max_tokens=requested)
+                else:
+                    out = self.backend.generate_project(params["name"], params["idea"], model=params.get("model"),
+                                                        max_repair_attempts=min(int(params.get("max_repair_attempts", 3)), 3),
+                                                        max_tokens=requested)
                 files = _validate_files(out.get("files")); prov = out.get("provenance") or {}
                 execution = out.get("execution")
-                actual = (prov.get("usage_total") or {}).get("total_tokens", 0)
-                actual = int(actual) if isinstance(actual, (int, float)) else 0
+                reported_total = (prov.get("usage_total") or {}).get("total_tokens", 0)
+                reported_total = int(reported_total) if isinstance(reported_total, (int, float)) else 0
+                if metered_backend and meter.call_records:
+                    actual = meter.total_consumed
+                    prov = dict(prov); prov["reported_provenance_total_tokens"] = reported_total
+                    prov["adapter_provider_call_accounting"] = {"child_calls": meter.call_records, "consumed_tokens": actual,
+                                                                 "double_charged": False, "basis": "sum of settled provider-call child reservations"}
+                else:
+                    actual = reported_total
                 settlement = self.ledger.settle(op_id, requested, actual); settled = True
                 if settlement["overrun"]:
                     raise EngineeringError("reported consumption exceeded token reservation or remaining budget", "budget_overrun",
@@ -373,9 +559,24 @@ class EngineeringService:
                 state = "UNVALIDATED" if passed else "FAILED"
                 vid = self.store.add(files, prov, execution, state)
                 return {"schema": SCHEMA, "candidate_id": vid, "state": state, "files": sorted(files),
-                        "execution": execution, "provenance": prov, "budget": self.ledger.snapshot()}
+                        "execution": execution, "provenance": prov, "budget": self.ledger.snapshot(),
+                        "provider_calls": meter.call_records if metered_backend else []}
             except Exception:
-                if not settled: self.ledger.release(op_id, requested)
+                if not settled:
+                    if metered_backend:
+                        meter.finish_abandoned()
+                        consumed = meter.total_consumed
+                        if consumed > 0:
+                            settlement = self.ledger.settle(op_id, requested, consumed); settled = True
+                            details = {"requested": requested, "actual": consumed, "partial_usage_preserved": True, **settlement,
+                                       "provider_calls": meter.call_records}
+                            if isinstance(sys.exc_info()[1], EngineeringError):
+                                err = sys.exc_info()[1]; err.details = {**err.details, **details}; raise
+                            raise EngineeringError("generation failed after partial token consumption", "generation_failed", details)
+                        else:
+                            self.ledger.release(op_id, requested); settled = True
+                    else:
+                        self.ledger.release(op_id, requested); settled = True
                 raise
         if operation == "inspect_project":
             v = self.store.get(params.get("version")); return {"schema": SCHEMA, "version": v["id"], "state": v["state"], "files": v["files"], "qualification": v.get("qualification")}
