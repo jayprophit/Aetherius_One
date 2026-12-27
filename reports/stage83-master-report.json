@@ -1,0 +1,41 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 83,
+ "date": "2026-12-27T13:12:00Z",
+ "baseline_commit": "e011b8a6eb4f11ff7247f39ff63d296c8ad53e60b466a5ed082e34d119928560",
+ "implementation_commit": "5bde439fe286c0c3ee49752284c7e48b42b320ef550d1255c82785dbfd3146cc",
+ "status": "Stage 83 hardening of the Stage 82 cross-device protocol completed and clean-runner qualified; no new original-requirement acceptance claimed in this stage",
+ "acceptance": {
+  "baseline_accepted": 43,
+  "accepted": 43,
+  "total": 620,
+  "percent": 6.94,
+  "newly_accepted": [],
+  "note": "INF-027 remains unaccepted because native iPad/Android clients and hardware-backed credentials are absent. Stage 82 batch-4 acceptance is preserved; no decision register changes made."
+ },
+ "cross_device_source_review_fixes": {
+  "owner_issued_pairing_capabilities": "Pairing codes now carry owner-issued capability subset; registration rejects any requested capability outside the authorisation (least privilege).",
+  "approval_permission": "approval.decide is an explicit device capability and capability changes cannot be escalated at pairing.",
+  "authoritative_approvals": "Pending approvals must be registered server-side with payload digest, scope and expiry. Decisions validate ID, digest, scope, expiry and pending state; persist to pending_approvals + approval_audit and refuse duplicate application.",
+  "project_listing": "project.list reads persistent projects and device ACL grants from SQLite; devices only see projects explicitly granted to them.",
+  "offline_queue": "Signed offline intentions persist atomically with 0600 permissions, recover through load_offline_queue, and queued actions are refused after revocation.",
+  "revocation": "Revocation invalidates new and previously queued signed actions at delivery.",
+  "qualification_run_id": 52113423395,
+  "qualification_conclusion": "success",
+  "tests": "6 tests in harness/tests/test_cross_device.py"
+ },
+ "not_completed": [
+  "Native SwiftUI iPadOS companion and native Kotlin/Compose Android companion not implemented in this stage; no hardware-backed keychain/StrongBox claims",
+  "Secure production transport not implemented for companion protocol",
+  "No external governance approval queue integration beyond persistent protocol-store pending approvals and audit; production approval adapter still required",
+  "Genuine AI feature-level change engine not implemented",
+  "Remaining 577 original requirements, four Hive Mind runtime adapters, IDE/Poietek/Universal-Bridge functional migration, kernel/AUDF, Genesis, MAT, Ergynth, Agent-Bridge work not advanced in this stage",
+  "No repositories deleted"
+ ],
+ "additional_expenditure_gbp": 0,
+ "assurance": {
+  "clean_runner_cross_device": "52113423395 success",
+  "prior_acceptance": "43 accepted from clean-runner 52108282767 + valid decisions; remains unchanged",
+  "independence": "automated same-family L3 only, not human or independent second-agent review"
+ }
+}
