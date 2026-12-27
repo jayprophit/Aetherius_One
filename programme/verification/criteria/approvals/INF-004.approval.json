@@ -1,0 +1,76 @@
+{
+ "schema": "aetherius.criteria-approval/v1",
+ "requirement_id": "INF-004",
+ "approval_type": "OWNER-DELEGATED",
+ "approved_at": "2026-12-27T02:42:27Z",
+ "approved_by": {
+  "identity": "pi-stage73-consolidation-approver",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "authority": "Owner standing authorisation Stage 72/73: delegated approval of qualifying technical criteria.",
+ "criteria_digest": "sha256:dc35415eb790d90e3c0f1104e9406fad46bd0313afe3fb8627edc15702f888aa",
+ "criteria_document": {
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_2.json",
+  "sha256": "ad054067487456c35657a0c64174a597e77da465bd124b3c90431efea2571691",
+  "document_status": "Stage 73 governed criteria under standing authorisation"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-004-batch2-AC1",
+   "text": "AC-1: The committed extensions/repo_batch.ts executes under a real TypeScript runtime (Node + tsx in a clean runner) and exercises dry-run preview, repository/branch allowlists, workspace containment, secret-scan refusal, approval binding and mocked publish/ref-update."
+  },
+  {
+   "id": "INF-004-batch2-AC2",
+   "text": "AC-2: Every cited runtime test passes in the authoritative clean-runner report at the bound commit, including the TypeScript runtime test, with test command, runtime versions and exit code recorded."
+  },
+  {
+   "id": "INF-004-batch2-AC3",
+   "text": "AC-3: Known limitations are accepted as scope exclusions: exporter targets allowlisted Pi-Agent/foundation-hardening branch and owner approval remains a manifest digest, not cryptographic identification."
+  }
+ ],
+ "criterion_count": 3,
+ "not_owner_personal_review": true,
+ "policy_checks": {
+  "1_preserves_owner_intent": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "2_preserves_or_strengthens_function": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "3_no_silent_scope_removal": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "4_measurable_reproducible": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "5_positive_negative_boundary_tests": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "6_security_safety_privacy_integrity": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "7_integration_dependency_requirements": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "8_provenance_version_history": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "9_assurance_scrutiny": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "10_no_unauthorised_spend_or_objective_change": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  }
+ }
+}

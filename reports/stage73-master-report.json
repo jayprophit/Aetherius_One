@@ -1,0 +1,207 @@
+{
+ "acceptance": {
+  "after": 34,
+  "batch1_accepted": "34/35",
+  "before": 32,
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52046012633.json",
+  "clean_runner_run": 52046012633,
+  "clean_runner_summary": {
+   "distinct_tests_passed": 58,
+   "distinct_tests_run": 58,
+   "requirements_automated_checks_failed": 0,
+   "requirements_automated_checks_passed": 34
+  },
+  "formal_acceptance_pct": 5.48,
+  "newly_accepted": [
+   "INF-004",
+   "INF-023"
+  ],
+  "next_25_batch": "not completed; no unsupported acceptance recorded",
+  "remaining_targeted": [
+   "INF-027"
+  ],
+  "total_population": 620
+ },
+ "baseline_verified": {
+  "Aetherius-OS": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
+  "Aetherius_One": "60bdde8ac7ebee65260df2dedcc2ecd5f7ee2926e91aa221c403060ba229469d",
+  "Ergynth": "ea202a169492fa1468a3f365e29e167238832cccbb2a47b374b300a96d9dbf8f",
+  "Genesis": "43153c0e424cae42beac56b89dfc476051f5dffd",
+  "accepted_before": 32,
+  "clean_runner_report_before": "52041259730",
+  "spend_gbp_before": 0
+ },
+ "blockers": {
+  "new": [
+   "Universal-Bridge license NOASSERTION/proprietary blocks absorption",
+   "unique components not functionally integrated before deletion",
+   "25-requirement batch not yet executed"
+  ],
+  "partially_mitigated": [
+   "BLK-007 virtual display",
+   "BLK-008 model quality",
+   "BLK-009 kernel TRI compute",
+   "BLK-010 knowledge ingestion"
+  ],
+  "resolved": [
+   "BLK-001",
+   "BLK-002",
+   "BLK-003",
+   "BLK-004",
+   "BLK-005"
+  ],
+  "unresolved": [
+   "BLK-006 INF-027"
+  ]
+ },
+ "consolidation": {
+  "canonical": [
+   "Ergynth",
+   "Aetherius_One",
+   "Aetherius-OS",
+   "Genesis",
+   "Agent-Bridge",
+   "Materials-Atlas-Table-Codex---MAT",
+   "hive-mind-rea-template (Hive Mind)"
+  ],
+  "components_total": 1540,
+  "conflicts_superseded": 39,
+  "deleted": [],
+  "deletion_status": "none deleted; retirement gates incomplete (functional integration, independent verification, Universal-Bridge licensing, restoration test)",
+  "duplicates_elsewhere": 51,
+  "duplicates_exact": 158,
+  "functionally_integrated": 0,
+  "genesis_model_migration_commit": "fbd47d7afd659630db13a3b31c110ea0d359477c",
+  "migrated_preserved": 22,
+  "migration_pct": 1.43,
+  "preservation": {
+   "assets": 17,
+   "bundle_bytes": {
+    "Genesis-Model": 543621,
+    "IDE-Workspace": 55545906,
+    "Poietek": 30010086,
+    "Universal-Bridge": 7331478
+   },
+   "bundles_verified": 4,
+   "commits": {
+    "Genesis-Model": 93,
+    "IDE-Workspace": 111,
+    "Poietek": 224,
+    "Universal-Bridge": 58
+   },
+   "release_tag": "preservation-retiring-repos-2026-12-27",
+   "release_url": "https://github.com/jayprophit/Aetherius_One/releases/tag/preservation-retiring-repos-2026-12-27",
+   "workflow_run": 52045419568
+  },
+  "preservation_pct": 100.0,
+  "registry": "programme/consolidation/STAGE73_RETIREMENT_REGISTRY.json",
+  "retiring": [
+   "Poietek",
+   "Universal-Bridge",
+   "IDE-Workspace",
+   "Genesis-Model"
+  ],
+  "unique": 1292
+ },
+ "generated_at": "2026-12-27T02:45:22Z",
+ "inf004": {
+  "runtime": {
+   "node": "22.24.0",
+   "pi-ai": "0.74.2",
+   "tsx": "4.x"
+  },
+  "status": "accepted",
+  "tests": "dry-run preview, secret scan refusal, allowlist/branch/containment, approval binding, stale-head refusal, mocked publish/ref-update, missing-target negative probe",
+  "ts_runtime_command": "npx --no-install tsx --test tests-ts/repo_batch.test.ts",
+  "ts_workflow_final_run": 52045645670
+ },
+ "inf023": {
+  "citation": "harness/tests/test_round8.py TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task",
+  "criteria_document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_2.json",
+  "status": "accepted"
+ },
+ "inf027": {
+  "note": "No cross-device client/server implementation completed this stage; original design-only limitation retained",
+  "status": "not_resolved_awaiting_reviewer"
+ },
+ "leads": {
+  "LEAD-A": {
+   "new": [
+    "TypeScript runtime test+workflows",
+    "governed batch2 criteria",
+    "acceptance of INF-004/INF-023",
+    "evidence dependency rebinds"
+   ],
+   "preserved": [
+    "32 prior accepted decisions"
+   ]
+  },
+  "LEAD-B": {
+   "new": [
+    "configurable capacity/context/dataset/runtime qualification matrix",
+    "repo_docs provenance corpus experiment run 52044297292",
+    "result ppl 156.23 at 403k params/300 steps"
+   ],
+   "preserved": [
+    "150k 600-step ppl 50.28 baseline"
+   ]
+  },
+  "LEAD-C": {
+   "new": [
+    "native X11/Xvfb computer-use adapter",
+    "Tk desktop fixture",
+    "AI-planned 6-action session",
+    "run 52044835860 passed"
+   ],
+   "preserved": [
+    "remote terminal/browser qualifications"
+   ]
+  },
+  "LEAD-D": {
+   "ergynth_ci_run": 52043710107,
+   "new": [
+    "POSIX flock cross-process business store lock",
+    "4-process concurrency qualification test"
+   ],
+   "preserved": [
+    "business_api routes/confirmation/idempotency"
+   ]
+  },
+  "LEAD-E": {
+   "new": [],
+   "note": "No new kernel implementation this stage; virtual desktop and knowledge work consumed capacity",
+   "preserved": [
+    "ISA v2 ternary worker",
+    "kernel boot run 52036985295 success"
+   ]
+  },
+  "LEAD-F": {
+   "new": [
+    "knowledge reconciliation tool/tests/report: 367 docs, 16.5MB, 692 references, 1 exact/10 near duplicate groups, 8 unregistered refs, 18 MyCo candidates tracked"
+   ],
+   "preserved": [
+    "missing original attachment provenance"
+   ]
+  }
+ },
+ "next_priorities": [
+  "Complete 25-requirement batch and INF-027 governed qualification",
+  "Migrate unique IDE-Workspace/Poietek components functionally and resolve Universal-Bridge licensing before any deletion",
+  "Kernel-connected ISA v2 worker / AUDF",
+  "Implement file-level evidence dependency automation",
+  "MyCo candidate dedupe and original provenance"
+ ],
+ "provider_usage": {
+  "additional_spend_gbp": 0,
+  "note": "verify go_usage before next large jobs"
+ },
+ "schema": "aetherius.stage73-master-report/v1",
+ "stage": 73,
+ "tests": {
+  "aetherius_local": "targeted Stage73 suites 51 tests incl 2 skips local (TS runtime in clean runner); full validate queued/final pending",
+  "clean_runner": "58/58 cited; 34/34 automated checks",
+  "computer_use": "workflow 52044835860 success state count=2 text=Stage73",
+  "ergynth": "bridge 18 tests local (1 multiprocess skipped on iOS); remote CI 01361 success",
+  "preservation": "4/4 bundle restore/ref/count/fsck verified"
+ }
+}

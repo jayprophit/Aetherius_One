@@ -1,0 +1,69 @@
+{
+ "criteria_evaluation": {
+  "INF-004-batch2-AC1": {
+   "basis": "Clean runner executed TypeScript runtime test (Node 22 + tsx + pi-ai 0.74.2) on committed extensions/repo_batch.ts; exercised dry-run preview, secret-scan refusal, repo/branch allowlist, workspace containment, approval binding, stale-head refusal and mocked publish/ref-update; clean-runner report 52045784688 passes.",
+   "verdict": "pass"
+  },
+  "INF-004-batch2-AC2": {
+   "basis": "Cited bridge test passed in the fresh clean-runner report; TypeScript runtime command/exit evidence recorded in workflow run 52045645670 and report 52045784688.",
+   "verdict": "pass"
+  },
+  "INF-004-batch2-AC3": {
+   "basis": "Scope exclusion accepted: exporter targets allowlisted Pi-Agent/foundation-hardening branch; owner approval is a manifest digest, not cryptographic identity.",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T02:44:14Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner report 52046012633 at commit e7419766... (all 58 cited tests pass, 34/34 automated checks) + L3 automated same-family reviewer declared, not human.",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52046012633.json",
+  "clean_runner_report_sha256": "33e241b35a47fe4233e2217ed13b45641898203e693d071104b35200ee5a18a7",
+  "commit": "e7419766748e252caa15eebae1cd31fdb5d0bc55c8d04ddf257b717701ed3904",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-004.approval.json",
+   "approval_record_sha256": "64d43068aef2fef824ad4c85ca994d3f05b725fb1d91684707619aad738aa4ac",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:dc35415eb790d90e3c0f1104e9406fad46bd0313afe3fb8627edc15702f888aa",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_2.json",
+   "sha256": "ad054067487456c35657a0c64174a597e77da465bd124b3c90431efea2571691"
+  },
+  "implementation_files": {
+   ".github/workflows/independent-acceptance.yml": "fa559d6f68e854af0b6b9410291d9c0c732b852f8ed410b98081b762db27d401",
+   ".github/workflows/typescript-evidence.yml": "d89f89e829f4a4ab50d07f05725bf52d1cfed389c168408377a9f60ac948f9ec",
+   "extensions/repo_batch.ts": "608d148203ba0b558095f244f6b5204469847c326f313c8f194fb50f22124688",
+   "harness/tests/test_ts_repo_batch_runtime.py": "7a03591e94f34901665ff336e293b67375630addc82ee0c3fdfffbfcf9b78037",
+   "package.json": "91f37507229e01547f5152962c06063c6f6c9a358cd1053458021a12dd2160d0",
+   "tests-ts/repo_batch.test.ts": "c7fa642d10fcaa8bd0ddedfeac1ddefa9f35c8607368235bc67d1ee9c3a654d8"
+  },
+  "reviewer_probes": {
+   "clean_runner_all_cited_pass": true,
+   "implementation_refs_present": true,
+   "packet_flags_cleared": true
+  },
+  "runtime_versions": {
+   "node": "22.24.0",
+   "pi-ai": "0.74.2",
+   "tsx": "4.x"
+  },
+  "test_run_id": 52046012633,
+  "typescript_runtime_command": "npx --no-install tsx --test tests-ts/repo_batch.test.ts",
+  "typescript_runtime_workflow_run": 52045645670
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-004",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage73-governed-reviewer",
+  "independence_statement": "Automated reviewer inspected criteria, cited tests, implementation digests and fresh clean-runner report; same AI family declared, not human L4/L5.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 73 governed criteria/evidence review"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

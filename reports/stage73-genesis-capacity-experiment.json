@@ -1,0 +1,36 @@
+{
+ "bits_per_byte": 3.587704,
+ "checkpoint_sha256": "18c1ddfcb63c033109e28f5f29d23975e5a7e1eae262f6da682768d119837a76",
+ "checkpoint_size_bytes": 4290442,
+ "commit": "28460ead2bda5a494b13d0b9e6943fdb11f719f5",
+ "comparison": {
+  "stage71_300_steps_156480_params_perplexity": 94.1964,
+  "stage72_600_steps_156480_params_perplexity": 50.2778,
+  "stage73_300_steps_403104_params_repo_docs_perplexity": 156.2295
+ },
+ "completion_sample": "-\n\n\n-\n\n\n  \n\n\n\n\n\n  - \n\n- -\n- \n-",
+ "conclusion": "Increasing capacity and doc corpus at fixed 300 steps underperformed the smaller 300/600-step baselines; must tune optimisation/data/context rather than assume parameter scaling. Heldout text remains degraded; no production quality claim.",
+ "config": {
+  "corpus_chars": 120000,
+  "corpus_mode": "repo_docs",
+  "d_ff": 256,
+  "d_model": 96,
+  "lr": 0.0015,
+  "max_seq_len": 64,
+  "n_heads": 4,
+  "n_kv_heads": 2,
+  "n_layers": 3,
+  "seq_len": 32
+ },
+ "corpus_file_count": 19,
+ "generated_at": "2026-12-27T02:45:22Z",
+ "heldout_perplexity": 156.2295,
+ "loss_last": 5.0744,
+ "parameters": 403104,
+ "repository": "jayprophit/Genesis",
+ "schema": "aetherius.stage73-genesis-capacity-experiment/v1",
+ "scope": "controlled capacity/data experiment; qualification model only, not production",
+ "steps": 300,
+ "tokens_seen": 19200,
+ "workflow_run_id": 52044297292
+}

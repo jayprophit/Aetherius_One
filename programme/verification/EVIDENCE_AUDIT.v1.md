@@ -12,7 +12,7 @@ Population: 620 requirements · crosswalk sha256 `78d781da8066999d6f322e9ffea239
 | without_test_citation | 586 |
 | without_acceptance_criteria | 585 |
 | fully_static_clean | 28 |
-| static_defect_codes | 5 |
+| static_defect_codes | 4 |
 | requirements_with_any_static_defect | 592 |
 
 ## Static defect codes
@@ -23,7 +23,6 @@ Population: 620 requirements · crosswalk sha256 `78d781da8066999d6f322e9ffea239
 | bare_method_test_citation | 16 | INF-047, INF-049, INF-049, INF-049, INF-049, INF-064, INF-067, INF-140 |
 | implementation_symbol_missing | 9 | INF-017, INF-017, INF-024, INF-067, INF-067, INF-142, INF-142, INF-147 |
 | implementation_path_missing_or_unparsable | 1 | INF-004 |
-| no_negative_assertions_in_cited_tests | 1 | INF-004 |
 
 Static evidence-binding audit only. A missing citation is not proof of missing functionality; a valid citation is not proof of satisfaction. Dynamic verification is the clean-runner report + reviewer decision.
 

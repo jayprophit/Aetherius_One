@@ -1,52 +1,60 @@
 {
  "criteria_evaluation": {
   "INF-023-batch2-AC1": {
-   "basis": "Stage 73 citation repaired to test_round8 validate_checkpoint test; awaiting fresh clean-runner report.",
-   "verdict": "pending"
+   "basis": "Corrected citation to harness/tests/test_round8.py TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task; that test invokes harness.validation.validate_checkpoint on generated demo and asserts ready gate then tampering refusals; clean runner report 52046012633 passes.",
+   "verdict": "pass"
   },
   "INF-023-batch2-AC2": {
-   "basis": "Awaiting fresh clean-runner report including updated citation.",
-   "verdict": "pending"
+   "basis": "Cited test passed in clean-runner report 52046012633 (58/58 distinct; 34/34 automated checks).",
+   "verdict": "pass"
   },
   "INF-023-batch2-AC3": {
-   "basis": "Scope exclusion text updated in batch 2; awaiting review.",
-   "verdict": "pending"
+   "basis": "Scope exclusion accepted: continuous improvement remains human/reviewer-driven; no autonomous self-modification claimed.",
+   "verdict": "pass"
   }
  },
- "decided_at": "2026-12-27T02:25:33Z",
- "decision": "returned_for_remediation",
+ "decided_at": "2026-12-27T02:44:14Z",
+ "decision": "accepted",
  "evidence": {
-  "assurance_level": "L2",
-  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52041259730.json",
-  "clean_runner_report_sha256": "d7969df850488fde2fa99206f90e6dd92e573486c09f0e12fc6a1cfa8fca50f7",
-  "commit": "ad2630b26be64a90e611a74868f0dbe86d6345a8ce96f4b60c3e13798e100927",
+  "assurance_basis": "L2 fresh clean-runner report 52046012633 at commit e7419766... (all 58 cited tests pass, 34/34 automated checks) + L3 automated same-family reviewer declared, not human.",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52046012633.json",
+  "clean_runner_report_sha256": "33e241b35a47fe4233e2217ed13b45641898203e693d071104b35200ee5a18a7",
+  "commit": "e7419766748e252caa15eebae1cd31fdb5d0bc55c8d04ddf257b717701ed3904",
   "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-023.approval.json",
+   "approval_record_sha256": "2e93ec80457b7a9ee3ff87261c6782dec5b43f07a812dad6a1ba3722ebd6de03",
+   "approval_type": "OWNER-DELEGATED",
    "criteria_digest": "sha256:2d9203efc738fba9fd06c0a48b730d85b57e5df578e340c960b1b015efa885ce",
    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_2.json",
    "sha256": "ad054067487456c35657a0c64174a597e77da465bd124b3c90431efea2571691"
   },
   "implementation_files": {
-   "harness/validation.py": "ffcda5a653ac4a12dce38c32d3a5b699744184a5f0c7ae55976bcc4c82c4cb3c"
+   "harness/crosswalk.py": "99413924938edf4246c25480ccf43c9f2cfafac61e346c1df3e6a4207dc088ca",
+   "harness/tests/test_round8.py": "b971daf8002fd623d4a5c52935aef47f51b8754dc6e7bf5801abf93c28efac01",
+   "harness/validation.py": "ffcda5a653ac4a12dce38c32d3a5b699744184a5f0c7ae55976bcc4c82c4cb3c",
+   "registry/REQUIREMENT_CROSSWALK.json": "78d781da8066999d6f322e9ffea239f6482a954c201496c09c0660aea2435e43"
   },
-  "test_run_id": 52041259730
+  "reviewer_probes": {
+   "clean_runner_all_cited_pass": true,
+   "implementation_refs_present": true,
+   "packet_flags_cleared": true
+  },
+  "test_run_id": 52046012633
  },
- "findings": [
-  "Prior citation exercised budget recovery rather than validate_checkpoint."
- ],
+ "findings": [],
  "outstanding_conditions": [],
- "remediation": [
-  "Cite test_round8.TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task and rerun clean runner report."
- ],
+ "remediation": [],
  "requirement_id": "INF-023",
  "reviewer": {
   "conflicts": [
    "same AI system as implementing agent family (declared; not human)"
   ],
   "human": false,
-  "identity": "pi-stage72-blocker-elimination-reviewer",
-  "independence_statement": "Existing Stage 72 decision preserved as returned pending governed criteria/citation repair.",
+  "identity": "pi-stage73-governed-reviewer",
+  "independence_statement": "Automated reviewer inspected criteria, cited tests, implementation digests and fresh clean-runner report; same AI family declared, not human L4/L5.",
   "kind": "automated-agent-reviewer",
-  "session": "Stage 72 return; superseded by Stage 73 criteria batch 2"
+  "session": "Stage 73 governed criteria/evidence review"
  },
  "schema": "aetherius.acceptance-decision/v1"
 }

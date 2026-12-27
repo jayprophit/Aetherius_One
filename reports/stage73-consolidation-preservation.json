@@ -1,0 +1,182 @@
+{
+ "assets": {
+  "Genesis-Model.bundle": {
+   "bytes": 543621,
+   "sha256": "aaa99211df1644576c7fbdc840590568805c0d3181b4624479df28738f5d54e1"
+  },
+  "Genesis-Model.metadata.json": {
+   "bytes": 8057,
+   "sha256": "e6c19fc71cb2bbfcf1947ad0d5c37ff23c5e51b58d9c12348d85021534e56e02"
+  },
+  "Genesis-Model.refs.txt": {
+   "bytes": 560,
+   "sha256": "de1d40fcadfb2b7da458a8a31cca7cc91784fe5df18c662b066bf3c387f23071"
+  },
+  "Genesis-Model.tree.json": {
+   "bytes": 39858,
+   "sha256": "827bbfc3973995a183af21928f37915f60eae6fc865dded8501e9e3357c35917"
+  },
+  "IDE-Workspace.bundle": {
+   "bytes": 55545906,
+   "sha256": "55bc5a7a2dd670a0e4dd4cba495027bdb2017598a404e3d20a95b3b76c3dbea0"
+  },
+  "IDE-Workspace.metadata.json": {
+   "bytes": 43464,
+   "sha256": "57ac2f660b7b8e1b284284ac622f5821083ab9f9cf1b4d45ec60612f44053ec5"
+  },
+  "IDE-Workspace.refs.txt": {
+   "bytes": 1126,
+   "sha256": "6e4e6635c3814c16f0b45c2eb3a3e059eb1cdc538c663e856c0b7ab2c9637624"
+  },
+  "IDE-Workspace.tree.json": {
+   "bytes": 88512,
+   "sha256": "6f2a4f9dc2d3ca2777cec02e25eaa190745ed2c4fcbff18c131619c502921108"
+  },
+  "Poietek.bundle": {
+   "bytes": 30010086,
+   "sha256": "a54deeaef0cb6b4b2e9436577412e019e763c8fd15c32399762d72a643872251"
+  },
+  "Poietek.metadata.json": {
+   "bytes": 676017,
+   "sha256": "a99fbd411d209dc9a420379935414834c8a0cb681ee5b3b764246968523a9a1c"
+  },
+  "Poietek.refs.txt": {
+   "bytes": 4062,
+   "sha256": "f0f1aded6ab629e8f5ce313a30aa09b75bc0b7a07d34fa2284b02f01462600c2"
+  },
+  "Poietek.tree.json": {
+   "bytes": 334380,
+   "sha256": "69776f45984a621de99f7734e22f9b6a6c1adeb4f65b12a2cba5ded85ea85b10"
+  },
+  "Universal-Bridge.bundle": {
+   "bytes": 7331478,
+   "sha256": "c5a002fd5d7f8cfe3247f8b47cdc15ee8e1a9f6d5fef58907c5ec27684c4e2ec"
+  },
+  "Universal-Bridge.metadata.json": {
+   "bytes": 308150,
+   "sha256": "5932b706e704cc57281665897259638320e32eb5258cce706d9e92e3330e6aff"
+  },
+  "Universal-Bridge.refs.txt": {
+   "bytes": 1582,
+   "sha256": "a95d2ef9f41fc741ee3f470ab85c29b35b8263f31287df78763f157e551d5c9f"
+  },
+  "Universal-Bridge.tree.json": {
+   "bytes": 51363,
+   "sha256": "f12a541ab3401413e78ab04f5bf24f13a25424c32ec961d52abcb1baff17d210"
+  }
+ },
+ "errors": [],
+ "generated_at": "2026-12-27T02:37:33Z",
+ "repositories": {
+  "Genesis-Model": {
+   "bundle": "Genesis-Model.bundle",
+   "bundle_bytes": 543621,
+   "bundle_sha256": "aaa99211df1644576c7fbdc840590568805c0d3181b4624479df28738f5d54e1",
+   "commit_count": 93,
+   "default_branch": "main",
+   "errors": [],
+   "fsck_returncode": 0,
+   "lfs_pointer_count": 0,
+   "metadata": "Genesis-Model.metadata.json",
+   "metadata_counts": {
+    "branches": 7,
+    "issues": 0,
+    "pulls": 0,
+    "releases": 0,
+    "tags": 0
+   },
+   "name": "Genesis-Model",
+   "ref_count": 7,
+   "refs_file": "Genesis-Model.refs.txt",
+   "restore_verified": true,
+   "restored_commit_count": 93,
+   "restored_ref_count": 7,
+   "tree_inventory": "Genesis-Model.tree.json",
+   "tree_status": 200,
+   "wiki_bundle": null
+  },
+  "IDE-Workspace": {
+   "bundle": "IDE-Workspace.bundle",
+   "bundle_bytes": 55545906,
+   "bundle_sha256": "55bc5a7a2dd670a0e4dd4cba495027bdb2017598a404e3d20a95b3b76c3dbea0",
+   "commit_count": 111,
+   "default_branch": "master",
+   "errors": [],
+   "fsck_returncode": 0,
+   "lfs_pointer_count": 0,
+   "metadata": "IDE-Workspace.metadata.json",
+   "metadata_counts": {
+    "branches": 12,
+    "issues": 1,
+    "pulls": 1,
+    "releases": 0,
+    "tags": 0
+   },
+   "name": "IDE-Workspace",
+   "ref_count": 14,
+   "refs_file": "IDE-Workspace.refs.txt",
+   "restore_verified": true,
+   "restored_commit_count": 111,
+   "restored_ref_count": 14,
+   "tree_inventory": "IDE-Workspace.tree.json",
+   "tree_status": 200,
+   "wiki_bundle": null
+  },
+  "Poietek": {
+   "bundle": "Poietek.bundle",
+   "bundle_bytes": 30010086,
+   "bundle_sha256": "a54deeaef0cb6b4b2e9436577412e019e763c8fd15c32399762d72a643872251",
+   "commit_count": 224,
+   "default_branch": "main",
+   "errors": [],
+   "fsck_returncode": 0,
+   "lfs_pointer_count": 0,
+   "metadata": "Poietek.metadata.json",
+   "metadata_counts": {
+    "branches": 22,
+    "issues": 18,
+    "pulls": 18,
+    "releases": 0,
+    "tags": 0
+   },
+   "name": "Poietek",
+   "ref_count": 56,
+   "refs_file": "Poietek.refs.txt",
+   "restore_verified": true,
+   "restored_commit_count": 224,
+   "restored_ref_count": 56,
+   "tree_inventory": "Poietek.tree.json",
+   "tree_status": 200,
+   "wiki_bundle": null
+  },
+  "Universal-Bridge": {
+   "bundle": "Universal-Bridge.bundle",
+   "bundle_bytes": 7331478,
+   "bundle_sha256": "c5a002fd5d7f8cfe3247f8b47cdc15ee8e1a9f6d5fef58907c5ec27684c4e2ec",
+   "commit_count": 58,
+   "default_branch": "main",
+   "errors": [],
+   "fsck_returncode": 0,
+   "lfs_pointer_count": 0,
+   "metadata": "Universal-Bridge.metadata.json",
+   "metadata_counts": {
+    "branches": 8,
+    "issues": 8,
+    "pulls": 8,
+    "releases": 0,
+    "tags": 1
+   },
+   "name": "Universal-Bridge",
+   "ref_count": 21,
+   "refs_file": "Universal-Bridge.refs.txt",
+   "restore_verified": true,
+   "restored_commit_count": 58,
+   "restored_ref_count": 21,
+   "tree_inventory": "Universal-Bridge.tree.json",
+   "tree_status": 200,
+   "wiki_bundle": null
+  }
+ },
+ "schema": "aetherius.retiring-preservation/v1",
+ "tag": "preservation-retiring-repos-2026-12-27"
+}

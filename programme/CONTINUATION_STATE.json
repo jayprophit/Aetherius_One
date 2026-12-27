@@ -1,17 +1,17 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T02:04:56Z",
- "session": "Stage 72 \u2014 INF-149 genuine two-host qualification and INF-049 accepted (32/620); Ergynth bridge integrated; blocker register; continue Stage 73",
+ "generated_at": "2026-12-27T02:45:22Z",
+ "session": "Stage 73 \u2014 acceptance 34/620 (INF-004/INF-023 accepted); Xvfb computer-use qualified; consolidation preservation release verified (4 bundles, 17 assets); Genesis-Model 22 files migrated; retirement gates pending",
  "repository_heads": {
-  "Aetherius_One": "pending Stage 72 report commit",
-  "Genesis": "43153c0e424cae42beac56b89dfc476051f5dffd",
+  "Aetherius_One": "pending Stage 73 report/decision commit",
+  "Genesis": "fbd47d7afd659630db13a3b31c110ea0d359477c",
   "Aetherius-OS": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
   "Agent-Bridge": "5c700d658454 (last observed)",
   "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
   "Genesis-Model": "b5a66df26582",
   "IDE-Workspace": "f6ae5725defb",
   "note": "re-verify remote heads before acting; other agents move branches",
-  "Ergynth": "ea202a169492fa1468a3f365e29e167238832cccbb2a47b374b300a96d9dbf8f"
+  "Ergynth": "01361ec38a321e5cc41c452b1ee62f9003da339a4d183ce142c181f494e6bcb2"
  },
  "acceptance": {
   "accepted": [
@@ -67,11 +67,10 @@
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
   "python3 tools/acceptance_review.py --check",
-  "python3 -m unittest harness.tests.test_distributed_leases harness.tests.test_targeted_requirement_slice",
-  "Ergynth bridge: cd app/bridge && python3 -m unittest test_business_integration test_business_journey test_http",
-  "Genesis qualification workflow input steps=600 result check",
-  "go_usage monitor; maintain \u00a30 spend",
-  "resolve INF-004/023/027; next criteria batch; MyCo; native computer use"
+  "Ergynth: cd app/bridge && python3 -m unittest test_business_multiprocess test_business_integration test_business_journey test_http",
+  "python3 tools/evidence_audit.py",
+  "python3 tools/consolidation_preserve.py (CI only)",
+  "resolve INF-027; execute next 25 batch; migrate unique components before deletion"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -644,7 +643,7 @@
   "accepted_total": 30,
   "additional_spend_gbp": 0
  },
- "stage": 72,
+ "stage": 73,
  "stage72_delivery": {
   "accepted_total": 32,
   "newly_accepted": [
@@ -668,5 +667,20 @@
   "genesis_600_run": 52041470648,
   "genesis_600_perplexity": 50.2778,
   "genesis_600_checkpoint_sha256": "f01904788d00ef76cd84d701391c435a964f41a893f9c5384f9b074dcbd373eb"
+ },
+ "stage73_delivery": {
+  "accepted_total": 34,
+  "newly_accepted": [
+   "INF-004",
+   "INF-023"
+  ],
+  "clean_runner_run": 52046012633,
+  "computer_use_run": 52044835860,
+  "preservation_run": 52045419568,
+  "preservation_release": "https://github.com/jayprophit/Aetherius_One/releases/tag/preservation-retiring-repos-2026-12-27",
+  "consolidation_registry": "programme/consolidation/STAGE73_RETIREMENT_REGISTRY.json",
+  "genesis_migration_commit": "fbd47d7afd659630db13a3b31c110ea0d359477c",
+  "ergynth_commit": "01361ec38a321e5cc41c452b1ee62f9003da339a4d183ce142c181f494e6bcb2",
+  "additional_spend_gbp": 0
  }
 }

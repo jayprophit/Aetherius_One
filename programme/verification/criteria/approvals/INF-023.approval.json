@@ -1,0 +1,76 @@
+{
+ "schema": "aetherius.criteria-approval/v1",
+ "requirement_id": "INF-023",
+ "approval_type": "OWNER-DELEGATED",
+ "approved_at": "2026-12-27T02:42:27Z",
+ "approved_by": {
+  "identity": "pi-stage73-consolidation-approver",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "authority": "Owner standing authorisation Stage 72/73: delegated approval of qualifying technical criteria.",
+ "criteria_digest": "sha256:2d9203efc738fba9fd06c0a48b730d85b57e5df578e340c960b1b015efa885ce",
+ "criteria_document": {
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_2.json",
+  "sha256": "ad054067487456c35657a0c64174a597e77da465bd124b3c90431efea2571691",
+  "document_status": "Stage 73 governed criteria under standing authorisation"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-023-batch2-AC1",
+   "text": "AC-1: The cited test exercises harness/validation.py:validate_checkpoint, demonstrating checkpoint gate acceptance and refusal after patch or staging tampering."
+  },
+  {
+   "id": "INF-023-batch2-AC2",
+   "text": "AC-2: Every cited test executes and passes in the recorded clean-runner runtime at the bound commit."
+  },
+  {
+   "id": "INF-023-batch2-AC3",
+   "text": "AC-3: Known limitation is accepted as a scope exclusion: improvement remains human/reviewer-driven and no autonomous self-modification is claimed."
+  }
+ ],
+ "criterion_count": 3,
+ "not_owner_personal_review": true,
+ "policy_checks": {
+  "1_preserves_owner_intent": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "2_preserves_or_strengthens_function": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "3_no_silent_scope_removal": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "4_measurable_reproducible": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "5_positive_negative_boundary_tests": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "6_security_safety_privacy_integrity": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "7_integration_dependency_requirements": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "8_provenance_version_history": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "9_assurance_scrutiny": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  },
+  "10_no_unauthorised_spend_or_objective_change": {
+   "ok": true,
+   "basis": "Stage 73 standing owner authorisation; governed batch-2 criteria and clean-runner evidence reviewed"
+  }
+ }
+}

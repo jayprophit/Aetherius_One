@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.evidence-audit/v1",
- "generated_at": "2026-12-27T02:23:50Z",
+ "generated_at": "2026-12-27T02:44:39Z",
  "population": 620,
  "crosswalk_sha256": "78d781da8066999d6f322e9ffea239f6482a954c201496c09c0660aea2435e43",
  "note": "Static evidence-binding audit only. A missing citation is not proof of missing functionality; a valid citation is not proof of satisfaction. Dynamic verification is the clean-runner report + reviewer decision.",
@@ -13,7 +13,7 @@
   "without_test_citation": 586,
   "without_acceptance_criteria": 585,
   "fully_static_clean": 28,
-  "static_defect_codes": 5,
+  "static_defect_codes": 4,
   "requirements_with_any_static_defect": 592
  },
  "defect_counts": {
@@ -57,12 +57,6 @@
    ]
   },
   "implementation_path_missing_or_unparsable": {
-   "count": 1,
-   "examples": [
-    "INF-004"
-   ]
-  },
-  "no_negative_assertions_in_cited_tests": {
    "count": 1,
    "examples": [
     "INF-004"
@@ -131,8 +125,7 @@
    "impl_refs": 1,
    "test_citations": 1,
    "static_defects": [
-    "implementation_path_missing_or_unparsable",
-    "no_negative_assertions_in_cited_tests"
+    "implementation_path_missing_or_unparsable"
    ]
   },
   {
