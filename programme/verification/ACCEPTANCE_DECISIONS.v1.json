@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-decisions/v1",
- "generated_at": "2026-12-27T13:52:27Z",
+ "generated_at": "2026-12-27T13:53:47Z",
  "packets_schema": "aetherius.acceptance-review-packets/v1",
  "reports_registry": [
   {
@@ -251,6 +251,27 @@
     "distinct_tests_passed": 65,
     "distinct_tests_failed": 0,
     "requirements_automated_checks_passed": 43,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52118501238.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+   "sha256": "e2e2f0bc3c1618c852add194f5acd4c60271facd11c7c041e3c2bb627e94c4b0",
+   "run_id": 52118501238,
+   "commit": "29316dc89a5989d054520c4e28746e8e91fde1e55a3f17b8d7519701ea6bdb78",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 75,
+    "distinct_tests_passed": 75,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 44,
     "requirements_automated_checks_failed": 0,
     "requirements_accepted": 0
    }

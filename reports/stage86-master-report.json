@@ -1,0 +1,54 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 86,
+ "date": "2026-12-27T13:58:00Z",
+ "baseline_commit": "bec20bb17d5864fdeaf9e4118788b27adb6568d1862afbf8c0eb92df56ed0f7a",
+ "implementation_commit": "29316dc89a5989d054520c4e28746e8e91fde1e55a3f17b8d7519701ea6bdb78",
+ "status": "S86-F001 transactional migration recovery and S86-F002 INF-027 evidence reconciliation implemented and clean-runner qualified; original acceptance unchanged at 43/620",
+ "workstreams": {
+  "S86-F001_transactional_migration": {
+   "status": "FIXED_AND_QUALIFIED",
+   "implementation": [
+    "Migration writes durable sanitized migration state (original sanitized envelopes, migrated outputs, quarantine outputs, outcomes) into a 0600 SQLite journal before replacing output files",
+    "Output publication order is quarantine first then active queue using atomic temp+fsync+replace; every retry replays the journal until both are published, then state is removed",
+    "Corrupt or invalid migration state fails safely with migration_state_corrupt and leaves active queue untouched",
+    "Sensitive approvals remain quarantined and never auto-replayed; every original action gets an outcome",
+    "Stage 83 to Stage 85 version-aware reauthorisation and credential removal semantics preserved"
+   ],
+   "fault_injection_tests": ["interrupted quarantine write then retry recovery", "interrupted queue write then retry recovery", "restart recovery from prepared state", "corrupt state safe refusal"],
+   "qualification_run_id": 52118501151,
+   "qualification_conclusion": "success",
+   "tests": "10/10 cross-device tests in clean runner"
+  },
+  "S86-F002_evidence_reconciliation": {
+   "status": "IMPLEMENTED_AND_REQUALIFIED",
+   "changes": [
+    "INF-027 crosswalk updated from not_implemented/design_only placeholder to partial/self-tested with 5 implementation AST references and 10 test citations",
+    "Known limitations and outstanding blockers updated: native iPadOS/Android clients, hardware-backed credential storage, production transport, physical-device qualification",
+    "Requirements tracking register updated with partial implementation/test evidence while independent_verification remains false and acceptance remains unaccepted",
+    "Historical acceptance decisions preserved; INF-023 crosswalk digest rebound; derived review packets and acceptance register regenerated",
+    "Clean-runner report 52118501238: 75/75 tests passed, 44/44 requirements automated checks passed; INF-027 automated checks pass with 10 cited tests and remains awaiting reviewer/unaccepted"
+   ],
+   "programme_wide_audit": "All 620 crosswalk records checked for mapped reference validity and design-only status with cited tests; 0 mapped-reference/status discrepancies remain; 576 unmapped records not claimed implemented. Report: reports/stage86-requirement-evidence-reconciliation.json"
+  }
+ },
+ "acceptance": {
+  "accepted": 43,
+  "total": 620,
+  "percent": 6.94,
+  "delta_this_stage": 0,
+  "awaiting_review": 1,
+  "awaiting_review_ids": ["INF-027"],
+  "stale_decisions": 0,
+  "invalid_decisions": 0,
+  "note": "INF-027 implementation evidence is now truthful and its automated checks pass, but it remains unaccepted because native clients, hardware-backed credentials, production transport and physical-device qualification are outstanding."
+ },
+ "not_completed": [
+  "Ergynth AI runtime reuse interface not implemented in Stage 86",
+  "Genuine AI feature-level engineering on Inventory/Project Research Manager not implemented",
+  "Batch-3/Batch-5 acceptance acceleration not advanced; 43/620 unchanged",
+  "Native companions, Hive Mind adapters, IDE/Poietek/Universal-Bridge functional absorption, source retirement, kernel/AUDF, Genesis, MAT, Agent-Bridge not advanced"
+ ],
+ "additional_expenditure_gbp": 0,
+ "assurance": {"clean_runner_runs": {"cross_device": 52118501151, "acceptance_checks": 52118501238}, "not_claimed": ["human review", "INF-027 acceptance", "completion of other workstreams"]}
+}
