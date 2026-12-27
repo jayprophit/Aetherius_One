@@ -1,0 +1,19 @@
+{
+ "schema": "aetherius.blocker-register/v1",
+ "stage": 81,
+ "date": "2026-12-27T11:42:00Z",
+ "baseline_stage": 80,
+ "blockers": [
+  {"id": "BLK-031", "title": "Project & Research Manager authentication", "status": "RESOLVED", "evidence": "run 52102888467, 44/44 checks; report reports/stage81-secure-project-qualification.json", "resolution": "shared generated auth integrated, regex defect fixed, full qualification green"},
+  {"id": "BLK-011", "title": "Universal-Bridge functional absorption", "status": "OPEN", "detail": "130 unique components outstanding; no source deletion"},
+  {"id": "BLK-014", "title": "Poietek functional absorption", "status": "OPEN", "detail": "890 unique components outstanding; no source deletion"},
+  {"id": "BLK-029", "title": "Canonical absorption / retirement of Poietek, Universal-Bridge, IDE-Workspace", "status": "IN_PROGRESS", "detail": "Stage 81 corrected IDE-Workspace destination to Aetherius-OS; only workspace_state functionally migrated and qualified; 289 components remapped pending; retirement gates not met"},
+  {"id": "BLK-030", "title": "Genuine feature-level AI change engine", "status": "OPEN", "detail": "still only bounded replace_text; inventory equipment location feature not implemented"},
+  {"id": "BLK-027", "title": "Integrated IDE environment / multi-project registry / visual editor", "status": "OPEN", "detail": "not implemented beyond workspace_state state module; cannot claim IDE completion"},
+  {"id": "BLK-016", "title": "Batch-3 pending requirements", "status": "OPEN", "detail": "20 pending: INF-006,007,009,010,011,012,013,014,015,018,019,020,021,029,030,031,033,034,035,036"},
+  {"id": "BLK-006", "title": "INF-027 cross-device requirement", "status": "OPEN", "detail": "root requirement still needs exact recovery and resolution; no implementation qualified"},
+  {"id": "BLK-032", "title": "Four Hive Mind per-project runtime adapters", "status": "OPEN", "detail": "only shared two-node federation protocol qualified; adapters not implemented"},
+  {"id": "BLK-019", "title": "AUDF and booted-kernel ISA v2 execution", "status": "OPEN", "detail": "host-harness ISA v2 qualification only; booted kernel execution not qualified"},
+  {"id": "BLK-033", "title": "Repository retirement source preservation completeness", "status": "OPEN", "detail": "existing Stage73 release bundle exists; verify all three source repos current history/branches/tags/releases/issues included before any deletion"}
+ ]
+}

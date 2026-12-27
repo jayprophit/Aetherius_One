@@ -1,0 +1,60 @@
+{
+ "authority": "owner directive superseding Stage 79 for IDE-Workspace only",
+ "canonical_absorption_evidence": {
+  "commit": "2b6d13efcd6035090fa80f7cc77ab6d4ff3226df",
+  "path": "absorbed/ide_workspace/workspace_state.ts",
+  "qualification": "success",
+  "repo": "jayprophit/Aetherius-OS",
+  "test": "absorbed/ide_workspace/workspace_state.test.ts",
+  "workflow_run_id": 52102041528
+ },
+ "compatibility_consumer": {
+  "paths": [
+   "ide/workspace_state.ts",
+   "tests-ts/workspace_state.test.ts"
+  ],
+  "repo": "jayprophit/Aetherius_One",
+  "status": "retained as consumer, not canonical"
+ },
+ "components_updated": 289,
+ "decisions": {
+  "Genesis-Model": {
+   "canonical_destination": "Genesis",
+   "reason": "unchanged",
+   "source_retirement": "completed Stage 74 (verified 404)"
+  },
+  "IDE-Workspace": {
+   "absorbed_path": "absorbed/ide_workspace",
+   "canonical_destination": "Aetherius-OS",
+   "reason": "owner directive Stage 81",
+   "source_retirement": "gated; not deleted"
+  },
+  "Poietek": {
+   "absorbed_path": "absorbed/poietek",
+   "canonical_destination": "Aetherius-OS",
+   "reason": "unchanged Stage 79",
+   "source_retirement": "gated; not deleted"
+  },
+  "Universal-Bridge": {
+   "absorbed_path": "absorbed/universal_bridge",
+   "canonical_destination": "Aetherius-OS",
+   "reason": "unchanged Stage 79",
+   "source_retirement": "gated; not deleted"
+  }
+ },
+ "destination_counts": {
+  "Aetherius-OS": 1401,
+  "Genesis": 139
+ },
+ "non_claims": [
+  "no additional IDE-Workspace components functionally integrated beyond workspace_state at this correction",
+  "source repos not deleted"
+ ],
+ "prior_ledger_sha256": "02edde1b48af27e0fc8562a2624907d3ea8fae698155cf09634c099e3850bda0",
+ "recorded_at": "2026-12-27T11:40:12Z",
+ "schema": "aetherius.destination-correction/v1",
+ "stage": 81,
+ "supersedes": [
+  "Stage79 Aetherius_One destination for IDE-Workspace"
+ ]
+}
