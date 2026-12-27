@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory Equipment Manager</title><style>
+:root{--bg:#f5f2ea;--card:#fffdf8;--ink:#1e2a32;--muted:#5c6b73;--accent:#0f6b63;--line:#d9d4c8;--danger:#a3322a;--warn:#a05a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#103b38;color:#f3f0e6;padding:18px 20px}header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+main{max-width:1180px;margin:0 auto;padding:18px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(16,59,56,.06)}
+h2{font-size:1.05rem;margin:0 0 10px}label{display:block;font-size:.85rem;color:var(--muted);margin:8px 0 3px}
+input,textarea,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:74px;resize:vertical}button{border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:650;cursor:pointer;margin-top:10px}
+button.secondary{background:#e7eee9;color:var(--ink)}button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.meta{font-size:.82rem;color:var(--muted)}.error{color:var(--danger);margin-top:8px}.ok{color:var(--accent)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.78rem;background:#e7eee9}.low{background:#f6d7b0;color:#6a3300}.hidden{display:none}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 4px;font-size:.9rem}
+</style></head><body><header><h1>Inventory Equipment Manager</h1><p>Inventory dashboard, equipment register, audit-ready movement history and low-stock alerts.</p></header>
+<main>
+<section class="card" aria-labelledby="dash-title"><h2 id="dash-title">Inventory dashboard</h2><div id="dashboard"><p class="meta">Loading…</p></div>
+<h2 style="margin-top:14px">Low-stock items</h2><div id="low-list"></div></section>
+<section class="card" aria-labelledby="cat-title"><h2 id="cat-title">Categories</h2>
+<form id="category-form"><label for="category-name">Category name</label><input id="category-name" maxlength="80" required placeholder="e.g. Sensors"><button type="submit" id="create-category">Add category</button><div id="category-msg" class="meta" role="status"></div></form>
+<div id="category-list"></div></section>
+<section class="card" aria-labelledby="item-title"><h2 id="item-title">Register equipment / item</h2>
+<form id="item-form"><label for="item-name">Item name</label><input id="item-name" maxlength="160" required>
+<div class="row"><div><label for="item-sku">SKU</label><input id="item-sku" maxlength="64" required></div><div><label for="item-category">Category</label><select id="item-category" required></select></div></div>
+<div class="row"><div><label for="item-qty">Quantity</label><input id="item-qty" type="number" min="0" value="0" required></div><div><label for="item-low">Low-stock threshold</label><input id="item-low" type="number" min="0" value="2" required></div><div><label for="item-unit">Unit</label><input id="item-unit" value="units" maxlength="20"></div></div>
+<button type="submit" id="create-item">Register item</button><div id="item-msg" class="meta" role="status"></div></form></section>
+<section class="card" aria-labelledby="items-title"><h2 id="items-title">Items, search and stock movements</h2>
+<form id="filter-form" class="row"><input id="search-q" placeholder="Search name, SKU or unit" aria-label="Search items"><select id="filter-category" aria-label="Filter category"><option value="">All categories</option></select><label style="display:flex;align-items:center;gap:6px;margin:0"><input id="filter-low" type="checkbox" style="width:auto"> Low stock only</label><button type="submit" class="secondary" id="apply-filter">Apply filters</button></form>
+<div id="item-list"></div>
+<div id="movement-panel" class="hidden"><h2 style="margin-top:14px" id="movement-title">Record stock movement</h2>
+<form id="movement-form"><input type="hidden" id="movement-item-id"><label for="movement-delta">Delta (positive add / negative remove)</label><input id="movement-delta" type="number" value="1" required>
+<label for="movement-reason">Reason</label><input id="movement-reason" maxlength="200" required placeholder="Purchase, issue, calibration..." ><div class="row"><button type="submit" id="record-movement">Record movement</button><button type="button" class="secondary" id="cancel-movement">Close</button></div><div id="movement-msg" class="meta" role="status"></div></form></div>
+</section>
+</main><script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, options={}) { const res = await fetch(path,{headers:{'Content-Type':'application/json'},...options}); const data = await res.json().catch(()=>({error:'invalid response'})); if(!res.ok) throw new Error(data.error||('HTTP '+res.status)); return data; }
+let categories = [];
+async function loadCategories() {
+  const d = await api('/api/categories'); categories = d.categories;
+  $('category-list').innerHTML = categories.length ? categories.map(c=>`<div class="project"><strong>${esc(c.name)}</strong> <span class="meta">${esc(c.created_at)}</span></div>`).join('') : '<p class="meta">No categories yet.</p>';
+  const opts = categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  $('item-category').innerHTML = opts;
+  const cur = $('filter-category').value; $('filter-category').innerHTML = '<option value="">All categories</option>' + opts; $('filter-category').value = cur;
+}
+async function loadDashboard() {
+  const d = await api('/api/dashboard'); const s = d.summary;
+  $('low-list').innerHTML = d.low_stock_items.length ? d.low_stock_items.map(i=>`<div class="project"><strong>${esc(i.name)}</strong> <span class="badge low">LOW ${i.quantity}/${i.low_stock_threshold} ${esc(i.unit)}</span> <span class="meta">${esc(i.category_name)} · ${esc(i.sku)}</span></div>`).join('') : '<p class="meta">No low-stock items.</p>';
+  $('dashboard').innerHTML = `<div class="project"><div><strong>${s.item_count}</strong> items · <strong>${s.total_units}</strong> total units · <strong>${s.category_count}</strong> categories</div><div class="meta">Low stock alerts: ${s.low_stock_count}</div></div>`;
+}
+async function loadItems() {
+  const params = new URLSearchParams(); const q=$('search-q').value.trim(); if(q) params.set('q',q);
+  if($('filter-category').value) params.set('category_id',$('filter-category').value); if($('filter-low').checked) params.set('low_stock','true');
+  const d = await api('/api/items?'+params.toString());
+  $('item-list').innerHTML = d.items.length ? d.items.map(i=>`<article class="project" data-item-id="${i.id}"><strong>${esc(i.name)}</strong> <span class="badge ${i.low_stock?'low':''}">${i.low_stock?'LOW STOCK':'IN STOCK'}</span>
+    <div class="meta">SKU ${esc(i.sku)} · ${esc(i.category_name)} · quantity ${i.quantity} ${esc(i.unit)} · threshold ${i.low_stock_threshold}</div>
+    <button class="secondary open-movement" data-id="${i.id}" data-name="${esc(i.name)}">Stock movement</button></article>`).join('') : '<p class="meta">No matching items.</p>';
+  document.querySelectorAll('.open-movement').forEach(b=>b.addEventListener('click',()=>{ $('movement-panel').classList.remove('hidden'); $('movement-item-id').value=b.dataset.id; $('movement-title').textContent='Record stock movement — '+b.dataset.name; $('movement-reason').focus(); }));
+}
+async function refresh(){ await loadCategories(); await loadDashboard(); await loadItems(); }
+$('category-form').addEventListener('submit', async (e)=>{e.preventDefault(); try{ await api('/api/categories',{method:'POST',body:JSON.stringify({name:$('category-name').value})}); $('category-form').reset(); $('category-msg').textContent='Category added.'; $('category-msg').className='ok'; await refresh(); }catch(err){$('category-msg').textContent=err.message;$('category-msg').className='error';}});
+$('item-form').addEventListener('submit', async (e)=>{e.preventDefault(); try{ const d=await api('/api/items',{method:'POST',body:JSON.stringify({name:$('item-name').value,sku:$('item-sku').value,category_id:Number($('item-category').value),quantity:Number($('item-qty').value),low_stock_threshold:Number($('item-low').value),unit:$('item-unit').value})}); $('item-msg').textContent='Item registered: '+d.item.name; $('item-msg').className='ok'; $('item-name').value=''; $('item-sku').value=''; await refresh(); }catch(err){$('item-msg').textContent=err.message;$('item-msg').className='error';}});
+$('filter-form').addEventListener('submit', async (e)=>{e.preventDefault(); try{await loadItems();}catch(err){alert(err.message);}});
+$('movement-form').addEventListener('submit', async (e)=>{e.preventDefault(); const id=$('movement-item-id').value; try{ const d=await api('/api/items/'+id+'/movements',{method:'POST',body:JSON.stringify({delta:Number($('movement-delta').value),reason:$('movement-reason').value})}); $('movement-msg').textContent='Movement recorded; new quantity '+d.item.quantity; $('movement-msg').className='ok'; $('movement-delta').value='1'; $('movement-reason').value=''; await refresh(); }catch(err){$('movement-msg').textContent=err.message;$('movement-msg').className='error';}});
+$('cancel-movement').addEventListener('click',()=>$('movement-panel').classList.add('hidden'));
+refresh().catch(e=>{ $('dashboard').innerHTML='<p class="error">'+esc(e.message)+'</p>'; });
+</script></body></html>

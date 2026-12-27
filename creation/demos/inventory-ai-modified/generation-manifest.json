@@ -1,0 +1,253 @@
+{
+ "files": {
+  "README.md": {
+   "bytes": 651,
+   "sha256": "93f535a29a9aea036ebe0d25895b5df04289a90efbe1f705da7f62812d65bc7e"
+  },
+  "backend/db.py": {
+   "bytes": 8308,
+   "sha256": "7077bbe1075b814a726b7ef661e347195ec25f909d2065a535e818a899ac6c3e"
+  },
+  "backend/server.py": {
+   "bytes": 4908,
+   "sha256": "a88cdf08dfe7862cf6137c12269d4a3f21feb40014a5fbcff23be3bfb8bb99fc"
+  },
+  "static/index.html": {
+   "bytes": 9909,
+   "sha256": "b5da1f227e5c98f9bad81b7b1928c3705982976dc2266afe7aff5295357bd79d"
+  }
+ },
+ "generated_at": "2026-12-27T10:12:33Z",
+ "generator_version": "stage79-inventory-equipment-manager-v1",
+ "schema": "aetherius.generation-manifest/v1",
+ "spec": {
+  "acceptance_criteria": [
+   "Create/list categories and items with category assignment and unique constraints",
+   "Record stock additions/removals transactionally; refuse negative stock",
+   "Compute low-stock flags and dashboard summaries from persisted data",
+   "Search/filter items by text, category and low-stock status",
+   "Persist state across backend restart",
+   "Responsive browser UI performs real operations"
+  ],
+  "ai_generated_source": false,
+  "app_type": "inventory-equipment-manager",
+  "authentication": {
+   "included": false,
+   "public_deployment_allowed": false
+  },
+  "business_rules": [
+   "stock movement delta must be a non-zero integer",
+   "stock removal cannot make quantity negative (transactional refusal)",
+   "item is low-stock when quantity <= low_stock_threshold",
+   "SKU and category names are unique",
+   "category deletion is restricted while referenced"
+  ],
+  "entities": {
+   "categories": [
+    "id",
+    "name",
+    "created_at"
+   ],
+   "items": [
+    "id",
+    "name",
+    "sku",
+    "category_id",
+    "quantity",
+    "low_stock_threshold",
+    "unit",
+    "created_at",
+    "updated_at"
+   ],
+   "stock_movements": [
+    "id",
+    "item_id",
+    "delta",
+    "reason",
+    "created_at"
+   ]
+  },
+  "generation_mode": "deterministic_template_from_idea_plan",
+  "generator_version": "stage79-inventory-equipment-manager-v1",
+  "idea": "Build an inventory and equipment management application that allows users to register equipment, assign categories, track quantities, record stock movements, identify low-stock items and view an inventory dashboard.",
+  "idea_plan_id": "IDEA-D588E8CEE4F4",
+  "name": "Inventory Equipment Manager",
+  "pages": [
+   "inventory-dashboard",
+   "items-and-movements"
+  ],
+  "planning_source": {
+   "acceptance_criteria": [
+    "Every deliverable is executable/editable and traceable to the original idea",
+    "Tests/evidence are recorded; unverified feasibility or physical claims remain unverified"
+   ],
+   "assumptions": [
+    "interpretation is a draft until the user confirms scope; no external action has been executed"
+   ],
+   "audience": "inventory teams",
+   "capability_mapping": [
+    {
+     "capability": "creation.idea-intake",
+     "id": "UCR-005",
+     "status": "candidate_mapping_requires_validation"
+    },
+    {
+     "capability": "software.application-build",
+     "id": "UCR-010",
+     "status": "candidate_mapping_requires_validation"
+    },
+    {
+     "capability": "software.backend-data",
+     "id": "UCR-011",
+     "status": "candidate_mapping_requires_validation"
+    },
+    {
+     "capability": "design.ui-ux",
+     "id": "UCR-014",
+     "status": "candidate_mapping_requires_validation"
+    }
+   ],
+   "constraints": [],
+   "created_at": "2026-12-27T10:12:33Z",
+   "deliverables": [
+    "working frontend",
+    "backend API",
+    "persistent data model",
+    "build/test evidence",
+    "deployment configuration",
+    "authentication and authorisation",
+    "database schema and migrations"
+   ],
+   "external_actions_executed": false,
+   "feasibility": {
+    "requires_evidence": true,
+    "verdict": "not_yet_assessed"
+   },
+   "functional_requirements": [
+    "Build an inventory and equipment management application that allows users to register equipment, assign categories, track quantities, record stock movements, identify low-stock items and view an inventory dashboard"
+   ],
+   "intent": "Build an inventory and equipment management application that allows users to register equipment, assign categories, track quantities, record stock movements, identify low-stock items and view an inventory dashboard.",
+   "missing_information": [
+    "more specific functional requirements",
+    "explicit scope and success criteria"
+   ],
+   "mode": "applications",
+   "mode_basis": "explicit",
+   "nonfunctional_requirements": [],
+   "original_idea": "Build an inventory and equipment management application that allows users to register equipment, assign categories, track quantities, record stock movements, identify low-stock items and view an inventory dashboard.",
+   "plan_id": "IDEA-D588E8CEE4F4",
+   "provider_independent": true,
+   "risks": [
+    "requirements may be ambiguous until clarified",
+    "external claims and feasibility require evidence, not model assertion",
+    "security/privacy controls require testing",
+    "deployment provider may require authorisation or credentials"
+   ],
+   "schema": "aetherius.idea-plan/v1",
+   "status": "draft_editable_plan",
+   "work_packages": [
+    {
+     "acceptance_criterion": "requirements are explicit, traceable and free of unverified assumptions",
+     "id": "WP-01",
+     "phase": "requirements",
+     "status": "proposed",
+     "title": "Clarify intent, audience, constraints and measurable acceptance criteria"
+    },
+    {
+     "acceptance_criterion": "design maps each requirement to components and risks",
+     "id": "WP-02",
+     "phase": "design",
+     "status": "proposed",
+     "title": "Design architecture, data flow, safety/security boundaries and interfaces"
+    },
+    {
+     "acceptance_criterion": "user journeys pass executable UI/API tests",
+     "id": "WP-03",
+     "phase": "build",
+     "status": "proposed",
+     "title": "Implement frontend and user workflows"
+    },
+    {
+     "acceptance_criterion": "API/database tests pass and secrets are not embedded",
+     "id": "WP-04",
+     "phase": "build",
+     "status": "proposed",
+     "title": "Implement backend, persistence, auth and validation"
+    },
+    {
+     "acceptance_criterion": "tests pass with failures and limitations recorded; no fabricated evidence",
+     "id": "WP-05",
+     "phase": "testing",
+     "status": "proposed",
+     "title": "Execute automated, security, accessibility and recovery tests"
+    },
+    {
+     "acceptance_criterion": "reviewed artifacts are publishable and portable without vendor lock-in",
+     "id": "WP-06",
+     "phase": "release",
+     "status": "proposed",
+     "title": "Package exports, deployment/safety review and traceable release evidence"
+    }
+   ]
+  },
+  "relationships": [
+   {
+    "from": "items.category_id",
+    "on_delete": "restrict",
+    "to": "categories.id",
+    "type": "many_to_one"
+   },
+   {
+    "from": "stock_movements.item_id",
+    "on_delete": "cascade",
+    "to": "items.id",
+    "type": "many_to_one"
+   }
+  ],
+  "routes": [
+   {
+    "method": "GET",
+    "path": "/api/health"
+   },
+   {
+    "method": "GET",
+    "path": "/api/dashboard"
+   },
+   {
+    "method": "GET",
+    "path": "/api/categories"
+   },
+   {
+    "method": "POST",
+    "path": "/api/categories"
+   },
+   {
+    "method": "GET",
+    "path": "/api/items"
+   },
+   {
+    "method": "POST",
+    "path": "/api/items"
+   },
+   {
+    "method": "GET",
+    "path": "/api/items/{id}"
+   },
+   {
+    "method": "POST",
+    "path": "/api/items/{id}/movements"
+   }
+  ],
+  "schema": "aetherius.application-spec/v1",
+  "validation": {
+   "category_name": "1..80 unique",
+   "delta": "non-zero integer",
+   "item_name": "1..160",
+   "low_stock_threshold": "integer >= 0",
+   "quantity": "integer >= 0",
+   "reason": "1..200",
+   "sku": "1..64 unique"
+  }
+ },
+ "user_modification_policy": "refuses silent overwrite; regeneration uses three-way conflict detection"
+}
