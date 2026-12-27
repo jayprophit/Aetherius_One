@@ -1,0 +1,76 @@
+{
+ "schema": "aetherius.criteria-approval/v1",
+ "requirement_id": "INF-349",
+ "approval_type": "OWNER-DELEGATED",
+ "approved_at": "2026-12-27T12:27:34Z",
+ "approved_by": {
+  "identity": "pi-stage82-acceptance-approver",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "authority": "Owner standing authorisation Stage 82: delegated approval of qualifying technical criteria.",
+ "criteria_digest": "sha256:8abe7738be8f4c5bcec014bea4ca952aa07a10be39fab717f1c8003f80cb3f08",
+ "criteria_document": {
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_4.json",
+  "sha256": "911ff9f33cf5904b05a352cab78b3f98dcaf38399dbbe376430c8d32441498ba",
+  "document_status": "Stage 82 governed criteria"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-349-batch4-AC1",
+   "text": "AC-1: Generated application authentication enforces PBKDF2 password hashing, duplicate-account conflict, invalid-credential refusal, session authentication, CSRF validation, per-object ownership, RBAC admin denial for regular users and logout revocation."
+  },
+  {
+   "id": "INF-349-batch4-AC2",
+   "text": "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit and both generated application qualification workflows report all checks passing."
+  },
+  {
+   "id": "INF-349-batch4-AC3",
+   "text": "AC-3: Scope exclusion accepted: generated application-layer controls (auth, session, CSRF, RBAC, ownership, validation, headers, rate-limit code path) only; production TLS, hosting, distributed rate limiting and independent penetration test are not claimed. Public deployment remains forbidden."
+  }
+ ],
+ "criterion_count": 3,
+ "not_owner_personal_review": true,
+ "policy_checks": {
+  "1_preserves_owner_intent": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  },
+  "2_preserves_or_strengthens_function": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  },
+  "3_no_silent_scope_removal": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  },
+  "4_measurable_reproducible": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  },
+  "5_positive_negative_boundary_tests": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  },
+  "6_security_safety_privacy_integrity": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  },
+  "7_integration_dependency_requirements": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  },
+  "8_provenance_version_history": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  },
+  "9_assurance_scrutiny": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  },
+  "10_no_unauthorised_spend_or_objective_change": {
+   "ok": true,
+   "basis": "Stage 82 standing owner authorisation; batch-4 criteria and clean-runner evidence reviewed"
+  }
+ }
+}

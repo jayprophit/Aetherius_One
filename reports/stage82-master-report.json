@@ -1,0 +1,45 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 82,
+ "date": "2026-12-27T12:35:00Z",
+ "status": "measurable acceptance progress: four scoped requirements advanced through clean-runner checks and L3 automated review; no claim that broader programme is complete",
+ "acceptance": {
+  "baseline_accepted": 39,
+  "newly_accepted": 4,
+  "accepted": 43,
+  "total": 620,
+  "percent": 6.94,
+  "new_requirement_ids": ["INF-098", "INF-349", "INF-356", "INF-393"],
+  "clean_runner_run_id": 52108282767,
+  "clean_runner_commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+  "clean_runner_result": "65/65 distinct cited tests passed; 43/43 requirements automated checks passed",
+  "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+  "criteria_batch": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_4.json"
+ },
+ "accepted_scope": {
+  "INF-098": "Generated application change-set rollback and checkpoint restore with data preservation; runtime model/distributed rollback excluded.",
+  "INF-349": "Generated application-layer controls: PBKDF2 login, duplicate and invalid credential refusal, sessions, CSRF, object ownership, RBAC denial, logout revocation; production hosting/TLS/pen-test excluded and public deployment still refused.",
+  "INF-356": "AutonomyRuntime control-loop circuit breakers: retry bound, stagnation strategy change, mandatory-gate blocking, governance bypass refusal.",
+  "INF-393": "Automated security regression tests: revoked/expired sessions, login rate-limit lockout, secret redaction, forged token refusal; broader security test programme excluded."
+ },
+ "assurance": {
+  "level": "L3 automated same-family reviewer, declared not human",
+  "evidence": "Batch-4 approval records, decision records with criteria/implementation/report digests, clean-runner report 52108282767, replay-validated by tools/acceptance_review.py --check (0 stale, 0 invalid, active_accepted 43).",
+  "not_claimed": ["human review", "production security certification", "complete acceptance of remaining 577 requirements"]
+ },
+ "stage81_baseline_preserved": {
+  "inventory_auth": "run 52100800065 success; 46/46 checks",
+  "project_research_manager_auth": "run 52102888467 success; 44/44 checks",
+  "ide_workspace_correction": "run 52102041528 success; Aetherius-OS commit 2b6d13efcd6035090fa80f7cc77ab6d4ff3226df"
+ },
+ "remaining_p0": [
+  "INF-027 cross-device communication: exact original requirement remains blocked on native iPad UI and Android companion; no protocol implementation claimed as complete in Stage 82",
+  "genuine AI feature-level engineering change engine: bounded replace_text remains; equipment location feature not implemented",
+  "four independent Hive Mind runtime adapters not implemented",
+  "batch-3 pending 20 requirements remain; mapping/implementation/acceptance audit continues",
+  "Poietek 890 and Universal-Bridge 130 unique components not functionally migrated; IDE-Workspace only first canonical component absorbed",
+  "source repositories not deleted; retirement gates unmet"
+ ],
+ "additional_expenditure_gbp": 0,
+ "integrity": ["No fabricated acceptance; each new decision is digest-bound to clean-runner report and implementation files.", "No repository deleted.", "Public deployment remains refused."]
+}

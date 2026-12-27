@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-review-packets/v1",
- "generated_at": "2026-12-27T09:40:51Z",
+ "generated_at": "2026-12-27T12:27:46Z",
  "reports_registry": [
   {
    "file": "ACCEPTANCE_CHECKS_51942915696.json",
@@ -232,9 +232,30 @@
     "requirements_automated_checks_failed": 0,
     "requirements_accepted": 0
    }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52108282767.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+   "sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+   "run_id": 52108282767,
+   "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 65,
+    "distinct_tests_passed": 65,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 43,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
   }
  ],
- "count": 40,
+ "count": 44,
  "packets": [
   {
    "requirement_id": "INF-001",
@@ -309,10 +330,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -328,7 +349,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -404,10 +426,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -423,7 +445,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -520,10 +543,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -539,7 +562,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -602,10 +626,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -621,7 +645,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -690,10 +715,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -709,7 +734,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -778,10 +804,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -797,7 +823,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -859,10 +886,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -878,7 +905,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -957,10 +985,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -976,7 +1004,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1052,10 +1081,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1071,7 +1100,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1140,10 +1170,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1159,7 +1189,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1236,10 +1267,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1255,7 +1286,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1343,10 +1375,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1362,7 +1394,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1456,10 +1489,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1475,7 +1508,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1526,7 +1560,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1605,10 +1640,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1624,7 +1659,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1686,10 +1722,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1705,7 +1741,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1767,10 +1804,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1786,7 +1823,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1855,10 +1893,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1874,7 +1912,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -1973,10 +2012,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 4,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -1992,7 +2031,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2061,10 +2101,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2080,7 +2120,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2170,10 +2211,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2189,7 +2230,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2251,10 +2293,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2270,7 +2312,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2357,10 +2400,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2376,7 +2419,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2438,10 +2482,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2457,7 +2501,97 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
+   ],
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-098",
+   "name": "Capability rollback",
+   "evidence_status_in_registry": "implemented_evidence_pending_acceptance",
+   "integration_status": "clean_runner_qualified_pending_review",
+   "known_limitations": [
+    "Generated app change-set/checkpoint rollback only."
+   ],
+   "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_4.json",
+    "document_sha256": "911ff9f33cf5904b05a352cab78b3f98dcaf38399dbbe376430c8d32441498ba",
+    "criteria": [
+     {
+      "id": "INF-098-batch4-AC1",
+      "text": "AC-1: Failed generated-application capability changes roll back to the pre-change state, restore checkpoints, are idempotent, and preserve application data directories."
+     },
+     {
+      "id": "INF-098-batch4-AC2",
+      "text": "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit."
+     },
+     {
+      "id": "INF-098-batch4-AC3",
+      "text": "AC-3: Scope exclusion accepted: generated application file/change-set and checkpoint rollback only; runtime model-weight or distributed transaction rollback are not claimed."
+     }
+    ],
+    "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
+    "criteria_document_status": "Stage 82 delegated technical approval under standing owner authorisation"
+   },
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-098.approval.json",
+    "sha256": "ccab2efb6927a028e103e30681b38ab5daf52bbf5f57c4786b21064414ffcb52",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:866adefb66bdb77177752c6c988c2d07cd83de9b181f34d94eff1fd3978322c0",
+    "approved_at": "2026-12-27T12:27:34Z",
+    "approved_by": "pi-stage82-acceptance-approver"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/app_change_manager.py:restore_checkpoint",
+     "path": "harness/app_change_manager.py",
+     "symbol": "restore_checkpoint",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/tests/test_stage82_acceptance.py:TestCapabilityRollbackAcceptance",
+     "path": "harness/tests/test_stage82_acceptance.py",
+     "symbol": "TestCapabilityRollbackAcceptance",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_stage82_acceptance.py",
+     "cited_as": "TestCapabilityRollbackAcceptance.test_capability_rollback_and_checkpoint_restore",
+     "resolved_node": "TestCapabilityRollbackAcceptance.test_capability_rollback_and_checkpoint_restore",
+     "resolution": "class_qualified",
+     "assert_calls": 38,
+     "assert_raises_calls": 13,
+     "negative_named_test_methods": 0,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json",
+    "ACCEPTANCE_CHECKS_51956486753.json",
+    "ACCEPTANCE_CHECKS_52029397537.json",
+    "ACCEPTANCE_CHECKS_52041083993.json",
+    "ACCEPTANCE_CHECKS_52041259730.json",
+    "ACCEPTANCE_CHECKS_52045784688.json",
+    "ACCEPTANCE_CHECKS_52046012633.json",
+    "ACCEPTANCE_CHECKS_52085805270.json",
+    "ACCEPTANCE_CHECKS_52088933010.json",
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2519,10 +2653,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2538,7 +2672,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2608,10 +2743,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2627,7 +2762,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2707,10 +2843,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2726,7 +2862,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2795,10 +2932,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2814,7 +2951,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -2910,10 +3048,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -2929,7 +3067,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3026,10 +3165,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -3045,7 +3184,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3124,10 +3264,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -3143,7 +3283,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3231,10 +3372,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -3250,7 +3391,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3338,10 +3480,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -3357,7 +3499,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3426,10 +3569,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 1,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -3445,7 +3588,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3517,10 +3661,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -3536,7 +3680,193 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
+   ],
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-349",
+   "name": "Application security",
+   "evidence_status_in_registry": "implemented_evidence_pending_acceptance",
+   "integration_status": "clean_runner_qualified_pending_review",
+   "known_limitations": [
+    "Generated application-layer controls only; public deployment refused."
+   ],
+   "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_4.json",
+    "document_sha256": "911ff9f33cf5904b05a352cab78b3f98dcaf38399dbbe376430c8d32441498ba",
+    "criteria": [
+     {
+      "id": "INF-349-batch4-AC1",
+      "text": "AC-1: Generated application authentication enforces PBKDF2 password hashing, duplicate-account conflict, invalid-credential refusal, session authentication, CSRF validation, per-object ownership, RBAC admin denial for regular users and logout revocation."
+     },
+     {
+      "id": "INF-349-batch4-AC2",
+      "text": "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit and both generated application qualification workflows report all checks passing."
+     },
+     {
+      "id": "INF-349-batch4-AC3",
+      "text": "AC-3: Scope exclusion accepted: generated application-layer controls (auth, session, CSRF, RBAC, ownership, validation, headers, rate-limit code path) only; production TLS, hosting, distributed rate limiting and independent penetration test are not claimed. Public deployment remains forbidden."
+     }
+    ],
+    "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
+    "criteria_document_status": "Stage 82 delegated technical approval under standing owner authorisation"
+   },
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-349.approval.json",
+    "sha256": "3ebecfd47c2b2767a20e0963baa3a1e81e97fdffed790e7b6ce8f8628690104c",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:8abe7738be8f4c5bcec014bea4ca952aa07a10be39fab717f1c8003f80cb3f08",
+    "approved_at": "2026-12-27T12:27:34Z",
+    "approved_by": "pi-stage82-acceptance-approver"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/generated_auth_source.py:AUTH_SOURCE",
+     "path": "harness/generated_auth_source.py",
+     "symbol": "AUTH_SOURCE",
+     "present": true,
+     "how": "ast_assignment"
+    },
+    {
+     "ref": "harness/app_security.py:authorize",
+     "path": "harness/app_security.py",
+     "symbol": "authorize",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/tests/test_stage82_acceptance.py:TestApplicationSecurityAcceptance",
+     "path": "harness/tests/test_stage82_acceptance.py",
+     "symbol": "TestApplicationSecurityAcceptance",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_stage82_acceptance.py",
+     "cited_as": "TestApplicationSecurityAcceptance.test_application_security_controls",
+     "resolved_node": "TestApplicationSecurityAcceptance.test_application_security_controls",
+     "resolution": "class_qualified",
+     "assert_calls": 38,
+     "assert_raises_calls": 13,
+     "negative_named_test_methods": 0,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json",
+    "ACCEPTANCE_CHECKS_51956486753.json",
+    "ACCEPTANCE_CHECKS_52029397537.json",
+    "ACCEPTANCE_CHECKS_52041083993.json",
+    "ACCEPTANCE_CHECKS_52041259730.json",
+    "ACCEPTANCE_CHECKS_52045784688.json",
+    "ACCEPTANCE_CHECKS_52046012633.json",
+    "ACCEPTANCE_CHECKS_52085805270.json",
+    "ACCEPTANCE_CHECKS_52088933010.json",
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
+   ],
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-356",
+   "name": "Agent circuit breakers",
+   "evidence_status_in_registry": "implemented_evidence_pending_acceptance",
+   "integration_status": "clean_runner_qualified_pending_review",
+   "known_limitations": [
+    "Runtime control-loop circuit breakers only."
+   ],
+   "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_4.json",
+    "document_sha256": "911ff9f33cf5904b05a352cab78b3f98dcaf38399dbbe376430c8d32441498ba",
+    "criteria": [
+     {
+      "id": "INF-356-batch4-AC1",
+      "text": "AC-1: AutonomyRuntime blocks retry after three failed attempts, requires strategy change after five stagnant attempts, refuses advancement with missing mandatory gates, rejects governance bypass/spend escalation and raises on unknown tasks."
+     },
+     {
+      "id": "INF-356-batch4-AC2",
+      "text": "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit."
+     },
+     {
+      "id": "INF-356-batch4-AC3",
+      "text": "AC-3: Scope exclusion accepted: runtime control-loop circuit breakers only; hardware circuit breakers and external provider-side breaker integration are not claimed."
+     }
+    ],
+    "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
+    "criteria_document_status": "Stage 82 delegated technical approval under standing owner authorisation"
+   },
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-356.approval.json",
+    "sha256": "5f590786e32d8907916b883d68bdb8c39c3c36fc0874d2d493e71f67e646235d",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:407ebd14b4d345893c57d70d96931693d1df31212c334ce95290e92cced2c0bc",
+    "approved_at": "2026-12-27T12:27:34Z",
+    "approved_by": "pi-stage82-acceptance-approver"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/autonomy_protocol.py:AutonomyRuntime",
+     "path": "harness/autonomy_protocol.py",
+     "symbol": "AutonomyRuntime",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/tests/test_stage82_acceptance.py:TestAgentCircuitBreakerAcceptance",
+     "path": "harness/tests/test_stage82_acceptance.py",
+     "symbol": "TestAgentCircuitBreakerAcceptance",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_stage82_acceptance.py",
+     "cited_as": "TestAgentCircuitBreakerAcceptance.test_agent_circuit_breakers",
+     "resolved_node": "TestAgentCircuitBreakerAcceptance.test_agent_circuit_breakers",
+     "resolution": "class_qualified",
+     "assert_calls": 38,
+     "assert_raises_calls": 13,
+     "negative_named_test_methods": 0,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json",
+    "ACCEPTANCE_CHECKS_51956486753.json",
+    "ACCEPTANCE_CHECKS_52029397537.json",
+    "ACCEPTANCE_CHECKS_52041083993.json",
+    "ACCEPTANCE_CHECKS_52041259730.json",
+    "ACCEPTANCE_CHECKS_52045784688.json",
+    "ACCEPTANCE_CHECKS_52046012633.json",
+    "ACCEPTANCE_CHECKS_52085805270.json",
+    "ACCEPTANCE_CHECKS_52088933010.json",
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3625,10 +3955,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -3644,7 +3974,97 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
+   ],
+   "automated_flags": []
+  },
+  {
+   "requirement_id": "INF-393",
+   "name": "Security regression testing",
+   "evidence_status_in_registry": "implemented_evidence_pending_acceptance",
+   "integration_status": "clean_runner_qualified_pending_review",
+   "known_limitations": [
+    "Auth/session/secret regression controls only."
+   ],
+   "criteria": {
+    "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_4.json",
+    "document_sha256": "911ff9f33cf5904b05a352cab78b3f98dcaf38399dbbe376430c8d32441498ba",
+    "criteria": [
+     {
+      "id": "INF-393-batch4-AC1",
+      "text": "AC-1: Security regression tests cover revoked and expired session refusal, login rate-limit lockout, secret redaction, forged token refusal and rate-limit enforcement in generated auth."
+     },
+     {
+      "id": "INF-393-batch4-AC2",
+      "text": "AC-2: The cited test passes in the authoritative clean-runner report at the bound commit."
+     },
+     {
+      "id": "INF-393-batch4-AC3",
+      "text": "AC-3: Scope exclusion accepted: automated regression coverage for implemented auth/session/secret controls only; full enterprise security test programme and penetration testing are not claimed."
+     }
+    ],
+    "criteria_status": "APPROVED (Stage 82 delegated technical approval under standing owner authorisation)",
+    "criteria_document_status": "Stage 82 delegated technical approval under standing owner authorisation"
+   },
+   "delegated_criteria_approval": {
+    "path": "programme/verification/criteria/approvals/INF-393.approval.json",
+    "sha256": "a69f5de47647db5c1d224e026f898bb9b8158b157b428c6a1b44c0eb54f80a1d",
+    "approval_type": "OWNER-DELEGATED",
+    "criteria_digest": "sha256:c1ef78cf46293125bd4622a7e0f2c2c6f30adb0daeccb1eae46df33af697daae",
+    "approved_at": "2026-12-27T12:27:34Z",
+    "approved_by": "pi-stage82-acceptance-approver"
+   },
+   "implementation_refs": [
+    {
+     "ref": "harness/app_security.py:SessionStore",
+     "path": "harness/app_security.py",
+     "symbol": "SessionStore",
+     "present": true,
+     "how": "ast_definition"
+    },
+    {
+     "ref": "harness/tests/test_stage82_acceptance.py:TestSecurityRegressionAcceptance",
+     "path": "harness/tests/test_stage82_acceptance.py",
+     "symbol": "TestSecurityRegressionAcceptance",
+     "present": true,
+     "how": "ast_definition"
+    }
+   ],
+   "cited_tests": [
+    {
+     "path": "harness/tests/test_stage82_acceptance.py",
+     "cited_as": "TestSecurityRegressionAcceptance.test_security_regressions_refused",
+     "resolved_node": "TestSecurityRegressionAcceptance.test_security_regressions_refused",
+     "resolution": "class_qualified",
+     "assert_calls": 38,
+     "assert_raises_calls": 13,
+     "negative_named_test_methods": 0,
+     "links_implementation_module": true
+    }
+   ],
+   "clean_runner": {
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "automated_checks": "pass"
+   },
+   "reports_available": [
+    "ACCEPTANCE_CHECKS_51942915696.json",
+    "ACCEPTANCE_CHECKS_51946976564.json",
+    "ACCEPTANCE_CHECKS_51956486753.json",
+    "ACCEPTANCE_CHECKS_52029397537.json",
+    "ACCEPTANCE_CHECKS_52041083993.json",
+    "ACCEPTANCE_CHECKS_52041259730.json",
+    "ACCEPTANCE_CHECKS_52045784688.json",
+    "ACCEPTANCE_CHECKS_52046012633.json",
+    "ACCEPTANCE_CHECKS_52085805270.json",
+    "ACCEPTANCE_CHECKS_52088933010.json",
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3762,10 +4182,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 3,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -3781,7 +4201,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3882,10 +4303,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -3901,7 +4322,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -3984,10 +4406,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 2,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -4003,7 +4425,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   },
@@ -4141,10 +4564,10 @@
     }
    ],
    "clean_runner": {
-    "report": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
-    "report_sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
-    "run_id": 52089385965,
-    "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+    "report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+    "report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+    "run_id": 52108282767,
+    "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
     "tests_passed": 4,
     "tests_failed": 0,
     "automated_checks": "pass"
@@ -4160,7 +4583,8 @@
     "ACCEPTANCE_CHECKS_52046012633.json",
     "ACCEPTANCE_CHECKS_52085805270.json",
     "ACCEPTANCE_CHECKS_52088933010.json",
-    "ACCEPTANCE_CHECKS_52089385965.json"
+    "ACCEPTANCE_CHECKS_52089385965.json",
+    "ACCEPTANCE_CHECKS_52108282767.json"
    ],
    "automated_flags": []
   }
