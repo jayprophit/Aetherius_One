@@ -1,0 +1,58 @@
+{
+ "approval_basis": "Owner standing authorisation; delegated technical approval",
+ "criteria": [
+  {
+   "acceptance_criteria": [
+    "AC-1: VirtualDisplayAdapter exposes real X11 interaction actions (screenshot/move/click/type/key/scroll), passes arguments as argv without shell evaluation, audits actions and refuses invalid inputs.",
+    "AC-2: Cited tests pass in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: virtual X11/Xvfb display control only; physical and multi-OS desktop execution are not qualified."
+   ],
+   "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
+   "name": "Computer-use automation",
+   "requirement_id": "INF-016"
+  },
+  {
+   "acceptance_criteria": [
+    "AC-1: MemoryStore persists documents, graph edges and citations in SQLite; search retrieves the relevant node and citations exposes graph relations.",
+    "AC-2: Cited test passes in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: local knowledge graph store only; distributed/federated graph not claimed."
+   ],
+   "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
+   "name": "Knowledge graphs",
+   "requirement_id": "INF-039"
+  },
+  {
+   "acceptance_criteria": [
+    "AC-1: CapabilityRegistry loads default tools, validates registration authority/schema/status and supports dynamic registration and inventory.",
+    "AC-2: Cited test passes in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: native live third-party backends are not required; registry and permission gate only."
+   ],
+   "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
+   "name": "Universal Capability Engine",
+   "requirement_id": "INF-069"
+  },
+  {
+   "acceptance_criteria": [
+    "AC-1: CapabilityRegistry discovers tools filtered by capability, environment and permission and rejects duplicate/unauthorised registration.",
+    "AC-2: Cited test passes in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: deterministic filtering only; semantic model-ranked discovery not claimed."
+   ],
+   "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
+   "name": "Intelligent capability discovery",
+   "requirement_id": "INF-084"
+  },
+  {
+   "acceptance_criteria": [
+    "AC-1: CapabilityRegistry.request enforces required permissions, supported environment and untrusted security boundary, rejecting invalid combinations.",
+    "AC-2: Cited test passes in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: capability-level permission gating only; OS-level resource isolation not claimed."
+   ],
+   "criteria_status": "APPROVED (Stage 76 delegated technical approval under standing owner authorisation)",
+   "name": "Granular resource permissions",
+   "requirement_id": "INF-120"
+  }
+ ],
+ "date": "2026-12-27",
+ "schema": "requirements/acceptance-criteria-batch-3/v1",
+ "scope": "Stage 76 governed criteria for 5 mapped capabilities with executable tests"
+}

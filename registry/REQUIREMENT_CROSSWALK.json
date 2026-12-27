@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 35,
+    "evidence_mapped": 40,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 585
+    "unmapped_or_unverified": 580
   },
   "evidence_note": "A mapping is partial evidence at the stated reviewed revision; it is not a claim of full implementation or operational status.",
   "mapping_round": "Continuous evidence reconciliation (partial; unmapped preserved)",
@@ -318,15 +318,33 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
+      "blocker": "physical/multi-OS desktop qualification pending; independent verification pending",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "tools/computer_use_adapter.py:VirtualDisplayAdapter"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "X11/Xvfb virtual-display control only; physical desktop and multi-OS native control not qualified"
+      ],
       "name": "Computer-use automation",
+      "next_action": "extend to full persistent development workflows",
+      "outstanding_blockers": [
+        "physical/multi-OS desktop qualification pending",
+        "independent verification pending"
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-016",
-      "test_evidence": []
+      "reviewed_source_revision": "b4fe4f2c192ff6b10343c6c3b7c6a15bb36eb1f4",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_computer_use_adapter.py",
+          "test": "AdapterTests.test_actions_are_argv_only_and_audited"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
@@ -777,15 +795,33 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
+      "blocker": "distributed knowledge graph federation pending; independent verification pending",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/memory.py:MemoryStore"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "local SQLite vector/graph memory store; no distributed knowledge graph or semantic evaluation"
+      ],
       "name": "Knowledge graphs",
+      "next_action": "connect knowledge graph to federated Hive Mind",
+      "outstanding_blockers": [
+        "distributed knowledge graph federation pending",
+        "independent verification pending"
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-039",
-      "test_evidence": []
+      "reviewed_source_revision": "b4fe4f2c192ff6b10343c6c3b7c6a15bb36eb1f4",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_roadmap_modules.py",
+          "test": "TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -1212,15 +1248,32 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
+      "blocker": "live backends and independent review pending",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/capability_registry.py:CapabilityRegistry"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "registry and permission gate only; live third-party capability backends not qualified"
+      ],
       "name": "Universal Capability Engine",
+      "next_action": "connect qualified external capability adapters",
+      "outstanding_blockers": [
+        "live backends and independent review pending"
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-069",
-      "test_evidence": []
+      "reviewed_source_revision": "b4fe4f2c192ff6b10343c6c3b7c6a15bb36eb1f4",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_stage66_universal.py",
+          "test": "CapabilityRegistryTests.test_default_inventory_and_dynamic_registration"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -1403,15 +1456,32 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
+      "blocker": "semantic ranking and external capability discovery pending",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/capability_registry.py:CapabilityRegistry"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "deterministic capability/environment/permission filtering; no semantic model-ranked discovery"
+      ],
       "name": "Intelligent capability discovery",
+      "next_action": "add ranked discovery with independent evaluation",
+      "outstanding_blockers": [
+        "semantic ranking and external capability discovery pending"
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-084",
-      "test_evidence": []
+      "reviewed_source_revision": "b4fe4f2c192ff6b10343c6c3b7c6a15bb36eb1f4",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_stage66_universal.py",
+          "test": "CapabilityRegistryTests.test_default_inventory_and_dynamic_registration"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -1799,15 +1869,32 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
+      "blocker": "OS-level resource enforcement pending",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/capability_registry.py:CapabilityRegistry"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "capability environment/permission checks only; OS-level resource isolation is not provided"
+      ],
       "name": "Granular resource permissions",
+      "next_action": "integrate capability permissions with sandbox/resource limits",
+      "outstanding_blockers": [
+        "OS-level resource enforcement pending"
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-120",
-      "test_evidence": []
+      "reviewed_source_revision": "b4fe4f2c192ff6b10343c6c3b7c6a15bb36eb1f4",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_stage66_universal.py",
+          "test": "CapabilityRegistryTests.test_request_enforces_environment_permissions_and_untrusted_boundary"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",

@@ -1,5 +1,5 @@
 {
- "baseline_sha256": "78d781da8066999d6f322e9ffea239f6482a954c201496c09c0660aea2435e43",
+ "baseline_sha256": "11cdad9939ad52a1731dcf2aed2245270bac653fa1b393e27a49429f1aacb22a",
  "candidate_requirements": {
   "INF-001": [
    "master:89"
