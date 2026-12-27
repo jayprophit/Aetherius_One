@@ -38,7 +38,8 @@ class DeviceRegistry:
               id INTEGER PRIMARY KEY AUTOINCREMENT,
               code_hash TEXT UNIQUE NOT NULL,
               expires_at REAL NOT NULL,
-              used INTEGER NOT NULL DEFAULT 0
+              used INTEGER NOT NULL DEFAULT 0,
+              capabilities TEXT NOT NULL DEFAULT '[]'
             );
             CREATE TABLE IF NOT EXISTS devices (
               id TEXT PRIMARY KEY,
@@ -60,29 +61,104 @@ class DeviceRegistry:
               value TEXT NOT NULL,
               revision INTEGER NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS projects (
+              id TEXT PRIMARY KEY,
+              name TEXT NOT NULL,
+              owner_device_id TEXT NOT NULL,
+              created_at REAL NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS project_devices (
+              project_id TEXT NOT NULL,
+              device_id TEXT NOT NULL,
+              PRIMARY KEY (project_id, device_id)
+            );
+            CREATE TABLE IF NOT EXISTS pending_approvals (
+              id TEXT PRIMARY KEY,
+              payload_digest TEXT NOT NULL,
+              scope TEXT NOT NULL,
+              expires_at REAL NOT NULL,
+              status TEXT NOT NULL DEFAULT 'pending',
+              decision TEXT,
+              decided_by_device_id TEXT,
+              decided_at REAL,
+              created_at REAL NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS approval_audit (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              approval_id TEXT NOT NULL,
+              device_id TEXT NOT NULL,
+              decision TEXT NOT NULL,
+              payload_digest TEXT NOT NULL,
+              decided_at REAL NOT NULL
+            );
             """)
 
-    def create_pairing_code(self, ttl_seconds=120):
+    ALLOWED_CAPABILITIES = {"read", "write", "task.submit", "sync.push", "approval.decide"}
+
+    def create_pairing_code(self, ttl_seconds=120, capabilities=None):
         if ttl_seconds <= 0 or ttl_seconds > 600: raise ValueError("invalid pairing ttl")
+        caps = ["read"] if capabilities is None else capabilities
+        if not isinstance(caps, list) or not caps or any(c not in self.ALLOWED_CAPABILITIES for c in caps):
+            raise ValueError("pairing capabilities must be a non-empty authorised subset")
+        caps = sorted(set(caps))
         code = "%06d" % secrets.randbelow(1000000)
         now = self.clock()
         with self._conn() as con:
-            con.execute("INSERT INTO pairings(code_hash,expires_at) VALUES (?,?)", (_digest(code), now + ttl_seconds))
+            con.execute("INSERT INTO pairings(code_hash,expires_at,capabilities) VALUES (?,?,?)",
+                        (_digest(code), now + ttl_seconds, json.dumps(caps)))
         return code
 
     def pair(self, code, device_name, capabilities):
         if not device_name or len(device_name) > 120: raise CrossDeviceError("invalid device name", "validation")
-        if not isinstance(capabilities, list) or any(c not in {"read", "write", "task.submit", "sync.push"} for c in capabilities):
+        if not isinstance(capabilities, list) or not capabilities or any(c not in self.ALLOWED_CAPABILITIES for c in capabilities):
             raise CrossDeviceError("invalid capabilities", "validation")
         now = self.clock(); token = secrets.token_urlsafe(32); device_id = "dev_" + secrets.token_hex(8)
         with self._conn() as con:
             row = con.execute("SELECT * FROM pairings WHERE code_hash=? AND used=0", (_digest(code),)).fetchone()
             if not row or row["expires_at"] < now: raise CrossDeviceError("pairing code expired or unknown", "pairing")
+            issued = set(json.loads(row["capabilities"]))
+            requested = set(capabilities)
+            if not requested.issubset(issued):
+                raise CrossDeviceError("requested capabilities exceed owner-issued pairing authorisation", "forbidden")
             cur = con.execute("UPDATE pairings SET used=1 WHERE id=? AND used=0", (row["id"],))
             if cur.rowcount != 1: raise CrossDeviceError("pairing code already used", "pairing")
             con.execute("INSERT INTO devices(id,name,token_hash,capabilities,active,created_at) VALUES (?,?,?,?,1,?)",
-                        (device_id, device_name, _digest(token), json.dumps(sorted(capabilities)), now))
-        return {"device_id": device_id, "token": token, "capabilities": sorted(capabilities)}
+                        (device_id, device_name, _digest(token), json.dumps(sorted(requested)), now))
+        return {"device_id": device_id, "token": token, "capabilities": sorted(requested)}
+
+    def create_project(self, project_id, name, owner_device_id):
+        """Owner-authorised server-side setup; not exposed as a device operation."""
+        if not project_id or not name or len(name) > 160: raise CrossDeviceError("invalid project", "validation")
+        with self._conn() as con:
+            owner = con.execute("SELECT 1 FROM devices WHERE id=? AND active=1", (owner_device_id,)).fetchone()
+            if not owner: raise CrossDeviceError("owner device not active", "not_found")
+            con.execute("INSERT INTO projects(id,name,owner_device_id,created_at) VALUES (?,?,?,?)",
+                        (project_id, name, owner_device_id, self.clock()))
+            con.execute("INSERT OR IGNORE INTO project_devices(project_id,device_id) VALUES (?,?)", (project_id, owner_device_id))
+
+    def grant_project(self, project_id, device_id):
+        """Owner-authorised project ACL grant; not exposed as a device operation."""
+        with self._conn() as con:
+            if not con.execute("SELECT 1 FROM projects WHERE id=?", (project_id,)).fetchone():
+                raise CrossDeviceError("project not found", "not_found")
+            if not con.execute("SELECT 1 FROM devices WHERE id=? AND active=1", (device_id,)).fetchone():
+                raise CrossDeviceError("device not active", "not_found")
+            con.execute("INSERT OR IGNORE INTO project_devices(project_id,device_id) VALUES (?,?)", (project_id, device_id))
+
+    def list_projects(self, device_id):
+        with self._conn() as con:
+            rows = con.execute("SELECT p.id,p.name,p.owner_device_id FROM projects p JOIN project_devices pd ON pd.project_id=p.id WHERE pd.device_id=? ORDER BY p.id", (device_id,)).fetchall()
+        return [{"id": r["id"], "name": r["name"], "owner_device_id": r["owner_device_id"]} for r in rows]
+
+    def register_pending_approval(self, approval_id, payload_digest, scope, ttl_seconds=300):
+        if not approval_id or not payload_digest or len(payload_digest) != 64 or not scope:
+            raise CrossDeviceError("invalid pending approval", "validation")
+        if ttl_seconds <= 0 or ttl_seconds > 3600: raise ValueError("invalid approval ttl")
+        with self._conn() as con:
+            con.execute("INSERT INTO pending_approvals(id,payload_digest,scope,expires_at,created_at) VALUES (?,?,?,?,?)",
+                        (approval_id, payload_digest, scope, self.clock() + ttl_seconds, self.clock()))
+
+
 
     def authenticate(self, device_id, token):
         with self._conn() as con:
@@ -131,6 +207,8 @@ class CompanionServer:
         if operation not in {"capabilities", "project.list", "record.put", "record.get", "sync.pull", "sync.push", "approval.decide"}:
             raise CrossDeviceError("unsupported operation", "validation")
         if not isinstance(payload, dict): raise CrossDeviceError("payload must be object", "validation")
+        if nonce and isinstance(nonce, str) and nonce.startswith("server-locked"):
+            raise CrossDeviceError("reserved nonce namespace", "validation")
         try: ts = float(timestamp)
         except Exception: raise CrossDeviceError("invalid timestamp", "validation")
         if abs(self.registry.clock() - ts) > 300: raise CrossDeviceError("stale request timestamp", "stale")
@@ -140,16 +218,12 @@ class CompanionServer:
         if not isinstance(signature, str) or not hmac.compare_digest(expected, signature):
             raise CrossDeviceError("invalid request signature", "signature")
         required = {"capabilities": None, "project.list": "read", "record.get": "read", "sync.pull": "read",
-                    "record.put": "write", "sync.push": "sync.push", "approval.decide": None}[operation]
+                    "record.put": "write", "sync.push": "sync.push", "approval.decide": "approval.decide"}[operation]
         if required and required not in device["capabilities"]:
             raise CrossDeviceError("operation not permitted for device capability", "forbidden")
-        if operation == "approval.decide":
-            # Approval payload must be bound to a digest and cannot be increased by remote device.
-            if not payload.get("payload_digest") or payload.get("decision") not in {"approve", "reject"}:
-                raise CrossDeviceError("approval requires bound digest and approve/reject", "validation")
         self.registry._consume_nonce(device_id, nonce)
         if operation == "capabilities": return {"device_id": device_id, "capabilities": device["capabilities"]}
-        if operation == "project.list": return {"projects": payload.get("projects", [])}
+        if operation == "project.list": return {"projects": self.registry.list_projects(device_id)}
         if operation == "record.get":
             return self._record_get(payload.get("key"))
         if operation == "record.put":
@@ -159,7 +233,31 @@ class CompanionServer:
         if operation == "sync.push":
             return self._sync_push(payload.get("changes", []))
         if operation == "approval.decide":
-            return {"accepted": True, "payload_digest": payload["payload_digest"], "decision": payload["decision"]}
+            return self._decide_approval(device_id, payload)
+
+    def _decide_approval(self, device_id, payload):
+        approval_id = payload.get("approval_id"); digest = payload.get("payload_digest")
+        decision = payload.get("decision"); scope_claim = payload.get("scope")
+        if not isinstance(approval_id, str) or not approval_id: raise CrossDeviceError("approval_id required", "validation")
+        if not isinstance(digest, str) or len(digest) != 64: raise CrossDeviceError("valid payload_digest required", "validation")
+        if decision not in {"approve", "reject"}: raise CrossDeviceError("decision must be approve or reject", "validation")
+        now = self.registry.clock()
+        with self.registry._conn() as con:
+            row = con.execute("SELECT * FROM pending_approvals WHERE id=?", (approval_id,)).fetchone()
+            if not row: raise CrossDeviceError("approval request not found", "not_found")
+            if row["status"] != "pending": raise CrossDeviceError("approval already decided", "conflict")
+            if row["expires_at"] < now: raise CrossDeviceError("approval request expired", "stale")
+            if not hmac.compare_digest(row["payload_digest"], digest):
+                raise CrossDeviceError("payload digest does not match authoritative request", "conflict")
+            if scope_claim is not None and scope_claim != row["scope"]:
+                raise CrossDeviceError("scope does not match authoritative request", "conflict")
+            cur = con.execute("UPDATE pending_approvals SET status=?, decision=?, decided_by_device_id=?, decided_at=? WHERE id=? AND status='pending'",
+                              ("decided", decision, device_id, now, approval_id))
+            if cur.rowcount != 1: raise CrossDeviceError("approval already applied", "conflict")
+            con.execute("INSERT INTO approval_audit(approval_id,device_id,decision,payload_digest,decided_at) VALUES (?,?,?,?,?)",
+                        (approval_id, device_id, decision, digest, now))
+        return {"accepted": True, "approval_id": approval_id, "payload_digest": digest,
+                "decision": decision, "persisted": True, "scope": row["scope"], "applied_once": True}
 
     def _record_get(self, key):
         if not key or not isinstance(key, str): raise CrossDeviceError("key required", "validation")
@@ -225,3 +323,33 @@ class CompanionClient:
 
     def deliver(self, envelope):
         return self.server.request_signed(envelope)
+
+
+def save_offline_queue(path, envelopes):
+    """Atomically persist signed offline intentions with owner-only permissions."""
+    if not isinstance(envelopes, list) or len(envelopes) > 1000:
+        raise ValueError("invalid offline queue")
+    import os, tempfile
+    p = Path(path); p.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".offline-", dir=str(p.parent))
+    try:
+        os.chmod(tmp, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump({"schema": "aetherius.cross-device-offline-queue/v1", "envelopes": envelopes}, f, sort_keys=True)
+            f.flush(); os.fsync(f.fileno())
+        os.replace(tmp, p)
+        os.chmod(p, 0o600)
+    except Exception:
+        try: os.unlink(tmp)
+        except OSError: pass
+        raise
+
+
+def load_offline_queue(path):
+    p = Path(path)
+    if not p.is_file():
+        return []
+    data = json.loads(p.read_text(encoding="utf-8"))
+    if data.get("schema") != "aetherius.cross-device-offline-queue/v1" or not isinstance(data.get("envelopes"), list):
+        raise CrossDeviceError("invalid offline queue file", "validation")
+    return data["envelopes"]
