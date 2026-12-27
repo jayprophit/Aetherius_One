@@ -19716,20 +19716,22 @@
    "component_id": "RET-UNIVERSA-0081",
    "component_type": "source",
    "dedupe_status": "unique_migration_pending",
-   "destination_path": "migrations/universal-bridge/include/ubridge/core/protocol_capabilities.hpp",
+   "destination_commit": "25f855080f2ce994141b328119f144fbe3a2b0fe",
+   "destination_path": "native/universal_bridge/include/ubridge/core/protocol_capabilities.hpp",
    "destination_repository": "Agent-Bridge",
+   "disposition": "migrated_and_integrated",
    "historical_preservation": "preservation workflow in progress",
    "independent_verification": false,
-   "integration_status": "not_integrated",
-   "license": "NOASSERTION",
-   "license_review_required": true,
-   "migration_status": "migration_pending",
+   "integration_status": "native_cpp17_compiled_tested",
+   "license": "AGPL-3.0-owner-consolidation-decision",
+   "license_review_required": false,
+   "migration_status": "migrated_and_integrated",
    "original_branch": "main",
    "original_content_sha": "8b2b3983f1c345397e8b4e9b05b125b61ba47ba2",
    "original_path": "include/ubridge/core/protocol_capabilities.hpp",
    "original_repository": "Universal-Bridge",
    "original_tree_ref": "c7be53bfbd03206daaac39194fe0c44e24032519",
-   "test_status": "not_tested"
+   "test_status": "native_cpp_tests_pass_and_python_to_cpp_probe_pass_run_52086047481"
   },
   {
    "component_id": "RET-UNIVERSA-0082",
@@ -20720,20 +20722,22 @@
    "component_id": "RET-UNIVERSA-0133",
    "component_type": "source",
    "dedupe_status": "unique_migration_pending",
-   "destination_path": "migrations/universal-bridge/src/core/protocol_capabilities.cpp",
+   "destination_commit": "25f855080f2ce994141b328119f144fbe3a2b0fe",
+   "destination_path": "native/universal_bridge/src/core/protocol_capabilities.cpp",
    "destination_repository": "Agent-Bridge",
+   "disposition": "migrated_and_integrated",
    "historical_preservation": "preservation workflow in progress",
    "independent_verification": false,
-   "integration_status": "not_integrated",
-   "license": "NOASSERTION",
-   "license_review_required": true,
-   "migration_status": "migration_pending",
+   "integration_status": "native_cpp17_compiled_tested",
+   "license": "AGPL-3.0-owner-consolidation-decision",
+   "license_review_required": false,
+   "migration_status": "migrated_and_integrated",
    "original_branch": "main",
    "original_content_sha": "e1d84ce88ce83c080f17805ba4f09e097dccb56e",
    "original_path": "src/core/protocol_capabilities.cpp",
    "original_repository": "Universal-Bridge",
    "original_tree_ref": "c7be53bfbd03206daaac39194fe0c44e24032519",
-   "test_status": "not_tested"
+   "test_status": "native_cpp_tests_pass_and_python_to_cpp_probe_pass_run_52086047481"
   },
   {
    "component_id": "RET-UNIVERSA-0134",
@@ -29513,7 +29517,7 @@
   "Poietek": "not_deleted_pending_retirement_gates",
   "Universal-Bridge": "not_deleted_pending_retirement_gates"
  },
- "generated_at": "2026-12-27T03:03:37Z",
+ "generated_at": "2026-12-27T09:11:49Z",
  "policy": "No source discarded. Every blob accounted; unique components require functional migration, integration, tests, independent verification, licence resolution and restoration test before deletion.",
  "preservation_release": {
   "asset_count": 17,
@@ -29547,7 +29551,7 @@
   }
  ],
  "schema": "aetherius.repository-consolidation-registry/v1",
- "stage": 74,
+ "stage": 76,
  "summaries": {
   "Genesis-Model": {
    "blockers": [],
@@ -29650,9 +29654,9 @@
   },
   "Universal-Bridge": {
    "blockers": [
-    "native C++ application/platform/plugin components not functionally migrated",
-    "complete per-file rights validation for third-party references still required before distribution",
-    "independent verification and no-runtime-dependency check pending"
+    "remaining 130 unique Universal-Bridge components (native core/platform/plugins/tooling/docs) not yet functionally migrated",
+    "per-file provenance/license audit for remaining native files pending",
+    "independent verification/retirement gate pending"
    ],
    "branch": "main",
    "bundle_bytes": 7331478,
@@ -29662,21 +29666,21 @@
    "conflicting_superseded": 7,
    "duplicate_content_elsewhere": 3,
    "exact_duplicate_existing": 7,
-   "functional_integration_pct": 5.1,
+   "functional_integration_pct": 6.37,
    "historical_preservation": "git_bundle_restore_verified+metadata+tree+refs",
-   "integrated_count": 8,
+   "integrated_count": 10,
    "lfs_pointer_count": 0,
    "license_decision": "universal_bridge/LICENSE_DECISION.md",
    "licensing_status": "resolved_owner_controlled_for_consolidation",
-   "migrated_count": 8,
+   "migrated_count": 10,
    "preservation_pct": 100.0,
    "preserved_history_status": "verified_release_asset",
    "ref_count": 21,
    "retirement_readiness_pct": 0,
    "retirement_status": "not_deleted_retirement_gates_incomplete",
-   "tested_count": 8,
+   "tested_count": 10,
    "tree_sha": "c7be53bfbd03206daaac39194fe0c44e24032519",
-   "unique_integrated_of_140": 5.71,
+   "unique_integrated_of_140": 7.14,
    "unique_migration_pending": 140,
    "unique_pending": 140
   }

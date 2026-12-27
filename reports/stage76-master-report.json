@@ -1,0 +1,216 @@
+{
+ "acceptance": {
+  "after": 39,
+  "batch3_pending_work_packages": 20,
+  "before": 34,
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52085805270.json",
+  "clean_runner_run": 52085805270,
+  "clean_runner_summary": {
+   "distinct_tests_passed": 61,
+   "distinct_tests_run": 61,
+   "requirements_automated_checks_failed": 0,
+   "requirements_automated_checks_passed": 39
+  },
+  "criteria_total": 40,
+  "inf027": "unresolved; not included in batch3 acceptance",
+  "newly_accepted": [
+   "INF-016",
+   "INF-039",
+   "INF-069",
+   "INF-084",
+   "INF-120"
+  ],
+  "percent": 6.29,
+  "population": 620,
+  "remaining": 581
+ },
+ "baseline_verification": {
+  "Aetherius-OS": "e8c76b9dc30d0436db6def37f3f3883f56d62d86",
+  "Aetherius_One": "36916f686e38dd0b388230e69164c6c997c3c8089113c5c5e6d3c931931cff7a",
+  "Agent-Bridge": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+  "Ergynth": "eea6d530556508968930c90279427450359a94e0c5824f78b70f0f32210e7839",
+  "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
+  "acceptance_before": 34,
+  "retired_before": [
+   "Genesis-Model"
+  ],
+  "spend_gbp": 0
+ },
+ "batch3_25": {
+  "accepted": 5,
+  "processed": 25,
+  "report": "reports/stage76-batch3-25-requirements.json",
+  "work_package_created_not_accepted": 20
+ },
+ "blockers": {
+  "remaining": [
+   "INF-027 unresolved",
+   "IDE-Workspace functional absorption 0",
+   "Poietek functional absorption 0",
+   "Universal-Bridge remaining 130 unique components",
+   "four per-project Hive Mind integrations",
+   "booted-kernel ISA v2 / AUDF F001-F046",
+   "MyCo original attachment + 18 candidates",
+   "production-quality Genesis generation",
+   "automated evidence PR gating beyond validate step"
+  ],
+  "resolved_this_stage": [
+   "INF-016/039/069/084/120 acceptance",
+   "Universal-Bridge native C++ protocol_capabilities compiled/tested",
+   "two-process optional federation qualified",
+   "evidence dependency CLI wired into validate"
+  ]
+ },
+ "consolidation": {
+  "IDE-Workspace_integrated": 0,
+  "Poietek_integrated": 0,
+  "Universal-Bridge_original_components_integrated": 10,
+  "Universal-Bridge_total": 157,
+  "canonical": [
+   "Ergynth",
+   "Aetherius_One",
+   "Aetherius-OS",
+   "Genesis",
+   "Agent-Bridge",
+   "Materials-Atlas-Table-Codex---MAT",
+   "hive-mind-rea-template"
+  ],
+  "deleted_count": 1,
+  "remaining_retiring": [
+   "Universal-Bridge",
+   "IDE-Workspace",
+   "Poietek"
+  ],
+  "retired": [
+   "Genesis-Model"
+  ],
+  "retirement_pct": 25.0,
+  "retiring_total": 4
+ },
+ "evidence_dependencies": {
+  "auto_accept": false,
+  "current_analysis": {
+   "affected": 0,
+   "changed_files": 0,
+   "current": 34,
+   "missing_files": 0
+  },
+  "implementation": "tools/evidence_dependencies.py; wired into validate workflow",
+  "tests": "5/5"
+ },
+ "generated_at": "2026-12-27T09:11:49Z",
+ "hive_federation": {
+  "checks": [
+   "standalone local execution",
+   "peer discovery",
+   "cross-project delegation",
+   "permission refusal",
+   "duplicate prevention",
+   "peer failure isolated",
+   "peer marked offline",
+   "restart persistence",
+   "reconnection delegation"
+  ],
+  "classification": "optional federation; each node independently processes local tasks; no central authority",
+  "independent_nodes": 2,
+  "protocol_version": "aetherius.federation/v1",
+  "remaining": "shared protocol lives in hive-mind-rea-template; four canonical project Hives not yet individually integrated",
+  "report": "reports/stage76-hive-federation-qualification.json",
+  "workflow_run": 52086047631
+ },
+ "ide_workspace": {
+  "new_functional_integration": 0,
+  "reporting_note": "delivery target not met; blocker remains 240 unique components awaiting functional migration",
+  "status": "still pending"
+ },
+ "kernel_isa_v2": {
+  "checks": "15/15",
+  "classification": "native kernel host harness + software ternary worker; not booted OS execution; physical hardware false",
+  "new_this_stage": [],
+  "preserved_run": 52080232362
+ },
+ "leads": {
+  "LEAD-A": {
+   "new": [
+    "5 new requirements mapped, criteria batch3 approved, accepted under L3 automated review",
+    "batch3 25-requirement manifest processed",
+    "INF-023/176 rebound for crosswalk change",
+    "evidence dependency analysis wired into validate workflow"
+   ],
+   "tests": "61/61 clean-runner; 39/39 automated checks"
+  },
+  "LEAD-B": {
+   "new": [],
+   "note": "No new model experiment this stage; focus on acceptance/consolidation/federation. Production-quality generation still unqualified.",
+   "preserved": [
+    "Stage75 LR experiment 69.63 vs baseline 50.28; capacity experiment 156.23"
+   ]
+  },
+  "LEAD-C": {
+   "federation_commit": "9164084c245eddb5091fba97df93ee5b231f0904",
+   "federation_run": 52086047631,
+   "new": [
+    "optional federated Hive Mind protocol across two independent node processes over HTTP; standalone/local, discovery, cross-project delegation, permission refusal, duplicate prevention, peer failure isolation, restart persistence, reconnection"
+   ],
+   "preserved": [
+    "Xvfb computer-use checkpoint/resume and qualification"
+   ]
+  },
+  "LEAD-D": {
+   "new": [],
+   "preserved": [
+    "business API, flock, ledger reconciliation, 19 local tests, Er gynth CI 52079814393"
+   ]
+  },
+  "LEAD-E": {
+   "new": [],
+   "preserved": [
+    "ISA v2 kernel host bridge 15/15 checks run 52080232362; booted-kernel execution not yet qualified; AUDF F001-F046 not advanced"
+   ]
+  },
+  "LEAD-F": {
+   "new": [],
+   "preserved": [
+    "knowledge reconciliation 382 docs, 684 refs, 0 unregistered, 2 exact/10 near duplicates; 18 MyCo candidates unallocated; original attachment missing"
+   ]
+  }
+ },
+ "next_priorities": [
+  "Migrate next Universal-Bridge native group and IDE/Poietek functional group",
+  "Integrate federation protocol into Genesis/Aetherius_One/Aetherius-OS/Ergynth local Hives",
+  "Resolve INF-027 with cross-device executable qualification",
+  "Continue AUDF F001-F046 and booted-kernel work",
+  "Advance MyCo candidate reconciliation and Genesis data/tokenisation/instruction evaluation"
+ ],
+ "poietek": {
+  "new_functional_integration": 0,
+  "reporting_note": "delivery target not met; blocker remains 891 unique components awaiting functional migration",
+  "status": "still pending"
+ },
+ "provider": {
+  "additional_spend_gbp": 0,
+  "note": "stage75 usage rolling2 weekly76 monthly45; verify current"
+ },
+ "schema": "aetherius.stage76-master-report/v1",
+ "stage": 76,
+ "tests": {
+  "Aetherius_OS_kernel": "run 52080232362 success 15/15",
+  "Aetherius_One_clean_runner": "61/61 cited tests; 39/39 automated checks; run 52085805270",
+  "Aetherius_One_validate": "final commit validation pending",
+  "Agent_Bridge_native": "run 52086047481 success",
+  "Ergynth_CI": "run 52079814393 success",
+  "Genesis_LR": "run 52079621631 success",
+  "Hive_federation": "run 52086047631 success; 4 local unit tests"
+ },
+ "universal_bridge_native": {
+  "classification": "native C++17 executable compiled with g++ -std=c++17 -Wall -Wextra -Werror; Python-to-C++ CLI probe; 5/5 cases matched",
+  "commit": "25f855080f2ce994141b328119f144fbe3a2b0fe",
+  "destination": "Agent-Bridge native/universal_bridge",
+  "integrated_original_components": 2,
+  "remaining": "130 unique Universal-Bridge components pending",
+  "report": "reports/stage76-universal-bridge-native.json",
+  "source": "include/ubridge/core/protocol_capabilities.hpp + src/core/protocol_capabilities.cpp",
+  "status": "qualified",
+  "workflow_run": 52086047481
+ }
+}

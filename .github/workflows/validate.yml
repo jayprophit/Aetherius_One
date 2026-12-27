@@ -64,6 +64,10 @@ jobs:
         with:
           name: coordination-report
           path: dist/coordination-report.json
+      - name: Evidence dependency analysis (automatic affected-requirement detection)
+        run: |
+          mkdir -p dist
+          python3 tools/evidence_dependencies.py --root . --out dist/evidence-dependencies.json
       - name: Acceptance review register check
         run: python3 tools/acceptance_review.py --check
       - name: Registry and crosswalk schema validation

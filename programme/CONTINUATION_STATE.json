@@ -1,76 +1,34 @@
 {
  "schema": "aetherius.continuation-state/v1",
- "generated_at": "2026-12-27T08:18:08Z",
- "session": "Stage 75 \u2014 Agent-Bridge CI success; kernel ISA v2 bridge implemented (final run pending); evidence dependency tool; Ergynth ledger reconciliation; computer-use checkpoint/resume; Genesis LR experiment; acceptance 34/620; consolidation retirement 1/4",
+ "generated_at": "2026-12-27T09:11:49Z",
+ "session": "Stage 76 \u2014 acceptance 39/620 (+5 batch3); Universal-Bridge native C++ integrated/tested; federated Hive two-process qualification; evidence dependency CLI wired into validate; IDE/Poietek functional migration still pending",
  "repository_heads": {
-  "Aetherius_One": "pending Stage75 commit",
+  "Aetherius_One": "pending Stage76 report commit",
   "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
   "Aetherius-OS": "e8c76b9dc30d0436db6def37f3f3883f56d62d86",
-  "Agent-Bridge": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+  "Agent-Bridge": "25f855080f2ce994141b328119f144fbe3a2b0fe",
   "Materials-Atlas-Table-Codex---MAT": "9fe22a75b11e (last observed)",
   "Genesis-Model": "b5a66df26582",
   "IDE-Workspace": "f6ae5725defb",
   "note": "re-verify remote heads before acting; other agents move branches",
-  "Ergynth": "eea6d530556508968930c90279427450359a94e0c5824f78b70f0f32210e7839"
+  "Ergynth": "eea6d530556508968930c90279427450359a94e0c5824f78b70f0f32210e7839",
+  "hive-mind-rea-template": "9164084c245eddb5091fba97df93ee5b231f0904"
  },
  "acceptance": {
-  "accepted": [
-   "INF-022",
-   "INF-032",
-   "INF-047",
-   "INF-064",
-   "INF-176",
-   "INF-296",
-   "INF-411",
-   "INF-412",
-   "INF-413",
-   "INF-414",
-   "INF-001",
-   "INF-002",
-   "INF-003",
-   "INF-005",
-   "INF-008",
-   "INF-025",
-   "INF-026",
-   "INF-028",
-   "INF-081",
-   "INF-133",
-   "INF-138",
-   "INF-140",
-   "INF-161",
-   "INF-202",
-   "INF-357",
-   "INF-017",
-   "INF-024",
-   "INF-067",
-   "INF-142",
-   "INF-147"
-  ],
-  "returned": [
-   "INF-023"
-  ],
-  "accepted_total": 30,
-  "awaiting_total": 4,
-  "awaiting_ids": [
-   "INF-004",
-   "INF-027",
-   "INF-049",
-   "INF-149"
-  ],
-  "register": "programme/verification/ACCEPTANCE_DECISIONS.v1.json",
-  "report": "reports/stage67-batch-a-and-hardening.json",
-  "note": "30/620 accepted; fresh report 52029397537 at 0fe9c091 bound to all accepted decisions; 5 new accepted after class-method AST symbol fix. INF-149 intentionally unaccepted.",
-  "fresh_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
-  "fresh_report_run_id": 52029397537,
-  "fresh_report_commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f"
+  "accepted": 39,
+  "population": 620,
+  "percent": 6.29,
+  "remaining": 581,
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52085805270.json"
  },
  "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
  "next_commands": [
-  "Verify Aetherius-OS isa-v2-kernel-qualification final run",
+  "python3 tools/acceptance_review.py --check",
   "python3 tools/evidence_dependencies.py --root .",
-  "python3 -m unittest harness.tests.test_evidence_dependencies harness.tests.test_computer_use_checkpoint harness.tests.test_computer_use_adapter",
-  "Ergynth: python3 -m unittest test_business_reconciliation test_business_multiprocess test_business_integration",
-  "resolve INF-027 and execute next 25 batch"
+  "python3 -m unittest harness.tests.test_evidence_dependencies",
+  "Agent-Bridge native workflow dispatch",
+  "Hive federation workflow dispatch",
+  "resolve INF-027 and migrate IDE/Poietek functional groups"
  ],
  "blockers": {
   "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
@@ -643,7 +601,7 @@
   "accepted_total": 30,
   "additional_spend_gbp": 0
  },
- "stage": 75,
+ "stage": 76,
  "stage72_delivery": {
   "accepted_total": 32,
   "newly_accepted": [
@@ -707,5 +665,23 @@
   "ergynth_reconcile_commit": "eea6d530556508968930c90279427450359a94e0c5824f78b70f0f32210e7839",
   "additional_spend_gbp": 0,
   "os_kernel_ok": true
+ },
+ "stage76_delivery": {
+  "accepted_total": 39,
+  "new_accepted": [
+   "INF-016",
+   "INF-039",
+   "INF-069",
+   "INF-084",
+   "INF-120"
+  ],
+  "clean_runner_run": 52085805270,
+  "batch3_processed": 25,
+  "universal_bridge_native_run": 52086047481,
+  "hive_federation_run": 52086047631,
+  "deleted_repositories": [
+   "Genesis-Model"
+  ],
+  "additional_spend_gbp": 0
  }
 }

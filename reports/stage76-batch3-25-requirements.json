@@ -1,0 +1,188 @@
+{
+ "accepted_count": 5,
+ "accepted_total_after": 39,
+ "batch": "STAGE76-BATCH-3",
+ "generated_at": "2026-12-27T09:11:18Z",
+ "items": [
+  {
+   "batch_outcome": "accepted",
+   "evidence": "programme/verification/decisions/INF-016.json",
+   "name": "Computer-use automation",
+   "next_action": "none",
+   "requirement_id": "INF-016"
+  },
+  {
+   "batch_outcome": "accepted",
+   "evidence": "programme/verification/decisions/INF-039.json",
+   "name": "Knowledge graphs",
+   "next_action": "none",
+   "requirement_id": "INF-039"
+  },
+  {
+   "batch_outcome": "accepted",
+   "evidence": "programme/verification/decisions/INF-069.json",
+   "name": "Universal Capability Engine",
+   "next_action": "none",
+   "requirement_id": "INF-069"
+  },
+  {
+   "batch_outcome": "accepted",
+   "evidence": "programme/verification/decisions/INF-084.json",
+   "name": "Intelligent capability discovery",
+   "next_action": "none",
+   "requirement_id": "INF-084"
+  },
+  {
+   "batch_outcome": "accepted",
+   "evidence": "programme/verification/decisions/INF-120.json",
+   "name": "Granular resource permissions",
+   "next_action": "none",
+   "requirement_id": "INF-120"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Decentralised infrastructure",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-006"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Distributed computing",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-007"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Nostr",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-009"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Blockchain and Web3",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-010"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Universal chat application",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-011"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "VoIP and telephony",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-012"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Offline mesh networking",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-013"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Digital humans",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-014"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Multimodal generation",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-015"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Reverse Engineer Anything",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-018"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Craft Anything",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-019"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Polsia-inspired business mechanisms",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-020"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Autonomous AI organisations",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-021"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "God's Eye unified intelligence",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-029"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Global public intelligence",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-030"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Geospatial intelligence",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-031"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Agent performance monitoring",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-033"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Device and sensor intelligence",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-034"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Authorised computer vision",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-035"
+  },
+  {
+   "batch_outcome": "work_package_created_not_accepted",
+   "evidence": "requires implementation, executable tests, criteria and clean-runner report; no acceptance claimed",
+   "name": "Security intelligence",
+   "next_action": "assign implementation worker; define bounded executable slice with test before criteria approval",
+   "requirement_id": "INF-036"
+  }
+ ],
+ "note": "5 accepted via driven batch-3 criteria/clean-runner report; 20 processed into explicit work packages but not accepted because implementation/evidence absent. No artificial acceptance.",
+ "original_denominator": 620,
+ "pending_count": 20,
+ "population": 25,
+ "schema": "aetherius.requirement-batch/v1"
+}
