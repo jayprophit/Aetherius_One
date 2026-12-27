@@ -18,6 +18,15 @@ class RepoBatchTSRuntimeTest(unittest.TestCase):
         sys.stderr.write(proc.stderr[-3000:])
         self.assertEqual(proc.returncode, 0, "TypeScript repo_batch tests failed")
 
+    @unittest.skipUnless(os.environ.get("AETHERIUS_TS_DEPS_READY") == "1" and shutil.which("npx"),
+                         "TypeScript runtime negative probe runs in clean runner with Node/tsx installed")
+    def test_typescript_runtime_rejects_missing_test_target(self):
+        proc = subprocess.run(
+            ["npx", "--no-install", "tsx", "--test", "tests-ts/does_not_exist.ts"],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=90,
+        )
+        self.assertNotEqual(proc.returncode, 0, "missing TS test target must fail closed")
+
 
 if __name__ == "__main__":
     unittest.main()
