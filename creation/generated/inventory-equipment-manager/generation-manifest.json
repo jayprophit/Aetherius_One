@@ -4,20 +4,24 @@
    "bytes": 651,
    "sha256": "93f535a29a9aea036ebe0d25895b5df04289a90efbe1f705da7f62812d65bc7e"
   },
+  "backend/auth.py": {
+   "bytes": 10209,
+   "sha256": "57299acf44a133b486d25bcc84aff478b38f77b9c671c2c0dba6afcd9ab946c4"
+  },
   "backend/db.py": {
-   "bytes": 8308,
-   "sha256": "7077bbe1075b814a726b7ef661e347195ec25f909d2065a535e818a899ac6c3e"
+   "bytes": 10057,
+   "sha256": "b317b4021b0bea7d6e20c62ad13b2bd6dc5bbbf7f9785c9d87b1c6c57d071444"
   },
   "backend/server.py": {
-   "bytes": 4908,
-   "sha256": "a88cdf08dfe7862cf6137c12269d4a3f21feb40014a5fbcff23be3bfb8bb99fc"
+   "bytes": 7853,
+   "sha256": "db897aaa9d49d37d7df9952fb18db317f2cf8f8de3f7a3df34cd77492dade661"
   },
   "static/index.html": {
-   "bytes": 9909,
-   "sha256": "b5da1f227e5c98f9bad81b7b1928c3705982976dc2266afe7aff5295357bd79d"
+   "bytes": 14728,
+   "sha256": "e753c3e5ea470b6338c9650a6368fca5963bbf98970a5e10e6299955965fac91"
   }
  },
- "generated_at": "2026-12-27T10:12:33Z",
+ "generated_at": "2026-12-27T11:17:51Z",
  "generator_version": "stage79-inventory-equipment-manager-v1",
  "schema": "aetherius.generation-manifest/v1",
  "spec": {
@@ -32,8 +36,18 @@
   "ai_generated_source": false,
   "app_type": "inventory-equipment-manager",
   "authentication": {
-   "included": false,
-   "public_deployment_allowed": false
+   "included": true,
+   "methods": [
+    "password_pbkdf2",
+    "session_cookie",
+    "csrf"
+   ],
+   "ownership_scoped": true,
+   "public_deployment_allowed": false,
+   "rbac": [
+    "user",
+    "admin"
+   ]
   },
   "business_rules": [
    "stock movement delta must be a non-zero integer",
@@ -69,8 +83,8 @@
   },
   "generation_mode": "deterministic_template_from_idea_plan",
   "generator_version": "stage79-inventory-equipment-manager-v1",
-  "idea": "Build an inventory and equipment management application that allows users to register equipment, assign categories, track quantities, record stock movements, identify low-stock items and view an inventory dashboard.",
-  "idea_plan_id": "IDEA-D588E8CEE4F4",
+  "idea": "Build an inventory and equipment management application with categories stock movements and low-stock dashboard.",
+  "idea_plan_id": "IDEA-6514A9895F57",
   "name": "Inventory Equipment Manager",
   "pages": [
    "inventory-dashboard",
@@ -97,26 +111,19 @@
      "status": "candidate_mapping_requires_validation"
     },
     {
-     "capability": "software.backend-data",
-     "id": "UCR-011",
-     "status": "candidate_mapping_requires_validation"
-    },
-    {
      "capability": "design.ui-ux",
      "id": "UCR-014",
      "status": "candidate_mapping_requires_validation"
     }
    ],
    "constraints": [],
-   "created_at": "2026-12-27T10:12:33Z",
+   "created_at": "2026-12-27T11:17:51Z",
    "deliverables": [
     "working frontend",
     "backend API",
     "persistent data model",
     "build/test evidence",
-    "deployment configuration",
-    "authentication and authorisation",
-    "database schema and migrations"
+    "deployment configuration"
    ],
    "external_actions_executed": false,
    "feasibility": {
@@ -124,18 +131,17 @@
     "verdict": "not_yet_assessed"
    },
    "functional_requirements": [
-    "Build an inventory and equipment management application that allows users to register equipment, assign categories, track quantities, record stock movements, identify low-stock items and view an inventory dashboard"
+    "Build an inventory and equipment management application with categories stock movements and low-stock dashboard"
    ],
-   "intent": "Build an inventory and equipment management application that allows users to register equipment, assign categories, track quantities, record stock movements, identify low-stock items and view an inventory dashboard.",
+   "intent": "Build an inventory and equipment management application with categories stock movements and low-stock dashboard.",
    "missing_information": [
-    "more specific functional requirements",
-    "explicit scope and success criteria"
+    "more specific functional requirements"
    ],
    "mode": "applications",
    "mode_basis": "explicit",
    "nonfunctional_requirements": [],
-   "original_idea": "Build an inventory and equipment management application that allows users to register equipment, assign categories, track quantities, record stock movements, identify low-stock items and view an inventory dashboard.",
-   "plan_id": "IDEA-D588E8CEE4F4",
+   "original_idea": "Build an inventory and equipment management application with categories stock movements and low-stock dashboard.",
+   "plan_id": "IDEA-6514A9895F57",
    "provider_independent": true,
    "risks": [
     "requirements may be ambiguous until clarified",

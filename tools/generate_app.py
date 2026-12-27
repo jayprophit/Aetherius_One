@@ -29,6 +29,6 @@ def main():
         print(json.dumps({"ok": False, "error": str(exc)})); return 1
     print(json.dumps({"ok": True, "app_type": result["spec"]["app_type"], "out_dir": result["out_dir"],
                       "spec_schema": result["spec"]["schema"], "files": sorted(result["manifest"]["files"]),
-                      "auth_included": False}, sort_keys=True))
+                      "auth_included": bool(result["spec"].get("authentication", {}).get("included"))}, sort_keys=True))
     return 0
 if __name__ == "__main__": raise SystemExit(main())

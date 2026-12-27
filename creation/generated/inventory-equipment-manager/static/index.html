@@ -13,7 +13,26 @@ button.secondary{background:#e7eee9;color:var(--ink)}button:focus-visible{outlin
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.meta{font-size:.82rem;color:var(--muted)}.error{color:var(--danger);margin-top:8px}.ok{color:var(--accent)}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.78rem;background:#e7eee9}.low{background:#f6d7b0;color:#6a3300}.hidden{display:none}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 4px;font-size:.9rem}
-</style></head><body><header><h1>Inventory Equipment Manager</h1><p>Inventory dashboard, equipment register, stock movements and low-stock alerts.</p></header>
+</style></head><body>
+<div id="auth-screen" style="position:fixed;inset:0;z-index:9999;background:#f5f2ea;display:flex;align-items:center;justify-content:center;padding:18px">
+ <div style="max-width:420px;width:100%;background:#fffdf8;border:1px solid #d9d4c8;border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(16,59,56,.12)">
+  <h1 id="auth-title" style="margin:0 0 8px;font-size:1.35rem">Sign in</h1>
+  <p class="meta" id="auth-sub">Authentication is required to access this application.</p>
+  <form id="login-form"><label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required>
+   <label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required>
+   <button type="submit" id="login-submit">Sign in</button></form>
+  <form id="register-form" class="hidden" style="margin-top:14px"><h2 style="font-size:1rem">Create account</h2>
+   <label for="register-email">Email</label><input id="register-email" type="email" autocomplete="username" required>
+   <label for="register-password">Password (minimum 8 characters)</label><input id="register-password" type="password" autocomplete="new-password" required minlength="8">
+   <button type="submit" class="secondary" id="register-submit">Create account</button></form>
+  <p><button type="button" class="secondary" id="auth-toggle">Create account instead</button></p>
+  <div id="auth-msg" class="error" role="alert"></div>
+ </div>
+</div>
+<div id="session-bar" class="hidden" style="background:#0b2e2b;color:#f3f0e6;padding:8px 18px;display:flex;justify-content:space-between;align-items:center;font-size:.88rem">
+ <span id="session-user"></span><button id="logout-button" class="secondary" style="margin:0;padding:5px 10px">Sign out</button>
+</div>
+<header><h1>Inventory Equipment Manager</h1><p>Inventory dashboard, equipment register, stock movements and low-stock alerts.</p></header>
 <main>
 <section class="card" aria-labelledby="dash-title"><h2 id="dash-title">Inventory dashboard</h2><div id="dashboard"><p class="meta">Loading…</p></div>
 <h2 style="margin-top:14px">Low-stock items</h2><div id="low-list"></div></section>
@@ -64,5 +83,37 @@ $('item-form').addEventListener('submit', async (e)=>{e.preventDefault(); try{ c
 $('filter-form').addEventListener('submit', async (e)=>{e.preventDefault(); try{await loadItems();}catch(err){alert(err.message);}});
 $('movement-form').addEventListener('submit', async (e)=>{e.preventDefault(); const id=$('movement-item-id').value; try{ const d=await api('/api/items/'+id+'/movements',{method:'POST',body:JSON.stringify({delta:Number($('movement-delta').value),reason:$('movement-reason').value})}); $('movement-msg').textContent='Movement recorded; new quantity '+d.item.quantity; $('movement-msg').className='ok'; $('movement-delta').value='1'; $('movement-reason').value=''; await refresh(); }catch(err){$('movement-msg').textContent=err.message;$('movement-msg').className='error';}});
 $('cancel-movement').addEventListener('click',()=>$('movement-panel').classList.add('hidden'));
-refresh().catch(e=>{ $('dashboard').innerHTML='<p class="error">'+esc(e.message)+'</p>'; });
+window.__startApp = () => refresh().catch(e=>{ $('dashboard').innerHTML='<p class="error">'+esc(e.message)+'</p>'; });
+
+
+(function(){
+  window.__csrfToken = null;
+  const nativeFetch = window.fetch.bind(window);
+  window.fetch = function(url, opts){
+    opts = opts || {};
+    const method = String(opts.method || 'GET').toUpperCase();
+    const headers = Object.assign({}, opts.headers || {});
+    if (!['GET','HEAD','OPTIONS'].includes(method) && window.__csrfToken) headers['X-CSRF-Token'] = window.__csrfToken;
+    return nativeFetch(url, Object.assign({}, opts, {headers: headers, credentials: 'same-origin'}));
+  };
+  const q = id => document.getElementById(id);
+  async function authApi(path, opts){
+    const res = await window.fetch(path, opts); const data = await res.json().catch(()=>({error:'invalid response'}));
+    if (!res.ok) throw new Error(data.error || ('HTTP '+res.status)); return data;
+  }
+  function showAuth(msg){ q('auth-screen').style.display='flex'; q('session-bar').classList.add('hidden'); if(msg) q('auth-msg').textContent=msg; }
+  function hideAuth(user){ q('auth-screen').style.display='none'; q('session-bar').classList.remove('hidden'); q('session-user').textContent='Signed in as '+user.email+' ('+user.role+')'; }
+  async function waitApp(){ if (window.__startApp) { try { await window.__startApp(); } catch(e) { console.error(e); } } }
+  async function boot(){
+    try {
+      const me = await authApi('/api/auth/me');
+      window.__csrfToken = me.csrf_token; hideAuth(me.user); await waitApp();
+    } catch (e) { showAuth(''); }
+  }
+  q('auth-toggle').addEventListener('click', ()=>{ q('login-form').classList.toggle('hidden'); q('register-form').classList.toggle('hidden'); q('auth-title').textContent = q('login-form').classList.contains('hidden') ? 'Create account' : 'Sign in'; q('auth-msg').textContent=''; });
+  q('register-form').addEventListener('submit', async e=>{ e.preventDefault(); q('auth-msg').textContent=''; try { await authApi('/api/auth/register',{method:'POST',body:JSON.stringify({email:q('register-email').value,password:q('register-password').value})}); q('login-email').value=q('register-email').value; q('login-password').value=''; q('register-form').classList.add('hidden'); q('login-form').classList.remove('hidden'); q('auth-title').textContent='Sign in'; q('auth-msg').textContent='Account created. Please sign in.'; q('auth-msg').className='ok'; } catch(err){ q('auth-msg').className='error'; q('auth-msg').textContent=err.message; } });
+  q('login-form').addEventListener('submit', async e=>{ e.preventDefault(); q('auth-msg').textContent=''; try { const d=await authApi('/api/auth/login',{method:'POST',body:JSON.stringify({email:q('login-email').value,password:q('login-password').value})}); window.__csrfToken=d.csrf_token; hideAuth(d.user); await waitApp(); } catch(err){ q('auth-msg').className='error'; q('auth-msg').textContent=err.message; } });
+  q('logout-button').addEventListener('click', async ()=>{ try { await window.fetch('/api/auth/logout',{method:'POST'}); } catch(e){} window.__csrfToken=null; location.reload(); });
+  boot();
+})();
 </script></body></html>

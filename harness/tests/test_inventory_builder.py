@@ -9,7 +9,7 @@ class InventoryBuilderTests(unittest.TestCase):
         idea = "Build an inventory and equipment management application with categories, stock movements, low-stock alerts and dashboard."
         spec = build_inventory_spec(idea)
         self.assertEqual(spec["app_type"], "inventory-equipment-manager")
-        self.assertFalse(spec["authentication"]["included"])
+        self.assertTrue(spec["authentication"]["included"]); self.assertTrue(spec["authentication"]["ownership_scoped"])
         self.assertEqual(set(spec["entities"]), {"categories", "items", "stock_movements"})
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)/"inv"; manifest = generate_inventory_application(spec, out)

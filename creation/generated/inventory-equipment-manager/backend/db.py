@@ -64,9 +64,16 @@ class Database:
                 cur = con.execute("INSERT INTO categories(name,created_at) VALUES (?,?)", (name, now()))
             except sqlite3.IntegrityError: raise ConflictError("category already exists")
             return dict(con.execute("SELECT * FROM categories WHERE id=?", (cur.lastrowid,)).fetchone())
-    def list_categories(self):
+    def list_categories(self, allowed_ids=None):
         with self.connect() as con:
-            return [dict(r) for r in con.execute("SELECT * FROM categories ORDER BY name").fetchall()]
+            if allowed_ids is None:
+                rows = con.execute("SELECT * FROM categories ORDER BY name").fetchall()
+            elif not allowed_ids:
+                rows = []
+            else:
+                ids = list(allowed_ids); ph = ",".join("?" for _ in ids)
+                rows = con.execute("SELECT * FROM categories WHERE id IN (" + ph + ") ORDER BY name", ids).fetchall()
+            return [dict(r) for r in rows]
     def create_item(self, name, sku, category_id, quantity=0, low_stock_threshold=0, unit="units"):
         name = str(name or "").strip(); sku = str(sku or "").strip(); unit = str(unit or "units").strip()
         if not name: raise ValidationError("item name is required")
@@ -96,9 +103,13 @@ class Database:
             out = self._item(row)
             out["movements"] = [dict(r) for r in con.execute("SELECT * FROM stock_movements WHERE item_id=? ORDER BY id DESC", (iid,)).fetchall()]
             return out
-    def list_items(self, q="", category_id=None, low_stock=False):
+    def list_items(self, q="", category_id=None, low_stock=False, allowed_ids=None):
+        if allowed_ids is not None and not allowed_ids:
+            return []
         sql = "SELECT i.*, c.name AS category_name FROM items i JOIN categories c ON c.id=i.category_id WHERE 1=1"
         params = []
+        if allowed_ids is not None:
+            ids = list(allowed_ids); sql += " AND i.id IN (" + ",".join("?" for _ in ids) + ")"; params += ids
         if q:
             sql += " AND (i.name LIKE ? OR i.sku LIKE ? OR i.unit LIKE ?)"; like = "%" + str(q)[:100] + "%"; params += [like, like, like]
         if category_id not in (None, ""):
@@ -126,11 +137,24 @@ class Database:
             cur = con.execute("INSERT INTO stock_movements(item_id,delta,reason,created_at) VALUES (?,?,?,?)", (iid, delta, reason, now()))
             movement = dict(con.execute("SELECT * FROM stock_movements WHERE id=?", (cur.lastrowid,)).fetchone())
         return {"movement": movement, "item": self.get_item(iid)}
-    def dashboard(self):
+    def dashboard(self, allowed_item_ids=None, allowed_category_ids=None):
         with self.connect() as con:
-            totals = con.execute("SELECT COUNT(*) AS item_count, COALESCE(SUM(quantity),0) AS total_units FROM items").fetchone()
-            low = [self._item(r) for r in con.execute("""SELECT i.*, c.name AS category_name FROM items i JOIN categories c ON c.id=i.category_id
-                                                       WHERE i.quantity <= i.low_stock_threshold ORDER BY i.quantity, i.name""").fetchall()]
-            cats = con.execute("SELECT COUNT(*) AS category_count FROM categories").fetchone()["category_count"]
+            if allowed_item_ids is None:
+                totals = con.execute("SELECT COUNT(*) AS item_count, COALESCE(SUM(quantity),0) AS total_units FROM items").fetchone()
+                low = [self._item(r) for r in con.execute("""SELECT i.*, c.name AS category_name FROM items i JOIN categories c ON c.id=i.category_id
+                                                           WHERE i.quantity <= i.low_stock_threshold ORDER BY i.quantity, i.name""").fetchall()]
+            elif not allowed_item_ids:
+                totals = {"item_count": 0, "total_units": 0}; low = []
+            else:
+                ids = list(allowed_item_ids); ph = ",".join("?" for _ in ids)
+                totals = con.execute("SELECT COUNT(*) AS item_count, COALESCE(SUM(quantity),0) AS total_units FROM items WHERE id IN (" + ph + ")", ids).fetchone()
+                low = [self._item(r) for r in con.execute("""SELECT i.*, c.name AS category_name FROM items i JOIN categories c ON c.id=i.category_id
+                                                           WHERE i.id IN (""" + ph + """) AND i.quantity <= i.low_stock_threshold ORDER BY i.quantity, i.name""", ids).fetchall()]
+            if allowed_category_ids is None:
+                cats = con.execute("SELECT COUNT(*) AS category_count FROM categories").fetchone()["category_count"]
+            elif not allowed_category_ids: cats = 0
+            else:
+                cids = list(allowed_category_ids); cph = ",".join("?" for _ in cids)
+                cats = con.execute("SELECT COUNT(*) AS category_count FROM categories WHERE id IN (" + cph + ")", cids).fetchone()["category_count"]
             return {"summary": {"item_count": totals["item_count"], "total_units": totals["total_units"],
                                 "low_stock_count": len(low), "category_count": cats}, "low_stock_items": low}
