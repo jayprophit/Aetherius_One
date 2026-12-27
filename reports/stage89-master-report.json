@@ -1,0 +1,57 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 89,
+ "date": "2026-12-27T14:56:00Z",
+ "baseline_commit": "733efb1b8cad57ad33f09968685fc227e28fdc05124c53ad70147ce09cfd486e",
+ "implementation_commit": "4e213e7abf875ea84d75ae38d0a9633fefbe843263a468809bf1d9ab0c51467b",
+ "status": "S89-F001/F002/F003 independently reported adapter defects remediated and validated; no new acceptance or live provider inference claimed",
+ "workstreams": {
+  "S89_F001_candidate_promotion": {
+   "status": "FIXED_AND_TESTED",
+   "changes": [
+    "Candidate store schema v2 states CREATED/UNVALIDATED/VALIDATING/QUALIFIED/FAILED/REJECTED/PROMOTED/SUPERSEDED/RESTORED",
+    "Generated candidates record content_digest, execution_digest and persistent qualification state; failed execution creates FAILED candidate preserved for inspection/repair",
+    "validate_candidate verifies content digest and passed execution evidence; promotion requires qualified state plus matching content and execution digests",
+    "Mutated candidate files are REJECTED and promotion refused with candidate_mutated",
+    "Restore promotes only qualified candidates and returns qualified/restored state; superseded versions are tracked",
+    "Failed candidate promotion prevented; regression tests cover failed, unqualified, mutated, promotion and restore transitions"
+   ]
+  },
+  "S89_F002_cumulative_budget": {
+   "status": "FIXED_AND_TESTED",
+   "changes": [
+    "Durable SQLite BudgetLedger with atomic BEGIN IMMEDIATE reservations, used/reserved/remaining accounting, operation audit and 0600 file permissions",
+    "Reservation before backend generation; settlement from actual provenance usage_total total_tokens; exception path releases reservation",
+    "Reported consumption above reservation or limit raises explicit budget_overrun, records actual usage, marks budget exhausted and does not create/promote candidate",
+    "Subsequent requests refused after exhaustion; state persists across new EngineeringService instances/restarts",
+    "Separate zero additional-spend guard retained; retrieve_budget operation added",
+    "Tests cover 50-token budget with 100 actual overrun, exhausted refusal, restart persistence, multi-candidate cumulative reservation and remaining allowance"
+   ]
+  },
+  "S89_F003_runtime_provenance": {
+   "status": "FIXED_AND_TESTED",
+   "changes": [
+    "Expected reference commit (Ergynth Batch 5 b5289f6249ccc78fb0d7c9f6ac698669ca5b2ddda81f6b507462ac00598b0784) reported separately from actual source revision, verified flag, module SHA-256, path, API version and compatibility result",
+    "Loaded module file verified to reside under configured Ergynth root; incompatible signature/API refused",
+    "Stale cached server modules from a different root are evicted before import; loaded metadata records actual module path and digest",
+    "Test with two different configured roots confirms module switch, digest provenance and API compatibility"
+   ]
+  }
+ },
+ "verification": {
+  "local_tests": "6/6 harness/tests/test_ergynth_adapter.py passed locally",
+  "validate_run_id": 52125807082,
+  "validate_conclusion": "success",
+  "at_implementation_commit": "4e213e7abf875ea84d75ae38d0a9633fefbe843263a468809bf1d9ab0c51467b"
+ },
+ "acceptance": {"accepted": 46, "total": 620, "percent": 7.42, "delta_this_stage": 0, "awaiting_review": 1, "awaiting_review_ids": ["INF-027"]},
+ "not_completed": [
+  "Actual live Ergynth provider inference using schema v20 and authorised provider connection not executed",
+  "Remaining adapter operations (modify_project, generate_patch, execute_tests, repair_candidate, model/provider discovery, development graph/AI teams) not live-qualified",
+  "Genuine AI feature-level modifications (equipment location, project dependency) not implemented",
+  "Batch-6 acceptance (INF-060/050/085/151/169) not implemented; acceptance remains 46/620",
+  "Discovery phase-two AST validator, native companions, Hive Mind adapters, IDE/Poietek/Universal-Bridge absorption, kernel/AUDF, Genesis, MAT, Agent-Bridge not advanced"
+ ],
+ "additional_expenditure_gbp": 0,
+ "honesty": "Agent tests use explicit fake backend fixtures; no genuine inference claimed. Only validate workflow success and local adapter tests are reported."
+}
