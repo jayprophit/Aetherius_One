@@ -492,11 +492,20 @@ def main():
                 (not r["ok"]) and store.get_task("TASK-108-NEG-ABDOWN")["status"] != "completed")
 
             # 20. local standalone node keeps working with peers failing
-            store.register_task(task_body("TASK-108-QUAL-LOCAL", "Standalone local node capability",
-                                          {"text": "local ok"}, {}), session=session)
-            r = orch.dispatch_task("TASK-108-QUAL-LOCAL", capability="echo.upper",
-                                   payload={"text": "local ok"}, peer_id="node-a")
-            checks["standalone_node_operates_during_peer_failures"] = bool(r.get("ok"))
+            local_node = http_json(enda + "/local", method="POST",
+                                   body={"trust_token": token_a, "task_id": "stage108-local-a",
+                                         "capability": "echo.upper", "payload": {"text": "local ok"}})
+            checks["standalone_node_operates_during_peer_failures"] = (
+                local_node.get("status") == "completed" and local_node.get("output") == "LOCAL OK")
+            # unrelated local Aetherius ONE programme task still completes through the store
+            store.register_task(task_body("TASK-108-QUAL-LOCAL", "Unrelated local programme task",
+                                          {"path": "manifest.json"}, {}), session=session)
+            store.acquire_lease("TASK-108-QUAL-LOCAL", session=session, lease_seconds=60)
+            local_evidence = "sha256:" + hashlib.sha256(b"stage108-local-qualification-evidence").hexdigest()
+            store.complete_task("TASK-108-QUAL-LOCAL", session=session, evidence_digest=local_evidence,
+                                result_summary="local completion during federation failures")
+            checks["unrelated_local_programme_task_completes"] = (
+                store.get_task("TASK-108-QUAL-LOCAL")["status"] == "completed")
 
             # 21. evidence storage contains no ephemeral credential strings
             evidence_dir = Path(orch.evidence_dir)
