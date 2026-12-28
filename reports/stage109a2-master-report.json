@@ -1,0 +1,75 @@
+{
+ "schema": "aetherius.stage109a2-master-report/v1",
+ "stage": "109A.2",
+ "generated_at": "2026-12-28T02:55:23Z",
+ "headline": "Migration collision guard enforced in Database.migrate; distributed reservation coordination outstanding",
+ "verified_remote": {
+  "Ergynth_head": "ff9f27a3b80ceb574c12572933883ff31f69336d1aed93cc17592add4c55818e",
+  "Ergynth_schema_version": 34,
+  "Ergynth_ci_runs": {
+   "ci": 52212422927,
+   "quality": 52212422984,
+   "e2e": 52212504700,
+   "e2e-backend": 52212422957,
+   "stage95": 52212422917,
+   "stage96": 52212422988,
+   "stage97": 52212422943,
+   "stage101": 52212422912,
+   "pages": 52212422893
+  },
+  "Aetherius_One_head": "f62591b64ab0e63fe26dbda4eeae3831f281d88c6e554fcb7237a277a88e1061",
+  "Aetherius_One_validate_52211717608": "success"
+ },
+ "implemented": {
+  "files": [
+   "server/migration_guard.py",
+   "server/db.py (_migration_files duplicate check)",
+   "tools/check_migrations.py",
+   "server/tests/test_stage109a2_migration_guard.py"
+  ],
+  "tests": 6,
+  "notes": [
+   "no new migration added; schema remains 34",
+   "guard detects duplicates, gaps, invalid names, ordering and post-publication checksum drift",
+   "Database.migrate raises MigrationError before applying any migration when duplicates exist"
+  ],
+  "limitations": [
+   "checksum manifest is not yet persisted against a trusted historical baseline",
+   "CLI not yet wired as an explicit CI step",
+   "no distributed reservation registry across independent sessions"
+  ]
+ },
+ "still_outstanding_for_109A_1": [
+  "port server/trading_sim.py to finance_ledger for adopted tenants",
+  "adoption snapshot digest vs live ledger activity separation",
+  "legacy write-path sweep (_audit, direct capital_trades/capital_policies writes)",
+  "account identity collision review",
+  "currency/asset precision registry"
+ ],
+ "stage_109b_109c": {
+  "status": "not started",
+  "note": "no Ergynth engineering capability interface, no Hive capability wiring, no genuine delegated engineering execution yet"
+ },
+ "stage_110": {
+  "status": "partial",
+  "registered": "FIN-0001..FIN-0028 only",
+  "unregistered": [
+   "Cloud",
+   "Network",
+   "Payments",
+   "Exchange",
+   "Market Intelligence",
+   "Rewards",
+   "Web OS",
+   "Cross-device",
+   "AI trading detail",
+   "Scientific research"
+  ]
+ },
+ "acceptance": {
+  "original_accepted": 46,
+  "original_total": 620,
+  "unchanged": true
+ },
+ "expenditure_gbp": 0
+}

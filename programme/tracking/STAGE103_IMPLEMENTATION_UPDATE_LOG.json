@@ -148,6 +148,16 @@
     "Aetherius_One validate 52210652987 success (register commit 91bfd1ac)",
     "scope: simulation/accounting only; live financial execution and real trades remain disabled"
    ]
+  },
+  {
+   "project": "Ergynth",
+   "capability": "migration coordination invariant: Database.migrate refuses duplicate migration versions before applying; migration_guard scan/checksum utilities and pre-publication CLI (Ergynth commit ff9f27a3; schema stays v34)",
+   "verification_status": "verified",
+   "evidence": [
+    "server/migration_guard.py, server/db.py, tools/check_migrations.py, server/tests/test_stage109a2_migration_guard.py (commit ff9f27a3b80ceb574c12572933883ff31f69336d1aed93cc17592add4c55818e)",
+    "Ergynth CI on ff9f27a3 all success: ci 52212422927, quality 52212422984, e2e 52212504700, e2e-backend 52212422957, stage95 52212422917, stage96 52212422988, stage97 52212422943, stage101-tenant 52212422912, pages 52212422893",
+    "limitation: detects/enforces rather than prevents; distributed reservation coordination not yet implemented"
+   ]
   }
  ]
 }
