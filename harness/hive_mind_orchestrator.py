@@ -62,6 +62,7 @@ CROSS_HIVE_PERMISSIONS = frozenset({"hive.message", "knowledge.share"})
 TERMINAL_TASK_STATUSES = frozenset({"completed", "failed"})
 RECOVERABLE_TASK_STATUSES = frozenset({"running", "recovered_running"})
 HM_SCHEMA = "hive-mind-orchestration/v2"
+MAX_CONSENSUS_WEIGHT = 100  # upper bound on a single voter's consensus weight
 MAX_ACTIVE_STATUSES = frozenset({"running", "recovered_running", "executing"})
 
 
@@ -633,6 +634,9 @@ class UniversalHiveMind:
                 rec = self._authenticate(hm, aid, ballot.get("token", ""))
                 choice = _nonempty_str(ballot.get("choice"), "ballot choice")
                 weight = _nonneg_int(ballot.get("weight", 1), "ballot weight", positive=True)
+                if weight > MAX_CONSENSUS_WEIGHT:
+                    raise OrchestrationError(
+                        "ballot weight exceeds maximum %d" % MAX_CONSENSUS_WEIGHT)
                 evidence = _nonempty_str(ballot.get("evidence"), "ballot evidence")
                 voters.append(aid)
                 tallies[choice] = tallies.get(choice, 0) + weight
