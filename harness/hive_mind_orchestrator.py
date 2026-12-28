@@ -392,12 +392,17 @@ class UniversalHiveMind:
     # ------------------------------------------------------------- registration
     def register_agent(self, agent_id: str, provider: str, capabilities: list[str],
                        permissions: list[str] | None = None,
-                       budget_limit: int = 0) -> AgentSession:
+                       budget_limit: int = 0,
+                       voting_weight: int | None = None) -> AgentSession:
         agent_id = _nonempty_str(agent_id, "agent_id")
         provider = _nonempty_str(provider, "provider")
         caps = _string_set(capabilities, "capabilities")
         perms = _string_set(permissions, "permissions")
         limit = _nonneg_int(budget_limit, "budget_limit")
+        if voting_weight is not None:
+            voting_weight = _nonneg_int(voting_weight, "voting_weight", positive=True)
+            if voting_weight > MAX_CONSENSUS_WEIGHT:
+                raise OrchestrationError("voting_weight exceeds maximum %d" % MAX_CONSENSUS_WEIGHT)
         token = secrets.token_hex(24)
 
         def do(d: dict[str, Any], b: dict[str, Any], hm: dict[str, Any]) -> AgentSession:
@@ -407,6 +412,7 @@ class UniversalHiveMind:
                 "agent_id": agent_id, "provider": provider,
                 "capabilities": sorted(caps), "permissions": sorted(perms),
                 "budget_limit": limit, "active": True,
+                "voting_weight": voting_weight,
                 "token_hash": _sha256_text(token), "failed_tasks": [],
                 "registered_at": _now(),
             }
@@ -633,7 +639,21 @@ class UniversalHiveMind:
                     raise OrchestrationError("ballot must be an object")
                 rec = self._authenticate(hm, aid, ballot.get("token", ""))
                 choice = _nonempty_str(ballot.get("choice"), "ballot choice")
-                weight = _nonneg_int(ballot.get("weight", 1), "ballot weight", positive=True)
+                supplied = ballot.get("weight", None)
+                policy_weight = rec.get("voting_weight")
+                if policy_weight is not None:
+                    # registered policy weight controls the ballot; a caller may
+                    # restate it but never override it
+                    if supplied is not None:
+                        supplied = _nonneg_int(supplied, "ballot weight", positive=True)
+                        if supplied != policy_weight:
+                            raise OrchestrationError(
+                                "ballot weight %d does not match registered voting_weight %d for %s"
+                                % (supplied, policy_weight, aid))
+                    weight = _nonneg_int(policy_weight, "voting_weight", positive=True)
+                else:
+                    weight = _nonneg_int(supplied if supplied is not None else 1,
+                                         "ballot weight", positive=True)
                 if weight > MAX_CONSENSUS_WEIGHT:
                     raise OrchestrationError(
                         "ballot weight exceeds maximum %d" % MAX_CONSENSUS_WEIGHT)

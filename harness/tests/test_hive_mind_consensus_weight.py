@@ -48,3 +48,39 @@ class ConsensusWeightTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class ConsensusPolicyWeightTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.h = O.UniversalHiveMind(self.tmp.name, max_depth=3, max_attempts=2, budget_limit=1000)
+        self.v1 = self.h.register_agent("v1", "claude", ["code"], permissions=["code"],
+                                        budget_limit=50, voting_weight=7)
+        self.v2 = self.h.register_agent("v2", "local", ["code"], permissions=["code"],
+                                        budget_limit=50, voting_weight=1)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_registered_policy_weight_used_when_ballot_omits_weight(self):
+        res = self.h.consensus({"v1": {"token": self.v1.token, "choice": "a", "evidence": "e"},
+                                "v2": {"token": self.v2.token, "choice": "b", "evidence": "e"}}, quorum=2)
+        self.assertEqual(res["decision"], "a")
+        self.assertEqual(res["tally"], {"a": 7, "b": 1})
+
+    def test_caller_supplied_weight_cannot_override_policy(self):
+        before = len(self.h.state_snapshot().get("consensus_records", []))
+        with self.assertRaises(O.OrchestrationError):
+            self.h.consensus({"v1": {"token": self.v1.token, "choice": "a", "weight": 100, "evidence": "e"}})
+        after = len(self.h.state_snapshot().get("consensus_records", []))
+        self.assertEqual(before, after)
+
+    def test_matching_supplied_weight_is_accepted(self):
+        res = self.h.consensus({"v1": {"token": self.v1.token, "choice": "a", "weight": 7, "evidence": "e"}})
+        self.assertEqual(res["tally"], {"a": 7})
+
+    def test_invalid_registration_policy_weight_rejected(self):
+        for bad in (0, -1, 101, True, 1.5, "7"):
+            with self.assertRaises(O.OrchestrationError):
+                self.h.register_agent("bad-" + str(bad), "local", ["code"], permissions=["code"],
+                                      budget_limit=1, voting_weight=bad)
