@@ -165,6 +165,15 @@ def main():
             checks["checkpoint_created"] = bool(out.get("ok")) and bool(checkpoint_id)
             out, env = run("TASK-109D-008", "engineering.verify", {"checkpoint_id": checkpoint_id})
             checks["checkpoint_digest_verified"] = bool(out.get("ok")) and env["result"]["digest_valid"] is True
+            out, env = run("TASK-109D-011", "engineering.plan",
+                           {"goal": "Raise clamp limit in fixture repo and confirm tests",
+                            "acceptance_criteria": ["tests pass after edit", "only src/app.py changed"]})
+            plan = env["result"]["plan"] if env else None
+            roles = [s["role"] for s in plan["steps"]] if plan else []
+            checks["plan_completed_through_proxy"] = (bool(out.get("ok")) and
+                roles == ["requirements_analyst", "backend_engineer", "test_engineer", "independent_reviewer"] and
+                bool(env["result"].get("plan_digest", "").startswith("sha256:")))
+            details["plan_digest"] = env["result"].get("plan_digest") if env else None
             # proxy traversal counters
             ph = http_json(proxy_url + "/health")
             details["proxy_health"] = {"requests": ph.get("requests"), "upstream_calls": ph.get("upstream_calls")}
@@ -196,6 +205,9 @@ def main():
             checks["path_traversal_refused_via_proxy"] = r.get("output", {}).get("ok") is False and r["output"]["error"]["code"] in ("path_escape", "invalid_path")
             r = raw_node("neg-argv", "engineering.test_execute", {"argv": ["bash", "-c", "id"]})
             checks["invalid_test_argv_refused_via_proxy"] = r.get("output", {}).get("ok") is False and r["output"]["error"]["code"] == "permission_denied"
+            r = raw_node("neg-plan", "engineering.plan", {"goal": "x"})
+            checks["invalid_plan_refused_via_proxy"] = (r.get("output", {}).get("ok") is False
+                                                       and r["output"]["error"]["code"] == "invalid_request")
             # duplicate suppression at proxy: same logical task id => same derived idempotency key
             r1 = raw_node("dup-task", "engineering.discover", {"max_files": 20})
             r2 = raw_node("dup-task", "engineering.discover", {"max_files": 20})
