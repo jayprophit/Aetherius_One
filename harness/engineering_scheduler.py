@@ -1,27 +1,43 @@
-"""Stage 109D: deterministic continuous engineering scheduler over ProgrammeControlStore.
+"""Stage 109D: hardened deterministic continuous engineering scheduler.
 
-The scheduler is NOT a competing task authority: registration, eligibility, leases,
-revisions, journals and completion all stay in ProgrammeControlStore. It adds bounded
-dispatching around it:
+Authority stays with ProgrammeControlStore (registration, eligibility, leases, journal,
+completion). This module adds bounded dispatching with the P0 hardening required by
+Kai's Loop Report #8 review (S109D-F001..F007):
 
-- dependency-aware selection via store.eligible_tasks();
-- lease acquisition with stale-worker protection (store.acquire_lease);
-- bounded concurrency and action budget (persisted);
-- retry with exponential backoff, then blocked (retry_exhausted);
-- failure classification, cancellation via store statuses, emergency stop;
-- durable scheduler state (attempts, actions_used, emergency flag, history tail);
-- interrupted-execution recovery via store.recover_expired_leases and a new instance.
-
-Execution is abstracted through an ``executor(task, context) -> dict`` contract so the
-mechanics are qualified deterministically without an AI credential. An executor must
-return {"ok": bool, "classification": str, "evidence_digest": "sha256:..."} on success.
+- F001 evidence: the executor returns a result payload; the scheduler builds the
+  evidence record itself from authoritative fields (task, session, lease, attempt,
+  result), writes it under scheduler-evidence/, and completes with
+  sha256(canonical(record)). Strict ``^sha256:[0-9a-f]{64}$`` digests only and
+  verify_evidence() recomputes content binding.
+- F002 shared state: every state read-modify-write runs inside an advisory file lock
+  (fcntl flock, POSIX) with a reload-per-mutation, a revision counter and atomic
+  replace, so concurrent scheduler instances share budget/attempts/emergency stop.
+- F003 corrupt state: missing file = first init; unreadable/invalid/schema-mismatched
+  state fails closed (state_corrupt) with the corrupt file quarantined, never reset.
+- F004 lease expiry: authoritative time is re-read after the executor returns; the
+  lease identity is re-checked before completion/release; expired or superseded
+  leases reject the late result (lease_expired / lease_superseded).
+- F005 context: authoritative fields are never caller-overridable; optional caller
+  context lives under ctx["caller"] and reserved keys are rejected.
+- F006 fencing: completion and release are bound to the exact acquired lease_id.
+- F007 result types: ``ok`` must be a real bool, classification a str, result a dict;
+  anything else is classified invalid_executor_result.
 """
 from __future__ import annotations
 
+import contextlib
+import copy
+import hashlib
 import json
 import os
+import re
 import tempfile
 import time
+
+try:
+    import fcntl  # type: ignore
+except Exception:  # pragma: no cover
+    fcntl = None  # type: ignore
 
 from harness.programme_control import (
     LeaseConflict,
@@ -31,12 +47,21 @@ from harness.programme_control import (
 )
 
 SCHEMA = "aetherius.engineering-scheduler/v1"
-STATE_SCHEMA = "aetherius.engineering-scheduler-state/v1"
+STATE_SCHEMA = "aetherius.engineering-scheduler-state/v2"
+EVIDENCE_SCHEMA = "aetherius.scheduler-evidence/v1"
+DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 HISTORY_LIMIT = 100
+RESERVED_CTX_KEYS = {"task_id", "session", "attempt", "lease_id", "lease", "now", "at",
+                     "permissions", "budget", "evidence", "evidence_requirements",
+                     "repository", "repo", "revision", "deadline", "expires_at"}
 
 
-def _now(now=None):
-    return time.time() if now is None else float(now)
+def _canon(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def _sha(obj):
+    return "sha256:" + hashlib.sha256(_canon(obj)).hexdigest()
 
 
 def _atomic_write(path, payload):
@@ -58,7 +83,9 @@ def _atomic_write(path, payload):
 
 
 class SchedulerError(ProgrammeControlError):
-    pass
+    def __init__(self, message, code="scheduler_error"):
+        super().__init__(message)
+        self.code = code
 
 
 class EngineeringScheduler:
@@ -75,59 +102,98 @@ class EngineeringScheduler:
         self.backoff_base = float(backoff_base)
         self.max_actions = None if max_actions is None else int(max_actions)
         self.lease_seconds = float(lease_seconds)
-        self._now = now_fn or time.time
+        self._clock = now_fn or time.time
         self.state_path = os.path.join(store.state_dir, "scheduler-state.json")
-        self._load()
+        self.lock_path = os.path.join(store.state_dir, "scheduler-state.lock")
+        self.evidence_dir = os.path.join(store.state_dir, "scheduler-evidence")
+        self.state = self._read_state()
 
-    # ---- durable scheduler state ----
-    def _load(self):
-        self.state = {"schema": STATE_SCHEMA, "attempts": {}, "actions_used": 0,
-                      "emergency_stop": False, "emergency_reason": "", "cycles": 0, "history": []}
-        if os.path.exists(self.state_path):
+    # ------------------------------------------------------------------ state (F002/F003)
+    def _default_state(self):
+        return {"schema": STATE_SCHEMA, "revision": 0, "attempts": {}, "actions_used": 0,
+                "emergency_stop": False, "emergency_reason": "", "cycles": 0, "history": []}
+
+    def _quarantine(self, reason):
+        try:
+            copy_path = self.state_path + ".corrupt-%d" % int(time.time())
+            with open(self.state_path, "rb") as src, open(copy_path, "wb") as dst:
+                dst.write(src.read())
+        except OSError:
+            copy_path = self.state_path
+        return copy_path
+
+    def _read_state(self):
+        if not os.path.exists(self.state_path):
+            return self._default_state()
+        try:
+            with open(self.state_path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            if not isinstance(data, dict) or data.get("schema") != STATE_SCHEMA:
+                raise ValueError("schema mismatch")
+            for key in ("attempts", "history"):
+                if not isinstance(data.get(key), (dict if key == "attempts" else list)):
+                    raise ValueError("invalid " + key)
+            if not isinstance(data.get("actions_used"), int):
+                raise ValueError("invalid actions_used")
+            return data
+        except (OSError, ValueError) as exc:
+            quarantine = self._quarantine(str(exc))
+            raise SchedulerError("scheduler state cannot be trusted (%s); quarantined at %s"
+                                 % (type(exc).__name__, quarantine), "state_corrupt")
+
+    @contextlib.contextmanager
+    def _tx(self):
+        """Serialised read-modify-write across independent instances/processes (F002)."""
+        os.makedirs(self.store.state_dir, exist_ok=True)
+        lock_fd = os.open(self.lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+        try:
+            if fcntl is not None:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX)
+            state = self._read_state()
+            yield state
+            state["revision"] = int(state.get("revision", 0)) + 1
+            state["history"] = (state.get("history") or [])[-HISTORY_LIMIT:]
+            _atomic_write(self.state_path, state)
+            self.state = state
+        finally:
             try:
-                with open(self.state_path, encoding="utf-8") as fh:
-                    data = json.load(fh)
-                if isinstance(data, dict) and data.get("schema") == STATE_SCHEMA:
-                    self.state.update(data)
-            except (OSError, ValueError):
-                pass
+                if fcntl is not None:
+                    fcntl.flock(lock_fd, fcntl.LOCK_UN)
+            finally:
+                os.close(lock_fd)
 
-    def _save(self):
-        self.state["history"] = (self.state.get("history") or [])[-HISTORY_LIMIT:]
-        _atomic_write(self.state_path, self.state)
-
-    # ---- controls ----
     def capabilities(self):
-        return {"schema": SCHEMA, "task_authority": "ProgrammeControlStore",
-                "dependency_aware": True, "bounded_concurrency": 1, "retry_backoff": True,
-                "durable_state": True, "emergency_stop": True, "budget": self.max_actions}
+        return {"schema": SCHEMA, "state_schema": STATE_SCHEMA, "task_authority": "ProgrammeControlStore",
+                "transactional_state": fcntl is not None, "evidence_content_binding": True,
+                "lease_fencing": True, "fail_closed_state": True, "strict_result_types": True}
 
+    # ------------------------------------------------------------------ controls
     def emergency_stop(self, reason="operator"):
-        self.state["emergency_stop"] = True
-        self.state["emergency_reason"] = str(reason)[:200]
-        self._save()
+        with self._tx() as st:
+            st["emergency_stop"] = True
+            st["emergency_reason"] = str(reason)[:200]
         return {"ok": True, "emergency_stop": True}
 
     def resume(self):
-        self.state["emergency_stop"] = False
-        self.state["emergency_reason"] = ""
-        self._save()
+        with self._tx() as st:
+            st["emergency_stop"] = False
+            st["emergency_reason"] = ""
         return {"ok": True, "emergency_stop": False}
 
     def is_stopped(self):
-        return bool(self.state.get("emergency_stop"))
+        return bool(self._read_state().get("emergency_stop"))
 
-    # ---- selection ----
-    def _attempt(self, task_id):
-        return (self.state.get("attempts") or {}).get(task_id, {"count": 0, "next_eligible_at": 0.0})
+    # ------------------------------------------------------------------ selection
+    def _attempt_from(self, state, task_id):
+        return (state.get("attempts") or {}).get(task_id, {"count": 0, "next_eligible_at": 0.0})
 
     def eligible(self, now=None):
-        at = _now(now)
+        at = self._clock() if now is None else float(now)
+        state = self._read_state()
         ready = self.store.eligible_tasks(session=self.session, now=at)
         out = []
         for task in ready:
-            task_id = task["task_id"]
-            attempt = self._attempt(task_id)
+            attempt = self._attempt_from(state, task["task_id"])
             if attempt.get("count", 0) >= self.max_retries + 1:
                 continue
             if float(attempt.get("next_eligible_at", 0.0)) > at:
@@ -135,119 +201,240 @@ class EngineeringScheduler:
             out.append(task)
         return out
 
-    # ---- dispatch ----
+    # ---------------------------------------------------------------- evidence (F001)
+    def _evidence_path(self, digest):
+        return os.path.join(self.evidence_dir, digest.split(":", 1)[1] + ".json")
+
+    def _build_evidence(self, task_id, lease_id, attempt, result_payload, at):
+        body = {"schema": EVIDENCE_SCHEMA, "task_id": task_id, "session": self.session,
+                "lease_id": lease_id, "attempt": attempt, "result": result_payload,
+                "recorded_at": at}
+        digest = _sha(body)
+        if not DIGEST_RE.match(digest):
+            raise SchedulerError("internal digest format error", "invalid_evidence")
+        os.makedirs(self.evidence_dir, exist_ok=True)
+        _atomic_write(self._evidence_path(digest), dict(body, digest=digest))
+        return digest
+
+    def verify_evidence(self, task_id, digest):
+        if not isinstance(digest, str) or not DIGEST_RE.match(digest):
+            return {"valid": False, "reason": "invalid_digest_format"}
+        path = self._evidence_path(digest)
+        if not os.path.isfile(path):
+            return {"valid": False, "reason": "missing_evidence"}
+        try:
+            with open(path, encoding="utf-8") as fh:
+                record = json.load(fh)
+        except (OSError, ValueError):
+            return {"valid": False, "reason": "unreadable_evidence"}
+        body = {k: v for k, v in record.items() if k != "digest"}
+        if record.get("task_id") != task_id:
+            return {"valid": False, "reason": "task_mismatch"}
+        return {"valid": _sha(body) == digest, "reason": "ok" if _sha(body) == digest else "digest_mismatch",
+                "record": record}
+
+    # ------------------------------------------------------------------ lease helpers
+    def _current_lease(self, task_id, at):
+        try:
+            task = self.store.get_task(task_id, now=at)
+        except ProgrammeControlError:
+            return None
+        return task.get("lease")
+
+    def _owns_lease(self, task_id, lease_id, at):
+        lease = self._current_lease(task_id, at)
+        return bool(lease and lease.get("lease_id") == lease_id and lease.get("session") == self.session
+                    and lease.get("expires_at", 0) > at)
+
+    # ------------------------------------------------------------------ dispatch
+    def _sleep_until(self, seconds, task_id, at):
+        with self._tx() as st:
+            st["history"].append({"task_id": task_id, "ok": False, "classification": "retry_scheduled",
+                                  "at": at, "retry_in": seconds})
+
     def run_one(self, now=None, context=None):
-        at = _now(now)
-        if self.is_stopped():
-            return {"ok": False, "classification": "emergency_stop", "processed": False}
-        if self.max_actions is not None and int(self.state.get("actions_used", 0)) >= self.max_actions:
-            return {"ok": False, "classification": "budget_exhausted", "processed": False}
+        at = self._clock() if now is None else float(now)
+        context = context or {}
+        if not isinstance(context, dict):
+            raise SchedulerError("caller context must be a mapping", "invalid_context")
+        bad = RESERVED_CTX_KEYS & set(context)
+        if bad:
+            raise SchedulerError("caller context may not override authoritative fields: " + ",".join(sorted(bad)),
+                                 "context_override_rejected")
         if self.executor is None:
             return {"ok": False, "classification": "no_executor", "processed": False}
-        candidates = self.eligible(now=at)
-        if not candidates:
-            return {"ok": False, "classification": "no_eligible_tasks", "processed": False}
-        task = candidates[0]
-        task_id = task["task_id"]
-        try:
-            lease = self.store.acquire_lease(task_id, session=self.session, lease_seconds=self.lease_seconds, now=at)
-        except LeaseConflict:
-            return {"ok": False, "classification": "lease_conflict", "processed": False, "task_id": task_id}
-        except RevisionConflict:
-            return {"ok": False, "classification": "revision_conflict", "processed": False, "task_id": task_id}
-        except ProgrammeControlError as exc:
-            return {"ok": False, "classification": "store_error", "processed": False, "detail": str(exc)[:200]}
-        self.state["actions_used"] = int(self.state.get("actions_used", 0)) + 1
-        attempt = self._attempt(task_id)
-        attempt["count"] = int(attempt.get("count", 0)) + 1
-        self.state.setdefault("attempts", {})[task_id] = attempt
-        self._save()
-        record = self.store.get_task(task_id, now=at)
-        ctx = {"task_id": task_id, "session": self.session, "attempt": attempt["count"],
-               "lease_id": lease["lease"]["lease_id"], "now": at}
-        if context:
-            ctx.update(context)
-        try:
-            result = self.executor(dict(record["body"], task_id=task_id), ctx) or {}
-        except Exception as exc:  # executor failure is a classified task failure
-            result = {"ok": False, "classification": "executor_error", "detail": type(exc).__name__}
-        classification = str(result.get("classification") or "unknown")
-        ok = bool(result.get("ok"))
-        evidence_digest = result.get("evidence_digest")
-        if ok and not (isinstance(evidence_digest, str) and evidence_digest.startswith("sha256:")):
-            ok = False
-            classification = "invalid_evidence"
-        if ok:
+
+        # phase 1: select, lease, reserve budget atomically
+        with self._tx() as st:
+            if st.get("emergency_stop"):
+                return {"ok": False, "classification": "emergency_stop", "processed": False}
+            if self.max_actions is not None and int(st.get("actions_used", 0)) >= self.max_actions:
+                return {"ok": False, "classification": "budget_exhausted", "processed": False}
+            ready = self.store.eligible_tasks(session=self.session, now=at)
+            task = None
+            for candidate in ready:
+                attempt = self._attempt_from(st, candidate["task_id"])
+                if attempt.get("count", 0) >= self.max_retries + 1:
+                    continue
+                if float(attempt.get("next_eligible_at", 0.0)) > at:
+                    continue
+                task = candidate
+                break
+            if task is None:
+                return {"ok": False, "classification": "no_eligible_tasks", "processed": False}
+            task_id = task["task_id"]
             try:
-                completed = self.store.complete_task(task_id, session=self.session, evidence_digest=evidence_digest,
-                                                     result_summary=result.get("summary", "") or classification,
-                                                     now=at)
-            except ProgrammeControlError as exc:
-                self._release(task_id, "blocked", at)
-                return self._record(task_id, False, "completion_rejected", str(exc)[:200], attempt, at)
-            self.state["attempts"].pop(task_id, None)
-            return self._record(task_id, True, "completed", "", attempt, at,
-                                revision=completed.get("revision"))
-        # failure path: retry with backoff, then block
-        if attempt["count"] >= self.max_retries + 1:
-            self._release(task_id, "blocked", at)
-            return self._record(task_id, False, "retry_exhausted", classification, attempt, at)
-        attempt["next_eligible_at"] = at + self.backoff_base ** attempt["count"]
-        self.state["attempts"][task_id] = attempt
-        self._release(task_id, "queued", at)
-        return self._record(task_id, False, classification, str(result.get("detail", ""))[:200], attempt, at)
+                lease = self.store.acquire_lease(task_id, session=self.session,
+                                                 lease_seconds=self.lease_seconds, now=at)
+            except LeaseConflict:
+                return {"ok": False, "classification": "lease_conflict", "processed": False, "task_id": task_id}
+            except (RevisionConflict, ProgrammeControlError) as exc:
+                return {"ok": False, "classification": "store_error", "processed": False, "detail": str(exc)[:200]}
+            lease_id = lease["lease"]["lease_id"]
+            st["actions_used"] = int(st.get("actions_used", 0)) + 1
+            attempt = self._attempt_from(st, task_id)
+            attempt["count"] = int(attempt.get("count", 0)) + 1
+            st.setdefault("attempts", {})[task_id] = attempt
+            attempt_count = attempt["count"]
+            body = self.store.get_task(task_id, now=at)["body"]
 
-    def _release(self, task_id, status, at):
+        ctx = {"task_id": task_id, "session": self.session, "attempt": attempt_count,
+               "lease_id": lease_id, "now": at, "caller": copy.deepcopy(context)}
         try:
-            self.store.release_lease(task_id, session=self.session, status=status, now=at)
-        except ProgrammeControlError:
-            pass
+            raw = self.executor(dict(body, task_id=task_id), ctx)
+        except Exception as exc:  # classified, never crashes the scheduler
+            raw = {"ok": False, "classification": "executor_error", "detail": type(exc).__name__}
+        after = self._clock()
+        if now is not None and after < at:
+            after = at
 
-    def _record(self, task_id, ok, classification, detail, attempt, at, **extra):
-        entry = {"task_id": task_id, "ok": ok, "classification": classification, "detail": detail,
-                 "attempt": attempt.get("count", 0), "at": at}
-        entry.update(extra)
-        self.state.setdefault("history", []).append(entry)
-        self._save()
-        out = {"ok": ok, "processed": True, "task_id": task_id, "classification": classification}
-        if detail:
-            out["detail"] = detail
-        out.update(extra)
-        return out
+        # F007 strict result validation
+        if not isinstance(raw, dict) or type(raw.get("ok")) is not bool:
+            return self._fail(task_id, lease_id, attempt_count, "invalid_executor_result",
+                              "executor must return a dict with a real boolean ok", after)
+        ok = raw["ok"]
+        classification = raw.get("classification", "completed")
+        if not isinstance(classification, str) or not classification:
+            return self._fail(task_id, lease_id, attempt_count, "invalid_executor_result",
+                              "classification must be a non-empty string", after)
+        result_payload = raw.get("result") if isinstance(raw.get("result"), dict) else {}
+        if ok:
+            if not result_payload:
+                return self._fail(task_id, lease_id, attempt_count, "invalid_executor_result",
+                                  "successful execution requires a result object", after)
+            # F004/F006: re-check authoritative lease identity and expiry after execution
+            if not self._owns_lease(task_id, lease_id, after):
+                return self._late(task_id, lease_id, attempt_count, after)
+            digest = self._build_evidence(task_id, lease_id, attempt_count, result_payload, after)
+            try:
+                completed = self.store.complete_task(task_id, session=self.session, evidence_digest=digest,
+                                                     result_summary=str(raw.get("summary", ""))[:500] or "completed",
+                                                     now=after)
+            except LeaseConflict:
+                return self._late(task_id, lease_id, attempt_count, after)
+            except ProgrammeControlError as exc:
+                return self._fail(task_id, lease_id, attempt_count, "completion_rejected", str(exc)[:200], after)
+            with self._tx() as st:
+                # only clear attempts if no newer attempt for this task exists
+                cur = self._attempt_from(st, task_id)
+                if int(cur.get("count", 0)) == attempt_count:
+                    st["attempts"].pop(task_id, None)
+                st["history"].append({"task_id": task_id, "ok": True, "classification": "completed",
+                                      "attempt": attempt_count, "lease_id": lease_id, "at": after,
+                                      "evidence_digest": digest})
+            return {"ok": True, "processed": True, "task_id": task_id, "classification": "completed",
+                    "evidence_digest": digest, "attempt": attempt_count,
+                    "revision": completed.get("revision")}
+        # failure path
+        if not self._owns_lease(task_id, lease_id, after):
+            return self._late(task_id, lease_id, attempt_count, after)
+        with self._tx() as st:
+            attempt = self._attempt_from(st, task_id)
+            if int(attempt.get("count", 0)) != attempt_count:
+                return self._late(task_id, lease_id, attempt_count, after)
+            if attempt_count >= self.max_retries + 1:
+                try:
+                    self.store.release_lease(task_id, session=self.session, status="blocked", now=after)
+                except ProgrammeControlError:
+                    pass
+                final = "retry_exhausted"
+                st["history"].append({"task_id": task_id, "ok": False, "classification": final,
+                                      "detail": classification, "attempt": attempt_count,
+                                      "lease_id": lease_id, "at": after})
+                return {"ok": False, "processed": True, "task_id": task_id, "classification": final,
+                        "detail": classification, "attempt": attempt_count}
+            delay = self.backoff_base ** attempt_count
+            attempt["next_eligible_at"] = after + delay
+            st["attempts"][task_id] = attempt
+            try:
+                self.store.release_lease(task_id, session=self.session, status="queued", now=after)
+            except ProgrammeControlError:
+                pass
+            st["history"].append({"task_id": task_id, "ok": False, "classification": classification,
+                                  "attempt": attempt_count, "lease_id": lease_id, "at": after,
+                                  "retry_in": delay})
+        return {"ok": False, "processed": True, "task_id": task_id, "classification": classification,
+                "detail": str(raw.get("detail", ""))[:200], "attempt": attempt_count}
+
+    def _fail(self, task_id, lease_id, attempt_count, classification, detail, after):
+        if self._owns_lease(task_id, lease_id, after):
+            try:
+                self.store.release_lease(task_id, session=self.session, status="queued", now=after)
+            except ProgrammeControlError:
+                pass
+        with self._tx() as st:
+            attempt = self._attempt_from(st, task_id)
+            if int(attempt.get("count", 0)) == attempt_count:
+                if attempt_count >= self.max_retries + 1:
+                    attempt["next_eligible_at"] = 0.0
+                    final = "retry_exhausted"
+                else:
+                    final = classification
+                    attempt["next_eligible_at"] = after + self.backoff_base ** attempt_count
+                st["attempts"][task_id] = attempt
+            else:
+                final = classification
+            st["history"].append({"task_id": task_id, "ok": False, "classification": classification,
+                                  "attempt": attempt_count, "lease_id": lease_id, "at": after,
+                                  "detail": detail[:200]})
+        return {"ok": False, "processed": True, "task_id": task_id, "classification": final,
+                "detail": detail[:200], "attempt": attempt_count}
+
+    def _late(self, task_id, lease_id, attempt_count, after):
+        with self._tx() as st:
+            st["history"].append({"task_id": task_id, "ok": False, "classification": "lease_expired",
+                                  "attempt": attempt_count, "lease_id": lease_id, "at": after})
+        return {"ok": False, "processed": True, "task_id": task_id, "classification": "lease_expired",
+                "attempt": attempt_count}
 
     def run_cycle(self, max_tasks=10, now=None, context=None):
-        """Run bounded consecutive dispatches until no work, budget, or emergency stop."""
-        at = _now(now)
-        self.state["cycles"] = int(self.state.get("cycles", 0)) + 1
-        self._save()
-        processed, stopped_reason = [], "max_tasks_reached"
+        at = self._clock() if now is None else float(now)
+        with self._tx() as st:
+            st["cycles"] = int(st.get("cycles", 0)) + 1
+        processed, stopped_reason = [], "no_eligible_tasks"
         for _ in range(max(0, int(max_tasks))):
-            outcome = self.run_one(now=at, context=context)
+            outcome = self.run_one(now=now, context=context)
             if outcome.get("processed"):
                 processed.append({"task_id": outcome["task_id"], "ok": outcome["ok"],
                                   "classification": outcome["classification"]})
                 continue
             stopped_reason = outcome.get("classification", "no_eligible_tasks")
             break
-        else:
-            if not processed:
-                stopped_reason = "no_eligible_tasks"
-        if not processed and stopped_reason == "max_tasks_reached":
-            stopped_reason = "no_eligible_tasks"
+        state = self._read_state()
         revision = self.store.list_tasks(now=at)["revision"]
-        return {"ok": not any(p["ok"] is False and p["classification"] in ("retry_exhausted",) for p in processed),
+        return {"ok": all(p["ok"] for p in processed) if processed else True,
                 "processed": processed, "stopped_reason": stopped_reason,
-                "revision": revision, "cycles": self.state["cycles"],
-                "actions_used": self.state.get("actions_used", 0)}
+                "revision": revision, "cycles": state.get("cycles", 0),
+                "actions_used": state.get("actions_used", 0)}
 
     def recover(self, now=None):
-        at = _now(now)
+        at = self._clock() if now is None else float(now)
         recovered = self.store.recover_expired_leases(now=at, session=self.session)
-        for item in recovered.get("recovered", []):
-            attempt = self._attempt(item["task_id"])
-            if attempt.get("count", 0) > 0:
-                attempt["next_eligible_at"] = at
-                self.state["attempts"][item["task_id"]] = attempt
-        self._save()
+        with self._tx() as st:
+            for item in recovered.get("recovered", []):
+                attempt = self._attempt_from(st, item["task_id"])
+                if attempt.get("count", 0) > 0:
+                    attempt["next_eligible_at"] = 0.0
+                    st["attempts"][item["task_id"]] = attempt
         return {"schema": SCHEMA, "expired_leases_recovered": recovered.get("recovered", []),
-                "revision": recovered.get("revision"), "attempts": self.state.get("attempts", {})}
+                "revision": recovered.get("revision"), "attempts": self._read_state().get("attempts", {})}
