@@ -216,7 +216,8 @@ def main():
             checks["proxy_down_returns_structured_error_no_fallback"] = (
                 r.get("output", {}).get("ok") is False and r["output"]["error"]["code"] == "proxy_unreachable")
             store.register_task(task_body("TASK-109D-NEG-PROXYDOWN", "engineering.discover", {}), session="aetherius-one-stage109d")
-            out = orch.dispatch_task("TASK-109D-NEG-PROXYDOWN", capability="engineering.discover", payload={})
+            out = orch.dispatch_task("TASK-109D-NEG-PROXYDOWN", capability="engineering.discover",
+                                     payload={}, verify=dict(VERIFY))
             details["proxy_down_outcome"] = {"ok": out.get("ok"), "classification": out.get("classification")}
             checks["task_not_completed_while_proxy_down"] = (not out.get("ok")) and store.get_task("TASK-109D-NEG-PROXYDOWN")["status"] != "completed"
             # restart proxy on the same port/state and recover with a fresh task

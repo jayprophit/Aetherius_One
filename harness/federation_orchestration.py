@@ -206,6 +206,10 @@ def validate_result(output, response, verify):
         return [{"code": "malformed_response", "detail": "response is not an object"}]
     if not isinstance(output, dict):
         return [{"code": "malformed_response", "detail": "result output is not an object"}]
+    if output.get("ok") is False:
+        err = output.get("error") if isinstance(output.get("error"), dict) else {}
+        failures.append({"code": "remote_reported_failure",
+                         "detail": "capability reported failure: %s" % str(err.get("code", "error"))[:120]})
 
     if "expected_node_id" in verify and response.get("node_id") != verify["expected_node_id"]:
         failures.append({"code": "unexpected_runtime",
