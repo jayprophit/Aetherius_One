@@ -30,9 +30,10 @@ def _fail(classification, detail):
     return False, classification, detail
 
 
-def validate_capability_result(capability, envelope):
+def validate_capability_result(capability, envelope, payload=None):
     """Return (ok, classification, detail). envelope is the capability service envelope
     as returned through the federation route: {"ok": bool, "result": {...}, ...}."""
+    payload = payload if isinstance(payload, dict) else {}
     if not isinstance(capability, str) or not capability.startswith("engineering."):
         return _fail("unknown_capability_contract", "capability %r has no result contract" % (capability,))
     if not isinstance(envelope, dict):
@@ -70,6 +71,30 @@ def validate_capability_result(capability, envelope):
         cp = result.get("checkpoint_id")
         if not isinstance(cp, str) or not cp.startswith("cp_"):
             return _fail("malformed_capability_result", "checkpoint_id missing or malformed")
+        # F014: bind the verified checkpoint identity to the requested operation and task.
+        if "checkpoint_id" in payload and payload["checkpoint_id"] != cp:
+            return _fail("checkpoint_identity_mismatch", "result checkpoint_id does not match requested checkpoint")
+        record = result.get("checkpoint")
+        if not isinstance(record, dict):
+            return _fail("checkpoint_identity_mismatch", "returned checkpoint content missing")
+        if record.get("checkpoint_id") != cp:
+            return _fail("checkpoint_identity_mismatch",
+                         "embedded checkpoint_id %r != requested %r" % (record.get("checkpoint_id"), cp))
+        if not _digest_ok(record.get("digest")):
+            return _fail("malformed_capability_result", "embedded checkpoint digest malformed")
+        body = {k: v for k, v in record.items() if k != "digest"}
+        if record["digest"] != _canon_sha(body):
+            return _fail("verification_failed", "embedded checkpoint digest does not match content")
+        task_id = record.get("task_id")
+        if not isinstance(task_id, str) or not task_id:
+            return _fail("checkpoint_identity_mismatch", "embedded task_id missing")
+        expected_task = payload.get("expected_task_id")
+        if not isinstance(expected_task, str) or not expected_task:
+            return _fail("checkpoint_identity_mismatch",
+                         "verify payload must state expected_task_id for ownership binding")
+        if task_id != expected_task:
+            return _fail("checkpoint_identity_mismatch",
+                         "checkpoint belongs to task %r, expected %r" % (task_id, expected_task))
         return True, "completed", ""
 
     if capability == "engineering.checkpoint":
@@ -83,6 +108,8 @@ def validate_capability_result(capability, envelope):
     if capability == "engineering.discover":
         if not isinstance(result.get("files"), list) or type(result.get("count")) is not int:
             return _fail("malformed_capability_result", "discover files/count missing")
+        if result["count"] != len(result["files"]):
+            return _fail("malformed_capability_result", "discover count does not match files length")
         if not _digest_ok(result.get("tree_digest")):
             return _fail("malformed_capability_result", "tree_digest malformed")
         return True, "completed", ""
@@ -101,6 +128,8 @@ def validate_capability_result(capability, envelope):
     if capability == "engineering.test_discover":
         if not isinstance(result.get("tests"), list) or type(result.get("count")) is not int:
             return _fail("malformed_capability_result", "tests/count missing")
+        if result["count"] != len(result["tests"]):
+            return _fail("malformed_capability_result", "test_discover count does not match tests length")
         return True, "completed", ""
 
     if capability == "engineering.plan":

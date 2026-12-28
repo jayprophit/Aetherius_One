@@ -42,7 +42,11 @@ def valid_result(capability, payload):
     if capability == "engineering.checkpoint":
         return {"checkpoint": {"checkpoint_id": "cp_fixture_1", "digest": "sha256:" + "d" * 64}}
     if capability == "engineering.verify":
-        return {"checkpoint_id": "cp_fixture_1", "digest_valid": True, "valid": True}
+        body = {"schema": "ergynth.engineering-checkpoint/v1", "checkpoint_id": "cp_fixture_1",
+                "task_id": (payload or {}).get("expected_task_id") or "TASK-CHK", "note": "fixture"}
+        checkpoint = dict(body, digest=_canon_sha(body))
+        return {"checkpoint_id": "cp_fixture_1", "digest_valid": True, "valid": True,
+                "checkpoint": checkpoint}
     return {"echo": payload}
 
 
@@ -53,7 +57,9 @@ class FakeNode:
         self.calls = []
         self.test_execute_status = "passed"
         self.verify_valid = True
+        self.verify_wrong_task = None
         self.tamper_plan_digest = False
+        self.drop_next_response = False
         node = self
 
         class H(BaseHTTPRequestHandler):
@@ -104,7 +110,15 @@ class FakeNode:
                                   "sandbox": {"mode": "none", "network": "not_isolated", "workspace": "none",
                                               "required_isolation": True}}
                     if cap == "engineering.verify" and not node.verify_valid:
-                        result = {"checkpoint_id": "cp_fixture_1", "digest_valid": False, "valid": False}
+                        result = {"checkpoint_id": "cp_fixture_1", "digest_valid": False, "valid": False,
+                                  "checkpoint": dict(valid_result(cap, body.get("payload"))["checkpoint"])}
+                    if cap == "engineering.verify" and node.verify_wrong_task and node.verify_valid:
+                        other = {"schema": "ergynth.engineering-checkpoint/v1",
+                                 "checkpoint_id": "cp_other_task_9" if node.verify_wrong_task == "id_mismatch" else "cp_fixture_1",
+                                 "task_id": "TASK-OTHER", "note": "other"}
+                        checkpoint = dict(other, digest=_canon_sha(other))
+                        result = {"checkpoint_id": "cp_fixture_1", "digest_valid": True, "valid": True,
+                                  "checkpoint": checkpoint}
                     if cap == "engineering.plan" and node.tamper_plan_digest:
                         result = dict(result, plan_digest="sha256:" + "e" * 64)
                     rec = {"task_id": tid, "status": "completed", "node_id": "node-ergynth-eng",
@@ -113,6 +127,10 @@ class FakeNode:
                                       "protocol_version": "ergynth.engineering-capability/v1",
                                       "result": result}}
                 node.tasks[tid] = rec
+                if node.drop_next_response:
+                    node.drop_next_response = False
+                    self.connection.close()  # simulate lost acknowledgement AFTER execution
+                    return
                 self._send(200, rec)
 
         self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), H)
@@ -309,7 +327,7 @@ class AdapterTests(unittest.TestCase):
         self.assertNotEqual(self.store.get_task("TASK-SF-DEP")["status"], "completed")
 
     def test_f012_tampered_checkpoint_verification_not_completed(self):
-        self.store.register_task(task("TASK-SF-V", "engineering.verify", payload={"checkpoint_id": "cp_fixture_1"}), session="s")
+        self.store.register_task(task("TASK-SF-V", "engineering.verify", payload={"checkpoint_id": "cp_fixture_1", "expected_task_id": "TASK-CHK"}), session="s")
         self.store.register_task(task("TASK-SF-DEP2", "engineering.discover", deps=["TASK-SF-V"]), session="s")
         self.node.verify_valid = False
         out = self.sched.run_cycle(now=self.clock["t"])
@@ -366,6 +384,75 @@ class AdapterTests(unittest.TestCase):
         self.assertFalse(ok); self.assertEqual(cls, "unknown_capability_contract")
         ok, cls, _ = v("engineering.discover", {"ok": False, "error": {"code": "probe"}})
         self.assertFalse(ok); self.assertEqual(cls, "probe")
+
+
+    def test_f013_lost_acknowledgement_does_not_duplicate_modification(self):
+        self.store.register_task(task("TASK-SF-MUT", "engineering.implement",
+                                      payload={"edits": [{"path": "src/app.py", "find": "LIMIT = 10",
+                                                          "replace": "LIMIT = 10  # review11"}],
+                                               "allowed_paths": ["src"]}), session="s")
+        self.store.register_task(task("TASK-SF-DEPM", "engineering.discover", deps=["TASK-SF-MUT"]), session="s")
+        self.node.drop_next_response = True
+        out = self.sched.run_cycle(now=self.clock["t"])
+        by = {p["task_id"]: p for p in out["processed"]}
+        self.assertFalse(by["TASK-SF-MUT"]["ok"])
+        self.assertIn(by["TASK-SF-MUT"]["classification"], ("peer_unavailable", "timeout", "malformed_response"))
+        self.assertEqual(len(self.node.calls), 1)  # node executed the modification once
+        self.assertNotIn("TASK-SF-DEPM", by)
+        self.assertNotEqual(self.store.get_task("TASK-SF-MUT")["status"], "completed")
+        # retry after backoff: same logical operation identity reconciles with the recorded
+        # outcome; the modification is NOT executed a second time
+        self.clock["t"] += 5.0
+        out2 = self.sched.run_cycle(now=self.clock["t"])
+        self.assertEqual([p["task_id"] for p in out2["processed"]], ["TASK-SF-MUT", "TASK-SF-DEPM"])
+        self.assertTrue(all(p["ok"] for p in out2["processed"]))
+        mut_calls = [c for c in self.node.calls if c["capability"] == "engineering.implement"]
+        self.assertEqual(len(mut_calls), 1, "lost acknowledgement caused duplicate modification")
+        self.assertEqual(self.store.get_task("TASK-SF-MUT")["status"], "completed")
+        # durable evidence still validates
+        digest = self.store.get_task("TASK-SF-MUT")["body"]["completion"]["evidence_digest"]
+        self.assertTrue(self.sched.verify_evidence("TASK-SF-MUT", digest)["valid"])
+
+    def test_f014_checkpoint_from_another_task_never_completes(self):
+        for mode in ("id_mismatch", "task_mismatch"):
+            with self.subTest(mode=mode):
+                td = tempfile.TemporaryDirectory()
+                try:
+                    store = ProgrammeControlStore(os.path.join(td.name, "state"))
+                    orch = FederationOrchestrator(store, "scheduler-federated")
+                    orch.register_peer(self.node.url, "node-token", expect_project="Ergynth")
+                    sched = make_federated_scheduler(store, orch, session="scheduler-federated",
+                                                     max_retries=2, lease_seconds=30.0,
+                                                     now_fn=lambda: self.clock["t"])
+                    self.node.verify_wrong_task = mode
+                    store.register_task(task("TASK-SF-VX", "engineering.verify",
+                                             payload={"checkpoint_id": "cp_fixture_1",
+                                                      "expected_task_id": "TASK-CHK"}), session="s")
+                    store.register_task(task("TASK-SF-VXDEP", "engineering.discover",
+                                             deps=["TASK-SF-VX"]), session="s")
+                    out = sched.run_cycle(now=self.clock["t"])
+                    by = {p["task_id"]: p for p in out["processed"]}
+                    self.assertFalse(by["TASK-SF-VX"]["ok"])
+                    self.assertEqual(by["TASK-SF-VX"]["classification"], "checkpoint_identity_mismatch")
+                    self.assertNotIn("TASK-SF-VXDEP", by)
+                    self.assertNotEqual(store.get_task("TASK-SF-VX")["status"], "completed")
+                    self.assertNotEqual(store.get_task("TASK-SF-VXDEP")["status"], "completed")
+                finally:
+                    self.node.verify_wrong_task = None
+                    td.cleanup()
+
+    def test_verify_requires_expected_task_binding(self):
+        from harness.capability_result_contracts import validate_capability_result as v
+        good = valid_result("engineering.verify", {"expected_task_id": "TASK-CHK"})
+        ok, cls, _ = v("engineering.verify", {"ok": True, "result": good}, {"checkpoint_id": "cp_fixture_1", "expected_task_id": "TASK-CHK"})
+        self.assertTrue(ok, cls)
+        ok, cls, _ = v("engineering.verify", {"ok": True, "result": good}, {"checkpoint_id": "cp_fixture_1"})
+        self.assertFalse(ok); self.assertEqual(cls, "checkpoint_identity_mismatch")
+        ok, cls, _ = v("engineering.verify", {"ok": True, "result": good}, {"checkpoint_id": "cp_fixture_1", "expected_task_id": "TASK-OTHER"})
+        self.assertFalse(ok); self.assertEqual(cls, "checkpoint_identity_mismatch")
+        tampered = dict(good, checkpoint=dict(good["checkpoint"], note="tampered"))
+        ok, cls, _ = v("engineering.verify", {"ok": True, "result": tampered}, {"checkpoint_id": "cp_fixture_1", "expected_task_id": "TASK-CHK"})
+        self.assertFalse(ok); self.assertEqual(cls, "verification_failed")
 
 
 if __name__ == "__main__":
