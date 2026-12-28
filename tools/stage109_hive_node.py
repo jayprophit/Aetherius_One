@@ -68,6 +68,8 @@ def main():
             out = dict(out)
             if isinstance(out.get("error"), str):
                 out["error"] = {"code": out["error"], "message": str(out.get("message", ""))[:300]}
+            if "ok" not in out:
+                out["ok"] = not bool(out.get("error"))
             out["source_runtime"] = "Ergynth"
             out["protocol_version"] = "ergynth.engineering-capability/v1"
             return out
