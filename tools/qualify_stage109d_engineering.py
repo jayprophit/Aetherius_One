@@ -163,7 +163,8 @@ def main():
                            {"task_id": "TASK-109D-001", "note": "after implement/tests via proxy", "files": ["src/app.py"]})
             checkpoint_id = env["result"]["checkpoint"]["checkpoint_id"] if env else None
             checks["checkpoint_created"] = bool(out.get("ok")) and bool(checkpoint_id)
-            out, env = run("TASK-109D-008", "engineering.verify", {"checkpoint_id": checkpoint_id})
+            out, env = run("TASK-109D-008", "engineering.verify",
+                           {"checkpoint_id": checkpoint_id, "expected_task_id": "TASK-109D-001"})
             checks["checkpoint_digest_verified"] = bool(out.get("ok")) and env["result"]["digest_valid"] is True
             out, env = run("TASK-109D-011", "engineering.plan",
                            {"goal": "Raise clamp limit in fixture repo and confirm tests",
