@@ -1,0 +1,65 @@
+{
+ "schema": "aetherius.stage109a-master-report/v1",
+ "stage": "109A",
+ "generated_at": "2026-12-28T02:44:34Z",
+ "headline": "Ergynth finance subsystems consolidated onto one canonical double-entry ledger",
+ "reconciled_remote_facts": {
+  "Ergynth_head": "296b60f4a4ae507b672851ceef388cf1a570ed48e5505c94615fdb0c0c75bda2",
+  "Ergynth_schema_version": 34,
+  "migrations_31_to_34": [
+   "031_capital_management.sql",
+   "032_finance_ledger.sql",
+   "033_trading_simulation.sql (concurrent PR #44, preserved)",
+   "034_finance_consolidation.sql"
+  ],
+  "Aetherius_One_head_at_checkpoint": "91bfd1ac9ec71b37f216f09269a863259cfaeac95a163dc212c34c173f073337",
+  "note": "Two duplicate-version collisions with concurrent commits (031 and 033) were detected and fixed by renumbering only my own migrations and deleting the duplicates; concurrent files unchanged."
+ },
+ "canonical_decision": {
+  "canonical_ledger": "finance_ledger (fin_* tables, migration 032, schema ergynth.fin-*/v1)",
+  "legacy": "capital (capital_* tables, migration 031) \u2014 preserved historical rows; read-only per tenant after adoption via finance_consolidation.adopt_legacy_capital",
+  "reason": "fin_* provides true double-entry debit/credit postings, owner separation, idempotent posting with conflict detection, reversals, restricted cash classification; capital provides earnings/trade simulation semantics that were mapped onto it"
+ },
+ "implemented": {
+  "modules": [
+   "server/finance_consolidation.py",
+   "server/migrations/034_finance_consolidation.sql"
+  ],
+  "tests": [
+   "server/tests/test_stage109a_finance_consolidation.py (8)"
+  ],
+  "behaviour": [
+   "adopt_legacy_capital translates every legacy capital journal into balanced fin postings with provenance key legacy-capital:<id>",
+   "adoption is idempotent; digest and per-account balance verification; mismatch aborts with rollback",
+   "legacy set_policy/journal writes raise legacy_read_only for adopted tenants; un-adopted tenants unaffected",
+   "legacy rows (capital_accounts, capital_journals, capital_entries, capital_trades, capital_policies) preserved untouched",
+   "doc defect fixed: 032 header now reads 032"
+  ]
+ },
+ "ci": {
+  "Ergynth_296b60f4": {
+   "ci": 52211365100,
+   "quality": 52211365216,
+   "e2e-backend": 52211366149,
+   "e2e": 52211458290,
+   "stage95": 52211365125,
+   "stage96": 52211365145,
+   "stage97": 52211365091,
+   "pages": 52211365094,
+   "all_success": true
+  }
+ },
+ "not_done": [
+  "trading_sim.py capital accounting path not yet moved onto canonical ledger (uses capital.* directly; fails for adopted tenants by design)",
+  "HTTP finance API and Mission Control dashboard (Stage 112)",
+  "currency precision registry beyond default 2 decimals",
+  "Stage 109B-C cross-project Ergynth engineering team integration"
+ ],
+ "acceptance": {
+  "original_accepted": 46,
+  "original_total": 620,
+  "unchanged": true,
+  "additional_scope": "FIN-0001..FIN-0028 registered (Stage 109); no acceptance claimed"
+ },
+ "expenditure_gbp": 0
+}

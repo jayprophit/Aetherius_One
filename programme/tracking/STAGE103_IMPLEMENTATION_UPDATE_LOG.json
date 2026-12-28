@@ -137,6 +137,17 @@
     "migration reconciliation: concurrent 031_capital_management preserved; finance ledger migration 032 (commit 1606a928, ab3eaeda)",
     "scope: simulation/accounting only; no live trades, transfers or regulated service claimed"
    ]
+  },
+  {
+   "project": "Ergynth",
+   "capability": "finance subsystem consolidation: canonical double-entry ledger (fin_*) adopts legacy capital_* journals idempotently with balance verification; legacy writes frozen after adoption (legacy_read_only); migrations 031-034 unique (concurrent 033_trading_simulation preserved); schema v34",
+   "verification_status": "verified",
+   "evidence": [
+    "server/finance_consolidation.py + migrations/034_finance_consolidation.sql + 8 tests (commit fee7d241, renumbered by d80d84b, final 296b60f4a4ae507b672851ceef388cf1a570ed48e5505c94615fdb0c0c75bda2)",
+    "Ergynth CI on 296b60f4: ci 52211365100, quality 52211365216, e2e-backend 52211366149, e2e 52211458290, stage95 52211365125, stage96 52211365145, stage97 52211365091, pages 52211365094 \u2014 all success",
+    "Aetherius_One validate 52210652987 success (register commit 91bfd1ac)",
+    "scope: simulation/accounting only; live financial execution and real trades remain disabled"
+   ]
   }
  ]
 }
