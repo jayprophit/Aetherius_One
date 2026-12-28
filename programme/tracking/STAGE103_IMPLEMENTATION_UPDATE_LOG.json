@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.engineering-update-log/v1",
- "stage": 108,
+ "stage": 109,
  "updates": [
   {
    "project": "Aetherius OS",
@@ -125,6 +125,17 @@
    "evidence": [
     "implementation commit 3ade03d1f9ef1edd45ad18e6f97fa470f491bc8171e2e232d1baebda32c9fab5",
     "Ergynth ci workflow run 52206584051 success; 9 new tests in server/tests/test_stage108_team_lifecycle.py"
+   ]
+  },
+  {
+   "project": "Ergynth",
+   "capability": "Aetherius Finance foundations: tenant-scoped double-entry ledger (integer minor units, owner separation, idempotent postings, reversals, owner distributions), versioned allocation policies with conservative surplus plan, simulated paper trading with fees/slippage/average-cost realised P&L and deterministic risk limits, realised-profit reinvestment (schema v32)",
+   "verification_status": "verified",
+   "evidence": [
+    "implementation commit ab3eaeda6be37455f2ebac0e0d947c90aa9f1e312e8b6e4d5a8a3c4d108c2db6 (finance ledger module, 15 tests)",
+    "Ergynth ci workflow run 52210147808 success; quality 52210147643; e2e-backend 52210147662; e2e 52210226711 success",
+    "migration reconciliation: concurrent 031_capital_management preserved; finance ledger migration 032 (commit 1606a928, ab3eaeda)",
+    "scope: simulation/accounting only; no live trades, transfers or regulated service claimed"
    ]
   }
  ]
