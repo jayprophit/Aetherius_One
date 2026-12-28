@@ -361,7 +361,9 @@ def main():
             r = orch.dispatch_task("TASK-108-NEG-CAP", capability="engineering.shell_execute",
                                    payload={"cmd": "id"})
             checks["missing_capability_refused"] = (not r["ok"]) and r["classification"] == "missing_capability"
-            r = orch.dispatch_task("TASK-108-NEG-CAP", capability="engineering.file_read",
+            store.register_task(task_body("TASK-108-NEG-PEER", "Unknown peer", {"path": "manifest.json"}, {}),
+                                session=session)
+            r = orch.dispatch_task("TASK-108-NEG-PEER", capability="engineering.file_read",
                                    payload={"path": "manifest.json"}, peer_id="node-does-not-exist")
             checks["unknown_peer_refused"] = (not r["ok"]) and r["classification"] == "unknown_peer"
 
