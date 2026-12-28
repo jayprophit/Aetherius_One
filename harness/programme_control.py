@@ -361,7 +361,7 @@ class ProgrammeControlStore:
             self._append_journal("heartbeat", task_id, session, at, {"expires_at": at + seconds, "revision": candidate["revision"]})
             return {"lease": copy.deepcopy(candidate["leases"][task_id]), "revision": candidate["revision"]}
 
-    def release_lease(self, task_id, *, session, now=None, status="queued"):
+    def release_lease(self, task_id, *, session, now=None, status="queued", lease_id=None):
         at = _now(now)
         if status not in ("queued", "blocked", "cancelled"):
             raise ProgrammeControlError("release status must be queued, blocked or cancelled")
@@ -370,6 +370,8 @@ class ProgrammeControlStore:
             lease = state["leases"].get(task_id)
             if lease is None or lease["session"] != session:
                 raise LeaseConflict("session does not own lease for " + str(task_id))
+            if lease_id is not None and lease.get("lease_id") != lease_id:
+                raise LeaseConflict("lease fencing failed: lease superseded for task " + str(task_id))
             candidate = copy.deepcopy(state)
             candidate["revision"] += 1
             candidate["updated_at"] = at
@@ -381,7 +383,8 @@ class ProgrammeControlStore:
             self._append_journal("lease_released", task_id, session, at, {"status": status, "revision": candidate["revision"]})
             return {"revision": candidate["revision"]}
 
-    def complete_task(self, task_id, *, session, evidence_digest, result_summary="", now=None):
+    def complete_task(self, task_id, *, session, evidence_digest, result_summary="", now=None,
+                      lease_id=None, expected_revision=None):
         at = _now(now)
         if not isinstance(evidence_digest, str) or not evidence_digest.startswith("sha256:"):
             raise ProgrammeControlError("evidence_digest must be sha256:...")
@@ -390,6 +393,10 @@ class ProgrammeControlStore:
             lease = state["leases"].get(task_id)
             if lease is None or lease["session"] != session or lease["expires_at"] <= at:
                 raise LeaseConflict("no active lease for session on task " + str(task_id))
+            if lease_id is not None and lease.get("lease_id") != lease_id:
+                raise LeaseConflict("lease fencing failed: lease superseded for task " + str(task_id))
+            if expected_revision is not None and expected_revision != state["revision"]:
+                raise RevisionConflict("expected revision %s, current %s" % (expected_revision, state["revision"]))
             rec = state["tasks"].get(task_id)
             if rec is None:
                 raise ProgrammeControlError("unknown task")

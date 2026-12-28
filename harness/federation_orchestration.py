@@ -399,7 +399,7 @@ class FederationOrchestrator:
 
     def dispatch_task(self, task_id, *, capability, payload, peer_id=None, lease_seconds=300.0,
                       timeout=None, verify=None, correlation_id=None, idempotency_key=None,
-                      expected_revision=None, now=None):
+                      expected_revision=None, now=None, manage_lease=True, expected_lease_id=None):
         """Lease a programme task, delegate it through Hive Mind, verify, complete."""
         at = _now(now if now is not None else self._clock())
         if not isinstance(capability, str) or not capability:
@@ -444,9 +444,18 @@ class FederationOrchestrator:
                        "source_project": SOURCE_PROJECT, "verify": copy.deepcopy(verify or {}),
                        "state": "prepared", "attempts": 1, "created_at": at, "updated_at": at}
 
-        # Acquire the authoritative lease before any dispatch.
+        # Acquire the authoritative lease before any dispatch (unless the caller, e.g.
+        # the scheduler adapter, already owns it and supplies expected_lease_id).
         try:
-            if expected_revision is not None:
+            if not manage_lease:
+                current = self.store.get_task(task_id, now=at)
+                held = current.get("lease") or {}
+                if (not expected_lease_id or held.get("lease_id") != expected_lease_id
+                        or held.get("session") != self.session or held.get("expires_at", 0) <= at):
+                    return self._store_failure(request, "lease_conflict",
+                                               "caller does not hold the expected active lease")
+                lease = {"lease": {"lease_id": expected_lease_id, "expires_at": held["expires_at"]}}
+            elif expected_revision is not None:
                 lease = self.store.acquire_lease(task_id, session=self.session,
                                                  lease_seconds=lease_seconds, now=at,
                                                  expected_revision=expected_revision)
@@ -474,7 +483,7 @@ class FederationOrchestrator:
         if peer_id is not None:
             rec = peers_data["peers"].get(peer_id)
             if rec is None:
-                return self._fail_with_release(requests, request, "unknown_peer", "unknown peer: " + str(peer_id))
+                return self._fail_with_release(requests, request, "unknown_peer", "unknown peer: " + str(peer_id), release=manage_lease)
             selected = (peer_id, rec)
         else:
             candidates = []
@@ -483,13 +492,13 @@ class FederationOrchestrator:
                     candidates.append((pid, rec))
             if not candidates:
                 return self._fail_with_release(requests, request, "missing_capability",
-                                               "no registered peer advertises " + capability)
+                                               "no registered peer advertises " + capability, release=manage_lease)
             candidates.sort(key=lambda item: item[0])
             selected = candidates[0]
         pid, peer_rec = selected
         if capability not in (peer_rec["descriptor"].get("capabilities") or []):
             return self._fail_with_release(requests, request, "missing_capability",
-                                           "peer %s does not advertise %s" % (pid, capability))
+                                           "peer %s does not advertise %s" % (pid, capability), release=manage_lease)
         request["peer_id"] = pid
         request["destination_runtime"] = peer_rec["descriptor"].get("project_id")
         request["destination_endpoint"] = peer_rec["endpoint"]
@@ -511,11 +520,11 @@ class FederationOrchestrator:
             response = self.client.delegate(peer_rec["endpoint"], wire, timeout=timeout)
         except Exception as exc:
             code = _classify_http_failure(exc, _http_error_body(exc).get("error") if isinstance(exc, urllib.error.HTTPError) else None)
-            return self._fail_with_release(requests, request, code, "%s: %s" % (type(exc).__name__, exc))
+            return self._fail_with_release(requests, request, code, "%s: %s" % (type(exc).__name__, exc), release=manage_lease)
 
         if not isinstance(response, dict) or response.get("task_id") != request["federation_task_id"]:
             return self._fail_with_release(requests, request, "malformed_response",
-                                           "response missing or mismatched task_id")
+                                           "response missing or mismatched task_id", release=manage_lease)
         if response.get("status") != "completed":
             err = response.get("error") if isinstance(response.get("error"), dict) else {}
             code = err.get("code", "malformed_response")
@@ -524,7 +533,7 @@ class FederationOrchestrator:
                       "wrong_target": "invalid_authentication",
                       "invalid_request": "invalid_task_identity"}.get(code, "malformed_response")
             return self._fail_with_release(requests, request, mapped,
-                                           "%s: %s" % (code, err.get("message", "remote failure")))
+                                           "%s: %s" % (code, err.get("message", "remote failure")), release=manage_lease)
 
         output = response.get("output")
         failures = validate_result(output, response, request.get("verify") or {})
@@ -534,7 +543,7 @@ class FederationOrchestrator:
                 primary = "unexpected_runtime"
             request["validation_failures"] = failures
             outcome = self._fail_with_release(requests, request, primary,
-                                              "; ".join(f["detail"] for f in failures)[:500])
+                                              "; ".join(f["detail"] for f in failures)[:500], release=manage_lease)
             outcome["validation_failures"] = failures
             return outcome
 
@@ -561,6 +570,20 @@ class FederationOrchestrator:
         _atomic_write_json(self._evidence_path(task_id), evidence)
         request["evidence_digest"] = digest
         request["evidence_path"] = self._evidence_path(task_id)
+        if not manage_lease:
+            request["state"] = "awaiting_completion"
+            request["completed_at"] = _now(self._clock())
+            request["updated_at"] = request["completed_at"]
+            requests["requests"][idem] = request
+            self._save_requests(requests)
+            return {"ok": True, "task_id": task_id, "status": "awaiting_completion",
+                    "classification": "completed", "evidence_digest": digest,
+                    "evidence_path": request["evidence_path"],
+                    "federation_task_id": request["federation_task_id"],
+                    "correlation_id": request["correlation_id"], "peer_id": pid,
+                    "destination_runtime": request.get("destination_runtime"),
+                    "result_runtime": output.get("source_runtime"),
+                    "result": copy.deepcopy(output), "duplicate_suppressed": bool(response.get("duplicate_suppressed"))}
         try:
             completed = self.store.complete_task(task_id, session=self.session,
                                                  evidence_digest=digest,
@@ -595,9 +618,10 @@ class FederationOrchestrator:
                 "classification": code, "error": copy.deepcopy(request["error"]),
                 "federation_task_id": request.get("federation_task_id")}
 
-    def _fail_with_release(self, requests, request, code, detail):
+    def _fail_with_release(self, requests, request, code, detail, release=True):
         outcome = self._failure(request, code, detail)
-        self._release(request["task_id"], "blocked")
+        if release:
+            self._release(request["task_id"], "blocked")
         requests["requests"][request["idempotency_key"]] = request
         self._save_requests(requests)
         return outcome

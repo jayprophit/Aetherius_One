@@ -103,12 +103,22 @@ class EngineeringScheduler:
         self.max_actions = None if max_actions is None else int(max_actions)
         self.lease_seconds = float(lease_seconds)
         self._clock = now_fn or time.time
+        if fcntl is None and os.environ.get("SCHEDULER_ALLOW_UNLOCKED") != "1":
+            raise SchedulerError("interprocess locking unavailable on this platform (fcntl missing); "
+                                 "multi-writer scheduler operation requires an advisory lock", "locking_unavailable")
         self.state_path = os.path.join(store.state_dir, "scheduler-state.json")
+        self.marker_path = os.path.join(store.state_dir, "scheduler-state.initialized")
         self.lock_path = os.path.join(store.state_dir, "scheduler-state.lock")
         self.evidence_dir = os.path.join(store.state_dir, "scheduler-evidence")
+        had_state = os.path.exists(self.state_path)
         self.state = self._read_state()
+        if not had_state:
+            with self._tx():
+                pass  # materialise the initial state file atomically
+            _atomic_write(self.marker_path, {"marker": "scheduler-state-initialized/v1",
+                                             "schema": STATE_SCHEMA, "created_revision": 0})
 
-    # ------------------------------------------------------------------ state (F002/F003)
+    # ------------------------------------------------------------------ state (F002/F003/F009)
     def _default_state(self):
         return {"schema": STATE_SCHEMA, "revision": 0, "attempts": {}, "actions_used": 0,
                 "emergency_stop": False, "emergency_reason": "", "cycles": 0, "history": []}
@@ -124,6 +134,11 @@ class EngineeringScheduler:
 
     def _read_state(self):
         if not os.path.exists(self.state_path):
+            if os.path.exists(getattr(self, "marker_path", os.path.join(self.store.state_dir,
+                                                                         "scheduler-state.initialized"))):
+                raise SchedulerError("initialised scheduler state is missing; refusing to reset budgets/"
+                                     "emergency stop (restore scheduler-state.json from durable backup)",
+                                     "state_missing")
             return self._default_state()
         try:
             with open(self.state_path, encoding="utf-8") as fh:
@@ -329,7 +344,7 @@ class EngineeringScheduler:
             try:
                 completed = self.store.complete_task(task_id, session=self.session, evidence_digest=digest,
                                                      result_summary=str(raw.get("summary", ""))[:500] or "completed",
-                                                     now=after)
+                                                     now=after, lease_id=lease_id)
             except LeaseConflict:
                 return self._late(task_id, lease_id, attempt_count, after)
             except ProgrammeControlError as exc:
@@ -354,7 +369,7 @@ class EngineeringScheduler:
                 return self._late(task_id, lease_id, attempt_count, after)
             if attempt_count >= self.max_retries + 1:
                 try:
-                    self.store.release_lease(task_id, session=self.session, status="blocked", now=after)
+                    self.store.release_lease(task_id, session=self.session, status="blocked", now=after, lease_id=lease_id)
                 except ProgrammeControlError:
                     pass
                 final = "retry_exhausted"
@@ -367,7 +382,8 @@ class EngineeringScheduler:
             attempt["next_eligible_at"] = after + delay
             st["attempts"][task_id] = attempt
             try:
-                self.store.release_lease(task_id, session=self.session, status="queued", now=after)
+                self.store.release_lease(task_id, session=self.session, status="queued", now=after,
+                                         lease_id=lease_id)
             except ProgrammeControlError:
                 pass
             st["history"].append({"task_id": task_id, "ok": False, "classification": classification,
@@ -379,7 +395,8 @@ class EngineeringScheduler:
     def _fail(self, task_id, lease_id, attempt_count, classification, detail, after):
         if self._owns_lease(task_id, lease_id, after):
             try:
-                self.store.release_lease(task_id, session=self.session, status="queued", now=after)
+                self.store.release_lease(task_id, session=self.session, status="queued", now=after,
+                                         lease_id=lease_id)
             except ProgrammeControlError:
                 pass
         with self._tx() as st:
