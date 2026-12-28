@@ -170,9 +170,20 @@ def main():
                             "acceptance_criteria": ["tests pass after edit", "only src/app.py changed"]})
             plan = env["result"]["plan"] if env else None
             roles = [s["role"] for s in plan["steps"]] if plan else []
+            def _canon_sha(obj):
+                return "sha256:" + hashlib.sha256(
+                    json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+            plan_verified = False
+            if out.get("ok") and isinstance(plan, dict):
+                recomputed = _canon_sha(plan)
+                altered = dict(plan)
+                altered["goal"] = str(plan.get("goal", "")) + " (altered)"
+                plan_verified = (env["result"].get("plan_digest") == recomputed
+                                 and _canon_sha(altered) != env["result"].get("plan_digest"))
+                details["plan_digest_recomputed_match"] = env["result"].get("plan_digest") == recomputed
             checks["plan_completed_through_proxy"] = (bool(out.get("ok")) and
                 roles == ["requirements_analyst", "backend_engineer", "test_engineer", "independent_reviewer"] and
-                bool(env["result"].get("plan_digest", "").startswith("sha256:")))
+                plan_verified)
             details["plan_digest"] = env["result"].get("plan_digest") if env else None
             # proxy traversal counters
             ph = http_json(proxy_url + "/health")
