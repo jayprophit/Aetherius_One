@@ -14,11 +14,46 @@ from harness.programme_control import (  # noqa: E402
 from harness.scheduler_federation_adapter import make_federated_scheduler  # noqa: E402
 
 
+def _canon_sha(obj):
+    return "sha256:" + hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+
+def valid_result(capability, payload):
+    if capability == "engineering.discover":
+        return {"files": [{"path": "src/app.py"}], "count": 1, "truncated": False, "tree_digest": "sha256:" + "a" * 64}
+    if capability == "engineering.source_read":
+        content = "LIMIT = 10\n"
+        return {"path": "src/app.py", "content": content, "bytes": len(content.encode()),
+                "sha256": hashlib.sha256(content.encode()).hexdigest(), "truncated": False}
+    if capability == "engineering.test_discover":
+        return {"tests": ["tests/test_app.py"], "count": 1, "truncated": False, "tests_digest": "sha256:" + "a" * 64}
+    if capability == "engineering.plan":
+        plan = {"goal": "g", "acceptance_criteria": ["c"], "steps": [
+            {"idx": i, "role": r, "action": "a", "depends_on": []}
+            for i, r in enumerate(["requirements_analyst", "backend_engineer", "test_engineer", "independent_reviewer"])]}
+        return {"plan": plan, "plan_digest": _canon_sha(plan)}
+    if capability == "engineering.work_package":
+        return {"work_package_id": "wp_" + "a" * 16, "work_package_digest": "sha256:" + "b" * 64}
+    if capability == "engineering.implement":
+        return {"changed": [{"path": "src/app.py", "existed": True}], "files_changed": 1, "diff_digest": "sha256:" + "c" * 64}
+    if capability == "engineering.test_execute":
+        return {"status": "passed", "exit_code": 0, "executed": True, "verified": True,
+                "sandbox": {"mode": "bwrap", "network": "isolated", "required_isolation": True, "workspace": "copy"}}
+    if capability == "engineering.checkpoint":
+        return {"checkpoint": {"checkpoint_id": "cp_fixture_1", "digest": "sha256:" + "d" * 64}}
+    if capability == "engineering.verify":
+        return {"checkpoint_id": "cp_fixture_1", "digest_valid": True, "valid": True}
+    return {"echo": payload}
+
+
 class FakeNode:
     def __init__(self, mode="ok"):
         self.mode = mode
         self.tasks = {}
         self.calls = []
+        self.test_execute_status = "passed"
+        self.verify_valid = True
+        self.tamper_plan_digest = False
         node = self
 
         class H(BaseHTTPRequestHandler):
@@ -37,7 +72,11 @@ class FakeNode:
                 if self.path == "/discover":
                     return self._send(200, {"protocol_version": "aetherius.federation/v1",
                                             "node_id": "node-ergynth-eng", "project_id": "Ergynth",
-                                            "capabilities": ["engineering.discover", "engineering.source_read"],
+                                            "capabilities": ["engineering.discover", "engineering.source_read",
+                                                             "engineering.test_discover", "engineering.plan",
+                                                             "engineering.work_package", "engineering.implement",
+                                                             "engineering.test_execute", "engineering.verify",
+                                                             "engineering.checkpoint"],
                                             "standalone": True, "transports": ["http"]})
                 self._send(404, {"error": "not_found"})
 
@@ -57,12 +96,22 @@ class FakeNode:
                     rec = {"task_id": tid, "status": "completed", "node_id": "node-ergynth-eng",
                            "project_id": "Ergynth", "output": {"ok": False, "error": {"code": "evidence_mismatch"}}}
                 else:
+                    cap = body.get("capability")
+                    result = valid_result(cap, body.get("payload"))
+                    if cap == "engineering.test_execute" and node.test_execute_status != "passed":
+                        result = {"status": node.test_execute_status, "exit_code": None, "executed": False,
+                                  "verified": False, "stdout_tail": "", "stderr_tail": "",
+                                  "sandbox": {"mode": "none", "network": "not_isolated", "workspace": "none",
+                                              "required_isolation": True}}
+                    if cap == "engineering.verify" and not node.verify_valid:
+                        result = {"checkpoint_id": "cp_fixture_1", "digest_valid": False, "valid": False}
+                    if cap == "engineering.plan" and node.tamper_plan_digest:
+                        result = dict(result, plan_digest="sha256:" + "e" * 64)
                     rec = {"task_id": tid, "status": "completed", "node_id": "node-ergynth-eng",
                            "project_id": "Ergynth",
                            "output": {"ok": True, "source_runtime": "Ergynth",
                                       "protocol_version": "ergynth.engineering-capability/v1",
-                                      "result": {"capability": body.get("capability"),
-                                                 "echo": body.get("payload")}}}
+                                      "result": result}}
                 node.tasks[tid] = rec
                 self._send(200, rec)
 
@@ -226,6 +275,97 @@ class AdapterTests(unittest.TestCase):
         completed = [t for t in self.store.list_tasks()["tasks"] if t["status"] == "completed"]
         self.assertEqual(len(completed), state["actions_used"])
         self.assertGreaterEqual(state["actions_used"], 1)
+
+    def test_f011_isolation_unavailable_never_completes_or_releases_dependent(self):
+        self.store.register_task(task("TASK-SF-T", "engineering.test_execute", payload={"argv": ["x"]}), session="s")
+        self.store.register_task(task("TASK-SF-DEP", "engineering.discover", deps=["TASK-SF-T"]), session="s")
+        self.node.test_execute_status = "isolation_unavailable"
+        out = self.sched.run_cycle(now=self.clock["t"])
+        by_id = {p["task_id"]: p for p in out["processed"]}
+        self.assertFalse(by_id["TASK-SF-T"]["ok"])
+        self.assertEqual(by_id["TASK-SF-T"]["classification"], "isolation_unavailable")
+        self.assertNotIn("TASK-SF-DEP", by_id)
+        self.assertEqual(self.store.get_task("TASK-SF-T")["status"], "queued")  # released for retry, not completed
+        self.assertEqual(self.store.get_task("TASK-SF-DEP")["status"], "queued")
+        self.assertEqual(len(self.node.calls), 1)
+        # once isolation is restored, the retry succeeds and only then the dependent task runs
+        self.clock["t"] += 5.0
+        self.node.test_execute_status = "passed"
+        out2 = self.sched.run_cycle(now=self.clock["t"])
+        self.assertEqual([p["task_id"] for p in out2["processed"]], ["TASK-SF-T", "TASK-SF-DEP"])
+        self.assertTrue(all(p["ok"] for p in out2["processed"]))
+        self.assertEqual(self.store.get_task("TASK-SF-DEP")["status"], "completed")
+
+    def test_f011_retry_exhaustion_keeps_dependent_task_permanently_ineligible(self):
+        self.store.register_task(task("TASK-SF-T", "engineering.test_execute"), session="s")
+        self.store.register_task(task("TASK-SF-DEP", "engineering.discover", deps=["TASK-SF-T"]), session="s")
+        self.node.test_execute_status = "isolation_unavailable"
+        for _ in range(3):
+            self.sched.run_cycle(now=self.clock["t"])
+            self.clock["t"] += 10.0
+        self.assertEqual(self.store.get_task("TASK-SF-T")["status"], "blocked")
+        out = self.sched.run_cycle(now=self.clock["t"])
+        self.assertEqual(out["processed"], [])
+        self.assertNotEqual(self.store.get_task("TASK-SF-DEP")["status"], "completed")
+
+    def test_f012_tampered_checkpoint_verification_not_completed(self):
+        self.store.register_task(task("TASK-SF-V", "engineering.verify", payload={"checkpoint_id": "cp_fixture_1"}), session="s")
+        self.store.register_task(task("TASK-SF-DEP2", "engineering.discover", deps=["TASK-SF-V"]), session="s")
+        self.node.verify_valid = False
+        out = self.sched.run_cycle(now=self.clock["t"])
+        by_id = {p["task_id"]: p for p in out["processed"]}
+        self.assertFalse(by_id["TASK-SF-V"]["ok"])
+        self.assertEqual(by_id["TASK-SF-V"]["classification"], "verification_failed")
+        self.assertNotIn("TASK-SF-DEP2", by_id)
+        self.assertNotEqual(self.store.get_task("TASK-SF-V")["status"], "completed")
+        self.assertNotEqual(self.store.get_task("TASK-SF-DEP2")["status"], "completed")
+        # repair node afterwards: verification succeeds on retry and dependent becomes eligible
+        self.clock["t"] += 5.0
+        self.node.verify_valid = True
+        out2 = self.sched.run_cycle(now=self.clock["t"])
+        self.assertEqual([p["task_id"] for p in out2["processed"]], ["TASK-SF-V", "TASK-SF-DEP2"])
+        self.assertTrue(all(p["ok"] for p in out2["processed"]))
+
+    def test_plan_digest_mismatch_and_unknown_capability_never_complete(self):
+        self.store.register_task(task("TASK-SF-P", "engineering.plan"), session="s")
+        self.store.register_task(task("TASK-SF-PDEP", "engineering.discover", deps=["TASK-SF-P"]), session="s")
+        self.node.tamper_plan_digest = True
+        out = self.sched.run_cycle(now=self.clock["t"])
+        by_id = {p["task_id"]: p for p in out["processed"]}
+        self.assertFalse(by_id["TASK-SF-P"]["ok"])
+        self.assertEqual(by_id["TASK-SF-P"]["classification"], "content_digest_mismatch")
+        self.assertNotIn("TASK-SF-PDEP", by_id)
+        self.node.tamper_plan_digest = False
+        second = make_federated_scheduler(ProgrammeControlStore(self.state_dir), self.orch,
+                                          session="scheduler-federated", max_retries=2, lease_seconds=30.0,
+                                          now_fn=lambda: self.clock["t"])
+        second.store.register_task(task("TASK-SF-UNK", "engineering.shell"), session="s")
+        drained = second.run_cycle(max_tasks=5, now=self.clock["t"] + 100.0)
+        by = {p["task_id"]: p for p in drained["processed"]}
+        self.assertTrue(by["TASK-SF-P"]["ok"] and by["TASK-SF-PDEP"]["ok"], drained)
+        self.assertFalse(by["TASK-SF-UNK"]["ok"])
+        self.assertIn(by["TASK-SF-UNK"]["classification"], ("missing_capability", "unknown_capability_contract"))
+        self.assertNotEqual(self.store.get_task("TASK-SF-UNK")["status"], "completed")
+
+    def test_capability_contracts_unit(self):
+        from harness.capability_result_contracts import validate_capability_result as v
+        ok, cls, _ = v("engineering.test_execute", {"ok": True, "result": {"status": "isolation_unavailable",
+                       "executed": False, "exit_code": None, "verified": False}})
+        self.assertFalse(ok); self.assertEqual(cls, "isolation_unavailable")
+        ok, cls, _ = v("engineering.test_execute", {"ok": True, "result": {"status": "passed", "executed": True,
+                       "exit_code": 0, "verified": True, "sandbox": {"mode": "bwrap", "network": "isolated",
+                       "required_isolation": True, "workspace": "copy"}}})
+        self.assertTrue(ok, cls)
+        ok, cls, _ = v("engineering.test_execute", {"ok": True, "result": {"status": "passed", "executed": True,
+                       "exit_code": 0, "verified": True, "sandbox": {"mode": "workspace-copy", "network": "not_isolated",
+                       "required_isolation": False, "workspace": "copy"}}})
+        self.assertFalse(ok); self.assertEqual(cls, "isolation_not_confirmed")
+        ok, cls, _ = v("engineering.verify", {"ok": True, "result": {"checkpoint_id": "cp_x", "digest_valid": False}})
+        self.assertFalse(ok); self.assertEqual(cls, "verification_failed")
+        ok, cls, _ = v("engineering.unknown", {"ok": True, "result": {}})
+        self.assertFalse(ok); self.assertEqual(cls, "unknown_capability_contract")
+        ok, cls, _ = v("engineering.discover", {"ok": False, "error": {"code": "probe"}})
+        self.assertFalse(ok); self.assertEqual(cls, "probe")
 
 
 if __name__ == "__main__":

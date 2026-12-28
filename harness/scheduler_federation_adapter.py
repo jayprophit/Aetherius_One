@@ -16,6 +16,7 @@ isolated sandbox -> evidence -> authoritative completion -> next eligible task.
 """
 from __future__ import annotations
 
+from harness.capability_result_contracts import validate_capability_result
 from harness.engineering_scheduler import EngineeringScheduler
 from harness.federation_orchestration import FederationOrchestrator
 
@@ -33,18 +34,32 @@ def make_federation_executor(orchestrator, *, default_capability=None, default_p
             verify = default_verify if default_verify is not None else {}
         if not isinstance(capability, str) or not capability:
             return {"ok": False, "classification": "missing_capability", "detail": "task has no federation_capability"}
+        # per-attempt idempotency: duplicates inside one attempt are suppressed, while a
+        # legitimate scheduler retry (new attempt) is not permanently poisoned by a cached
+        # failed outcome from an earlier attempt.
+        attempt_idem = "%s#attempt%d" % (body["task_id"], int(ctx.get("attempt", 1)))
         outcome = orchestrator.dispatch_task(
             body["task_id"], capability=capability, payload=payload, verify=verify,
-            timeout=timeout, manage_lease=False, expected_lease_id=ctx["lease_id"], now=ctx["now"])
+            timeout=timeout, manage_lease=False, expected_lease_id=ctx["lease_id"], now=ctx["now"],
+            idempotency_key=attempt_idem)
         if outcome.get("ok"):
+            # S109D-F011/F012: transport + invocation success is NOT functional success.
+            envelope = outcome.get("result")
+            valid, classification, why = validate_capability_result(capability, envelope)
+            if not valid:
+                return {"ok": False, "classification": classification,
+                        "detail": ("capability contract rejected result: " + why)[:240]}
+            payload = envelope.get("result") if isinstance(envelope, dict) else {}
             return {"ok": True, "classification": "completed", "summary": "federated " + capability,
                     "result": {"capability": capability, "route": "scheduler_federation",
+                               "validated": True,
                                "federation_evidence_digest": outcome.get("evidence_digest"),
                                "result_runtime": outcome.get("result_runtime"),
                                "destination_runtime": outcome.get("destination_runtime"),
                                "peer_id": outcome.get("peer_id"),
                                "correlation_id": outcome.get("correlation_id"),
-                               "dispatch": outcome}}
+                               "capability_result": payload,
+                               "capability_evidence_digest": (envelope or {}).get("evidence_digest")}}
         detail = ""
         err = outcome.get("error")
         if isinstance(err, dict):
