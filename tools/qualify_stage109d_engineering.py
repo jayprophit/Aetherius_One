@@ -26,8 +26,9 @@ CAPS = ["engineering.discover", "engineering.source_read", "engineering.test_dis
         "engineering.verify", "engineering.checkpoint"]
 VERIFY = {"expected_source_runtime": "Ergynth", "expected_protocol_version": "ergynth.engineering-capability/v1"}
 APP_SOURCE = "LIMIT = 10\n\n\ndef clamp(value):\n    return min(value, LIMIT)\n"
-TEST_SOURCE = ("import unittest\nfrom src.app import clamp\n\n\nclass ClampTests(unittest.TestCase):\n"
-               "    def test_clamp(self):\n        self.assertEqual(clamp(3), 3)\n")
+TEST_SOURCE = ("import unittest\nfrom pathlib import Path\nfrom src.app import clamp\n\n\nclass ClampTests(unittest.TestCase):\n"
+               "    def test_clamp(self):\n        self.assertEqual(clamp(3), 3)\n"
+               "    def test_unselected_inputs(self):\n        self.assertFalse(Path('unselected').exists())\n")
 
 
 def free_port():
@@ -84,6 +85,8 @@ def main():
             (ws / "src" / "app.py").write_text(APP_SOURCE, encoding="utf-8")
             (ws / "tests" / "test_app.py").write_text(TEST_SOURCE, encoding="utf-8")
             (ws / "README.md").write_text("# fixture\n", encoding="utf-8")
+            (ws / "unselected").mkdir()
+            (ws / "unselected" / "fixture.txt").write_text("not an authorised test input", encoding="utf-8")
             upstream_token = secrets.token_hex(16)
             client_token = secrets.token_hex(16)
             scoped_token = secrets.token_hex(16)
@@ -178,11 +181,14 @@ def main():
                 http_json(proxy_url + "/health").get("upstream_calls") == before_calls
                 and (ws / "src" / "app.py").read_bytes() == before_edit)
             out, env = run("TASK-109D-006", "engineering.test_execute",
-                           {"argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"], "timeout_seconds": 60})
+                           {"argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
+                            "timeout_seconds": 60, "include_paths": ["src", "tests"]})
             details["test_execute"] = {k: env["result"].get(k) for k in ("status", "exit_code")} if env else None
             details["sandbox"] = env["result"].get("sandbox") if env else None
             checks["isolated_test_execution_passed"] = bool(out.get("ok")) and env["result"]["status"] == "passed" and env["result"]["exit_code"] == 0
             checks["sandbox_bwrap_network_isolated"] = bool(env) and env["result"].get("sandbox", {}).get("mode") == "bwrap" and env["result"]["sandbox"].get("network") == "isolated"
+            checks["explicit_sandbox_input_selection"] = (bool(env) and env["result"].get("sandbox", {}).get("explicit_selection") is True
+                and env["result"]["sandbox"].get("files_copied") == 2 and env["result"].get("status") == "passed")
             checks["test_execution_never_false_completed"] = (
                 (store.get_task("TASK-109D-006")["status"] == "completed")
                 == checks["isolated_test_execution_passed"])
