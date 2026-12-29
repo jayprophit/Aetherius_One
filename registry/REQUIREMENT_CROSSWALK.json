@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 87,
+    "evidence_mapped": 88,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 533
+    "unmapped_or_unverified": 532
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -4331,15 +4331,65 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted actual local selective import, persistent evidence replay and operator CLI tests; not autonomous or independent acceptance.",
+      "blocker": "Approved full acceptance criteria and independent verification pending.; Qualify cross-device/host portable transfer, other state classes and active tasks under explicit authority.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/portable_evidence.py:import_execution_evidence",
+        "harness/portable_evidence.py:_write_private",
+        "harness/recovery_rehearsal.py:verified_archive_restore",
+        "harness/implementation_executor.py:replay_completed_execution",
+        "tools/portable_evidence.py:main"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local selective restoration of the exact completed-execution record/raw response/journal from an existing encrypted A1 archive into a new private evidence store, validated with two prior trusted receipt digests. The destination contains original potentially sensitive evidence bytes, not encrypted storage. No universal schema interchange, active task migration, live-state merge, cross-host qualification, hostile filesystem isolation, or independent acceptance. Directory fsync only on hosts exposing O_DIRECTORY."
+      ],
       "name": "Data portability",
+      "next_action": "Independently reproduce the exact portable completed evidence import on another host and qualify explicit schema/version migration for additional data classes.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify cross-device/host portable transfer, other state classes and active tasks under explicit authority."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-184",
-      "test_evidence": []
+      "reviewed_source_revision": "f7b1bac27178f6a87b5e5483631268cdfce08ed9000a0cfef71bb15095705a55",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_selective_portable_recovery_exact_bytes_and_operator_replay"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_wrong_prior_archive_output_and_passphrase_leave_no_destination"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_authentic_incomplete_or_corrupt_task_not_imported"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_existing_destination_never_modified_or_replaced"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_linked_destination_parent_and_archive_refused"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_competing_imports_never_overwrite_existing_store"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_interrupted_publication_removes_only_fresh_output"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_imported_process_receipt_still_verified"
+        }
+      ]
     },
     {
       "attribution": "Dot-assisted actual local recovery rehearsal and CLI tests; not autonomous or independent acceptance.",
@@ -4351,7 +4401,8 @@
         "tools/recovery_rehearsal.py:main",
         "harness/vault.py:_validate_files",
         "harness/vault.py:verify_archive",
-        "harness/vault.py:restore_backup"
+        "harness/vault.py:restore_backup",
+        "harness/recovery_rehearsal.py:verified_archive_restore"
       ],
       "independent_verification": false,
       "integration_status": "self-tested",
@@ -4367,7 +4418,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-185",
-      "reviewed_source_revision": "8330eda86085893f8296fc216808463657138fee96948b2b9c9c2488244337b1",
+      "reviewed_source_revision": "f7b1bac27178f6a87b5e5483631268cdfce08ed9000a0cfef71bb15095705a55",
       "test_evidence": [
         {
           "path": "harness/tests/test_recovery_rehearsal.py",

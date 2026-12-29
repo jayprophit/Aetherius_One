@@ -1931,7 +1931,8 @@
         "tools/recovery_rehearsal.py:main",
         "harness/vault.py:_validate_files",
         "harness/vault.py:verify_archive",
-        "harness/vault.py:restore_backup"
+        "harness/vault.py:restore_backup",
+        "harness/recovery_rehearsal.py:verified_archive_restore"
       ],
       "known_limitations": [
         "Actual isolated restoration and read-only replay of one completed engineering task from a local encrypted A1 backup and two prior trusted digests; not full-system disaster recovery, secure erasure, hostile host isolation, remote/production qualification, or independent acceptance.",
@@ -1943,9 +1944,9 @@
         "Qualify multi-task, application state, infrastructure failover and off-host restoration against service objectives."
       ],
       "requirement_id": "INF-185",
-      "reviewed_source_revision": "8330eda86085893f8296fc216808463657138fee96948b2b9c9c2488244337b1",
+      "reviewed_source_revision": "f7b1bac27178f6a87b5e5483631268cdfce08ed9000a0cfef71bb15095705a55",
       "source_files_sha256": {
-        "harness/recovery_rehearsal.py": "f196a95a5153e7f652a38e5547c481dfe2456e8eb449b4886fa04ad2d5b0fe38",
+        "harness/recovery_rehearsal.py": "aa8a43bbdd46f4cbebb37b276f7ff2107dc41aea550ae4459455d334e2c3812a",
         "harness/tests/test_backup_integrity.py": "81e4113921f869782f962f5ba40914fe0514c0dbb68f75f633716dd472343b7a",
         "harness/tests/test_recovery_rehearsal.py": "b2bca7facad8ad971b8b83e651ff7756ba2de7f76b802c6e7b3c632bda0d1805",
         "harness/vault.py": "e4986cbaa429589d5f6991e2a0173074a84b5710f0604de1fa9e6ffa597514ff",
@@ -1999,6 +2000,69 @@
         {
           "path": "harness/tests/test_backup_integrity.py",
           "test": "BackupIntegrityTests.test_operator_cli_refuses_authenticated_out_of_scope_archive"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual local selective import, persistent evidence replay and operator CLI tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "3840adfa2378d2b4c21b0604a31275200a95403a4d137ba688906457ec8dc42d",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/portable_evidence.py:import_execution_evidence",
+        "harness/portable_evidence.py:_write_private",
+        "harness/recovery_rehearsal.py:verified_archive_restore",
+        "harness/implementation_executor.py:replay_completed_execution",
+        "tools/portable_evidence.py:main"
+      ],
+      "known_limitations": [
+        "Local selective restoration of the exact completed-execution record/raw response/journal from an existing encrypted A1 archive into a new private evidence store, validated with two prior trusted receipt digests. The destination contains original potentially sensitive evidence bytes, not encrypted storage. No universal schema interchange, active task migration, live-state merge, cross-host qualification, hostile filesystem isolation, or independent acceptance. Directory fsync only on hosts exposing O_DIRECTORY."
+      ],
+      "next_action": "Independently reproduce the exact portable completed evidence import on another host and qualify explicit schema/version migration for additional data classes.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify cross-device/host portable transfer, other state classes and active tasks under explicit authority."
+      ],
+      "requirement_id": "INF-184",
+      "reviewed_source_revision": "f7b1bac27178f6a87b5e5483631268cdfce08ed9000a0cfef71bb15095705a55",
+      "source_files_sha256": {
+        "harness/implementation_executor.py": "bbbf83b36e63c9421775601219b66305037d1e3e380ebe79b31235413b553c01",
+        "harness/portable_evidence.py": "cdaf03f99a1cebc5b737a129e36aa036399a383258d2020cca0863b5442fa2c6",
+        "harness/recovery_rehearsal.py": "aa8a43bbdd46f4cbebb37b276f7ff2107dc41aea550ae4459455d334e2c3812a",
+        "harness/tests/test_portable_evidence.py": "166b09c5648b38b2cc8abb2b3c1ff2f5c138cb64e31733638d118c2101788482",
+        "tools/portable_evidence.py": "799e58baaad9a9d9ffafa3782893a925a3df989966a686a303f8335201627dd8"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_selective_portable_recovery_exact_bytes_and_operator_replay"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_wrong_prior_archive_output_and_passphrase_leave_no_destination"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_authentic_incomplete_or_corrupt_task_not_imported"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_existing_destination_never_modified_or_replaced"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_linked_destination_parent_and_archive_refused"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_competing_imports_never_overwrite_existing_store"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_interrupted_publication_removes_only_fresh_output"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_imported_process_receipt_still_verified"
         }
       ]
     }
