@@ -148,7 +148,12 @@ class DelegationTests(unittest.TestCase):
         self.rt.run_child(self.parent["task_id"], "DEC-2", lambda p, t: response("two"))
         rec = self.rt.load(self.parent["task_id"])
         rec["child_output_digests"]["DEC-1"] = "sha256:" + "0" * 64
-        self.rt.save_plan(rec)
+        with self.assertRaises(dg.DelegationError):
+            self.rt.save_plan(rec, parent_task=self.parent)
+        # Simulate damaged persisted state outside the public mutation API.
+        # Integration still refuses changed durable result evidence.
+        path = self.store / "delegations" / (self.parent["task_id"] + ".json")
+        path.write_text(json.dumps(rec))
         with self.assertRaises(dg.DelegationError):
             self.rt.integrate(self.parent, self.parent["task_id"])
 
