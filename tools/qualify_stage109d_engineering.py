@@ -192,6 +192,22 @@ def main():
             checks["test_execution_never_false_completed"] = (
                 (store.get_task("TASK-109D-006")["status"] == "completed")
                 == checks["isolated_test_execution_passed"])
+            details["test_command_receipt"] = ({k: env["result"].get(k)
+                for k in ("argv_sha256", "duration_ms", "stderr_tail")} if env else None)
+            zero_payload = {"argv": ["python3", "-m", "unittest", "discover", "-s", "tests",
+                                     "-p", "no_matching_tests_*.py"],
+                            "timeout_seconds": 60, "include_paths": ["src", "tests"]}
+            zero_out, _ = run("TASK-109D-ZERO", "engineering.test_execute", zero_payload)
+            details["zero_test_execution"] = {"classification": zero_out.get("classification"),
+                                               "completed": store.get_task("TASK-109D-ZERO")["status"] == "completed"}
+            checks["zero_test_exit_zero_not_accepted"] = (
+                not zero_out.get("ok") and zero_out.get("classification") == "test_count_unconfirmed"
+                and not details["zero_test_execution"]["completed"])
+            no_scope, _ = run("TASK-109D-NOSCOPE", "engineering.test_execute",
+                              {"argv": zero_payload["argv"]})
+            checks["no_explicit_input_selection_not_dispatched"] = (
+                not no_scope.get("ok") and no_scope.get("classification") == "invalid_test_request"
+                and store.get_task("TASK-109D-NOSCOPE")["status"] != "completed")
             checkpoint_note = ("after implement and passed isolated tests" if checks["isolated_test_execution_passed"]
                                else "diagnostic snapshot only; isolated test did not pass")
             out, env = run("TASK-109D-007", "engineering.checkpoint",
