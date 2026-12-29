@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from pathlib import PurePosixPath
 
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 PLAN_ROLES = ["requirements_analyst", "backend_engineer", "test_engineer", "independent_reviewer"]
@@ -23,7 +24,19 @@ def _canon_sha(obj):
 
 
 def _digest_ok(value):
-    return isinstance(value, str) and bool(DIGEST_RE.match(value))
+    return isinstance(value, str) and bool(DIGEST_RE.fullmatch(value))
+
+
+def _hex_ok(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def _safe_path(value):
+    # Require unambiguous, canonical workspace-relative identities.
+    return (isinstance(value, str) and bool(value) and "\x00" not in value
+            and "\\" not in value and not value.startswith("/")
+            and all(part not in ("", ".", "..") for part in value.split("/"))
+            and PurePosixPath(value).as_posix() == value)
 
 
 def _fail(classification, detail):
@@ -103,6 +116,19 @@ def validate_capability_result(capability, envelope, payload=None):
             return _fail("malformed_capability_result", "checkpoint missing checkpoint_id")
         if not _digest_ok(cp.get("digest")):
             return _fail("malformed_capability_result", "checkpoint digest malformed")
+        if cp["digest"] != _canon_sha({k: v for k, v in cp.items() if k != "digest"}):
+            return _fail("content_digest_mismatch", "checkpoint digest does not bind content")
+        wanted_task = payload.get("task_id")
+        if not isinstance(wanted_task, str) or not wanted_task or cp.get("task_id") != wanted_task:
+            return _fail("checkpoint_identity_mismatch", "checkpoint task is not the explicitly requested task")
+        files = payload.get("files", [])
+        recorded = cp.get("file_digests")
+        if (not isinstance(files, list) or len(files) > 200 or not all(_safe_path(f) for f in files)
+                or len(set(files)) != len(files) or not isinstance(recorded, dict)
+                or set(recorded) != set(files) or not all(_hex_ok(d) for d in recorded.values())
+                or cp.get("schema") != "ergynth.engineering-checkpoint/v1"
+                or cp.get("note") != str(payload.get("note") or "")[:2000]):
+            return _fail("checkpoint_identity_mismatch", "checkpoint files, schema, or note do not match request")
         return True, "completed", ""
 
     if capability == "engineering.discover":
@@ -121,8 +147,15 @@ def validate_capability_result(capability, envelope, payload=None):
         data = content.encode("utf-8")
         if result.get("sha256") != hashlib.sha256(data).hexdigest():
             return _fail("content_digest_mismatch", "source_read sha256 does not match content")
-        if result.get("bytes") != len(data):
+        if type(result.get("bytes")) is not int or result["bytes"] != len(data):
             return _fail("content_digest_mismatch", "source_read bytes does not match content length")
+        if not _safe_path(payload.get("path")) or result.get("path") != payload["path"]:
+            return _fail("source_identity_mismatch", "source_read returned a different path")
+        limit = payload.get("max_bytes", 200000)
+        if type(limit) is not int or not 1 <= limit <= 250000 or len(data) > limit:
+            return _fail("source_identity_mismatch", "source_read returned bytes outside request limit")
+        if type(result.get("truncated")) is not bool:
+            return _fail("malformed_capability_result", "source_read truncation status missing")
         return True, "completed", ""
 
     if capability == "engineering.test_discover":
@@ -154,8 +187,43 @@ def validate_capability_result(capability, envelope, payload=None):
         changed = result.get("changed")
         if not isinstance(changed, list) or not changed:
             return _fail("apply_failed", "implement changed no files")
-        if not _digest_ok(result.get("diff_digest")):
-            return _fail("malformed_capability_result", "diff_digest malformed")
+        edits, allowed = payload.get("edits"), payload.get("allowed_paths")
+        if (not isinstance(edits, list) or not 1 <= len(edits) <= 50
+                or not isinstance(allowed, list) or not allowed
+                or not all(_safe_path(p) for p in allowed)):
+            return _fail("effect_identity_mismatch", "explicit safe edit scope is required")
+        requested = {}
+        for edit in edits:
+            if not isinstance(edit, dict) or not _safe_path(edit.get("path")):
+                return _fail("effect_identity_mismatch", "invalid edit path")
+            path = edit["path"]
+            if path in requested or not any(path == p or path.startswith(p + "/") for p in allowed):
+                return _fail("effect_identity_mismatch", "duplicate or out-of-scope edit path")
+            requested[path] = edit
+        if type(result.get("files_changed")) is not int or result["files_changed"] != len(changed):
+            return _fail("effect_identity_mismatch", "changed file count mismatch")
+        seen, material = set(), []
+        for row in changed:
+            if not isinstance(row, dict) or not _safe_path(row.get("path")):
+                return _fail("effect_identity_mismatch", "invalid changed path")
+            path, before, after = row["path"], row.get("before_sha256"), row.get("after_sha256")
+            if (path in seen or path not in requested or not _hex_ok(before) or not _hex_ok(after)
+                    or type(row.get("existed")) is not bool):
+                return _fail("effect_identity_mismatch", "unexpected, duplicate, or malformed effect")
+            if not row["existed"] and before != hashlib.sha256(b"").hexdigest():
+                return _fail("effect_identity_mismatch", "new file has nonempty prior digest")
+            edit = requested[path]
+            if "content" in edit and (not isinstance(edit["content"], str)
+                    or after != hashlib.sha256(edit["content"].encode("utf-8")).hexdigest()):
+                return _fail("effect_identity_mismatch", "after digest differs from requested content")
+            # Find/replace receipts bind claimed before/after digests; the
+            # original bytes are not returned, so this is not independent proof.
+            seen.add(path)
+            material.append([path, before, after])
+        if seen != set(requested) or [m[0] for m in material] != sorted(requested):
+            return _fail("effect_identity_mismatch", "effects do not exactly match requested canonical paths")
+        if result.get("diff_digest") != _canon_sha(material):
+            return _fail("content_digest_mismatch", "diff digest does not bind the reported effects")
         return True, "completed", ""
 
     return _fail("unknown_capability_contract", "no contract for capability " + capability)

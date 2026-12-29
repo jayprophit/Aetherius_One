@@ -1,11 +1,19 @@
 name: stage109-engineering
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/stage109_hive_node.py
+      - tools/qualify_stage109_engineering.py
+      - harness/federation_orchestration.py
+      - harness/capability_result_contracts.py
+      - .github/workflows/stage109-engineering.yml
   push:
     paths:
       - tools/stage109_hive_node.py
       - tools/qualify_stage109_engineering.py
       - harness/federation_orchestration.py
+      - harness/capability_result_contracts.py
       - .github/workflows/stage109-engineering.yml
 permissions:
   contents: read
@@ -21,11 +29,11 @@ jobs:
             "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
           tar -xzf repo.tar.gz --strip-components=1
           rm -f repo.tar.gz
-      - name: Materialize Ergynth (pinned 1956f82b — engineering capabilities)
+      - name: Materialize Ergynth (pinned 747dc78c — isolation and engineering capabilities)
         run: |
           set -eu
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/jayprophit/Ergynth/tarball/1956f82b6712ce3f3a944c49eabf6a1118a02996a0f0158cc931bddcb4f20b17" -o erg.tar.gz
+            "https://api.github.com/repos/jayprophit/Ergynth/tarball/747dc78c1af700017d273e68d977f0efe6d8aba0107a1d38dc8dba97d43e6297" -o erg.tar.gz
           mkdir -p /tmp/ergynth
           tar -xzf erg.tar.gz --strip-components=1 -C /tmp/ergynth
           rm -f erg.tar.gz
@@ -40,10 +48,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install native isolation runtime
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
       - name: Federation orchestration unit tests
         run: python3 -m unittest harness.tests.test_federation_orchestration -v
       - name: Live engineering capability federation qualification
         env:
+          ERG_CAP_USE_BWRAP: "1"
           STAGE109_ERGINTH_DIR: /tmp/ergynth
           STAGE109_HIVE_DIR: /tmp/hive
         run: python3 tools/qualify_stage109_engineering.py
@@ -55,7 +69,7 @@ jobs:
           binding = {"schema": "aetherius.stage109b-source-binding/v1",
                      "repository": os.environ.get("GITHUB_REPOSITORY"),
                      "authoritative_remote_revision": os.environ.get("GITHUB_SHA"),
-                     "ergynth_pinned": "1956f82b6712ce3f3a944c49eabf6a1118a02996a0f0158cc931bddcb4f20b17",
+                     "ergynth_pinned": "747dc78c1af700017d273e68d977f0efe6d8aba0107a1d38dc8dba97d43e6297",
                      "hive_pinned": "082d6d8c7466a57b61008259e843dc39291b9249",
                      "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
                      "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

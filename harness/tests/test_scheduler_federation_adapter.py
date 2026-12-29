@@ -35,7 +35,10 @@ def valid_result(capability, payload):
     if capability == "engineering.work_package":
         return {"work_package_id": "wp_" + "a" * 16, "work_package_digest": "sha256:" + "b" * 64}
     if capability == "engineering.implement":
-        return {"changed": [{"path": "src/app.py", "existed": True}], "files_changed": 1, "diff_digest": "sha256:" + "c" * 64}
+        before = hashlib.sha256(b"LIMIT = 10\n").hexdigest()
+        after = hashlib.sha256(b"LIMIT = 10  # review11\n").hexdigest()
+        row = {"path": "src/app.py", "existed": True, "before_sha256": before, "after_sha256": after}
+        return {"changed": [row], "files_changed": 1, "diff_digest": _canon_sha([[row["path"], before, after]])}
     if capability == "engineering.test_execute":
         return {"status": "passed", "exit_code": 0, "executed": True, "verified": True,
                 "sandbox": {"mode": "bwrap", "network": "isolated", "required_isolation": True, "workspace": "copy"}}
