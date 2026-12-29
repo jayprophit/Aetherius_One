@@ -143,3 +143,13 @@ class ExecutionRecoveryRehearsalTests(unittest.TestCase):
             self.assertEqual(out["rehearsal"]["process_receipt_digests"], [prior])
         finally:
             fixture.doCleanups()
+
+
+    def test_native_crlf_passphrase_pipe_preserves_exact_text(self):
+        proc = subprocess.run([sys.executable, str(CLI), str(self.archive), self.task,
+                               self.archive_digest, self.output_digest],
+                              input=(self.phrase + "\r\n").encode("utf-8"),
+                              capture_output=True, timeout=30)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertTrue(json.loads(proc.stdout)["rehearsal"]["restore_verified"])
+        self.assertTrue(self.source.exists())
