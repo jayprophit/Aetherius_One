@@ -203,14 +203,20 @@ def _run_approved_test(ex, target):
             for key in ("SYSTEMROOT", "WINDIR"):
                 if key in os.environ:
                     env[key] = os.environ[key]
-            proc = subprocess.run([sys.executable, "-I", "-B", str(Path(__file__).resolve()),
-                                   "run-test", str(ex.root), target, home],
-                                  cwd=home, env=env, capture_output=True, timeout=25)
-            rc = proc.returncode
+            # Use a new cache prefix as -B alone still reads existing bytecode.
+            # Spool child stdout instead of keeping arbitrary output in memory.
+            with tempfile.TemporaryFile(dir=home) as child_stdout:
+                proc = subprocess.run([sys.executable, "-I", "-B", "-X", "pycache_prefix=" + str(Path(home) / "cache"),
+                                       str(Path(__file__).resolve()), "run-test", str(ex.root), target, home],
+                                      cwd=home, env=env, stdout=child_stdout, stderr=subprocess.DEVNULL,
+                                      timeout=25)
+                rc = proc.returncode
+                child_stdout.seek(0)
+                response = child_stdout.read(65537)
             try:
-                if len(proc.stdout) > 65536:
+                if len(response) > 65536:
                     raise pe.ProcessEvidenceError("child receipt too large")
-                result = ie._strict_json(proc.stdout)
+                result = ie._strict_json(response)
                 metrics = pe.child_metrics(result, target)
             except (ValueError, TypeError, UnicodeError, RecursionError, KeyError):
                 error = "malformed_child"

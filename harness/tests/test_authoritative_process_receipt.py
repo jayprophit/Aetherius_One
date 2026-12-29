@@ -162,3 +162,19 @@ class AuthoritativeProcessReceiptTests(unittest.TestCase):
         from harness.implementation_executor import ExecutorError
         with self.assertRaises(ExecutorError):
             replay_completed_execution(self.store,self.task_id)
+
+    def test_stale_workspace_bytecode_cannot_mask_current_source_failure(self):
+        import py_compile
+        self.patch("VALUE = 1","VALUE = 2")
+        path=self.work/"src/app.py"
+        old_stat=path.stat()
+        py_compile.compile(str(path),doraise=True)
+        self.patch("VALUE = 2","VALUE = 3")
+        # Same timestamp and file size would allow a stale workspace pyc to
+        # satisfy an ordinary import despite the changed source bytes.
+        os.utime(path,ns=(old_stat.st_atime_ns,old_stat.st_mtime_ns))
+        rc,out=self.apply("run_tests",{"target":"tests/test_app.py"})
+        self.assertEqual(rc,0,out)
+        receipt=out["observation"]["observation"]["process_receipt"]
+        self.assertFalse(receipt["passed"])
+        self.assertNotEqual(receipt["process_returncode"],0)

@@ -23,7 +23,7 @@ digest, process status and source snapshot digest, not file paths or output.
 Bounds: same-host local coordinator and cooperating trusted workspace only;
 not a hostile-code sandbox or independently authenticated process attestation.
 Source scope is the declared authorised paths (no claim of all imported code
-or cross-host coverage); bytecode excluded, 4096 files/64 MiB maximum. Only bounded child receipt documents are accepted, no provider or deployment.
+or cross-host coverage); bytecode excluded, a fresh cache prefix prevents stale workspace bytecode reads, 4096 files/64 MiB maximum. Only bounded child receipt documents are accepted, no provider or deployment.
 An attacker controlling both local coordinator and process can still forge
 a coherent record; retain prior output receipts independently. Existing
 legacy/injected test-result traces remain readable but are not classified as
