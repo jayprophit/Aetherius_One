@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 81,
+    "evidence_mapped": 82,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 539
+    "unmapped_or_unverified": 538
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -3501,15 +3501,65 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted implementation and local fixture tests including real persisted execution journal; not autonomous or independent acceptance.",
+      "blocker": "Approved full acceptance criteria and independent verification pending.; Qualify distributed trace persistence, independent provenance and deterministic re-execution before operational acceptance.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/implementation_executor.py:replay_completed_execution",
+        "harness/implementation_executor.py:_journal_trace",
+        "harness/implementation_executor.py:ImplementationExecutor.import_state",
+        "harness/implementation_executor.py:ImplementationExecutor._assert_current"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local completed implementation trace replay reconstructs recorded tool names/outcomes/digests without executing actions; no model regeneration, cross-host replay, external signatures or independent review.",
+        "Legacy records lacking the raw-result journal hash or exact checkpoint bindings are preserved but refused for the stronger contract."
+      ],
       "name": "Execution replay",
+      "next_action": "Independently qualify replay provenance across additional execution runtimes and explicitly design safe deterministic re-execution for pure operations.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify distributed trace persistence, independent provenance and deterministic re-execution before operational acceptance."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-151",
-      "test_evidence": []
+      "reviewed_source_revision": "58b8763caca4d5112d6408d763f83af37653a7e913bb0ede40765bf95d1a08bc",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_restore_is_read_only_and_continues_exact_sequence"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_stale_checkpoint_cannot_restart_after_new_tool_result"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_completed_journal_cannot_be_reopened_or_mutated"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_replay_completed_trace_is_read_only_and_exact"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_replay_refuses_tampered_and_incomplete_journal"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_replay_requires_anchor_in_raw_result"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_two_restored_instances_cannot_dispatch_from_same_checkpoint"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_tampered_checkpoint_and_uncertain_intent_refused"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
