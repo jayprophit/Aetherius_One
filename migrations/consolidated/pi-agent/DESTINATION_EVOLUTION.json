@@ -154,9 +154,14 @@
       "source_sha256": "797061ab9a01b6a6c31b1fd91db737c2183a6f2726b2b342dc418205c271640b"
     },
     "harness/tests/test_roadmap_modules.py": {
-      "destination_sha256": "0c08c00d4b4933ea62a9475d13813c79e26b7fc6e3255a5e211687a175649952",
-      "destination_snapshot": "605a66a35cb90006151660b2a133d1e7e042fb4f0bb022917d9eeef6fba6ef9f",
-      "disposition": "Reissued local queue claim now passes exact lease token; existing test outcomes and prior source archive preserved.",
+      "destination_sha256": "124a40665df0bdc8ab7de1a942a11efaf3f2e767ba755e20c953b9f9226a25a9",
+      "destination_snapshot": "b9558a82aa1d37607297e1ad91cd18b7ad8c896ba6f2e6f5e5d6c3582c440489",
+      "disposition": "Exact queue lease regression now uses a stable bounded lease; expiry has separate deterministic tests. Prior archive and acceptance decisions preserved.",
+      "previous_destination": {
+        "destination_sha256": "0c08c00d4b4933ea62a9475d13813c79e26b7fc6e3255a5e211687a175649952",
+        "destination_snapshot": "605a66a35cb90006151660b2a133d1e7e042fb4f0bb022917d9eeef6fba6ef9f",
+        "disposition": "Reissued local queue claim now passes exact lease token; existing test outcomes and prior source archive preserved."
+      },
       "source_sha256": "ea135fc504d9fa34b45f3f6765239858a2927bc8164d3e4b961629f9c15e3d11"
     },
     "harness/tests/test_round10.py": {

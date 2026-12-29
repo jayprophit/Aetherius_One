@@ -724,10 +724,10 @@
         "Build and install versioned SDK packages in clean interpreters; exercise documented API across supported OS and language bindings."
       ],
       "requirement_id": "INF-159",
-      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "reviewed_source_revision": "b9558a82aa1d37607297e1ad91cd18b7ad8c896ba6f2e6f5e5d6c3582c440489",
       "source_files_sha256": {
         "harness/sdk.py": "f0f84b106d4c40f8702e4476ba67e79f87d77658716b023e6d3c43039838949e",
-        "harness/tests/test_roadmap_modules.py": "0c08c00d4b4933ea62a9475d13813c79e26b7fc6e3255a5e211687a175649952"
+        "harness/tests/test_roadmap_modules.py": "124a40665df0bdc8ab7de1a942a11efaf3f2e767ba755e20c953b9f9226a25a9"
       },
       "test_evidence": [
         {
@@ -1299,13 +1299,13 @@
         "Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution."
       ],
       "requirement_id": "INF-132",
-      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "reviewed_source_revision": "b9558a82aa1d37607297e1ad91cd18b7ad8c896ba6f2e6f5e5d6c3582c440489",
       "source_files_sha256": {
         "harness/agent_runtime.py": "f520f04ad705e51cff9611db95b0d15c8b407bc8a4e5c4e5a8ee475ea7c2c2c7",
         "harness/local_json_state.py": "6d27e45b1a07ed76a7f228fdc855e5b319cc1b34c464cfb87ba181bd93ee4b5b",
         "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",
         "harness/tests/test_native_agent_boundary.py": "8ee6c1457f27e116e12fc419346d66b0e62d7b3674e3c96ccc2ae1cc646c7136",
-        "harness/tests/test_roadmap_modules.py": "0c08c00d4b4933ea62a9475d13813c79e26b7fc6e3255a5e211687a175649952"
+        "harness/tests/test_roadmap_modules.py": "124a40665df0bdc8ab7de1a942a11efaf3f2e767ba755e20c953b9f9226a25a9"
       },
       "test_evidence": [
         {
