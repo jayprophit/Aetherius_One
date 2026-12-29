@@ -22,7 +22,7 @@ SCHEMA = "aetherius.evidence-bound-execution-memory/v1"
 TABLE = "evidence_execution_memory"
 TABLE_SQL = ("CREATE TABLE evidence_execution_memory("
              "memory_id TEXT PRIMARY KEY NOT NULL, task_id TEXT NOT NULL, "
-             "output_digest TEXT NOT NULL, record_json TEXT NOT NULL)")
+             "output_digest TEXT NOT NULL, record_json TEXT NOT NULL, UNIQUE(task_id,output_digest))")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 MAX_MEMORY_CHARS = 256 * 1024
 
@@ -110,14 +110,14 @@ class EvidenceMemoryStore:
     @staticmethod
     def _matching_row(db, memory):
         expected = canonical(memory).decode("utf-8")
-        row = db.execute("SELECT task_id,output_digest,length(record_json),substr(record_json,1,?) "
-                         "FROM evidence_execution_memory WHERE memory_id=?",
-                         (MAX_MEMORY_CHARS + 1, memory["memory_id"])).fetchone()
-        if row is None:
+        rows = db.execute("SELECT memory_id,task_id,output_digest,length(record_json),substr(record_json,1,?) "
+                          "FROM evidence_execution_memory WHERE memory_id=? OR (task_id=? AND output_digest=?) LIMIT 2",
+                          (MAX_MEMORY_CHARS + 1, memory["memory_id"], memory["task_id"], memory["output_digest"])).fetchall()
+        if not rows:
             return False
-        # Compare exact canonical reconstruction, not a caller-controlled
-        # checksum of the stored row. Never expose the untrusted stored bytes.
-        if row != (memory["task_id"], memory["output_digest"], len(expected), expected):
+        # Compare exact canonical reconstruction and logical receipt key, not
+        # a caller-controlled checksum or renamed ID. Never expose stored bytes.
+        if rows != [(memory["memory_id"], memory["task_id"], memory["output_digest"], len(expected), expected)]:
             raise EvidenceMemoryError("stored evidence memory disagrees with verified reconstruction")
         return True
 

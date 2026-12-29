@@ -171,3 +171,14 @@ class EvidenceMemoryTests(unittest.TestCase):
             self.assertNotIn("memory",out)
         with sqlite3.connect(self.db) as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM evidence_execution_memory").fetchone()[0],1)
+
+    def test_renamed_receipt_identity_cannot_be_silently_recreated(self):
+        self.assertEqual(self.cli("remember")[0],0)
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE evidence_execution_memory SET memory_id=?",("sha256:"+"0"*64,))
+        for verb in ("recall","remember"):
+            rc,out=self.cli(verb)
+            self.assertNotEqual(rc,0,out)
+            self.assertNotIn("memory",out)
+        with sqlite3.connect(self.db) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM evidence_execution_memory").fetchone()[0],1)
