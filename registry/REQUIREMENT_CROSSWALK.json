@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 48,
+    "evidence_mapped": 53,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 572
+    "unmapped_or_unverified": 567
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -198,15 +198,49 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Actual distributed execution, durable multi-host operation and independent requirement acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/distributed_leases.py:LeaseManager",
+        "harness/distributed_leases.py:MemoryCASStore"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local in-memory CAS lease and fencing unit backend, not actual distributed compute or independent multi-host authority."
+      ],
       "name": "Distributed computing",
+      "next_action": "Qualify distributed compute through real isolated workers and multi-host coordination.",
+      "outstanding_blockers": [
+        "Actual distributed execution, durable multi-host operation and independent requirement acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-007",
-      "test_evidence": []
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_atomic_concurrent_acquisition_single_winner"
+        },
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_renew_and_expiry_takeover_with_fencing"
+        },
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_expired_takeover_stale_worker_rejected"
+        },
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_duplicate_execution_prevented_across_leases"
+        },
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_persistent_history_and_clock_expiry"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
@@ -383,26 +417,110 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Broader language and behavioral analysis, native isolation and independent acceptance unqualified.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/rea.py:inspect",
+        "harness/rea.py:write_spec"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Authorized static bounded directory inspection and functional spec only, no target execution, binary reverse engineering, universal analysis or hostile filesystem isolation.",
+        "Source digest covers selected bounded inventory; skipped or excluded data not analyzed."
+      ],
       "name": "Reverse Engineer Anything",
+      "next_action": "Expand authorized source analysis with measured coverage and independently reproduced confinement tests.",
+      "outstanding_blockers": [
+        "Broader language and behavioral analysis, native isolation and independent acceptance unqualified."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-018",
-      "test_evidence": []
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestREA.test_inspect_is_readonly_and_evidence_tagged"
+        },
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestREA.test_write_spec_markdown_and_json"
+        },
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestREA.test_missing_dir_raises"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_symlink_and_protected_file_not_read"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_readme_symlink_refused"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_size_bound_and_secret_redaction"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_same_size_source_changes_change_inventory_digest"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_output_symlink_not_overwritten"
+        }
+      ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Actual implementation and independent end-to-end acceptance of arbitrary clean-room products pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/craft.py:plan_from_spec"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Clean-room task plan only, exact canonical spec/agent binding; no automatic product build, deployment or license acceptance."
+      ],
       "name": "Craft Anything",
+      "next_action": "Connect approved plan to qualified execution and retain actual product/evidence gates.",
+      "outstanding_blockers": [
+        "Actual implementation and independent end-to-end acceptance of arbitrary clean-room products pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-019",
-      "test_evidence": []
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestCraft.test_plan_creates_parent_and_steps_with_criteria"
+        },
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestCraft.test_plan_is_idempotent"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "CraftScopeTests.test_timestamp_only_reinspection_reuses_exact_plan"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "CraftScopeTests.test_changed_source_spec_is_conflict_not_false_reuse"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "CraftScopeTests.test_legacy_unbound_plan_needs_reconciliation"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "CraftScopeTests.test_changed_agent_refused"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -1327,26 +1445,70 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Complete schema validation, provider adapters, runtime boundary and independent acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/skills.py:load_skill",
+        "harness/skills.py:parse_frontmatter"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local SKILL.md simple frontmatter parser and static scan fixtures; not a fully universal format, compatibility guarantee or sandbox."
+      ],
       "name": "Universal Skill Format",
+      "next_action": "Qualify a formal versioned skill schema and exact supported adapters.",
+      "outstanding_blockers": [
+        "Complete schema validation, provider adapters, runtime boundary and independent acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-070",
-      "test_evidence": []
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_skillscan_mcp.py",
+          "test": "TestSkillSecurityScan.test_malicious_skills_rejected"
+        },
+        {
+          "path": "harness/tests/test_skillscan_mcp.py",
+          "test": "TestSkillSecurityScan.test_safe_skill_reports_security"
+        }
+      ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Actual safe cross-provider execution, signed package provenance and independent acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/plugins.py:validate_manifest",
+        "harness/plugins.py:PluginRegistry.register"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local plugin-manifest/v1 validation and registration/disable; plugin execution disabled, no universal adapter coverage."
+      ],
       "name": "Universal Plugin Format",
+      "next_action": "Qualify external plugin adapters under isolated execution and explicit authorization.",
+      "outstanding_blockers": [
+        "Actual safe cross-provider execution, signed package provenance and independent acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-071",
-      "test_evidence": []
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_benchmark_plugins.py",
+          "test": "TestPlugins.test_manifest_validation_rejects_unsafe_manifests"
+        },
+        {
+          "path": "harness/tests/test_benchmark_plugins.py",
+          "test": "TestPlugins.test_registry_register_idempotent_list_disable"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
