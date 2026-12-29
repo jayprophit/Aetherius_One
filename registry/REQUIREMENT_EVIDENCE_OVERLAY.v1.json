@@ -1921,6 +1921,64 @@
           "test": "EvidenceMemoryTests.test_renamed_receipt_identity_cannot_be_silently_recreated"
         }
       ]
+    },
+    {
+      "attribution": "Dot-assisted actual local recovery rehearsal and CLI tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "b5af770550be84f944e092f91a4b92ac2f024b0499f9262c1eff0bf7350aa170",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/recovery_rehearsal.py:rehearse_execution_recovery",
+        "tools/recovery_rehearsal.py:main"
+      ],
+      "known_limitations": [
+        "Actual isolated restoration and read-only replay of one completed engineering task from a local encrypted A1 backup and two prior trusted digests; not full-system disaster recovery, secure erasure, hostile host isolation, remote/production qualification, or independent acceptance."
+      ],
+      "next_action": "Independently reproduce recovery on another host and broaden explicit recovery objectives and selected state coverage.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify multi-task, application state, infrastructure failover and off-host restoration against service objectives."
+      ],
+      "requirement_id": "INF-185",
+      "reviewed_source_revision": "aa194c97feb0ef8013e01e65e89223f5c5922d06b8d086f1b8aa2fde79808148",
+      "source_files_sha256": {
+        "harness/recovery_rehearsal.py": "f196a95a5153e7f652a38e5547c481dfe2456e8eb449b4886fa04ad2d5b0fe38",
+        "harness/tests/test_recovery_rehearsal.py": "b2bca7facad8ad971b8b83e651ff7756ba2de7f76b802c6e7b3c632bda0d1805",
+        "tools/recovery_rehearsal.py": "7dde7c7765a2ec23bb96702e91358629c500b7812028d92e47f77ba041a71a67"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_actual_recovery_after_original_evidence_destroyed"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_authentic_incomplete_archive_is_not_task_recovery"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_wrong_prior_archive_or_output_receipt_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_tampered_archive_even_with_rehashed_receipt_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_wrong_passphrase_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_authentic_backup_with_corrupt_journal_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_symlink_archive_path_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_recovered_real_process_receipt"
+        }
+      ]
     }
   ],
   "schema": "aetherius.requirement-evidence-overlay/v1"
