@@ -16,20 +16,19 @@ isolated sandbox -> evidence -> authoritative completion -> next eligible task.
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import tempfile
 
 from harness.capability_result_contracts import validate_capability_result
-from harness.engineering_scheduler import EngineeringScheduler
+from harness.engineering_scheduler import EngineeringScheduler, fcntl
 from harness.federation_orchestration import FederationOrchestrator
 
 
-# Outcomes where the remote side may have executed the operation even though we saw an
-# error: the logical operation identity must be kept (never rotated) so the retry
-# reconciles with the recorded outcome instead of repeating a modification (F013).
-UNCERTAIN_OUTCOMES = {"timeout", "peer_unavailable", "peer_unreachable", "malformed_response",
-                      "store_error", "lease_conflict", "lease_expired", "service_unreachable"}
+# Only these capabilities are declared read-only by the Ergynth service.
+READ_ONLY = {"engineering.discover", "engineering.source_read", "engineering.test_discover",
+             "engineering.plan", "engineering.work_package", "engineering.verify"}
 
 
 def _notes_path(orchestrator):
@@ -38,30 +37,84 @@ def _notes_path(orchestrator):
 
 def _load_rotation(orchestrator):
     path = _notes_path(orchestrator)
+    marker = path + ".initialized"
     if not os.path.exists(path):
-        return {}
-    try:
+        if os.path.exists(marker):
+            raise ValueError("initialized operation identity state missing")
+        data = {}
+        _save_rotation(orchestrator, data)
+    else:
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
-        return data if isinstance(data, dict) else {}
-    except (OSError, ValueError):
-        return {}
+        if not isinstance(data, dict) or any(
+                not isinstance(k, str) or not isinstance(v, dict)
+                or type(v.get("rotation", 0)) is not int or v.get("rotation", 0) < 0
+                for k, v in data.items()):
+            raise ValueError("operation identity state corrupt")
+    if not os.path.exists(marker):
+        _atomic_json(marker, {"schema": "scheduler-op-identity-initialized/v1"})
+    return data
 
 
-def _save_rotation(orchestrator, data):
-    os.makedirs(orchestrator.state_dir, exist_ok=True)
-    directory = orchestrator.state_dir
+def _atomic_json(path, data):
+    directory = os.path.dirname(path)
+    os.makedirs(directory, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=".opid-", dir=directory)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             json.dump(data, fh, sort_keys=True)
-        os.replace(tmp, _notes_path(orchestrator))
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+        if os.name != "nt":
+            dfd = os.open(directory, os.O_RDONLY)
+            try:
+                os.fsync(dfd)
+            finally:
+                os.close(dfd)
     except Exception:
         try:
             os.unlink(tmp)
         except OSError:
             pass
         raise
+
+
+def _save_rotation(orchestrator, data):
+    _atomic_json(_notes_path(orchestrator), data)
+
+
+@contextlib.contextmanager
+def _rotation_guard(orchestrator):
+    if fcntl is None:
+        raise ValueError("operation identity locking unavailable")
+    os.makedirs(orchestrator.state_dir, exist_ok=True)
+    fd = os.open(_notes_path(orchestrator) + ".lock", os.O_CREAT | os.O_RDWR, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield _load_rotation(orchestrator)
+    finally:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
+
+
+def _safe_rotation_reason(capability, envelope):
+    # Transport failure, unknown contract, and malformed or rejected mutating
+    # evidence never grant permission to dispatch a new operation identity.
+    if not isinstance(envelope, dict) or envelope.get("ok") is not True:
+        return None
+    if capability in READ_ONLY:
+        return "read_only_contract_recheck"
+    if capability == "engineering.test_execute":
+        result = envelope.get("result")
+        if (isinstance(result, dict)
+                and result.get("status") in ("isolation_unavailable", "execution_unavailable")
+                and result.get("executed") is False and result.get("exit_code") is None
+                and result.get("verified") is False):
+            return "confirmed_non_execution"
+    return None
 
 
 def make_federation_executor(orchestrator, *, default_capability=None, default_payload=None,
@@ -81,7 +134,20 @@ def make_federation_executor(orchestrator, *, default_capability=None, default_p
         # after a validated, side-effect-free failure (e.g. isolation_unavailable). An
         # uncertain outcome (timeout/lost acknowledgement) keeps the same identity so the
         # retry reconciles against the recorded remote outcome instead of re-executing.
-        rotation = int(_load_rotation(orchestrator).get(body["task_id"], {}).get("rotation", 0))
+        try:
+            with _rotation_guard(orchestrator) as notes:
+                entry = notes.get(body["task_id"], {})
+                rotation = entry.get("rotation", 0)
+                # Old versions rotated on almost every error. Do not trust an
+                # inherited nonzero mutation rotation without explicit safe basis.
+                if (rotation and capability not in READ_ONLY
+                        and not (capability == "engineering.test_execute"
+                                 and entry.get("reason") == "confirmed_non_execution")):
+                    return {"ok": False, "classification": "reconciliation_required",
+                            "detail": "historical operation rotation has no safe evidence"}
+        except (ValueError, OSError):
+            return {"ok": False, "classification": "operation_identity_unavailable",
+                    "detail": "cannot trust operation identity state; no dispatch performed"}
         op_idem = "%s#op%d" % (body["task_id"], rotation)
         outcome = orchestrator.dispatch_task(
             body["task_id"], capability=capability, payload=payload, verify=verify,
@@ -92,14 +158,18 @@ def make_federation_executor(orchestrator, *, default_capability=None, default_p
             envelope = outcome.get("result")
             valid, classification, why = validate_capability_result(capability, envelope, payload)
             if not valid:
-                notes = _load_rotation(orchestrator)
-                entry = dict(notes.get(body["task_id"], {}))
-                if classification in UNCERTAIN_OUTCOMES:
-                    pass  # keep logical identity; reconcile on the next attempt
-                else:
-                    entry["rotation"] = rotation + 1
-                notes[body["task_id"]] = entry
-                _save_rotation(orchestrator, notes)
+                safe_reason = _safe_rotation_reason(capability, envelope)
+                if safe_reason:
+                    try:
+                        with _rotation_guard(orchestrator) as notes:
+                            entry = dict(notes.get(body["task_id"], {}))
+                            if entry.get("rotation", 0) == rotation:
+                                entry.update(rotation=rotation + 1, reason=safe_reason)
+                                notes[body["task_id"]] = entry
+                                _save_rotation(orchestrator, notes)
+                    except (ValueError, OSError):
+                        return {"ok": False, "classification": "operation_identity_unavailable",
+                                "detail": "cannot safely persist next operation identity"}
                 return {"ok": False, "classification": classification,
                         "detail": ("capability contract rejected result: " + why)[:240]}
             payload = envelope.get("result") if isinstance(envelope, dict) else {}
@@ -118,13 +188,8 @@ def make_federation_executor(orchestrator, *, default_capability=None, default_p
         detail = ""
         if isinstance(err, dict):
             detail = str(err.get("code", "")) + ": " + str(err.get("detail", ""))[:160]
-        if classification not in UNCERTAIN_OUTCOMES:
-            # validated failure without side effects -> a later attempt may use a fresh identity
-            notes = _load_rotation(orchestrator)
-            entry = dict(notes.get(body["task_id"], {}))
-            entry["rotation"] = rotation + 1
-            notes[body["task_id"]] = entry
-            _save_rotation(orchestrator, notes)
+        # No successful capability envelope: never infer side-effect freedom
+        # from a broad error classification. Preserve the exact operation ID.
         return {"ok": False, "classification": classification, "detail": detail[:240]}
     return executor
 
