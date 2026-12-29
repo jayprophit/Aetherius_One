@@ -41,6 +41,12 @@
       },
       "source_sha256": "fd6dfee275e3c82086b9539bed072a67a6ab316dd71983825417442cca85a871"
     },
+    "harness/approvals.py": {
+      "destination_sha256": "050dec8988ff886bca254b44d979c5f4f15238224a3502488c64dc64a947d7f5",
+      "destination_snapshot": "237327f5405c4ee3965d09b5f8197855013938b6c5dba7fee230ab903a0d7b1f",
+      "disposition": "Local approval authority requires explicit boolean decisions, exact task scope, positive integer usage, boundary expiry and authoritative inbox reads; no external identity or independent acceptance claim.",
+      "source_sha256": "8ba1bf5d0961a8cc0ca51fe4f989bafff501c1a51a883d6f205f53b0239e0637"
+    },
     "harness/audit_chain.py": {
       "destination_sha256": "aa20db073765c78af9ead680749070a92bed848a4df95dd3685aca97c096878f",
       "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
