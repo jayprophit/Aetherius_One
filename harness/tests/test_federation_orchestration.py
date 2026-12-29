@@ -305,6 +305,20 @@ class FederationOrchestrationTests(unittest.TestCase):
         with self.assertRaises(Exception):
             self.store.acquire_lease("TASK-108-0001", session="aetherius-one-session")
 
+    def test_cached_idempotency_key_cannot_complete_different_task(self):
+        first = self.orch.dispatch_task("TASK-108-0001", capability="engineering.file_read",
+                                       payload={"path":"manifest.json"}, verify=VERIFY,
+                                       idempotency_key="shared-key")
+        self.assertTrue(first["ok"])
+        self.store.register_task(make_task("TASK-108-0002"), session="aetherius-one-session")
+        with self.assertRaises(Exception) as cm:
+            self.orch.dispatch_task("TASK-108-0002", capability="engineering.file_read",
+                                    payload={"path":"manifest.json"}, verify=VERIFY,
+                                    idempotency_key="shared-key")
+        self.assertEqual(getattr(cm.exception,"code",None),"conflict")
+        self.assertEqual(self.store.get_task("TASK-108-0002")["status"],"queued")
+        self.assertEqual(len(self.node.invocations),1)
+
     def test_restart_recovery_preserves_completed_state_and_evidence(self):
         first = self.orch.dispatch_task("TASK-108-0001", capability="engineering.file_read",
                                         payload={"path": "manifest.json"}, verify=VERIFY)

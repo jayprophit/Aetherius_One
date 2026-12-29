@@ -1,0 +1,126 @@
+{
+  "entries": {
+    ".github/workflows/g19-qualification.yml": {
+      "destination_sha256": "be173fe3a3dab0d700f882e4b5e4a82eb2e779d232bc53979a2da8bf40c7001d",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Destination workflow adapted for native SHA-256 repository CI, not byte parity.",
+      "source_sha256": "8a9c530268f2385ff73bbe53b259a9bd058a29ba03c664dad99d1ae651a25568"
+    },
+    ".github/workflows/isolated-worker-qualification.yml": {
+      "destination_sha256": "4549400cd88c69aca892c164cf382cbc95476ead11fd3fbf362988549dcb6301",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Destination workflow adapted for native SHA-256 repository CI, not byte parity.",
+      "source_sha256": "2f90511248b1061946708c4c89965adc47ddedd98aa2662e6c26e9aaf07ec54d"
+    },
+    ".github/workflows/isolated-worker.yml": {
+      "destination_sha256": "3ff31a083d413a09974450eecfdbd33ce95511f8edc3de15164b5693075912e7",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Destination workflow adapted for native SHA-256 repository CI, not byte parity.",
+      "source_sha256": "990f40c56c9a4dae522fe4aa80b1f6f60cab9b5a1ca17b689f256b5b20b4c294"
+    },
+    ".github/workflows/validate.yml": {
+      "destination_sha256": "4fe62b116aa02a56f882d5f0ab99b90314ad4eb1734cbadb9ed79e85d2a1e200",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Destination workflow adapted for native SHA-256 repository CI, not byte parity.",
+      "source_sha256": "1020094487e721de175cb2ee00bd40212fdad68dfa71ae62b38804897bd423e5"
+    },
+    "extensions/subagents.ts": {
+      "destination_sha256": "e6b9b965b740b0e596c9768d8d25a730562616b8b6ddf18995a85b8a79ae39b6",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "369ef01448cf27d649bedd67216823ada8f33a08d341a1c90defa12c8190bc74"
+    },
+    "harness/crosswalk.py": {
+      "destination_sha256": "7c614b2b69c0c9665d402843504e5320cee0637c434de52c9e6ed955905a0c5a",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "0b539e5b8943fb3139531cb9538f87ca14d42dbebaa42bbbc65251fe452b37a4"
+    },
+    "harness/openrouter.py": {
+      "destination_sha256": "e2bbdfaffd2763427a8a82e9fa52a68a2ed59440a5ae86d8bc42f721b1b2a3cc",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "c16e7de3fbde7b6cb91a1433f00719cea0e62b93bb002748c515cff698f043a7"
+    },
+    "harness/tests/test_cross_repo_programme.py": {
+      "destination_sha256": "05fd63a779b24e5737dd45a7aacf9925de377e0c9daa78d1d21dd152c4224c80",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Prior documented destination-authoritative cross-repository architecture adaptation.",
+      "source_sha256": "cc8539541c7d6a5aed38538017dc1b33e374f995d66d1465993c55daf9dc42fe"
+    },
+    "harness/tests/test_dashboard.py": {
+      "destination_sha256": "8de3f97f4659cc8bfc3394528e1ff4599c0fe2b8270b18c57864e54d51a344b9",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "35d2453febd5fa5c577f39e8e856e9a675ffb2cfef8e84d9a914085e73d03265"
+    },
+    "harness/tests/test_independent_ternary_oracle.py": {
+      "destination_sha256": "fc3e5e6530f5925ef6424afc0ea91a42b61bcf29e0a10538e0377f5fb275ce03",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "b69b74abc0d2a4557f744f401d132b7a01c95a014995c9072152730b2287d28b"
+    },
+    "harness/tests/test_requirements_cli_commands.py": {
+      "destination_sha256": "9ba3207c8297039721a93d94f844e79a37caa03e9faae68ccdadd050eb0372fc",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "714654acfe61940c194f26800512bb733d0a0ad9c92e78607c48cb20dbfb16bc"
+    },
+    "harness/tests/test_requirements_engine.py": {
+      "destination_sha256": "bdef6b3c1a6e4732562744a8700d4bcefa07906791719485b69a3d2e4cd57e51",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "797061ab9a01b6a6c31b1fd91db737c2183a6f2726b2b342dc418205c271640b"
+    },
+    "harness/tests/test_round10.py": {
+      "destination_sha256": "86c024fe576a03153f1bae1cee71224293426d4d245cc1c807456a020ebf51e4",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "b30b307ad273cb44f82cb3434654d6cf9488072a074907f29dcee0eeb638b46c"
+    },
+    "harness/tests/test_round23.py": {
+      "destination_sha256": "291ec3ed73cd25459eab35ae57625f76c34ad0ebeb4986a9775ee671e59431a9",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "1cd217e6e96824f1bdff21398d27f76e5f334e2795b87081b77cfa1fca6c8bf3"
+    },
+    "harness/tests/test_round23_contracts.py": {
+      "destination_sha256": "406fb01ce8c499bc9865c85df96c0f9daf644620dc1868ed65107d3235a5cd5a",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "c1681a586163066939fbade8d04867d79fd266b90d6386cefd9bbb35e0695554"
+    },
+    "harness/tests/test_targeted_requirement_slice.py": {
+      "destination_sha256": "94116df4cea0fbfb88520ea9504c1cb43b2bbe47f793f989915032b5e79135a2",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "0a96f8c5c85123a7f660dab51d7359af22ba077ed75184bd7d5cf3cfeb498796"
+    },
+    "harness/workers.py": {
+      "destination_sha256": "ec73ea00e2b0c61f09d9658a4c8b1c860180cdbcf31acb797591de340e122214",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "2c8be784a190f9d52136fedea6cb3d3c65a89ea1cbb8683deb3a7070126f1bb7"
+    },
+    "registry/CROSS_REPO_PROGRAMME.json": {
+      "destination_sha256": "b4bb0775f43ee43aa27d702a4743a7029df8fd82785f23ff4ba8b31960d1ab71",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Prior documented destination-authoritative cross-repository architecture adaptation.",
+      "source_sha256": "47aa18c6ae91b22c639de73d228ae30d5cf3d722d0a0ad6c7b34141ec9d156b7"
+    },
+    "registry/REQUIREMENT_CROSSWALK.json": {
+      "destination_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1"
+    },
+    "registry/WORK_PACKAGES.json": {
+      "destination_sha256": "717ebca0b41ef6aadd5de1bcb03583b112b78f90c818e7003c55d1809f612aff",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "f3188fc39883b696d469f5eb2ac3b87cc92dc5bec315b76133bf9d7557c6e7f1"
+    }
+  },
+  "note": "Exact digest-bound destination evolution. This is provenance reconciliation, not functional acceptance. All original archived bytes remain independently verified. Changes to current destination require explicit new record and functional evidence.",
+  "schema": "aetherius.pi-agent-destination-evolution/v1"
+}
