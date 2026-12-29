@@ -42,7 +42,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from harness.capability_result_contracts import validate_capability_result
+from harness.capability_result_contracts import validate_capability_result, test_request_digest
 from harness.programme_control import (
     ProgrammeControlError,
     ProgrammeControlStore,
@@ -410,6 +410,11 @@ class FederationOrchestrator:
             raise OrchestrationError("capability required", "missing_capability")
         if not isinstance(payload, dict):
             raise OrchestrationError("payload must be an object", "store_error")
+        if capability == "engineering.test_execute" and test_request_digest(payload) is None:
+            return {"ok": False, "task_id": task_id, "status": "failed",
+                    "classification": "invalid_test_request",
+                    "error": {"code": "invalid_test_request",
+                              "detail": "explicit bounded unittest and input selection required; not dispatched"}}
         idem = idempotency_key if idempotency_key is not None else task_id
         if not isinstance(idem, str) or not idem:
             raise OrchestrationError("idempotency key required", "store_error")
