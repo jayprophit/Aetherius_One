@@ -42,6 +42,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from harness.capability_result_contracts import validate_capability_result
 from harness.programme_control import (
     ProgrammeControlError,
     ProgrammeControlStore,
@@ -391,10 +392,12 @@ class FederationOrchestrator:
                 "error": copy.deepcopy(request["error"]), "classification": code,
                 "federation_task_id": request["federation_task_id"]}
 
-    def _release(self, task_id, status):
+    def _release(self, task_id, status, lease_id):
+        if not lease_id:
+            return
         try:
             self.store.release_lease(task_id, session=self.session, status=status,
-                                     now=self._clock())
+                                     now=self._clock(), lease_id=lease_id)
         except ProgrammeControlError:
             pass
 
@@ -424,6 +427,27 @@ class FederationOrchestrator:
                     "conflict",
                     {"task_id": existing.get("task_id"), "capability": existing.get("capability")})
             if existing.get("state") == "completed":
+                # A pre-contract historical completion is not automatically
+                # proof of functional success on replay. Recheck the exact
+                # retained evidence, not a fresh dispatch or cached label.
+                if manage_lease and capability.startswith("engineering.") and capability != "engineering.file_read":
+                    try:
+                        ev = self.evidence_for(task_id)
+                        record = ev["evidence"]
+                        valid, _, _ = validate_capability_result(capability, record["result"], payload)
+                        authoritative = self.store.get_task(task_id)
+                        if (not ev["digest_valid"] or not valid
+                                or record.get("task_id") != task_id or record.get("payload_sha256") != payload_digest
+                                or record.get("capability") != capability
+                                or record.get("evidence_digest") != existing.get("evidence_digest")
+                                or authoritative.get("status") != "completed"
+                                or authoritative.get("body",{}).get("completion",{}).get("evidence_digest") != existing.get("evidence_digest")):
+                            raise ValueError("retained completion evidence does not meet contract")
+                    except (OSError, ValueError, KeyError, TypeError, ProgrammeControlError):
+                        return {"ok": False, "task_id":task_id, "status":"failed",
+                                "classification":"reconciliation_required",
+                                "error":{"code":"reconciliation_required",
+                                         "detail":"historical completion evidence not contract-qualified; no replay"}}
                 result = copy.deepcopy(existing)
                 result["duplicate_suppressed"] = True
                 result["ok"] = True
@@ -567,6 +591,29 @@ class FederationOrchestrator:
             outcome["validation_failures"] = failures
             return outcome
 
+        # Scheduler-owned dispatches intentionally return the envelope to the
+        # scheduler's stricter adapter, which owns the task completion. The
+        # direct route is also an authority and must apply the same functional
+        # contracts before it writes completion evidence.
+        if manage_lease and capability.startswith("engineering.") and capability != "engineering.file_read":
+            valid, classification, why = validate_capability_result(capability, output, payload)
+            if not valid:
+                request["validation_failures"] = [{"code": classification, "detail": why}]
+                return self._fail_with_release(requests, request, classification,
+                                               "capability contract rejected result: " + why, release=True)
+
+        # Fence slow or superseded responses before writing the canonical
+        # evidence path. The final completion/release also uses the exact lease.
+        if manage_lease:
+            at_now = _now(self._clock())
+            current = self.store.get_task(task_id, now=at_now)
+            held = current.get("lease") or {}
+            if (held.get("session") != self.session or held.get("lease_id") != request["lease_id"]
+                    or held.get("expires_at", 0) <= at_now):
+                return self._fail_with_release(requests, request, "lease_expired",
+                                               "authoritative lease no longer current; response held",
+                                               release=False)
+
         evidence_body = {"schema": EVIDENCE_SCHEMA, "task_id": task_id,
                          "correlation_id": request["correlation_id"],
                          "idempotency_key": idem,
@@ -608,7 +655,7 @@ class FederationOrchestrator:
             completed = self.store.complete_task(task_id, session=self.session,
                                                  evidence_digest=digest,
                                                  result_summary="federated %s via %s" % (capability, pid),
-                                                 now=self._clock())
+                                                 now=self._clock(), lease_id=request["lease_id"])
         except ProgrammeControlError as exc:
             return self._fail_with_release(requests, request, "store_error", str(exc))
         request["state"] = "completed"
@@ -641,7 +688,7 @@ class FederationOrchestrator:
     def _fail_with_release(self, requests, request, code, detail, release=True):
         outcome = self._failure(request, code, detail)
         if release:
-            self._release(request["task_id"], "blocked")
+            self._release(request["task_id"], "blocked", request.get("lease_id"))
         requests["requests"][request["idempotency_key"]] = request
         self._save_requests(requests)
         return outcome
