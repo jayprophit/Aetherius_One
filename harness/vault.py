@@ -195,6 +195,11 @@ def _validate_files(files):
     normalized = {}
     for rel in files:
         parts = _canonical_path(rel)
+        # The authenticated reader must enforce the same selection policy
+        # as the writer. A valid AEAD tag is not permission to restore
+        # paths outside the bounded textual backup scope.
+        if not _selected(rel):
+            raise VaultError("archive member outside backup selection policy")
         folded = []
         for i, part in enumerate(parts):
             folded.append(unicodedata.normalize("NFC", part).casefold())
@@ -219,6 +224,14 @@ def _validate_files(files):
         if (len(data) != size or base64.b64encode(data).decode("ascii") != encoded
                 or not hmac.compare_digest(hashlib.sha256(data).hexdigest(), digest)):
             raise VaultError("archive member integrity mismatch")
+        # A hand-built or older authenticated archive cannot smuggle
+        # binary bytes through an otherwise permitted text extension.
+        if b"\x00" in data:
+            raise VaultError("archive member is not selected UTF-8 text")
+        try:
+            data.decode("utf-8")
+        except UnicodeError:
+            raise VaultError("archive member is not selected UTF-8 text") from None
         total += size
         if total > MAX_TOTAL:
             raise VaultError("archive exceeds total size bound")
