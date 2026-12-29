@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 68,
+    "evidence_mapped": 71,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 552
+    "unmapped_or_unverified": 549
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -2372,15 +2372,81 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
+      "blocker": "Approved criteria and independent acceptance pending.; Bind policy activation/revocation to an authenticated owner approval, qualify full limits at actual dispatch and independently reproduce evidence; retain proposed policy status.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/standing_policy.py:StandingPolicy.start_session",
+        "harness/standing_policy.py:StandingPolicy.record",
+        "harness/standing_policy.py:StandingPolicy.reserve_provider_request",
+        "harness/standing_policy.py:StandingPolicy.settle_provider_request"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Configured local policy snapshot and digest binding, typed nonnegative counters, shared session and aggregate limits, wall-time expiry, pending estimates, scoped reservation/settlement and actual overrun accounting.",
+        "Approved status is caller-supplied, not owner identity proof. Per-requirement attempts, independent input/output usage, real provider dispatch and cross-device revocation not qualified."
+      ],
       "name": "Standing authorisation",
+      "next_action": "Bind policy activation/revocation to an authenticated owner approval, qualify full limits at actual dispatch and independently reproduce evidence; retain proposed policy status.",
+      "outstanding_blockers": [
+        "Approved criteria and independent acceptance pending.",
+        "Bind policy activation/revocation to an authenticated owner approval, qualify full limits at actual dispatch and independently reproduce evidence; retain proposed policy status."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-121",
-      "test_evidence": []
+      "reviewed_source_revision": "45bf4844e9e7d9aadb81b97af1fa46dc9136510e77659969075d3f8394b247a5",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_invalid_policy_values_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_negative_fractional_boolean_and_nonfinite_usage_do_not_mutate"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_policy_substitution_and_original_mutation_rejected"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_active_worker_limit_shared_between_instances"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_wall_time_and_policy_expiry_refuse_new_work"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_pending_estimates_count_toward_aggregate_and_invalid_estimates_refused"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_reservations_bound_to_session_and_exact_settlement_idempotent"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_settlement_of_existing_reservation_survives_session_close"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_corrupted_aggregate_and_unbound_reservations_are_refused"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_actual_overrun_is_recorded_not_silently_discarded"
+        },
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestStandingPolicyAggregate.test_enforces_aggregate_request_token_and_session_limits"
+        },
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
@@ -2836,15 +2902,38 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
+      "blocker": "Approved criteria and independent acceptance pending.; Qualify identity-bound lifecycle from registration through retirement on actual independent worker hosts, including recovery and revocation.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/workers.py:WorkerRegistry",
+        "harness/workers.py:AgentBridge"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local delegated worker job lifecycle and restart/orphan/accounting fixtures; not independent multi-provider lifecycle, real remote workers or platform-wide management."
+      ],
       "name": "Agent lifecycle management",
+      "next_action": "Qualify identity-bound lifecycle from registration through retirement on actual independent worker hosts, including recovery and revocation.",
+      "outstanding_blockers": [
+        "Approved criteria and independent acceptance pending.",
+        "Qualify identity-bound lifecycle from registration through retirement on actual independent worker hosts, including recovery and revocation."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-146",
-      "test_evidence": []
+      "reviewed_source_revision": "45bf4844e9e7d9aadb81b97af1fa46dc9136510e77659969075d3f8394b247a5",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round23.py",
+          "test": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle"
+        },
+        {
+          "path": "harness/tests/test_round23_contracts.py",
+          "test": "TestLifecycleAndSecurity.test_lifecycle_restart_orphans_duplicate_and_accounting"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted harness lineage; Kai-assisted controller implementation, exact-revision tests and evidence mapping; not autonomous Aetherius execution",
@@ -2955,15 +3044,38 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
+      "blocker": "Approved criteria and independent acceptance pending.; Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/programme_control.py:ProgrammeControlStore.heartbeat",
+        "harness/workers.py:WorkerRegistry.heartbeat"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local lease heartbeat extension and stale worker exclusion fixtures; not fleet liveness monitoring or remote heartbeat transport."
+      ],
       "name": "Agent heartbeat monitoring",
+      "next_action": "Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices.",
+      "outstanding_blockers": [
+        "Approved criteria and independent acceptance pending.",
+        "Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-150",
-      "test_evidence": []
+      "reviewed_source_revision": "45bf4844e9e7d9aadb81b97af1fa46dc9136510e77659969075d3f8394b247a5",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_programme_control.py",
+          "test": "TestProgrammeControl.test_lease_exclusivity_heartbeat_release_and_expiry_recovery"
+        },
+        {
+          "path": "harness/tests/test_round23.py",
+          "test": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",

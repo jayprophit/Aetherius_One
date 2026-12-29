@@ -854,6 +854,152 @@
           "test": "TestRound17.test_roles_need_distinct_keys_and_reenroll_invalidates_old_challenges"
         }
       ]
+    },
+    {
+      "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
+      "baseline_row_sha256": "51def119f0838a6f68b8de43c9da384a81ebb1c3abcc17dfd1353cb5a8af2aaa",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/standing_policy.py:StandingPolicy.start_session",
+        "harness/standing_policy.py:StandingPolicy.record",
+        "harness/standing_policy.py:StandingPolicy.reserve_provider_request",
+        "harness/standing_policy.py:StandingPolicy.settle_provider_request"
+      ],
+      "known_limitations": [
+        "Configured local policy snapshot and digest binding, typed nonnegative counters, shared session and aggregate limits, wall-time expiry, pending estimates, scoped reservation/settlement and actual overrun accounting.",
+        "Approved status is caller-supplied, not owner identity proof. Per-requirement attempts, independent input/output usage, real provider dispatch and cross-device revocation not qualified."
+      ],
+      "next_action": "Bind policy activation/revocation to an authenticated owner approval, qualify full limits at actual dispatch and independently reproduce evidence; retain proposed policy status.",
+      "outstanding_blockers": [
+        "Approved criteria and independent acceptance pending.",
+        "Bind policy activation/revocation to an authenticated owner approval, qualify full limits at actual dispatch and independently reproduce evidence; retain proposed policy status."
+      ],
+      "requirement_id": "INF-121",
+      "reviewed_source_revision": "45bf4844e9e7d9aadb81b97af1fa46dc9136510e77659969075d3f8394b247a5",
+      "source_files_sha256": {
+        "harness/standing_policy.py": "ddbbe137c489703cc1ee1d8214c2481445317a56838cef08c578bc67fe05189f",
+        "harness/tests/test_standing_policy_integrity.py": "c905d7b3d8f7fabe470d183670783045a5ef04625b81340805cae33508e60de0",
+        "harness/tests/test_targeted_requirement_slice.py": "94116df4cea0fbfb88520ea9504c1cb43b2bbe47f793f989915032b5e79135a2"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_invalid_policy_values_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_negative_fractional_boolean_and_nonfinite_usage_do_not_mutate"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_policy_substitution_and_original_mutation_rejected"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_active_worker_limit_shared_between_instances"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_wall_time_and_policy_expiry_refuse_new_work"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_pending_estimates_count_toward_aggregate_and_invalid_estimates_refused"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_reservations_bound_to_session_and_exact_settlement_idempotent"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_settlement_of_existing_reservation_survives_session_close"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_corrupted_aggregate_and_unbound_reservations_are_refused"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_actual_overrun_is_recorded_not_silently_discarded"
+        },
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestStandingPolicyAggregate.test_enforces_aggregate_request_token_and_session_limits"
+        },
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
+      "baseline_row_sha256": "460398a2d86adc16dfd4dd79c088872153eddc9ecac2606bc5dab9de27d6bbf5",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/workers.py:WorkerRegistry",
+        "harness/workers.py:AgentBridge"
+      ],
+      "known_limitations": [
+        "Local delegated worker job lifecycle and restart/orphan/accounting fixtures; not independent multi-provider lifecycle, real remote workers or platform-wide management."
+      ],
+      "next_action": "Qualify identity-bound lifecycle from registration through retirement on actual independent worker hosts, including recovery and revocation.",
+      "outstanding_blockers": [
+        "Approved criteria and independent acceptance pending.",
+        "Qualify identity-bound lifecycle from registration through retirement on actual independent worker hosts, including recovery and revocation."
+      ],
+      "requirement_id": "INF-146",
+      "reviewed_source_revision": "45bf4844e9e7d9aadb81b97af1fa46dc9136510e77659969075d3f8394b247a5",
+      "source_files_sha256": {
+        "harness/tests/test_round23.py": "291ec3ed73cd25459eab35ae57625f76c34ad0ebeb4986a9775ee671e59431a9",
+        "harness/tests/test_round23_contracts.py": "406fb01ce8c499bc9865c85df96c0f9daf644620dc1868ed65107d3235a5cd5a",
+        "harness/workers.py": "ec73ea00e2b0c61f09d9658a4c8b1c860180cdbcf31acb797591de340e122214"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round23.py",
+          "test": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle"
+        },
+        {
+          "path": "harness/tests/test_round23_contracts.py",
+          "test": "TestLifecycleAndSecurity.test_lifecycle_restart_orphans_duplicate_and_accounting"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
+      "baseline_row_sha256": "2db4e88f9e0e23c7feba322192ef9fed92ac1e6de10595bc89020e6c6228ab25",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/programme_control.py:ProgrammeControlStore.heartbeat",
+        "harness/workers.py:WorkerRegistry.heartbeat"
+      ],
+      "known_limitations": [
+        "Local lease heartbeat extension and stale worker exclusion fixtures; not fleet liveness monitoring or remote heartbeat transport."
+      ],
+      "next_action": "Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices.",
+      "outstanding_blockers": [
+        "Approved criteria and independent acceptance pending.",
+        "Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices."
+      ],
+      "requirement_id": "INF-150",
+      "reviewed_source_revision": "45bf4844e9e7d9aadb81b97af1fa46dc9136510e77659969075d3f8394b247a5",
+      "source_files_sha256": {
+        "harness/programme_control.py": "8001363bb0ebcccd65d72d73e18968538304d3bf6d78335f7eba91f8853e4c6b",
+        "harness/tests/test_programme_control.py": "300c42b7e231d26c813b000381e94a345bc53e89aacd84ee70ea357ac44c7d52",
+        "harness/tests/test_round23.py": "291ec3ed73cd25459eab35ae57625f76c34ad0ebeb4986a9775ee671e59431a9",
+        "harness/workers.py": "ec73ea00e2b0c61f09d9658a4c8b1c860180cdbcf31acb797591de340e122214"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_programme_control.py",
+          "test": "TestProgrammeControl.test_lease_exclusivity_heartbeat_release_and_expiry_recovery"
+        },
+        {
+          "path": "harness/tests/test_round23.py",
+          "test": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle"
+        }
+      ]
     }
   ],
   "schema": "aetherius.requirement-evidence-overlay/v1"
