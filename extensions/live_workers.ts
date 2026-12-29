@@ -280,9 +280,7 @@ export default function (pi: any) {
       if (!["glm-5.3-flash", "glm-5.3", "glm-5.3-fast", "deepseek-v4.1-flash", "deepseek-v4-pro"].includes(model)) throw new Error("model not authorised");
       const statePath = path.join(storeDir, "executor_state", safeTaskId + ".json");
       const tmpDir = path.join(workspace, ".harness-state", "live-implementation-payloads");
-      const sandboxHome = path.join(workspace, ".harness-state", "implementation-sandbox-home");
       fs.mkdirSync(tmpDir, { recursive: true, mode: 0o700 });
-      fs.mkdirSync(sandboxHome, { recursive: true, mode: 0o700 });
       fs.mkdirSync(path.dirname(statePath), { recursive: true, mode: 0o700 });
       const abort = new AbortController();
       if (signal) { if (signal.aborted) abort.abort(); else signal.addEventListener("abort", () => abort.abort(), { once: true }); }
@@ -313,20 +311,9 @@ export default function (pi: any) {
           if (!keepPayload) { try { fs.rmSync(payloadPath, { force: true }); } catch {} }
         }
       };
-      const runApprovedTests = async (target: string) => {
-        if (typeof target !== "string" || !/^[A-Za-z0-9_.@+/-]+$/.test(target) || target.includes("..")) {
-          return { ok: false, exit_code: 2, output_tail: "invalid test target" };
-        }
-        try {
-          const r: any = await pi.exec("python3", [cli, "run-test", workRoot, target, sandboxHome], { signal: abort.signal });
-          const stdout = typeof r === "string" ? r : (r && (r.stdout ?? r.output ?? r.text)) || "";
-          const lines = String(stdout).trim().split("\n").filter(Boolean);
-          const parsed = JSON.parse(lines[lines.length - 1] || "{}");
-          return parsed && typeof parsed === "object" ? parsed : { ok: false, exit_code: 2, output_tail: "invalid test runner output" };
-        } catch (e: any) {
-          return { ok: false, exit_code: 2, output_tail: "test runner failed: " + String(e?.message || e).slice(0, 200) };
-        }
-      };
+      // apply-tool is the authoritative parent for approved run_tests.
+      // It invokes a credential-stripped run-test child and persists the
+      // observed process receipt; never forward caller/model success JSON.
 
       let prepared: any;
       try {
@@ -400,11 +387,6 @@ export default function (pi: any) {
         const actionObj = { worker_id: parsed.worker_id, task_id: parsed.task_id, action: "tool", tool: parsed.tool, args: parsed.args };
         const validated = await callCli(["validate-tool", statePath, "__PAYLOAD__"], actionObj);
         if (!validated.out.ok) { lastObservation = { ok: false, error: validated.out.error }; continue; }
-        if (validated.out.needs_test) {
-          const testResult = await runApprovedTests(validated.out.target);
-          actionObj.args = actionObj.args || {};
-          (actionObj as any).test_result = testResult;
-        }
         const applied = await callCli(["apply-tool", statePath, "__PAYLOAD__"], actionObj);
         if (!applied.out.ok) { lastObservation = { ok: false, error: applied.out.error }; continue; }
         context = applied.out.context;

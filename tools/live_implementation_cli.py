@@ -3,8 +3,8 @@
 
 The extension gateway runs the model loop and invokes this CLI to validate each
 tool action, manage an isolated repository copy and persist executor state after
-every significant operation. Test execution is performed by the extension in a
-separate credential-stripped child process; this CLI records the bounded result.
+every significant operation. This CLI is the trusted local parent of approved
+credential-stripped unittest children; it records the observed process result.
 
 Commands:
   prepare <payload.json>
@@ -25,9 +25,9 @@ import sys
 import tempfile
 from pathlib import Path
 import contextlib
-import io
 import re
 import signal
+import subprocess
 import time
 import unittest
 
@@ -37,6 +37,7 @@ if str(ROOT) not in sys.path:
 
 from harness import implementation_executor as ie
 from harness import production_worker as pw
+from harness import process_evidence as pe
 
 STATE_SCHEMA = "aetherius.live-implementation-state/v1"
 IGNORE = (".git", "node_modules", "__pycache__", ".harness-state")
@@ -151,6 +152,8 @@ def _action_from_file(path):
     action = _load_payload(path)
     if not isinstance(action, dict) or action.get("action") != "tool":
         raise ie.ToolRequestError("action must be a tool action object")
+    if set(action) != {"worker_id", "task_id", "action", "tool", "args"}:
+        raise ie.ToolRequestError("unexpected tool action fields; caller-supplied test results refused")
     request = {k: action.get(k) for k in ("worker_id", "task_id", "tool", "args")}
     return action, request
 
@@ -171,14 +174,8 @@ def cmd_apply_tool(state_path, action_path):
     action, request = _action_from_file(action_path)
     if ex._finished:
         raise ie.ExecutorError("executor state already finished")
-    test_result = action.get("test_result")
-    if request["tool"] == "run_tests" and test_result is not None:
-        if not isinstance(test_result, dict) or not isinstance(test_result.get("ok"), bool):
-            raise ie.ToolRequestError("test_result must be an object with boolean ok")
-        safe = {k: test_result.get(k) for k in ("ok", "exit_code", "total", "failed", "errors", "skipped", "timeout", "output_tail") if k in test_result}
-        if isinstance(safe.get("output_tail"), str):
-            safe["output_tail"] = safe["output_tail"][-2000:]
-        ex.test_runner = lambda _target, _r=safe: _r
+    if request["tool"] == "run_tests":
+        ex.test_runner = lambda target: _run_approved_test(ex, target)
         ex.tools.test_runner = ex.test_runner
     obs = ex.execute_tool(request)
     _save_state(sp, payload, ex)
@@ -187,11 +184,76 @@ def cmd_apply_tool(state_path, action_path):
             "context": ex._plan_context(next_step)}
 
 
+
+def _run_approved_test(ex, target):
+    """Trusted local parent observes the subprocess, not a caller's result JSON."""
+    if not pe.safe_target(target) or not ex._in_scope(target):
+        raise ie.ToolRequestError("approved Python unittest target required")
+    path = ex.root / target
+    if path.resolve() != path or not path.is_file():
+        raise ie.ToolRequestError("approved test file unavailable")
+    before = pe.scope_snapshot(ex.root, ex.authorised_paths)
+    metrics, rc, error = None, None, None
+    try:
+        with tempfile.TemporaryDirectory(prefix="aetherius-test-home-") as home:
+            # No inherited credentials, Python user packages, or caller-controlled
+            # import path. A same-host subprocess is not an OS sandbox.
+            env = {"PATH": os.defpath, "HOME": home, "TMPDIR": home,
+                   "LC_ALL": "C", "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+            for key in ("SYSTEMROOT", "WINDIR"):
+                if key in os.environ:
+                    env[key] = os.environ[key]
+            proc = subprocess.run([sys.executable, "-I", "-B", str(Path(__file__).resolve()),
+                                   "run-test", str(ex.root), target, home],
+                                  cwd=home, env=env, capture_output=True, timeout=25)
+            rc = proc.returncode
+            try:
+                if len(proc.stdout) > 65536:
+                    raise pe.ProcessEvidenceError("child receipt too large")
+                result = ie._strict_json(proc.stdout)
+                metrics = pe.child_metrics(result, target)
+            except (ValueError, TypeError, UnicodeError, RecursionError, KeyError):
+                error = "malformed_child"
+    except subprocess.TimeoutExpired:
+        error = "timeout"
+    except OSError:
+        error = "launch_failed"
+    try:
+        after = pe.scope_snapshot(ex.root, ex.authorised_paths)
+    except (OSError, ValueError):
+        after = None
+        error = "scope_unavailable"
+    receipt = pe.build_receipt(task_id=ex.task_id, worker_id=ex.worker_id,
+                               input_digest=pw.input_digest(ex.task), target=target,
+                               before=before, after=after, returncode=rc, metrics=metrics, error=error)
+    return {"ok": receipt["passed"], "process_receipt": receipt,
+            **{k: metrics[k] for k in pe.COUNTERS if metrics is not None}}
+
+
+def _require_current_process_tests(ex):
+    latest = {}
+    for test in ex.test_runs:
+        latest[test["target"]] = test
+    if ex.changed_files and not latest:
+        raise ie.ExecutorError("changed files require actual current process receipts")
+    if not latest:
+        return
+    current = pe.scope_snapshot(ex.root, ex.authorised_paths)
+    for target, test in latest.items():
+        receipt = pe.validate_receipt(test.get("summary", {}).get("process_receipt"),
+                                      task_id=ex.task_id, worker_id=ex.worker_id,
+                                      input_digest=pw.input_digest(ex.task),
+                                      target=target, passed=test["passed"])
+        if not receipt["passed"] or receipt["scope_after_sha256"] != current:
+            raise ie.ExecutorError("test process failed or source changed since verification; rerun required")
+
+
 def cmd_finish(state_path, payload_path):
     sp, payload, ex = _load_state(state_path)
     body = _load_payload(payload_path)
     if not isinstance(body, dict):
         raise ValueError("finish payload must be an object")
+    _require_current_process_tests(ex)
     view = ex.finish(body.get("summary"), step=body.get("step"))
     _save_state(sp, payload, ex)
     return {"ok": True, "summary": view}
@@ -210,13 +272,11 @@ def _strip_credentials_env():
 def cmd_run_test(work_root, target, sandbox_home):
     wr = Path(work_root).resolve()
     home = Path(sandbox_home).resolve()
-    if not wr.is_dir() or not home.is_dir():
-        raise ValueError("work_root and sandbox_home must exist")
-    if not isinstance(target, str) or not re.fullmatch(r"[A-Za-z0-9_.@+/-]+", target) or ".." in target.split("/"):
-        raise ValueError("invalid test target")
-    tf = (wr / target).resolve()
-    if not str(tf).startswith(str(wr) + os.sep) or not tf.is_file() or not target.endswith(".py"):
-        raise ValueError("test target outside isolated work_root or not a .py test file")
+    if not wr.is_dir() or not home.is_dir() or not pe.safe_target(target):
+        raise ValueError("invalid local unittest target")
+    tf = wr / target
+    if tf.resolve() != tf or not tf.is_file():
+        raise ValueError("test target outside isolated work_root")
     os.environ["HOME"] = str(home)
     os.environ["TMPDIR"] = str(home)
     _strip_credentials_env()
@@ -224,8 +284,19 @@ def cmd_run_test(work_root, target, sandbox_home):
     if str(wr) not in sys.path:
         sys.path.insert(0, str(wr))
     mod = target[:-3].replace("/", ".")
-    buf = io.StringIO()
-    outcome = {"ok": False, "exit_code": 2, "total": 0, "failed": 0, "errors": 0, "skipped": 0, "output_tail": ""}
+
+    class Captured(unittest.TestResult):
+        def __init__(self):
+            super().__init__()
+            self.started_ids = []
+            self.successful_ids = []
+        def startTest(self, test):
+            super().startTest(test)
+            self.started_ids.append(test.id())
+        def addSuccess(self, test):
+            super().addSuccess(test)
+            self.successful_ids.append(test.id())
+
     def _alarm(_signum, _frame):
         raise TimeoutError("test execution exceeded 20s")
     try:
@@ -234,20 +305,31 @@ def cmd_run_test(work_root, target, sandbox_home):
     except Exception:
         pass
     try:
-        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+        # Test stdout/stderr never becomes a receipt or model-supplied success;
+        # the parent parses one strict JSON document and sees real process exit.
+        with open(os.devnull, "w") as quiet, contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet):
             suite = unittest.defaultTestLoader.loadTestsFromName(mod)
-            res = unittest.TextTestRunner(stream=buf, verbosity=1).run(suite)
-        outcome.update({"ok": res.wasSuccessful(), "exit_code": 0 if res.wasSuccessful() else 1,
-                        "total": res.testsRun, "failed": len(res.failures), "errors": len(res.errors),
-                        "skipped": len(res.skipped), "output_tail": buf.getvalue()[-1500:]})
-    except Exception as e:
-        outcome.update({"ok": False, "exit_code": 2, "output_tail": (buf.getvalue() + f"\n{type(e).__name__}: {e}")[-1500:]})
+            loaded = sys.modules.get(mod)
+            if loaded is None or Path(getattr(loaded, "__file__", "")).resolve() != tf:
+                raise ValueError("test module identity differs from approved file")
+            result = Captured()
+            suite.run(result)
+        doc = {"schema":"aetherius.local-unittest-child/v1", "target":target,
+               "started_ids":result.started_ids, "successful_ids":result.successful_ids,
+               "total":result.testsRun, "successful":len(result.successful_ids),
+               "failed":len(result.failures), "errors":len(result.errors), "skipped":len(result.skipped),
+               "expected_failures":len(result.expectedFailures), "unexpected_successes":len(result.unexpectedSuccesses)}
+        metrics = pe.child_metrics(doc, target)
+        successful = (metrics["identity_valid"] and metrics["total"] > 0
+                      and metrics["total"] == metrics["successful"]
+                      and metrics["started_ids_sha256"] == metrics["successful_ids_sha256"]
+                      and not any(metrics[k] for k in pe.COUNTERS if k not in ("total", "successful")))
+        return doc, successful
     finally:
         try:
             signal.alarm(0)
         except Exception:
             pass
-    return outcome
 
 def cmd_context(state_path):
     sp, payload, ex = _load_state(state_path)
@@ -284,7 +366,8 @@ def main(argv=None) -> int:
         if len(argv) == 2 and argv[0] == "context":
             _print(cmd_context(argv[1])); return 0
         if len(argv) == 4 and argv[0] == "run-test":
-            _print(cmd_run_test(argv[1], argv[2], argv[3])); return 0
+            doc, passed = cmd_run_test(argv[1], argv[2], argv[3])
+            _print(doc); return 0 if passed else 1
         print(__doc__, file=sys.stderr)
         return 2
     except Exception as e:
