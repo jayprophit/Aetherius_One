@@ -20,7 +20,11 @@ def authorised_go_models():
     return s
 
 class LLMError(Exception):
-    def __init__(self, msg, status=None, quota=False): super().__init__(msg); self.status = status; self.quota = quota
+    def __init__(self, msg, status=None, quota=False):
+        super().__init__(msg)
+        self.status = status
+        self.quota = quota is True and type(status) is int and status in (429,402)
+
 
 def _opener(url, headers, body, timeout):
     req = urllib.request.Request(url, data=body, headers=headers, method="POST")
@@ -28,77 +32,143 @@ def _opener(url, headers, body, timeout):
         raw = r.read().decode("utf-8", "replace")
         return r.status, json.loads(raw) if raw.strip().startswith("{") else {"_raw": raw}
 
+
+def _uncertain(gate, request_id):
+    try:
+        gate.settle(request_id, uncertain=True)
+    except Exception:
+        raise LLMError("provider outcome uncertain; accounting recovery required") from None
+
+
+def _parsed_response(status, result):
+    if type(status) is not int or not 200 <= status < 300:
+        raise LLMError("provider HTTP refusal",status=status if type(status) is int else None,
+                       quota=type(status) is int and status in (429,402))
+    if not isinstance(result,dict):
+        raise LLMError("provider response malformed")
+    choices=result.get("choices")
+    if not isinstance(choices,list) or not choices or not isinstance(choices[0],dict):
+        raise LLMError("provider choices missing or malformed")
+    msg=choices[0].get("message")
+    if not isinstance(msg,dict) or "content" not in msg:
+        raise LLMError("provider text message missing")
+    content=msg["content"]
+    if isinstance(content,str):
+        text=content
+    elif isinstance(content,list) and all(isinstance(part,dict) and isinstance(part.get("text"),str)
+                                           and part.get("type","text") in ("text","output_text") for part in content):
+        text="".join(part["text"] for part in content)
+    else:
+        raise LLMError("provider text content malformed")
+    usage=result.get("usage")
+    if not isinstance(usage,dict) or type(usage.get("total_tokens")) is not int or not 0<=usage["total_tokens"]<=10**15:
+        raise LLMError("provider usage missing or invalid")
+    reported=result.get("model")
+    if reported is not None and (not isinstance(reported,str) or len(reported)>256):
+        raise LLMError("provider model metadata malformed")
+    return text.strip(),usage["total_tokens"],reported
+
+
 def chat(provider, model, key, system, user, opener=None, timeout=45, session_id=None, max_tokens=700,
          gate=None, authorisation=None, project=None, task=None, agent=None):
     if gate is None or authorisation is None:
         raise LLMError("authoritative provider budget gate and one-use authorisation required before transport")
-    if opener is None:
-        raise LLMError("live Python provider transport is disabled until the authorised live-testing milestone (no network request made)")
-    opener = opener or _opener
-    base = BASES.get(provider)
-    if not base: raise LLMError("unknown provider %s" % provider)
-    if provider == "openrouter-free" and not is_zero_cost(model):
-        raise LLMError("unknown-cost OpenRouter model rejected: %s (use openrouter/free or an id ending ':free')" % model)
-    if provider == "opencode-go" and model not in authorised_go_models():
-        raise LLMError("model %s is not in the authorised OpenCode Go configuration (Flash / V4 Pro)" % model)
-    if not key: raise LLMError("missing key for %s" % provider)
-    headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json"}
-    if provider == "opencode-go":
-        headers["x-opencode-session"] = session_id or ("harness-" + str(int(time.time() * 1000)))
-        headers["User-Agent"] = "pi-agent-harness/1.0"
-    else:
-        headers["User-Agent"] = "pi-agent-harness/1.0"
-    body = json.dumps({"model": model, "max_tokens": max_tokens, "temperature": 0.2,
-                       "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}).encode()
-    # Consume the exact bound authorisation before transport. Fabricated/mismatched/replayed auth never reaches opener.
+    if not callable(opener):
+        raise LLMError("live Python provider transport is disabled; injected callback required (no network request made)")
+    base=BASES.get(provider)
+    if not base:
+        raise LLMError("unknown provider")
+    if provider=="openrouter-free" and not is_zero_cost(model):
+        raise LLMError("unknown-cost OpenRouter model rejected")
+    if provider=="opencode-go" and model not in authorised_go_models():
+        raise LLMError("model not in authorised OpenCode Go configuration")
+    if not isinstance(key,str) or not key:
+        raise LLMError("missing provider key")
+    headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","User-Agent":"pi-agent-harness/1.0"}
+    if provider=="opencode-go":
+        headers["x-opencode-session"]=session_id or ("harness-"+str(int(time.time()*1000)))
     try:
-        req = gate.consume(authorisation, project, task, agent, provider, model, system, user, max_tokens)
-    except Exception as e:
-        raise LLMError("provider gate refused request: %s" % e)
+        body=json.dumps({"model":model,"max_tokens":max_tokens,"temperature":0.2,
+                         "messages":[{"role":"system","content":system},{"role":"user","content":user}]},
+                        allow_nan=False).encode()
+        req=gate.consume(authorisation,project,task,agent,provider,model,system,user,max_tokens)
+        gate.dispatch(req["id"])
+    except Exception:
+        # Gate owns cancellation and release before irreversible dispatch.
+        raise LLMError("provider gate refused before transport") from None
     try:
-        try: gate.dispatch(req["id"])
-        except Exception as e: raise LLMError("provider gate refused dispatch: %s" % e)
-        status, j = opener(base + "/chat/completions", headers, body, timeout)
-    except urllib.error.HTTPError as e:
-        try: gate.settle(req["id"], uncertain=True)
-        except Exception: pass
-        txt = e.read().decode("utf-8", "replace")[:300] if hasattr(e, "read") else ""
-        raise LLMError("%s HTTP %s: %s" % (provider, e.code, txt), status=e.code, quota=e.code in (429, 402))
-    except Exception as e:
-        try: gate.settle(req["id"], uncertain=True)
-        except Exception: pass
-        raise LLMError("%s error: %s" % (provider, str(e)[:200]))
-    ch = (j.get("choices") or [{}])[0]
-    msg = ch.get("message") or {}
-    content = msg.get("content")
-    text = content if isinstance(content, str) else "".join(p.get("text", "") for p in (content or []))
-    rec = gate.settle(req["id"], usage=j.get("usage") or {})
-    return {"provider": provider, "model": j.get("model") or model, "text": (text or "").strip(), "usage": j.get("usage") or {}, "http_status": int(status), "request_id": req["id"], "reconciliation": rec}
+        status,result=opener(base+"/chat/completions",headers,body,timeout)
+        text,tokens,reported=_parsed_response(status,result)
+    except urllib.error.HTTPError as exc:
+        _uncertain(gate,req["id"])
+        code=exc.code if type(exc.code) is int else None
+        raise LLMError("provider HTTP refusal",status=code,quota=code in (429,402)) from None
+    except LLMError as exc:
+        _uncertain(gate,req["id"])
+        # Only an explicitly typed quota response can admit a distinct free
+        # candidate. Do not propagate callback messages or response bodies.
+        raise LLMError("provider quota refusal" if exc.quota is True else "provider response uncertain",
+                       status=exc.status if type(exc.status) is int else None,
+                       quota=exc.quota is True) from None
+    except Exception:
+        _uncertain(gate,req["id"])
+        raise LLMError("provider transport outcome uncertain") from None
+    try:
+        receipt=gate.settle(req["id"],usage={"total_tokens":tokens})
+    except Exception:
+        raise LLMError("provider response received; accounting recovery required") from None
+    if (not isinstance(receipt,dict) or receipt.get("charged")!=tokens
+            or receipt.get("conservative") is True or receipt.get("already_settled") is True
+            or receipt.get("overrun") is True):
+        raise LLMError("provider usage settlement requires review; result not accepted")
+    # Keep authorized requested identity distinct from unverified remote label.
+    return {"provider":provider,"model":model,"reported_model":reported,"text":text,
+            "usage":{"total_tokens":tokens},"http_status":status,"request_id":req["id"],"reconciliation":receipt}
+
 
 def route_and_call(tier, system, user, keys, opener=None, timeout=45, max_tokens=700,
                    gate=None, project=None, task=None, agent=None):
-    """Budget-gated free-only routing. Ordinary Pi conversation traffic is outside this Aetherius ledger."""
-    if gate is None or not all((project, task, agent)):
+    """Declared routing with explicitly quota-only fallback to a different free provider.
+
+    A malformed or ambiguous post-dispatch result never replays elsewhere.
+    Ordinary Pi conversation traffic remains outside this ledger.
+    """
+    if gate is None or not all((project,task,agent)):
         raise LLMError("authoritative gate plus registered project/task/agent required before routing")
-    reg = ProviderRegistry()
-    cands = reg.candidates(tier=tier, now=0)
-    errors = []
-    for c in cands:
-        p = c["provider"]
-        if p == "openrouter-free" and not is_zero_cost(c["model"]):
-            errors.append("%s/%s: rejected unknown-cost model" % (p, c["model"])); continue
-        if p == "opencode-go" and c["model"] not in authorised_go_models():
-            errors.append("%s/%s: rejected unauthorised Go model" % (p, c["model"])); continue
-        key = keys.get(p, "")
-        if not key: errors.append("%s: no key" % p); continue
+    if not callable(opener):
+        raise LLMError("live Python provider transport is disabled; no reservation made")
+    if not isinstance(keys,dict):
+        raise LLMError("provider keys must be a mapping")
+    try:
+        candidates=ProviderRegistry().candidates(tier=tier)
+    except Exception:
+        raise LLMError("routing request invalid") from None
+    errors=[]
+    quota_fallback=False
+    for c in candidates:
+        provider=c["provider"]
+        if provider not in BASES:
+            continue  # local model requires a separately implemented adapter
+        if quota_fallback and provider!="openrouter-free":
+            continue
+        key=keys.get(provider)
+        if not isinstance(key,str) or not key:
+            errors.append(provider+": no configured key")
+            continue
         try:
-            auth = gate.authorise(project, task, agent, p, c["model"], system, user, max_tokens)
-            r = chat(p, c["model"], key, system, user, opener=opener, timeout=timeout, max_tokens=max_tokens,
-                     gate=gate, authorisation=auth, project=project, task=task, agent=agent)
-            r["tier"] = tier; r["errors"] = errors
-            return r
-        except LLMError as e:
-            errors.append("%s/%s: %s" % (p, c["model"], str(e)[:120]))
-            if getattr(e, "quota", False):
-                continue  # next candidate in ordered free-only list
-    raise LLMError("all permitted providers failed: " + "; ".join(errors))
+            auth=gate.authorise(project,task,agent,provider,c["model"],system,user,max_tokens)
+        except Exception:
+            raise LLMError("provider authorisation refused") from None
+        try:
+            result=chat(provider,c["model"],key,system,user,opener=opener,timeout=timeout,max_tokens=max_tokens,
+                        gate=gate,authorisation=auth,project=project,task=task,agent=agent)
+            result["tier"]=tier
+            result["errors"]=errors
+            return result
+        except LLMError as exc:
+            if exc.quota is True:
+                quota_fallback=True
+                errors.append(provider+": explicit quota refusal")
+                continue
+            raise LLMError("provider call stopped; no fallback after non-quota outcome") from None
+    raise LLMError("all permitted providers unavailable: "+"; ".join(errors))

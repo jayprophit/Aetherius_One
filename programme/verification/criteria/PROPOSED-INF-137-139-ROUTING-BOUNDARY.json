@@ -1,0 +1,21 @@
+{
+  "schema": "aetherius.requirement-criteria-proposals/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "requirements": [
+    {
+      "requirement_id": "INF-137",
+      "criteria": [
+        "Local declared subscription/free/local selection, unknown/inconsistent economic route refusal, typed inputs, immutable descriptors, cooldown expiry, exact gate admission and injected transport outcome tests.",
+        "Independently qualify live approved provider catalog, economic evidence, persistent quota and authenticated local/remote adapters. No new paid route or live call implied."
+      ]
+    },
+    {
+      "requirement_id": "INF-139",
+      "criteria": [
+        "Local requested capability matching against validated declared provider metadata and configured model choice. No actual external model capability discovery, handshake, multimodal negotiation or verified compatibility.",
+        "Specify and independently qualify real authenticated capability negotiation with versioned descriptors, incompatible requests and provider evidence."
+      ]
+    }
+  ],
+  "note": "Supplemental routing and failure-mode coverage also supports historical INF025/138; their original baseline remains unchanged. No provider call, payment, activation or independent acceptance."
+}
