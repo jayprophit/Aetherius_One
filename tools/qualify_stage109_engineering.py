@@ -3,7 +3,7 @@
 -> Hive Mind node -> Ergynth engineering capability service -> bounded execution.
 
 Env:
-  STAGE109_ERGINTH_DIR  checkout of Ergynth at >= 1956f82b (tools/ergynth_capability_server.py)
+  STAGE109_ERGINTH_DIR  checkout of Ergynth at 747dc78c (native isolation enabled) (tools/ergynth_capability_server.py)
   STAGE109_HIVE_DIR     checkout of hive-mind-rea-template at 082d6d8c
 
 Scope of this qualification: Aetherius ONE -> Hive node -> Ergynth capability service.
@@ -161,7 +161,7 @@ def main():
             # 7. work_package validation
             wp = {"task_id": "TASK-109B-001", "requirement_id": "REQ-109B-1",
                   "goal": "Raise clamp limit in fixture repository and confirm tests",
-                  "repository": "fixture/repo", "base_commit": "1956f82b6712ce3f",
+                  "repository": "fixture/repo", "base_commit": "747dc78c1af70001",
                   "allowed_paths": ["src", "tests"], "acceptance_criteria": ["tests pass after edit"],
                   "capabilities": ["engineering.discover", "engineering.source_read", "engineering.implement",
                                    "engineering.test_execute", "engineering.verify", "engineering.checkpoint"],
@@ -184,18 +184,24 @@ def main():
             # 9. restricted test execution (real subprocess on the clean runner)
             out, env = run("TASK-109B-006", "Execute restricted unittest run", "engineering.test_execute",
                            {"argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
-                            "timeout_seconds": 60})
+                            "timeout_seconds": 60, "include_paths": ["src", "tests"]})
             details["test_execute"] = {"status": env["result"]["status"] if env else None,
                                        "exit_code": env["result"]["exit_code"] if env else None}
             checks["test_execute_ran_and_passed"] = (
                 bool(out.get("ok")) and env["result"]["status"] == "passed" and env["result"]["exit_code"] == 0)
 
+            sandbox = (env or {}).get("result", {}).get("sandbox", {})
+            details["sandbox"] = sandbox
+            checks["test_execute_isolated_explicit_selection"] = (
+                sandbox.get("mode") == "bwrap" and sandbox.get("network") == "isolated"
+                and sandbox.get("explicit_selection") is True and sandbox.get("files_copied") == 3)
+
             # 10. checkpoint + verify
             out, env = run("TASK-109B-007", "Write checkpoint", "engineering.checkpoint",
-                           {"task_id": "TASK-109B-001", "note": "after implement and tests", "files": ["src/app.py"]})
+                           {"task_id": "TASK-109B-001", "note": ("after implement and passed tests" if checks["test_execute_ran_and_passed"] else "diagnostic snapshot; test not passed"), "files": ["src/app.py"]})
             checkpoint_id = env["result"]["checkpoint"]["checkpoint_id"] if env else None
             checks["checkpoint_written_with_digest"] = bool(out.get("ok")) and bool(checkpoint_id)
-            out, env = run("TASK-109B-008", "Verify checkpoint", "engineering.verify", {"checkpoint_id": checkpoint_id})
+            out, env = run("TASK-109B-008", "Verify checkpoint", "engineering.verify", {"checkpoint_id": checkpoint_id, "expected_task_id": "TASK-109B-001"})
             checks["checkpoint_digest_verified"] = bool(out.get("ok")) and env["result"]["digest_valid"] is True
 
             # 11. structured refusals propagate through the federation as capability errors
