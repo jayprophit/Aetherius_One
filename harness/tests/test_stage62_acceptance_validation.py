@@ -32,7 +32,22 @@ class AcceptanceStrengtheningTests(unittest.TestCase):
             }
         problems, stale = ar.validate_decisions([self.decision], self.packets, self.reports)
         self.assertEqual(problems, [])
-        self.assertEqual(stale, [])
+        # A historical accepted record may legitimately become stale as its
+        # implementation or cited tests evolve. Validate exact stale entries
+        # independently from the stored digests; never refresh those digests
+        # or promote the record merely to keep this unit-test fixture green.
+        expected_stale = []
+        rid = self.decision["requirement_id"]
+        for relative, digest in self.decision["evidence"]["implementation_files"].items():
+            path = ROOT / relative
+            if not path.is_file():
+                expected_stale.append(f"{rid}: bound file {relative} missing")
+            elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                expected_stale.append(
+                    f"{rid}: bound file {relative} changed since review — re-review required")
+        self.assertCountEqual(stale, expected_stale)
+        states = ar.classify_decisions([self.decision], problems, stale)
+        self.assertEqual(states[rid], "stale" if expected_stale else "current")
 
     def _problems(self, d):
         return ar.validate_decisions([d], self.packets, self.reports)[0]

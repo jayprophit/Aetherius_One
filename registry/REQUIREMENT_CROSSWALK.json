@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 77,
+    "evidence_mapped": 80,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 543
+    "unmapped_or_unverified": 540
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -2680,13 +2680,15 @@
       "implementation_evidence": [
         "harness/agent_runtime.py:AgentRuntime.run",
         "harness/agent_runtime.py:check_guardrails",
-        "harness/agent_runtime.py:evaluate_runtime"
+        "harness/agent_runtime.py:evaluate_runtime",
+        "harness/agent_runtime.py:MessageBus.send",
+        "harness/local_json_state.py:LocalJsonState.mutate"
       ],
       "independent_verification": false,
       "integration_status": "self-tested",
       "known_limitations": [
-        "Native Python loop with injected trusted model/tool callables, finite bounded usage, explicit tool permission, complete call-batch preflight, structured callback errors and deterministic local expected-error evaluation.",
-        "No external model calls, independent runtime qualification, OS sandbox, untrusted tool execution or complete prompt-injection/secret protection. Local MessageBus/queue not upgraded in this batch."
+        "Native stdlib injected local agent loop with bounded tool usage/context, plus exact local message handoff idempotency, detached snapshots and durable cooperating-writer persistence.",
+        "No external model calls, distributed delivery, authenticated remote sender, OS/tenant isolation, real autonomous execution or independent qualification."
       ],
       "name": "Native agent runtime",
       "next_action": "Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution.",
@@ -2696,7 +2698,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-132",
-      "reviewed_source_revision": "5ff17c620f4c95e7784f95be914c0245c3bb222925c08f9950c858294ce0bb93",
+      "reviewed_source_revision": "b9558a82aa1d37607297e1ad91cd18b7ad8c896ba6f2e6f5e5d6c3582c440489",
       "test_evidence": [
         {
           "path": "harness/tests/test_native_agent_boundary.py",
@@ -2753,6 +2755,18 @@
         {
           "path": "harness/tests/test_roadmap_modules.py",
           "test": "TestAgentRuntime.test_tool_loop_handoff_and_guardrails"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_exact_client_key_and_detached_handoff"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_malformed_message_file_not_reset_and_multi_instance_preserves"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_bus_read_flags_and_write_failure_preserve_exact_contents"
         }
       ]
     },
@@ -2811,7 +2825,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-134",
-      "reviewed_source_revision": "5ff17c620f4c95e7784f95be914c0245c3bb222925c08f9950c858294ce0bb93",
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
       "test_evidence": [
         {
           "path": "harness/tests/test_native_agent_boundary.py",
@@ -2861,7 +2875,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-136",
-      "reviewed_source_revision": "5ff17c620f4c95e7784f95be914c0245c3bb222925c08f9950c858294ce0bb93",
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
       "test_evidence": [
         {
           "path": "harness/tests/test_native_agent_boundary.py",
@@ -3234,15 +3248,57 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact reviewed source and local synthetic fixture evidence; not autonomous Aetherius execution.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/queue.py:DurableQueue.reserve",
+        "harness/queue.py:DurableQueue.ack",
+        "harness/federation_orchestration.py:FederationOrchestrator",
+        "harness/programme_control.py:ProgrammeControlStore"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Cooperating local subprocess queue lease fencing and existing programme-control/federation task routes exercised with a local fake peer and verified evidence bindings.",
+        "No remote distributed broker, network partition tolerance, independent host execution or exactly-once external effects; local locking is not distributed consensus."
+      ],
       "name": "Distributed task management",
+      "next_action": "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-145",
-      "test_evidence": []
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_cross_process_claims_are_serialized"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_old_lease_cannot_ack_new_worker_or_unleased_item"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_reopen_requires_exact_token_and_replay_is_refused"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_full_dispatch_completes_task_with_verified_evidence"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_duplicate_dispatch_does_not_call_remote_again"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_restart_recovery_preserves_completed_state_and_evidence"
+        }
+      ]
     },
     {
       "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
@@ -3326,12 +3382,16 @@
       "capability_refs": [],
       "evidence_status": "partial",
       "implementation_evidence": [
-        "harness/programme_control.py:ProgrammeControlStore.register_task"
+        "harness/programme_control.py:ProgrammeControlStore.register_task",
+        "harness/queue.py:DurableQueue.enqueue",
+        "harness/agent_runtime.py:MessageBus.send",
+        "harness/local_json_state.py:LocalJsonState.mutate"
       ],
       "independent_verification": false,
       "integration_status": "self-tested",
       "known_limitations": [
-        "Local task registration deduplicates identical ID/content and rejects conflicting registration; no universal exactly-once external side effect."
+        "ProgrammeControlStore registration and cooperating local JSON queue/message exact client-key deduplication; stale lease token refusal and atomic file update in local fixtures.",
+        "No distributed exactly-once side effects, remote sender authentication or cross-repository provider execution qualification."
       ],
       "name": "Task idempotency",
       "next_action": "Qualify distributed execution idempotency, durable downstream deduplication and ambiguous side-effect reconciliation.",
@@ -3341,11 +3401,31 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-148",
-      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
       "test_evidence": [
         {
           "path": "harness/tests/test_programme_control.py",
           "test": "TestProgrammeControl.test_idempotent_registration_and_duplicate_prevention"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_conflicting_key_does_not_return_unrelated_work"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_two_instances_do_not_lose_updates"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_old_lease_cannot_ack_new_worker_or_unleased_item"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_exact_client_key_and_detached_handoff"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_bus_read_flags_and_write_failure_preserve_exact_contents"
         }
       ]
     },
@@ -3529,7 +3609,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-159",
-      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "reviewed_source_revision": "b9558a82aa1d37607297e1ad91cd18b7ad8c896ba6f2e6f5e5d6c3582c440489",
       "test_evidence": [
         {
           "path": "harness/tests/test_roadmap_modules.py",
@@ -3849,15 +3929,48 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact reviewed source and local synthetic fixture evidence; not autonomous Aetherius execution.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Define supported version matrix, authenticated migration/reconciliation of active legacy leases, upgrade/rollback evidence and independent acceptance.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/local_json_state.py:LocalJsonState.read",
+        "harness/queue.py:DurableQueue",
+        "harness/storage.py:JsonExecutionStore.migrate_legacy"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Valid historical local queued shape remains readable and fenced when freshly claimed; old active unbound lease explicitly refused, malformed state not reset. Existing local execution-store legacy migration and rollback fixtures preserved usage.",
+        "No universal backward compatibility, unsupported active legacy state migration, arbitrary historical formats or cross-device compatibility matrix."
+      ],
       "name": "Backward compatibility",
+      "next_action": "Define supported version matrix, authenticated migration/reconciliation of active legacy leases, upgrade/rollback evidence and independent acceptance.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Define supported version matrix, authenticated migration/reconciliation of active legacy leases, upgrade/rollback evidence and independent acceptance."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-171",
-      "test_evidence": []
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_prior_schema_queued_is_readable_active_legacy_fails_closed"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_corruption_is_not_silently_reset_or_overwritten"
+        },
+        {
+          "path": "harness/tests/test_round20.py",
+          "test": "TestRound20.test_migration_preserves_usage_and_rolls_back"
+        },
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_populated_migration_and_subsequent_settlement_updates_unified_doc"
+        }
+      ]
     },
     {
       "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
@@ -3975,15 +4088,49 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact reviewed source and local synthetic fixture evidence; not autonomous Aetherius execution.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Qualify explicit per-domain authoritative owners and cross-service consistency/reconciliation against real independent deployments and accepted criteria.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/storage.py:JsonExecutionStore",
+        "harness/budgets.py:BudgetService",
+        "harness/standing_policy.py:StandingPolicy",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local canonical JSON execution store authority for provider-budget-policy accounting and transactional failure/recovery fixtures.",
+        "Not a universal single store across every subsystem; queue/message records are separate owner-scoped stores; no global distributed authority or independent acceptance."
+      ],
       "name": "Single source of truth",
+      "next_action": "Qualify explicit per-domain authoritative owners and cross-service consistency/reconciliation against real independent deployments and accepted criteria.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify explicit per-domain authoritative owners and cross-service consistency/reconciliation against real independent deployments and accepted criteria."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-177",
-      "test_evidence": []
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority"
+        },
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestBudgetStorageIntegration.test_budget_service_reconciles_provider_usage_in_canonical_execution_store"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_malformed_auth_and_replay_do_not_account_or_touch_transport"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_settlement_failure_rolls_back_both_ledgers_and_recovery_is_exact"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",

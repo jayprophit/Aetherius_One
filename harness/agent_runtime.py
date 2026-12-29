@@ -3,6 +3,7 @@
 Pure Python stdlib; model calls are injected (mocked in tests). No live providers or OS sandbox.
 """
 import copy, hashlib, json, math, re, time, uuid
+from .local_json_state import LocalJsonState,LocalStateError,text
 
 class AgentRuntimeError(Exception): pass
 
@@ -74,41 +75,85 @@ def _hash_text(text):
     except UnicodeError:raise AgentRuntimeError("invalid text encoding") from None
 
 
+def _message_default():
+    return {"messages":[],"keys":{}}
+
+
+def _message_validate(data):
+    if type(data) is not dict or set(data)!={"messages","keys"} or type(data["messages"]) is not list or type(data["keys"]) is not dict:
+        raise LocalStateError("message schema malformed")
+    ids=set();expected={}
+    required={"id","from","to","kind","content","at","client_key"}
+    for msg in data["messages"]:
+        if type(msg) is not dict or not required<=set(msg) or set(msg)-required-{"read"}:
+            raise LocalStateError("message record malformed")
+        for key in ("id","from","to","kind","at"):text(msg[key],key)
+        text(msg["content"],"message content",max_length=1_000_000,allow_empty=True)
+        if msg["id"] in ids:raise LocalStateError("duplicate message ID")
+        ids.add(msg["id"])
+        if "read" in msg and type(msg["read"]) is not bool:raise LocalStateError("message read flag malformed")
+        if msg["client_key"] is not None:
+            key=text(msg["client_key"],"client key")
+            if key in expected:raise LocalStateError("duplicate message client key")
+            expected[key]=msg["id"]
+    if data["keys"]!=expected:raise LocalStateError("message key index mismatch")
+
+
+def _as_bus(fn):
+    try:return fn()
+    except LocalStateError as exc:raise AgentRuntimeError(str(exc)) from None
+
+
 class MessageBus:
-    """Durable in-memory/JSON message bus for agent handoffs (idempotent by client_key)."""
-    def __init__(self, path=None):
-        self.path = path
-        self.messages = []
-        self.keys = {}
-        if path:
-            try:
-                d = json.load(open(path, encoding="utf-8"))
-                self.messages = list(d.get("messages") or []); self.keys = dict(d.get("keys") or {})
-            except Exception:
-                pass
-    def _save(self):
-        if self.path:
-            tmp = self.path + ".tmp"
-            json.dump({"messages": self.messages, "keys": self.keys}, open(tmp, "w", encoding="utf-8"), indent=2, sort_keys=True)
-            import os; os.replace(tmp, self.path)
-    def send(self, sender, recipient, content, kind="handoff", client_key=None):
-        if not sender or not recipient or not isinstance(content, str):
-            raise AgentRuntimeError("sender, recipient and string content required")
-        if client_key and client_key in self.keys:
-            return next(m for m in self.messages if m["id"] == self.keys[client_key])
-        mid = "msg-" + uuid.uuid4().hex[:12]
-        msg = {"id": mid, "from": sender, "to": recipient, "kind": kind, "content": content,
-               "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "client_key": client_key}
-        self.messages.append(msg)
-        if client_key: self.keys[client_key] = mid
-        self._save(); return msg
-    def inbox(self, recipient, unread_only=False):
-        return [m for m in self.messages if m["to"] == recipient and (not unread_only or not m.get("read"))]
-    def mark_read(self, mid):
-        for m in self.messages:
-            if m["id"] == mid:
-                m["read"] = True; self._save(); return m
-        raise AgentRuntimeError("no such message: %s" % mid)
+    """Cooperating local JSON handoffs; no remote authentication or delivery guarantee."""
+    def __init__(self,path=None):
+        self.path=path
+        self._store=_as_bus(lambda:LocalJsonState(path,_message_default,_message_validate))
+
+    @property
+    def messages(self):
+        return _as_bus(self._store.read)["messages"]
+
+    @property
+    def keys(self):
+        return _as_bus(self._store.read)["keys"]
+
+    def send(self,sender,recipient,content,kind="handoff",client_key=None):
+        def op():
+            for name,val in (("sender",sender),("recipient",recipient),("kind",kind)):
+                text(val,name)
+            text(content,"message content",max_length=1_000_000,allow_empty=True)
+            if client_key is not None:text(client_key,"client key")
+            def change(d):
+                if client_key is not None and client_key in d["keys"]:
+                    msg=next(m for m in d["messages"] if m["id"]==d["keys"][client_key])
+                    if (msg["from"],msg["to"],msg["content"],msg["kind"])!=(sender,recipient,content,kind):
+                        raise LocalStateError("client key conflicts with existing message")
+                    return msg
+                mid="msg-"+uuid.uuid4().hex
+                if any(m["id"]==mid for m in d["messages"]):raise LocalStateError("message ID collision")
+                msg={"id":mid,"from":sender,"to":recipient,"kind":kind,"content":content,
+                     "at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"client_key":client_key}
+                d["messages"].append(msg)
+                if client_key is not None:d["keys"][client_key]=mid
+                return msg
+            return self._store.mutate(change)
+        return _as_bus(op)
+
+    def inbox(self,recipient,unread_only=False):
+        def op():
+            text(recipient,"recipient")
+            if type(unread_only) is not bool:raise LocalStateError("unread flag malformed")
+            return [m for m in self._store.read()["messages"] if m["to"]==recipient and (not unread_only or not m.get("read",False))]
+        return _as_bus(op)
+
+    def mark_read(self,mid):
+        def change(d):
+            text(mid,"message ID")
+            for m in d["messages"]:
+                if m["id"]==mid:m["read"]=True;return m
+            raise LocalStateError("unknown message")
+        return _as_bus(lambda:self._store.mutate(change))
 
 class AgentRuntime:
     """Bounded in-process loop over explicitly trusted injected callables.
