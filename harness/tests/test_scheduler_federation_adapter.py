@@ -20,16 +20,18 @@ def _canon_sha(obj):
 
 def valid_result(capability, payload):
     if capability == "engineering.discover":
-        return {"files": [{"path": "src/app.py"}], "count": 1, "truncated": False, "tree_digest": "sha256:" + "a" * 64}
+        row = {"path": "src/app.py", "bytes": 11, "sha256": hashlib.sha256(b"LIMIT = 10\n").hexdigest()}
+        return {"files": [row], "count": 1, "truncated": False,
+                "tree_digest": _canon_sha([[row["path"], row["bytes"], row["sha256"]]])}
     if capability == "engineering.source_read":
         content = "LIMIT = 10\n"
         return {"path": "src/app.py", "content": content, "bytes": len(content.encode()),
                 "sha256": hashlib.sha256(content.encode()).hexdigest(), "truncated": False}
     if capability == "engineering.test_discover":
-        return {"tests": ["tests/test_app.py"], "count": 1, "truncated": False, "tests_digest": "sha256:" + "a" * 64}
+        return {"tests": ["tests/test_app.py"], "count": 1, "truncated": False, "tests_digest": _canon_sha(["tests/test_app.py"])}
     if capability == "engineering.plan":
-        plan = {"goal": "g", "acceptance_criteria": ["c"], "steps": [
-            {"idx": i, "role": r, "action": "a", "depends_on": []}
+        plan = {"goal": payload["goal"], "acceptance_criteria": payload["acceptance_criteria"], "steps": [
+            {"idx": i, "role": r, "action": "a", "depends_on": [] if i == 0 else [i-1]}
             for i, r in enumerate(["requirements_analyst", "backend_engineer", "test_engineer", "independent_reviewer"])]}
         return {"plan": plan, "plan_digest": _canon_sha(plan)}
     if capability == "engineering.work_package":
@@ -62,6 +64,8 @@ class FakeNode:
         self.verify_valid = True
         self.verify_wrong_task = None
         self.tamper_plan_digest = False
+        self.tamper_plan_goal = False
+        self.tamper_discovery_digest = False
         self.drop_next_response = False
         self.failure_code = "evidence_mismatch"
         node = self
@@ -125,6 +129,11 @@ class FakeNode:
                                   "checkpoint": checkpoint}
                     if cap == "engineering.plan" and node.tamper_plan_digest:
                         result = dict(result, plan_digest="sha256:" + "e" * 64)
+                    if cap == "engineering.plan" and node.tamper_plan_goal:
+                        altered = dict(result["plan"], goal="Different task with valid digest")
+                        result = {"plan": altered, "plan_digest": _canon_sha(altered)}
+                    if cap == "engineering.discover" and node.tamper_discovery_digest:
+                        result = dict(result, tree_digest="sha256:" + "a" * 64)
                     rec = {"task_id": tid, "status": "completed", "node_id": "node-ergynth-eng",
                            "project_id": "Ergynth",
                            "output": {"ok": True, "source_runtime": "Ergynth",
@@ -298,6 +307,27 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(len(completed), state["actions_used"])
         self.assertGreaterEqual(state["actions_used"], 1)
 
+    def test_direct_discovery_digest_cannot_complete_or_release_dependency(self):
+        self.store.register_task(task("TASK-DIRECT-D"), session="s")
+        self.store.register_task(task("TASK-DIRECT-DDEP", deps=["TASK-DIRECT-D"]), session="s")
+        self.node.tamper_discovery_digest = True
+        out = self.orch.dispatch_next_eligible(capability="engineering.discover")
+        self.assertFalse(out["ok"])
+        self.assertEqual(out["classification"], "content_digest_mismatch")
+        self.assertNotEqual(self.store.get_task("TASK-DIRECT-D")["status"], "completed")
+        self.assertNotIn("TASK-DIRECT-DDEP", [t["task_id"] for t in self.store.eligible_tasks(session="scheduler-federated")])
+
+    def test_scheduler_redigested_wrong_plan_cannot_release_dependency(self):
+        payload = {"goal": "Validate a safe fixture", "acceptance_criteria": ["tests pass"]}
+        self.store.register_task(task("TASK-SF-WRONG-PLAN", "engineering.plan", payload=payload), session="s")
+        self.store.register_task(task("TASK-SF-WRONG-DEP", deps=["TASK-SF-WRONG-PLAN"]), session="s")
+        self.node.tamper_plan_goal = True
+        out = self.sched.run_cycle(now=self.clock["t"])
+        self.assertFalse(out["processed"][0]["ok"])
+        self.assertEqual(out["processed"][0]["classification"], "plan_identity_mismatch")
+        self.assertNotEqual(self.store.get_task("TASK-SF-WRONG-PLAN")["status"], "completed")
+        self.assertNotIn("TASK-SF-WRONG-DEP", [p["task_id"] for p in out["processed"]])
+
     def test_direct_orchestrator_refuses_unexecuted_test_result(self):
         self.store.register_task(task("TASK-DIRECT-T", "engineering.test_execute",payload={"argv":["x"]}),session="s")
         self.store.register_task(task("TASK-DIRECT-DEP",deps=["TASK-DIRECT-T"]),session="s")
@@ -394,7 +424,8 @@ class AdapterTests(unittest.TestCase):
         self.assertTrue(all(p["ok"] for p in out2["processed"]))
 
     def test_plan_digest_mismatch_and_unknown_capability_never_complete(self):
-        self.store.register_task(task("TASK-SF-P", "engineering.plan"), session="s")
+        self.store.register_task(task("TASK-SF-P", "engineering.plan",
+                                      payload={"goal":"Validate a safe fixture", "acceptance_criteria":["tests pass"]}), session="s")
         self.store.register_task(task("TASK-SF-PDEP", "engineering.discover", deps=["TASK-SF-P"]), session="s")
         self.node.tamper_plan_digest = True
         out = self.sched.run_cycle(now=self.clock["t"])
