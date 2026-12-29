@@ -1682,9 +1682,9 @@
         "Qualify distributed trace persistence, independent provenance and deterministic re-execution before operational acceptance."
       ],
       "requirement_id": "INF-151",
-      "reviewed_source_revision": "58b8763caca4d5112d6408d763f83af37653a7e913bb0ede40765bf95d1a08bc",
+      "reviewed_source_revision": "43e08e7f0b841d3bccad5753c1a1443c7ef96c31459f53bff0078c8061452699",
       "source_files_sha256": {
-        "harness/implementation_executor.py": "bca598aed0345e58012b722588cf4a34493be614d6ae0ec16603e66e8f013c22",
+        "harness/implementation_executor.py": "bbbf83b36e63c9421775601219b66305037d1e3e380ebe79b31235413b553c01",
         "harness/tests/test_execution_replay.py": "d1b69ca32daea7925dc28e086aa1aaca1c291743dfcd6842d19304ccd9b602b4"
       },
       "test_evidence": [
@@ -1739,10 +1739,10 @@
         "Qualify independently authenticated receipt delivery and interfaces across additional runtimes/devices."
       ],
       "requirement_id": "INF-295",
-      "reviewed_source_revision": "4d36e15549b7c0554a2679721c0946492be7d460d1c86840f23dadcb5d09506f",
+      "reviewed_source_revision": "43e08e7f0b841d3bccad5753c1a1443c7ef96c31459f53bff0078c8061452699",
       "source_files_sha256": {
         "harness/tests/test_execution_replay_interface.py": "b171c4a473720cf15310e641ac633c12f7e487f98a5c201c7a82626082afbefa",
-        "tools/live_implementation_cli.py": "d077cee8832fe9ad3c9d0527cb94983ef0fd9337ab9a728cce993501623c3c83"
+        "tools/live_implementation_cli.py": "71d2733e8e46ee9f3c3135196cd60e242ae91c98d0a67293ea4b3e25402840ad"
       },
       "test_evidence": [
         {
@@ -1756,6 +1756,63 @@
         {
           "path": "harness/tests/test_execution_replay_interface.py",
           "test": "ExecutionReplayInterfaceTests.test_rehashed_coherent_local_record_cannot_match_trusted_receipt"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual local subprocess and replay regression tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "a28c9db258dbfc93fb67c20c2b5c4bbe417a562f9cd2dead6609295ff16b4b38",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/process_evidence.py:build_receipt",
+        "harness/process_evidence.py:validate_receipt",
+        "harness/process_evidence.py:scope_snapshot",
+        "tools/live_implementation_cli.py:_run_approved_test",
+        "tools/live_implementation_cli.py:cmd_run_test",
+        "tools/live_implementation_cli.py:_require_current_process_tests",
+        "harness/implementation_executor.py:replay_completed_execution"
+      ],
+      "known_limitations": [
+        "Local authoritative parent observes a separate credential-stripped unittest process, exact returncode/callback metrics and bounded authorised source snapshot; no hostile-code isolation, independent reviewer, external process authentication or independent acceptance.",
+        "Same-host trusted coordinator and declared paths only; no complete cross-host/runtime provenance."
+      ],
+      "next_action": "Independently reproduce and qualify isolated worker process evidence with externally authenticated receipt lineage.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify independently isolated runtime and authenticated process evidence across hosts and additional runtimes."
+      ],
+      "requirement_id": "INF-170",
+      "reviewed_source_revision": "43e08e7f0b841d3bccad5753c1a1443c7ef96c31459f53bff0078c8061452699",
+      "source_files_sha256": {
+        "harness/implementation_executor.py": "bbbf83b36e63c9421775601219b66305037d1e3e380ebe79b31235413b553c01",
+        "harness/process_evidence.py": "5e898fa87473d67c335002efab0085178a32c99c387f322da7afaac0f7731ba7",
+        "harness/tests/test_authoritative_process_receipt.py": "936c2f2684a70a6d226d14b1d4b290f12d50c0eb09dd831b5036c0e79d816e4d",
+        "tools/live_implementation_cli.py": "71d2733e8e46ee9f3c3135196cd60e242ae91c98d0a67293ea4b3e25402840ad"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_fabricated_test_result_cannot_finish_changed_task"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_actual_success_is_bound_to_raw_result_and_replay"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_skipped_only_and_zero_test_process_are_not_success"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_post_test_change_invalidates_successful_receipt"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_process_success_cannot_hide_scope_mutation_or_extra_output"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_replay_refuses_forged_receipt_with_rehashed_raw_record"
         }
       ]
     }
