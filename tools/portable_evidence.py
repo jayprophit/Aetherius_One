@@ -21,12 +21,15 @@ def main(argv=None):
     try:
         if len(argv) != 5 or sys.stdin.isatty():
             raise PortabilityError("fresh destination, task, prior receipts and private passphrase required")
-        line = sys.stdin.buffer.readline(4098)
-        if not 1 <= len(line) <= 4097 or not line.endswith(b"\n"):
+        line = sys.stdin.buffer.readline(4099)
+        if not line.endswith(b"\n"):
             raise PortabilityError("bounded passphrase line required")
-        phrase = line[:-1].decode("utf-8")
-        if not phrase:
-            raise PortabilityError("passphrase required")
+        # Native Windows text pipes use CRLF; strip exactly the line
+        # terminator, not ordinary whitespace from the passphrase.
+        encoded = line[:-2] if line.endswith(b"\r\n") else line[:-1]
+        if not 1 <= len(encoded) <= 4096:
+            raise PortabilityError("bounded passphrase line required")
+        phrase = encoded.decode("utf-8")
         report = import_execution_evidence(*argv, phrase)
         print(json.dumps({"ok": True, "import": report}, sort_keys=True))
         return 0

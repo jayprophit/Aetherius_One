@@ -1,0 +1,85 @@
+name: cross-host-portability
+on:
+  push:
+    paths:
+      - .github/workflows/cross-host-portability.yml
+      - tools/qualify_cross_host_portability.py
+      - harness/portable_evidence.py
+      - harness/recovery_rehearsal.py
+      - harness/vault.py
+      - harness/tests/test_cross_host_portability.py
+  pull_request:
+    paths:
+      - .github/workflows/cross-host-portability.yml
+      - tools/qualify_cross_host_portability.py
+      - harness/portable_evidence.py
+      - harness/recovery_rehearsal.py
+      - harness/vault.py
+      - harness/tests/test_cross_host_portability.py
+permissions:
+  contents: read
+jobs:
+  linux-producer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      manifest_digest: ${{ steps.produce.outputs.manifest_digest }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Materialize exact source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          echo "SOURCE_ARCHIVE_SHA=$(python -c 'import hashlib; print(hashlib.sha256(open("repo.tar.gz","rb").read()).hexdigest())')" >> "$GITHUB_ENV"
+          mkdir source
+          tar -xzf repo.tar.gz --strip-components=1 -C source
+      - name: Produce synthetic archive and independent job-output manifest digest
+        id: produce
+        shell: bash
+        run: |
+          set -euo pipefail
+          MANIFEST_DIGEST=$(python source/tools/qualify_cross_host_portability.py produce portable-transfer)
+          [[ "$MANIFEST_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "manifest_digest=$MANIFEST_DIGEST" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-portable-transfer
+          path: portable-transfer/
+          if-no-files-found: error
+          retention-days: 7
+  windows-consumer:
+    needs: linux-producer
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Materialize same exact source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          echo "SOURCE_ARCHIVE_SHA=$(python -c 'import hashlib; print(hashlib.sha256(open("repo.tar.gz","rb").read()).hexdigest())')" >> "$GITHUB_ENV"
+          mkdir source
+          tar -xzf repo.tar.gz --strip-components=1 -C source
+      - uses: actions/download-artifact@v4
+        with:
+          name: synthetic-portable-transfer
+          path: portable-transfer
+      - name: Import and replay on real Windows runner
+        shell: bash
+        env:
+          TRUSTED_MANIFEST_DIGEST: ${{ needs.linux-producer.outputs.manifest_digest }}
+        run: |
+          set -euo pipefail
+          python source/tools/qualify_cross_host_portability.py consume portable-transfer "$TRUSTED_MANIFEST_DIGEST" portability-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-host-portability-report
+          path: portability-report.json
+          if-no-files-found: error
+          retention-days: 7

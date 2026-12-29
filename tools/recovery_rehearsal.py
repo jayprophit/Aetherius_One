@@ -24,12 +24,15 @@ def main(argv=None):
         # output. This operator CLI expects a private pipe (not terminal echo).
         if sys.stdin.isatty():
             raise RecoveryError("supply a passphrase through a private stdin pipe")
-        line = sys.stdin.buffer.readline(4098)
-        if not 1 <= len(line) <= 4097 or not line.endswith(b"\n"):
+        line = sys.stdin.buffer.readline(4099)
+        if not line.endswith(b"\n"):
             raise RecoveryError("bounded passphrase line required")
-        phrase = line[:-1].decode("utf-8")
-        if not phrase:
-            raise RecoveryError("passphrase required")
+        # Native Windows text pipes use CRLF; strip exactly the line
+        # terminator, not ordinary whitespace from the passphrase.
+        encoded = line[:-2] if line.endswith(b"\r\n") else line[:-1]
+        if not 1 <= len(encoded) <= 4096:
+            raise RecoveryError("bounded passphrase line required")
+        phrase = encoded.decode("utf-8")
         report = rehearse_execution_recovery(*argv, phrase)
         print(json.dumps({"ok": True, "rehearsal": report}, sort_keys=True))
         return 0

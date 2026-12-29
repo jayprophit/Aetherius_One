@@ -180,3 +180,14 @@ class PortableEvidenceTests(unittest.TestCase):
             self.assertEqual(ie.replay_completed_execution(self.destination, fixture.task_id)["process_receipts"][0]["receipt_digest"], receipt)
         finally:
             fixture.doCleanups()
+
+
+    def test_native_crlf_passphrase_pipe_preserves_exact_text(self):
+        # Reproduce Windows subprocess text-mode line endings even on Linux.
+        proc = subprocess.run([sys.executable, str(CLI), str(self.archive),
+                               str(self.destination), self.task, self.digest, self.output],
+                              input=(self.phrase + "\r\n").encode("utf-8"),
+                              capture_output=True, timeout=30)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertTrue(json.loads(proc.stdout)["ok"])
+        self.assertEqual(ie.replay_completed_execution(self.destination, self.task)["output_digest"], self.output)
