@@ -23,11 +23,15 @@ import hashlib
 import json
 import re
 import time
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "programme/verification"
 SCHEMA = "aetherius.evidence-audit/v1"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from harness.evidence_paths import implementation_reference_valid
 
 
 def sha(p: Path) -> str:
@@ -89,7 +93,7 @@ class Cache:
         return self.classes[rel]
 
 
-def audit():
+def audit(*, write_reports=False):
     cw = json.loads((ROOT / "registry/REQUIREMENT_CROSSWALK.json").read_text())
     reqs = cw["requirements"]
     crit_ids = set()
@@ -123,7 +127,9 @@ def audit():
                     d.append("implementation_path_missing_or_unparsable")
                     add_defect("implementation_path_missing_or_unparsable", rid)
                     break
-                if sym not in names:
+                # Exact Python declarations (including Class.method), not
+                # flat names from unrelated classes, match the crosswalk gate.
+                if (not implementation_reference_valid(ROOT, ref) if path.endswith(".py") else sym not in names):
                     d.append(f"implementation_symbol_missing:{ref}")
                     add_defect("implementation_symbol_missing", rid)
             elif not (ROOT / ref).is_file():
@@ -192,19 +198,20 @@ def audit():
         "statically_clean_requirement_ids": clean_ev,
         "records": records,
     }
-    (OUT / "EVIDENCE_AUDIT.v1.json").write_text(json.dumps(report, indent=1) + "\n")
-    md = ["# Evidence-integrity audit (static) — programme-wide\n",
-          f"Population: {n} requirements · crosswalk sha256 `{report['crosswalk_sha256']}`\n",
-          "| Measure | Count |", "|---|---:|"]
-    for k, v in report["summary"].items():
-        md.append(f"| {k} | {v} |")
-    md.append("\n## Static defect codes\n")
-    md.append("| Code | Requirements | Examples |")
-    md.append("|---|---:|---|")
-    for k, v in report["defect_counts"].items():
-        md.append(f"| {k} | {v['count']} | {', '.join(v['examples'])} |")
-    md.append("\n" + report["note"] + "\n")
-    (OUT / "EVIDENCE_AUDIT.v1.md").write_text("\n".join(md) + "\n")
+    if write_reports:
+        (OUT / "EVIDENCE_AUDIT.v1.json").write_text(json.dumps(report, indent=1) + "\n")
+        md = ["# Evidence-integrity audit (static) — programme-wide\n",
+              f"Population: {n} requirements · crosswalk sha256 `{report['crosswalk_sha256']}`\n",
+              "| Measure | Count |", "|---|---:|"]
+        for k, v in report["summary"].items():
+            md.append(f"| {k} | {v} |")
+        md.append("\n## Static defect codes\n")
+        md.append("| Code | Requirements | Examples |")
+        md.append("|---|---:|---|")
+        for k, v in report["defect_counts"].items():
+            md.append(f"| {k} | {v['count']} | {', '.join(v['examples'])} |")
+        md.append("\n" + report["note"] + "\n")
+        (OUT / "EVIDENCE_AUDIT.v1.md").write_text("\n".join(md) + "\n")
     return report
 
 
@@ -212,7 +219,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    rep = audit()
+    rep = audit(write_reports=not args.check)
     s = rep["summary"]
     print(json.dumps(s, indent=1))
     for k, v in rep["defect_counts"].items():
