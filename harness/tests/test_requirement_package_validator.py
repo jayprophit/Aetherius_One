@@ -250,7 +250,7 @@ class TestRequirementPackageValidator(unittest.TestCase):
             },
             "tests": [
                 {"id": ident, "outcome": "pass", "detail": "",
-                 "duration_s": 0.0, "warnings": 0, "subtests": [], "events": []}
+                 "started": True, "completed": True, "duration_s": 0.0, "warnings": 0, "subtests": [], "events": []}
                 for ident in outcome_ids
             ],
             "validation": {

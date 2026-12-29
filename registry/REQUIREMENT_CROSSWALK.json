@@ -1603,7 +1603,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-074",
-      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "reviewed_source_revision": "fc2ff4eef6b20b9a986aaac3f6fa2e12053c9f68b3d3b748c0d41db1d3ed8b7e",
       "test_evidence": [
         {
           "path": "harness/tests/test_requirement_package_validator.py",
