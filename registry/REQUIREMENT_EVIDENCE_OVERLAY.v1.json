@@ -628,9 +628,9 @@
         "Qualify actual recurring event/clock scheduling and real isolated worker execution with restart and concurrency evidence."
       ],
       "requirement_id": "INF-143",
-      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "reviewed_source_revision": "f32afbe05ca67ea06761d4f68eb72dd3c51d844431e1bedd8abee821f07a34c8",
       "source_files_sha256": {
-        "harness/engineering_scheduler.py": "99d498e8d93caa156958cdcaab6de92b245b2aa2473ea07591b21ca0e04681ac",
+        "harness/engineering_scheduler.py": "974723abd08ca6f86ee444466006a30a10856fe80ca3f8962d4228a9f7f5de43",
         "harness/tests/test_engineering_scheduler.py": "90572ea3219fb9d355c1e69da4672b4a617123cf823ae07f9fe3892210b8d5e5"
       },
       "test_evidence": [
@@ -1604,6 +1604,61 @@
         {
           "path": "harness/tests/test_provider_policy_boundary.py",
           "test": "ProviderPolicyBoundaryTests.test_settlement_failure_rolls_back_both_ledgers_and_recovery_is_exact"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted implementation and local injected-executor regression tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "b6d2a36c3791ee44232f56f2887f84df0ae8db4e8582eb690059343ed08cef9b",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/engineering_scheduler.py:EngineeringScheduler.failure_memory",
+        "harness/engineering_scheduler.py:EngineeringScheduler._remember_failure",
+        "harness/engineering_scheduler.py:EngineeringScheduler._fail",
+        "harness/engineering_scheduler.py:EngineeringScheduler._late"
+      ],
+      "known_limitations": [
+        "Local scheduler retains per-task observed failure summaries only; no process-death attribution, cross-host replication, root-cause synthesis or production provider qualification."
+      ],
+      "next_action": "Qualify failure memory retrieval and crash recovery across independent sessions and additional runtime implementations.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify crash-event reconstruction, searchable retention and cross-runtime failure memory before operational acceptance."
+      ],
+      "requirement_id": "INF-236",
+      "reviewed_source_revision": "f32afbe05ca67ea06761d4f68eb72dd3c51d844431e1bedd8abee821f07a34c8",
+      "source_files_sha256": {
+        "harness/engineering_scheduler.py": "974723abd08ca6f86ee444466006a30a10856fe80ca3f8962d4228a9f7f5de43",
+        "harness/tests/test_scheduler_failure_memory.py": "d0cad620c4d55b7ee9cbc624be3ac991f3de81f6e5faf92c0a4168c4fda72818"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_failure_memory_survives_restart_and_success"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_invalid_result_exhaustion_blocks_authoritative_task"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_invalid_result_payload_does_not_strand_lease"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_late_result_is_remembered_without_completion"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_legacy_state_migrates_without_inventing_prior_failures"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_malformed_failure_memory_fails_closed"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_failure_summary_outlives_bounded_dispatch_history"
         }
       ]
     }
