@@ -36,6 +36,12 @@
       "disposition": "Local audit integrity hardening: fail closed on corrupt or truncated state and reserved metadata; no external trust/retention qualification.",
       "source_sha256": "96b2672d800aedc7bdfe66a8c8cc7a8b9147ade0e7f568d7762563844b387af6"
     },
+    "harness/craft.py": {
+      "destination_sha256": "00e2fd02541f5787271f2842d62f1dce7d73c72a481b72dc0c2f9c8b56ff896b",
+      "destination_snapshot": "062f59c8c66178901c9da1e0603f250ef58e9dea45849a80cab986531d6bec2b",
+      "disposition": "Bind clean-room planning to exact canonical specification and agent; reject changed or legacy unbound task plans.",
+      "source_sha256": "e7a1be346f719bd337ad0d1d7082ee1a6ae03ab221d6c01b4e6b7d5697cf4a2c"
+    },
     "harness/crosswalk.py": {
       "destination_sha256": "87586ff07b71c59e8e2d77b49cbdc63954eccee7acbcf9030e35887705b027f2",
       "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
@@ -52,6 +58,12 @@
       "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
       "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
       "source_sha256": "c16e7de3fbde7b6cb91a1433f00719cea0e62b93bb002748c515cff698f043a7"
+    },
+    "harness/rea.py": {
+      "destination_sha256": "fdd06dbdb0f3fa04822a625571d8807b30614607ff4cbd954c6b6ce687281810",
+      "destination_snapshot": "062f59c8c66178901c9da1e0603f250ef58e9dea45849a80cab986531d6bec2b",
+      "disposition": "Confined bounded static inspection, selected source digest, redaction and output symlink refusal; logical path checks only.",
+      "source_sha256": "a41ba6177de96eee17418b54f0c175fd21320bf8baf85d159dce7ea96f316518"
     },
     "harness/tests/test_cross_repo_programme.py": {
       "destination_sha256": "05fd63a779b24e5737dd45a7aacf9925de377e0c9daa78d1d21dd152c4224c80",
@@ -125,13 +137,18 @@
       "source_sha256": "47aa18c6ae91b22c639de73d228ae30d5cf3d722d0a0ad6c7b34141ec9d156b7"
     },
     "registry/REQUIREMENT_CROSSWALK.json": {
-      "destination_sha256": "dd3de77d1bf594e05eb70ac439cb4d8b30a5675e3fe55da09817a343cad41a69",
-      "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
-      "disposition": "Preserved original 620 IDs and all 47 prior evidence rows; explicit overlay adds partial INF-375 local chain evidence only.",
+      "destination_sha256": "ad8e02f2dad6f351fa137ea6eaf5845b54580e26cb8b08e22379bd836fb5cbde",
+      "destination_snapshot": "062f59c8c66178901c9da1e0603f250ef58e9dea45849a80cab986531d6bec2b",
+      "disposition": "Explicit overlay preserves immutable original 620 baseline and prior mappings while adding five local partial tested slices.",
       "previous_destination": {
-        "destination_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
-        "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
-        "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+        "destination_sha256": "dd3de77d1bf594e05eb70ac439cb4d8b30a5675e3fe55da09817a343cad41a69",
+        "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+        "disposition": "Preserved original 620 IDs and all 47 prior evidence rows; explicit overlay adds partial INF-375 local chain evidence only.",
+        "previous_destination": {
+          "destination_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
+          "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+          "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+        }
       },
       "source_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1"
     },
