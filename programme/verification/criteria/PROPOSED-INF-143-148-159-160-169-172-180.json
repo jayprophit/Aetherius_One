@@ -1,0 +1,56 @@
+{
+  "schema": "aetherius.requirement-criteria-proposals/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "requirements": [
+    {
+      "requirement_id": "INF-143",
+      "criteria": [
+        "Local deterministic scheduler and injected executor; dependency order, bounded retry, cancellation and checkpoint recovery only.",
+        "Qualify actual recurring event/clock scheduling and real isolated worker execution with restart and concurrency evidence."
+      ]
+    },
+    {
+      "requirement_id": "INF-148",
+      "criteria": [
+        "Local task registration deduplicates identical ID/content and rejects conflicting registration; no universal exactly-once external side effect.",
+        "Qualify distributed execution idempotency, durable downstream deduplication and ambiguous side-effect reconciliation."
+      ]
+    },
+    {
+      "requirement_id": "INF-159",
+      "criteria": [
+        "Python local SDK facade construction and install metadata smoke; no published packages, external language binding or developer compatibility qualification.",
+        "Build and install versioned SDK packages in clean interpreters; exercise documented API across supported OS and language bindings."
+      ]
+    },
+    {
+      "requirement_id": "INF-160",
+      "criteria": [
+        "In-process command dispatcher supports structured project/task/runtime operations and rejects unauthorized or unknown fixture requests; no network or universal API contract qualification.",
+        "Specify versioned authenticated external API and verify authorization, error semantics, compatibility and live transport."
+      ]
+    },
+    {
+      "requirement_id": "INF-169",
+      "criteria": [
+        "Static source-marker rubric produces bounded dimension scores and Markdown; not measured runtime/throughput/latency or external competitive benchmarking.",
+        "Create repeatable behavioural and performance benchmarks with measured workload, baselines, environment and independent reproduction."
+      ]
+    },
+    {
+      "requirement_id": "INF-172",
+      "criteria": [
+        "Local JSON legacy budget/request state migration and rollback qualification with disposable fixtures; other databases, online migration and operational migrations not qualified.",
+        "Qualify representative real migration copies with schema/version matrices, independently verified backups and failure/recovery rehearsals."
+      ]
+    },
+    {
+      "requirement_id": "INF-180",
+      "criteria": [
+        "Local identity enrollment, role separation, bound one-use challenges and revocation on disposable fixtures; no fleet-wide identity, hardware attestation or independent crypto audit.",
+        "Qualify audited identity protocol, multi-device federation, key lifecycle and revocation through all execution boundaries."
+      ]
+    }
+  ],
+  "note": "Scoped evidence and qualification gaps, not owner approval or independent acceptance. Refine into complete measurable criteria before acceptance."
+}

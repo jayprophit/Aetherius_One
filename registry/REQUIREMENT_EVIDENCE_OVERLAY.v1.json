@@ -610,6 +610,250 @@
           "test": "CapabilityPermissionTests.test_valid_request_returns_detached_metadata"
         }
       ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "0687c7a5a4e9742e60f9f1662d2493f15a9353dd2cad01246747021c9a4075a1",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/engineering_scheduler.py:EngineeringScheduler.eligible",
+        "harness/engineering_scheduler.py:EngineeringScheduler.run_cycle"
+      ],
+      "known_limitations": [
+        "Local deterministic scheduler and injected executor; dependency order, bounded retry, cancellation and checkpoint recovery only."
+      ],
+      "next_action": "Qualify actual recurring event/clock scheduling and real isolated worker execution with restart and concurrency evidence.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Qualify actual recurring event/clock scheduling and real isolated worker execution with restart and concurrency evidence."
+      ],
+      "requirement_id": "INF-143",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/engineering_scheduler.py": "99d498e8d93caa156958cdcaab6de92b245b2aa2473ea07591b21ca0e04681ac",
+        "harness/tests/test_engineering_scheduler.py": "90572ea3219fb9d355c1e69da4672b4a617123cf823ae07f9fe3892210b8d5e5"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_engineering_scheduler.py",
+          "test": "SchedulerTests.test_dependency_aware_ordering"
+        },
+        {
+          "path": "harness/tests/test_engineering_scheduler.py",
+          "test": "SchedulerTests.test_failure_backoff_retry_then_success"
+        },
+        {
+          "path": "harness/tests/test_engineering_scheduler.py",
+          "test": "SchedulerTests.test_cancelled_task_never_selected"
+        },
+        {
+          "path": "harness/tests/test_engineering_scheduler.py",
+          "test": "SchedulerTests.test_restart_recovery_preserves_budget_and_attempts"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "4e8f552acb8db5f40f98acb643d35d1b1765bca5aaed259dfd91eec93bc24803",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/programme_control.py:ProgrammeControlStore.register_task"
+      ],
+      "known_limitations": [
+        "Local task registration deduplicates identical ID/content and rejects conflicting registration; no universal exactly-once external side effect."
+      ],
+      "next_action": "Qualify distributed execution idempotency, durable downstream deduplication and ambiguous side-effect reconciliation.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Qualify distributed execution idempotency, durable downstream deduplication and ambiguous side-effect reconciliation."
+      ],
+      "requirement_id": "INF-148",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/programme_control.py": "8001363bb0ebcccd65d72d73e18968538304d3bf6d78335f7eba91f8853e4c6b",
+        "harness/tests/test_programme_control.py": "300c42b7e231d26c813b000381e94a345bc53e89aacd84ee70ea357ac44c7d52"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_programme_control.py",
+          "test": "TestProgrammeControl.test_idempotent_registration_and_duplicate_prevention"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "0448b6c16e9b073ea43e39d1b10804a3af927d3923583a697b625a599c372853",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/sdk.py:AetheriusSDK"
+      ],
+      "known_limitations": [
+        "Python local SDK facade construction and install metadata smoke; no published packages, external language binding or developer compatibility qualification."
+      ],
+      "next_action": "Build and install versioned SDK packages in clean interpreters; exercise documented API across supported OS and language bindings.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Build and install versioned SDK packages in clean interpreters; exercise documented API across supported OS and language bindings."
+      ],
+      "requirement_id": "INF-159",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/sdk.py": "f0f84b106d4c40f8702e4476ba67e79f87d77658716b023e6d3c43039838949e",
+        "harness/tests/test_roadmap_modules.py": "ea135fc504d9fa34b45f3f6765239858a2927bc8164d3e4b961629f9c15e3d11"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_roadmap_modules.py",
+          "test": "TestMemoryObservabilityQueueSDK.test_sdk_facade_and_install_metadata"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "1789fa85a7f1df5631cc5e2a5da0a8ff03679e813400a0f1cf1267b098243aa7",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/iface.py:dispatch"
+      ],
+      "known_limitations": [
+        "In-process command dispatcher supports structured project/task/runtime operations and rejects unauthorized or unknown fixture requests; no network or universal API contract qualification."
+      ],
+      "next_action": "Specify versioned authenticated external API and verify authorization, error semantics, compatibility and live transport.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Specify versioned authenticated external API and verify authorization, error semantics, compatibility and live transport."
+      ],
+      "requirement_id": "INF-160",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/iface.py": "026ff62b5e98df24b679f7808b2c615a78ac13812edae52391857ce983419709",
+        "harness/tests/test_round7.py": "9b2dc4deeed9c5f6d76460034efa43162ae6e6a7a911815a503aeac7ecc1bf19"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round7.py",
+          "test": "TestInterfaceAndDashboard.test_iface_registry_assess_budget_and_capabilities"
+        },
+        {
+          "path": "harness/tests/test_round7.py",
+          "test": "TestInterfaceAndDashboard.test_iface_task_ops_and_synthetic_run_patch_handover"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "f790c909c7e8e85e3ef9f858f6da8926e624eddb262affe7f66d4a93837418e6",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/benchmark.py:evaluate",
+        "harness/benchmark.py:render_markdown"
+      ],
+      "known_limitations": [
+        "Static source-marker rubric produces bounded dimension scores and Markdown; not measured runtime/throughput/latency or external competitive benchmarking."
+      ],
+      "next_action": "Create repeatable behavioural and performance benchmarks with measured workload, baselines, environment and independent reproduction.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Create repeatable behavioural and performance benchmarks with measured workload, baselines, environment and independent reproduction."
+      ],
+      "requirement_id": "INF-169",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/benchmark.py": "061dfc5e548ab5e227894c28c3217a04c4f6c2ca3aec3c60cfa23bbbaed0990e",
+        "harness/tests/test_benchmark_plugins.py": "d772836f988dfbef79a104adbbff75fca4bde2c5e3de364cacefa8bd35b0c70b"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_benchmark_plugins.py",
+          "test": "TestBenchmark.test_benchmark_runs_and_reports_all_dimensions"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "70760eb21c9a9193df09e80ff72b4040aa7e659b763aa2b8aa07e34aba5d6533",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/storage.py:JsonExecutionStore.migrate_legacy",
+        "harness/storage.py:JsonExecutionStore.rollback_from"
+      ],
+      "known_limitations": [
+        "Local JSON legacy budget/request state migration and rollback qualification with disposable fixtures; other databases, online migration and operational migrations not qualified."
+      ],
+      "next_action": "Qualify representative real migration copies with schema/version matrices, independently verified backups and failure/recovery rehearsals.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Qualify representative real migration copies with schema/version matrices, independently verified backups and failure/recovery rehearsals."
+      ],
+      "requirement_id": "INF-172",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/storage.py": "9a804a5e98ee89e6015c963d0782e3df846e9cbf89adb108736c84c3ffae2a77",
+        "harness/tests/test_round21.py": "723fd2282b1ebaae068b04501e70c8a84ad3bef780df87f7a23e5df5a363f4ac"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_populated_migration_and_subsequent_settlement_updates_unified_doc"
+        },
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_legacy_writer_rejection_after_cutover"
+        },
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_stale_rollback_refusal_and_backup_integrity"
+        },
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_invalid_schema_and_state_fail_closed"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "cd2147818b4eccf3c4bf45464655a8674ff49568d7f7034cab568c12e4fdec85",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/identity.py:IdentityStore.enroll",
+        "harness/identity.py:IdentityStore.request_challenge",
+        "harness/identity.py:IdentityStore.verify",
+        "harness/identity.py:IdentityStore.revoke"
+      ],
+      "known_limitations": [
+        "Local identity enrollment, role separation, bound one-use challenges and revocation on disposable fixtures; no fleet-wide identity, hardware attestation or independent crypto audit."
+      ],
+      "next_action": "Qualify audited identity protocol, multi-device federation, key lifecycle and revocation through all execution boundaries.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Qualify audited identity protocol, multi-device federation, key lifecycle and revocation through all execution boundaries."
+      ],
+      "requirement_id": "INF-180",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/identity.py": "21c3ecaf5cc1748b52802f7c89e00e22bf4454998e9fbf346d6ef838cc82b703",
+        "harness/tests/test_round14.py": "2cf03bec3778875b7d0dd3259a9d66766c513f06fbb1bf129257d49c71fc73ac",
+        "harness/tests/test_round16.py": "2affee6cbee3335b1a3fc198110705f1c98c9d25072703242cc2816d6c7d0fc5",
+        "harness/tests/test_round17.py": "443d417300d51d470218a393007dd04dd16d29e87c78dd85e174da10b4e87fa9"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_enrollment_requires_owner_key_and_challenge_is_one_use_bound"
+        },
+        {
+          "path": "harness/tests/test_round16.py",
+          "test": "TestRound16.test_two_instances_consume_challenge_once"
+        },
+        {
+          "path": "harness/tests/test_round16.py",
+          "test": "TestRound16.test_two_instances_redeem_recovery_once_and_stale_revoked_identity_refused"
+        },
+        {
+          "path": "harness/tests/test_round17.py",
+          "test": "TestRound17.test_roles_need_distinct_keys_and_reenroll_invalidates_old_challenges"
+        }
+      ]
     }
   ],
   "schema": "aetherius.requirement-evidence-overlay/v1"
