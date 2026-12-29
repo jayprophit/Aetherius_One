@@ -30,6 +30,12 @@
       "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
       "source_sha256": "369ef01448cf27d649bedd67216823ada8f33a08d341a1c90defa12c8190bc74"
     },
+    "harness/agent_runtime.py": {
+      "destination_sha256": "9fa3449214ee34a397f6a43450c94f6910391a9e52baf8f8806cc59841b9f058",
+      "destination_snapshot": "8085f2be8a73bfbb61183571b30085d00fddef76301aa0c093a811ef4124972d",
+      "disposition": "Bound injected local model/tool loop, explicit tool allowance, typed finite context/usage, detached run snapshots and digest trace; no OS isolation or complete security claim.",
+      "source_sha256": "fd6dfee275e3c82086b9539bed072a67a6ab316dd71983825417442cca85a871"
+    },
     "harness/audit_chain.py": {
       "destination_sha256": "aa20db073765c78af9ead680749070a92bed848a4df95dd3685aca97c096878f",
       "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
@@ -184,37 +190,42 @@
       "source_sha256": "47aa18c6ae91b22c639de73d228ae30d5cf3d722d0a0ad6c7b34141ec9d156b7"
     },
     "registry/REQUIREMENT_CROSSWALK.json": {
-      "destination_sha256": "1de6a58bc98fc3a0542a3f5e3ebec017f7c2bc191a7d717bc7f31ca0362204cf",
-      "destination_snapshot": "282190cffd73d5f79ae8060ea9467e5ec7da301c6811173029273217f5589fb1",
-      "disposition": "Add two original partial model routing and declared capability mappings; immutable baseline and historical decisions preserved.",
+      "destination_sha256": "5455cbd3eb7192c3b5af4bc3cc6d4b4a026caa4b83ff97ff4b657c2721dfadeb",
+      "destination_snapshot": "8085f2be8a73bfbb61183571b30085d00fddef76301aa0c093a811ef4124972d",
+      "disposition": "Add three original partial local runtime and logical context mappings; immutable baseline and historical source/evidence preserved.",
       "previous_destination": {
-        "destination_sha256": "10968fb09017369e79512df7ab0e59b2fa7551756fa431f61549804f4a128b19",
-        "destination_snapshot": "9ab98173ebf2ffe2f39d7f5901acbf2e56772280fb60cc9e664e066ca0418c1e",
-        "disposition": "Extend prior INF121 scoped evidence and add original INF141 partial persistent session evidence, immutable baseline preserved.",
+        "destination_sha256": "1de6a58bc98fc3a0542a3f5e3ebec017f7c2bc191a7d717bc7f31ca0362204cf",
+        "destination_snapshot": "282190cffd73d5f79ae8060ea9467e5ec7da301c6811173029273217f5589fb1",
+        "disposition": "Add two original partial model routing and declared capability mappings; immutable baseline and historical decisions preserved.",
         "previous_destination": {
-          "destination_sha256": "c27ff88837998d415f55926fdd44754f634d7a9f13ab41ebcbbed9e32a128261",
-          "destination_snapshot": "3cfbe3d767d525a60e03edcef1662a9cc9301cd171b9b1db76e9338664230a48",
-          "disposition": "Add three original partial evidence mappings while preserving immutable baseline and previous rows.",
+          "destination_sha256": "10968fb09017369e79512df7ab0e59b2fa7551756fa431f61549804f4a128b19",
+          "destination_snapshot": "9ab98173ebf2ffe2f39d7f5901acbf2e56772280fb60cc9e664e066ca0418c1e",
+          "disposition": "Extend prior INF121 scoped evidence and add original INF141 partial persistent session evidence, immutable baseline preserved.",
           "previous_destination": {
-            "destination_sha256": "50064c9d955c31c600de33a77ca14803db2a3ffeb74a3a40a6498af2ca10ff1a",
-            "destination_snapshot": "6240246da2c5139945c4d269198e26b76f7e666fd2742b83755da22447c57d6f",
-            "disposition": "Seven incremental original evidence mappings; immutable recovered baseline and all previous rows preserved; no independent acceptance.",
+            "destination_sha256": "c27ff88837998d415f55926fdd44754f634d7a9f13ab41ebcbbed9e32a128261",
+            "destination_snapshot": "3cfbe3d767d525a60e03edcef1662a9cc9301cd171b9b1db76e9338664230a48",
+            "disposition": "Add three original partial evidence mappings while preserving immutable baseline and previous rows.",
             "previous_destination": {
-              "destination_sha256": "c8bfc52dd8b6e903d1adaf9c1a806d128495a67da7af8b38bbc32b55edf6f554",
-              "destination_snapshot": "1038e9671e6b19644ea63a3f193bdc7d36af4e4d54b14cc0574543d7545e68a0",
-              "disposition": "Explicit overlay preserves immutable original 620 baseline and prior mappings while adding eight partial tested slices.",
+              "destination_sha256": "50064c9d955c31c600de33a77ca14803db2a3ffeb74a3a40a6498af2ca10ff1a",
+              "destination_snapshot": "6240246da2c5139945c4d269198e26b76f7e666fd2742b83755da22447c57d6f",
+              "disposition": "Seven incremental original evidence mappings; immutable recovered baseline and all previous rows preserved; no independent acceptance.",
               "previous_destination": {
-                "destination_sha256": "ad8e02f2dad6f351fa137ea6eaf5845b54580e26cb8b08e22379bd836fb5cbde",
-                "destination_snapshot": "062f59c8c66178901c9da1e0603f250ef58e9dea45849a80cab986531d6bec2b",
-                "disposition": "Explicit overlay preserves immutable original 620 baseline and prior mappings while adding five local partial tested slices.",
+                "destination_sha256": "c8bfc52dd8b6e903d1adaf9c1a806d128495a67da7af8b38bbc32b55edf6f554",
+                "destination_snapshot": "1038e9671e6b19644ea63a3f193bdc7d36af4e4d54b14cc0574543d7545e68a0",
+                "disposition": "Explicit overlay preserves immutable original 620 baseline and prior mappings while adding eight partial tested slices.",
                 "previous_destination": {
-                  "destination_sha256": "dd3de77d1bf594e05eb70ac439cb4d8b30a5675e3fe55da09817a343cad41a69",
-                  "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
-                  "disposition": "Preserved original 620 IDs and all 47 prior evidence rows; explicit overlay adds partial INF-375 local chain evidence only.",
+                  "destination_sha256": "ad8e02f2dad6f351fa137ea6eaf5845b54580e26cb8b08e22379bd836fb5cbde",
+                  "destination_snapshot": "062f59c8c66178901c9da1e0603f250ef58e9dea45849a80cab986531d6bec2b",
+                  "disposition": "Explicit overlay preserves immutable original 620 baseline and prior mappings while adding five local partial tested slices.",
                   "previous_destination": {
-                    "destination_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
-                    "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
-                    "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+                    "destination_sha256": "dd3de77d1bf594e05eb70ac439cb4d8b30a5675e3fe55da09817a343cad41a69",
+                    "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+                    "disposition": "Preserved original 620 IDs and all 47 prior evidence rows; explicit overlay adds partial INF-375 local chain evidence only.",
+                    "previous_destination": {
+                      "destination_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
+                      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+                      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+                    }
                   }
                 }
               }
