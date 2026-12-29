@@ -18,6 +18,10 @@ def _canon_sha(obj):
     return "sha256:" + hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
 
 
+TEST_PAYLOAD = {"argv": ["python3", "-m", "unittest", "tests.test_app"],
+                "include_paths": ["src", "tests"], "timeout_seconds": 60}
+
+
 def valid_result(capability, payload):
     if capability == "engineering.discover":
         row = {"path": "src/app.py", "bytes": 11, "sha256": hashlib.sha256(b"LIMIT = 10\n").hexdigest()}
@@ -43,7 +47,13 @@ def valid_result(capability, payload):
         return {"changed": [row], "files_changed": 1, "diff_digest": _canon_sha([[row["path"], before, after]])}
     if capability == "engineering.test_execute":
         return {"status": "passed", "exit_code": 0, "executed": True, "verified": True,
-                "sandbox": {"mode": "bwrap", "network": "isolated", "required_isolation": True, "workspace": "copy"}}
+                "argv_sha256": _canon_sha(payload["argv"][1:])[7:],
+                "duration_ms": 20, "stdout_tail": "", "stderr_tail": "\n-----\nRan 1 test in 0.001s\n\nOK\n",
+                "sandbox": {"mode": "bwrap", "network": "isolated", "required_isolation": True,
+                            "workspace": "copy", "git_dir_absent": True, "aetherius_state_absent": True,
+                            "writes_contained": True, "explicit_selection": True,
+                            "files_copied": 2, "bytes_copied": 100, "symlinks_skipped": 0,
+                            "excluded_credentials": 0}}
     if capability == "engineering.checkpoint":
         return {"checkpoint": {"checkpoint_id": "cp_fixture_1", "digest": "sha256:" + "d" * 64}}
     if capability == "engineering.verify":
@@ -61,6 +71,8 @@ class FakeNode:
         self.tasks = {}
         self.calls = []
         self.test_execute_status = "passed"
+        self.tamper_test_digest = False
+        self.tamper_nonexecution_digest = False
         self.verify_valid = True
         self.verify_wrong_task = None
         self.tamper_plan_digest = False
@@ -115,8 +127,13 @@ class FakeNode:
                     if cap == "engineering.test_execute" and node.test_execute_status != "passed":
                         result = {"status": node.test_execute_status, "exit_code": None, "executed": False,
                                   "verified": False, "stdout_tail": "", "stderr_tail": "",
+                                  "argv_sha256": _canon_sha(body["payload"]["argv"][1:])[7:],
+                                  "duration_ms": 0,
                                   "sandbox": {"mode": "none", "network": "not_isolated", "workspace": "none",
                                               "required_isolation": True}}
+                    if cap == "engineering.test_execute" and ((node.test_execute_status == "passed" and node.tamper_test_digest)
+                            or (node.test_execute_status != "passed" and node.tamper_nonexecution_digest)):
+                        result["argv_sha256"] = "0" * 64
                     if cap == "engineering.verify" and not node.verify_valid:
                         result = {"checkpoint_id": "cp_fixture_1", "digest_valid": False, "valid": False,
                                   "checkpoint": dict(valid_result(cap, body.get("payload"))["checkpoint"])}
@@ -329,7 +346,7 @@ class AdapterTests(unittest.TestCase):
         self.assertNotIn("TASK-SF-WRONG-DEP", [p["task_id"] for p in out["processed"]])
 
     def test_direct_orchestrator_refuses_unexecuted_test_result(self):
-        self.store.register_task(task("TASK-DIRECT-T", "engineering.test_execute",payload={"argv":["x"]}),session="s")
+        self.store.register_task(task("TASK-DIRECT-T", "engineering.test_execute",payload=dict(TEST_PAYLOAD)),session="s")
         self.store.register_task(task("TASK-DIRECT-DEP",deps=["TASK-DIRECT-T"]),session="s")
         self.node.test_execute_status="isolation_unavailable"
         outcome=self.orch.dispatch_next_eligible(capability="engineering.test_execute")
@@ -367,14 +384,56 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(current["lease"]["lease_id"],holder["lease_id"])
         self.assertFalse(Path(self.orch._evidence_path("TASK-DIRECT-LATE")).exists())
 
+    def test_direct_wrong_command_receipt_never_completes(self):
+        self.store.register_task(task("TASK-WRONG-CMD", "engineering.test_execute",
+                                      payload=dict(TEST_PAYLOAD)), session="s")
+        self.store.register_task(task("TASK-WRONG-CMD-DEP", deps=["TASK-WRONG-CMD"]), session="s")
+        self.node.tamper_test_digest = True
+        result = self.orch.dispatch_next_eligible(capability="engineering.test_execute")
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["classification"], "test_identity_mismatch")
+        self.assertNotEqual(self.store.get_task("TASK-WRONG-CMD")["status"], "completed")
+        self.assertEqual(self.store.get_task("TASK-WRONG-CMD-DEP")["status"], "queued")
+
+    def test_scheduler_wrong_command_receipt_never_completes(self):
+        self.store.register_task(task("TASK-WRONG-CMD", "engineering.test_execute",
+                                      payload=dict(TEST_PAYLOAD)), session="s")
+        self.store.register_task(task("TASK-WRONG-CMD-DEP", deps=["TASK-WRONG-CMD"]), session="s")
+        self.node.tamper_test_digest = True
+        out = self.sched.run_cycle(now=self.clock["t"])
+        self.assertFalse(out["processed"][0]["ok"])
+        self.assertEqual(out["processed"][0]["classification"], "test_identity_mismatch")
+        self.assertEqual(len(self.node.calls), 1)
+        self.assertNotEqual(self.store.get_task("TASK-WRONG-CMD")["status"], "completed")
+
+    def test_scheduler_unbound_nonexecution_does_not_rotate(self):
+        self.store.register_task(task("TASK-NONEXEC", "engineering.test_execute",
+                                      payload=dict(TEST_PAYLOAD)), session="s")
+        self.node.test_execute_status = "isolation_unavailable"
+        self.node.tamper_nonexecution_digest = True
+        self.sched.run_cycle(now=self.clock["t"])
+        self.clock["t"] += 5
+        self.node.test_execute_status = "passed"
+        self.sched.run_cycle(now=self.clock["t"])
+        self.assertEqual(len(self.node.calls), 1)
+        self.assertNotEqual(self.store.get_task("TASK-NONEXEC")["status"], "completed")
+
+    def test_unbounded_test_request_never_dispatched(self):
+        self.store.register_task(task("TASK-NOSCOPE", "engineering.test_execute",
+                                      payload={"argv": TEST_PAYLOAD["argv"]}), session="s")
+        out = self.sched.run_cycle(now=self.clock["t"])
+        self.assertFalse(out["processed"][0]["ok"])
+        self.assertEqual(out["processed"][0]["classification"], "invalid_test_request")
+        self.assertEqual(self.node.calls, [])
+
     def test_direct_orchestrator_accepts_contract_valid_execution(self):
-        self.store.register_task(task("TASK-DIRECT-OK","engineering.test_execute",payload={"argv":["x"]}),session="s")
+        self.store.register_task(task("TASK-DIRECT-OK","engineering.test_execute",payload=dict(TEST_PAYLOAD)),session="s")
         outcome=self.orch.dispatch_next_eligible(capability="engineering.test_execute")
         self.assertTrue(outcome["ok"])
         self.assertEqual(self.store.get_task("TASK-DIRECT-OK")["status"],"completed")
 
     def test_f011_isolation_unavailable_never_completes_or_releases_dependent(self):
-        self.store.register_task(task("TASK-SF-T", "engineering.test_execute", payload={"argv": ["x"]}), session="s")
+        self.store.register_task(task("TASK-SF-T", "engineering.test_execute", payload=dict(TEST_PAYLOAD)), session="s")
         self.store.register_task(task("TASK-SF-DEP", "engineering.discover", deps=["TASK-SF-T"]), session="s")
         self.node.test_execute_status = "isolation_unavailable"
         out = self.sched.run_cycle(now=self.clock["t"])
@@ -394,7 +453,7 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(self.store.get_task("TASK-SF-DEP")["status"], "completed")
 
     def test_f011_retry_exhaustion_keeps_dependent_task_permanently_ineligible(self):
-        self.store.register_task(task("TASK-SF-T", "engineering.test_execute"), session="s")
+        self.store.register_task(task("TASK-SF-T", "engineering.test_execute", payload=dict(TEST_PAYLOAD)), session="s")
         self.store.register_task(task("TASK-SF-DEP", "engineering.discover", deps=["TASK-SF-T"]), session="s")
         self.node.test_execute_status = "isolation_unavailable"
         for _ in range(3):
@@ -450,13 +509,11 @@ class AdapterTests(unittest.TestCase):
         ok, cls, _ = v("engineering.test_execute", {"ok": True, "result": {"status": "isolation_unavailable",
                        "executed": False, "exit_code": None, "verified": False}})
         self.assertFalse(ok); self.assertEqual(cls, "isolation_unavailable")
-        ok, cls, _ = v("engineering.test_execute", {"ok": True, "result": {"status": "passed", "executed": True,
-                       "exit_code": 0, "verified": True, "sandbox": {"mode": "bwrap", "network": "isolated",
-                       "required_isolation": True, "workspace": "copy"}}})
+        ok, cls, _ = v("engineering.test_execute", {"ok": True, "result": valid_result("engineering.test_execute", TEST_PAYLOAD)}, TEST_PAYLOAD)
         self.assertTrue(ok, cls)
         ok, cls, _ = v("engineering.test_execute", {"ok": True, "result": {"status": "passed", "executed": True,
                        "exit_code": 0, "verified": True, "sandbox": {"mode": "workspace-copy", "network": "not_isolated",
-                       "required_isolation": False, "workspace": "copy"}}})
+                       "required_isolation": False, "workspace": "copy"}}}, TEST_PAYLOAD)
         self.assertFalse(ok); self.assertEqual(cls, "isolation_not_confirmed")
         ok, cls, _ = v("engineering.verify", {"ok": True, "result": {"checkpoint_id": "cp_x", "digest_valid": False}})
         self.assertFalse(ok); self.assertEqual(cls, "verification_failed")
