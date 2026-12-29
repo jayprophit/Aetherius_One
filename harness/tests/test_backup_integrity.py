@@ -130,3 +130,48 @@ class BackupIntegrityTests(unittest.TestCase):
         self.assertEqual(vault.chacha20_block(key,1,nonce).hex(),
             "10f1e7e4d13b5915500fdd1fa32071c4c7d1f4c733c068030422aa9ac3d46c4e"
             "d2826446079faa0914c2d705d98b02a2b5129cd1de164eb9cbd083e8a2503c4e")
+
+
+    def test_authenticated_unselected_members_rejected_before_restore(self):
+        for member in ("state/credentials.json", "state/.env", "unrelated.txt",
+                       "evidence/blob.bin", ".hidden/state.json", "state/private-key.txt"):
+            with self.subTest(member=member):
+                self._archive({"state/good.txt": self._record(), member: self._record()})
+                with self.assertRaises(vault.VaultError):
+                    vault.verify_archive(self.arc, self.phrase)
+                with self.assertRaises(vault.VaultError):
+                    vault.restore_backup(self.arc, self.dest, self.phrase)
+                self.assertFalse(self.dest.exists())
+
+    def test_authenticated_binary_under_selected_text_name_refused(self):
+        for data in (b"abc\x00def", b"\xffbad utf8"):
+            with self.subTest(data=data):
+                self._archive({"evidence/report.txt": self._record(data)})
+                with self.assertRaises(vault.VaultError):
+                    vault.verify_archive(self.arc, self.phrase)
+                with self.assertRaises(vault.VaultError):
+                    vault.restore_backup(self.arc, self.dest, self.phrase)
+                self.assertFalse(self.dest.exists())
+
+    def test_selected_utf8_archive_roundtrip_keeps_exact_bytes(self):
+        expected = "test: café — evidence\n".encode("utf-8")
+        (self.src / "state" / "notes.txt").write_bytes(expected)
+        vault.create_backup(self.src, self.arc, self.phrase)
+        self.assertEqual(vault.verify_archive(self.arc, self.phrase)["verified_files"], 2)
+        self.assertEqual(vault.restore_backup(self.arc, self.dest, self.phrase)["restored_files"], 2)
+        self.assertEqual((self.dest / "state" / "notes.txt").read_bytes(), expected)
+
+    def test_operator_cli_refuses_authenticated_out_of_scope_archive(self):
+        import subprocess
+        import sys
+        self._archive({"state/good.txt": self._record(), "state/tokens.json": self._record()})
+        root = Path(__file__).resolve().parents[2]
+        env = dict(os.environ, HARNESS_BACKUP_KEY=self.phrase)
+        for args in (["verify-backup", str(self.arc)], ["restore", str(self.arc), str(self.dest)]):
+            proc = subprocess.run([sys.executable, "-m", "harness.cli", "--root", str(self.src), *args],
+                                  cwd=root, env=env, capture_output=True, text=True, timeout=20)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertNotIn('"restored_files"', proc.stdout)
+            self.assertNotIn('"verified_files"', proc.stdout)
+            self.assertNotIn(self.phrase, proc.stdout + proc.stderr)
+            self.assertFalse(self.dest.exists())
