@@ -16,12 +16,15 @@ import hashlib
 import json
 import os
 import re
+import stat
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from . import production_worker as pw
 from . import worker_results as wr
 from .engineering_tools import WorkspaceTools, ToolError, TRUSTED_LOCAL
+from .local_json_state import canonical, LocalStateError
 
 TOOL_PERMISSIONS = {
     "list_dir": {"inspect_repository", "read_context"},
@@ -68,6 +71,125 @@ def _sanitise(value):
     return clean
 
 
+MAX_REPLAY_BYTES = 8 * 1024 * 1024
+REPLAY_SCHEMA = "aetherius.implementation-execution-replay/v1"
+
+
+def _strict_json(raw):
+    def pairs(items):
+        out = {}
+        for k, v in items:
+            if k in out:
+                raise ExecutorError("duplicate JSON key")
+            out[k] = v
+        return out
+
+    value = json.loads(raw.decode("utf-8"), object_pairs_hook=pairs,
+                       parse_constant=lambda _: (_ for _ in ()).throw(ExecutorError("non-finite JSON")))
+    canonical(value)  # finite values, bounded size/depth, valid UTF-8
+    return value
+
+
+def _read_local(root, rel):
+    root = Path(root).resolve()
+    path = root / rel
+    if path.resolve() != path:
+        raise ExecutorError("symlinked execution evidence refused")
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+    with os.fdopen(fd, "rb") as file:
+        info = os.fstat(file.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > MAX_REPLAY_BYTES:
+            raise ExecutorError("invalid execution evidence file")
+        data = file.read(MAX_REPLAY_BYTES + 1)
+    if len(data) > MAX_REPLAY_BYTES:
+        raise ExecutorError("execution evidence exceeds local bound")
+    return data
+
+
+def _journal_trace(raw, task_id, worker_id):
+    """Parse only the completed prefixes of an exact local journal."""
+    if not raw or not raw.endswith(b"\n"):
+        raise ExecutorError("incomplete execution journal")
+    lines = raw.splitlines()
+    if len(lines) > MAX_TOOL_CALLS * 2 + 2:
+        raise ExecutorError("execution journal exceeds event bound")
+    rows = []
+    pending = None
+    steps = []
+    finished = False
+    for seq, line in enumerate(lines, 1):
+        row = _strict_json(line)
+        if (not isinstance(row, dict) or type(row.get("seq")) is not int or row["seq"] != seq
+                or row.get("task_id") != task_id or row.get("worker_id") != worker_id or finished):
+            raise ExecutorError("execution journal sequence/identity mismatch")
+        phase = row.get("phase")
+        if seq == 1:
+            if (phase != "executor_init" or not wr.DIGEST_RE.fullmatch(str(row.get("input_digest", "")))
+                    or not wr.DIGEST_RE.fullmatch(str(row.get("checkpoint_digest", "")))):
+                raise ExecutorError("legacy or unbound execution journal")
+        elif phase == "intent" and pending is None and row.get("tool") in TOOL_PERMISSIONS:
+            pending = row
+        elif phase == "result" and pending is not None and row.get("tool") == pending["tool"]:
+            if (type(row.get("ok")) is not bool or not wr.DIGEST_RE.fullmatch(str(row.get("observation_digest", "")))
+                    or not wr.DIGEST_RE.fullmatch(str(row.get("checkpoint_digest", "")))):
+                raise ExecutorError("invalid recorded observation")
+            steps.append({"intent_seq": pending["seq"], "result_seq": seq, "tool": row["tool"],
+                          "ok": row["ok"], "observation_digest": row["observation_digest"]})
+            pending = None
+        elif phase == "finish" and pending is None:
+            finished = True
+        else:
+            raise ExecutorError("invalid execution journal phase transition")
+        rows.append(row)
+    if pending is not None:
+        raise ExecutorError("uncertain tool intent: reconcile explicitly; no automatic replay")
+    return rows, steps, finished
+
+
+def replay_completed_execution(store_dir, task_id):
+    """Verify and replay the recorded sequence, never re-execute tools."""
+    try:
+        if not isinstance(task_id, str) or not wr.SAFE_ID_RE.fullmatch(task_id):
+            raise ExecutorError("invalid replay task id")
+        record = _strict_json(_read_local(store_dir, "records/" + task_id + ".json"))
+        raw_doc_bytes = _read_local(store_dir, "raw/" + task_id + ".json")
+        raw_doc = _strict_json(raw_doc_bytes)
+        worker = record.get("worker_id")
+        def require(condition):
+            if not condition:
+                raise ExecutorError("completed replay evidence binding invalid")
+        require(record.get("schema") == wr.SCHEMA and record.get("task_id") == task_id
+                and isinstance(worker, str) and wr.SAFE_ID_RE.fullmatch(worker)
+                and record.get("published") is True and record.get("validation_status") in wr.PUBLISHABLE_STATUSES
+                and record.get("raw_response_ref") == "raw/" + task_id + ".json"
+                and record.get("raw_response_sha256") == "sha256:" + hashlib.sha256(raw_doc_bytes).hexdigest())
+        require(raw_doc.get("schema") == wr.RAW_SCHEMA and raw_doc.get("task_id") == task_id
+                and raw_doc.get("worker_id") == worker and raw_doc.get("input_digest") == record.get("input_digest")
+                and raw_doc.get("output_digest") == record.get("output_digest"))
+        raw_result = raw_doc.get("raw_response")
+        require(isinstance(raw_result, dict)
+                and record["output_digest"] == "sha256:" + hashlib.sha256(canonical(raw_result)).hexdigest())
+        rel = "checkpoints/" + task_id + ".jsonl"
+        journal = _read_local(store_dir, rel)
+        digest = hashlib.sha256(journal).hexdigest()
+        refs = [x for x in record.get("evidence_references", []) if isinstance(x, dict)
+                and x.get("kind") == "implementation_journal"]
+        require(len(refs) == 1 and refs[0].get("ref") == rel and refs[0].get("sha256") == digest
+                and raw_result.get("journal") == rel and raw_result.get("journal_sha256") == digest)
+        rows, steps, finished = _journal_trace(journal, task_id, worker)
+        require(finished and rows[0]["input_digest"] == record.get("input_digest")
+                and rows[0].get("base_commit") == record.get("base_commit")
+                and type(raw_result.get("tool_calls")) is int and raw_result["tool_calls"] == len(steps))
+        return {"schema": REPLAY_SCHEMA, "task_id": task_id, "worker_id": worker,
+                "input_digest": record["input_digest"], "output_digest": record["output_digest"],
+                "journal_sha256": digest, "steps": steps, "read_only": True,
+                "independent_acceptance": False}
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, OverflowError, RecursionError) as exc:
+        if isinstance(exc, ExecutorError):
+            raise
+        raise ExecutorError("completed execution replay unavailable or corrupt") from None
+
+
 class ImplementationExecutor:
     def __init__(self, store_dir, workspace_root, task, *, test_runner=None,
                  max_steps=12, max_tool_calls=24):
@@ -97,6 +219,8 @@ class ImplementationExecutor:
         self._finished = False
         self.journal_dir = self.store_dir / "checkpoints"
         self.journal_dir.mkdir(parents=True, exist_ok=True)
+        if self.journal_dir.resolve() != self.store_dir.resolve() / "checkpoints":
+            raise ExecutorError("symlinked journal directory refused")
         try:
             os.chmod(self.journal_dir, 0o700)
             os.chmod(self.store_dir, 0o700)
@@ -104,24 +228,81 @@ class ImplementationExecutor:
             pass
         self.journal_path = self.journal_dir / (self.task_id + ".jsonl")
         self._journal_seq = 0
-        self._append_journal({"phase": "executor_init", "worker_id": self.worker_id,
-                              "task_id": self.task_id, "authorised_paths": self.authorised_paths,
-                              "scope": self.task["scope"], "base_commit": self.task["base_commit"]})
+        self._journal_hash = None
+        self._needs_restore = False
+        with self._journal_lock():
+            if (self.store_dir / "records" / (self.task_id + ".json")).exists():
+                raise ExecutorError("completed task is immutable; use read-only replay")
+            if self.journal_path.is_symlink():
+                raise ExecutorError("symlinked execution journal refused")
+            if self.journal_path.exists():
+                rows, _, finished = self._read_trace()
+                if finished or rows[0]["input_digest"] != pw.input_digest(self.task):
+                    raise ExecutorError("existing journal finished or assignment differs")
+                self._needs_restore = True
+            else:
+                self._append_journal({"phase": "executor_init", "authorised_paths": self.authorised_paths,
+                                      "scope": self.task["scope"], "base_commit": self.task["base_commit"],
+                                      "input_digest": pw.input_digest(self.task),
+                                      "checkpoint_digest": self._checkpoint_digest()})
 
     # ---------------- journal ----------------
+    @contextmanager
+    def _journal_lock(self):
+        lock = Path(str(self.journal_path) + ".lock")
+        try:
+            lock.mkdir(mode=0o700)
+        except OSError:
+            raise ExecutorError("execution journal locked; explicit reconciliation required") from None
+        try:
+            yield
+        finally:
+            lock.rmdir()
+
+    def _read_trace(self):
+        raw = _read_local(self.store_dir, "checkpoints/" + self.task_id + ".jsonl")
+        return _journal_trace(raw, self.task_id, self.worker_id)
+
+    def _checkpoint_digest(self, state=None):
+        if state is None:
+            state = {"tool_calls": self.tool_calls, "changed_files": self.changed_files,
+                     "test_runs": self.test_runs, "observations": self.observations[-10:]}
+        payload = {k: state[k] for k in ("tool_calls", "changed_files", "test_runs", "observations")}
+        payload.update(input_digest=pw.input_digest(self.task), max_steps=self.max_steps,
+                       max_tool_calls=self.max_tool_calls, workspace=str(self.root))
+        return "sha256:" + hashlib.sha256(canonical(payload)).hexdigest()
+
+    def _assert_current(self):
+        if self._needs_restore or self._finished:
+            raise ExecutorError("execution must restore exact checkpoint or is already finished")
+        raw = _read_local(self.store_dir, "checkpoints/" + self.task_id + ".jsonl")
+        if hashlib.sha256(raw).hexdigest() != self._journal_hash:
+            raise ExecutorError("execution journal advanced; stale executor refused")
+        rows, steps, finished = _journal_trace(raw, self.task_id, self.worker_id)
+        if (finished or len(rows) != self._journal_seq or len(steps) != self.tool_calls
+                or rows[-1].get("checkpoint_digest") != self._checkpoint_digest()):
+            raise ExecutorError("execution state differs from exact committed checkpoint")
+
     def _append_journal(self, record: dict) -> None:
         self._journal_seq += 1
         entry = _sanitise({"seq": self._journal_seq, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                            "worker_id": self.worker_id, "task_id": self.task_id,
                            **record})
         line = (json.dumps(entry, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
-        fd = os.open(str(self.journal_path), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        fd = os.open(str(self.journal_path), os.O_WRONLY | os.O_CREAT | os.O_APPEND
+                     | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0), 0o600)
         try:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                raise ExecutorError("invalid execution journal file")
             os.fchmod(fd, 0o600)
-            os.write(fd, line)
+            if os.write(fd, line) != len(line):
+                raise ExecutorError("partial journal write; explicit reconciliation required")
             os.fsync(fd)
         finally:
             os.close(fd)
+        self._journal_hash = hashlib.sha256(_read_local(
+            self.store_dir, "checkpoints/" + self.task_id + ".jsonl")).hexdigest()
 
     # ---------------- validation ----------------
     def _in_scope(self, rel: str) -> bool:
@@ -226,6 +407,11 @@ class ImplementationExecutor:
 
     # ---------------- execute ----------------
     def execute_tool(self, request: dict) -> dict:
+        with self._journal_lock():
+            self._assert_current()
+            return self._execute_tool(request)
+
+    def _execute_tool(self, request: dict) -> dict:
         req = self.validate_request(request)
         if self.tool_calls >= self.max_tool_calls:
             raise ToolRequestError("tool call budget exceeded")
@@ -292,12 +478,13 @@ class ImplementationExecutor:
             result = None
         observation_text = json.dumps(result, sort_keys=True, ensure_ascii=False) if ok else err
         obs_digest = _digest_text(observation_text or "")
-        self._append_journal({"phase": "result", "tool": tool, "ok": ok,
-                              "observation_digest": obs_digest,
-                              "observation_excerpt": (observation_text or "")[:500]})
         obs = {"tool": tool, "ok": ok, "observation": result if ok else err,
                "observation_digest": obs_digest}
         self.observations.append(obs)
+        self._append_journal({"phase": "result", "tool": tool, "ok": ok,
+                              "observation_digest": obs_digest,
+                              "observation_excerpt": (observation_text or "")[:500],
+                              "checkpoint_digest": self._checkpoint_digest()})
         return obs
 
     # ---------------- persistent state ----------------
@@ -311,6 +498,8 @@ class ImplementationExecutor:
             "test_runs": list(self.test_runs),
             "observations": list(self.observations[-10:]),
             "journal_seq": self._journal_seq,
+            "journal_sha256": self._journal_hash,
+            "input_digest": pw.input_digest(self.task),
             "started_at": self.started_at,
             "finished": self._finished,
         }
@@ -323,7 +512,6 @@ class ImplementationExecutor:
         tc = state.get("tool_calls")
         if not isinstance(tc, int) or isinstance(tc, bool) or tc < 0 or tc > self.max_tool_calls:
             raise ExecutorError("executor state tool_calls invalid")
-        self.tool_calls = tc
         files = state.get("changed_files")
         tests = state.get("test_runs")
         obs = state.get("observations")
@@ -333,13 +521,25 @@ class ImplementationExecutor:
             raise ExecutorError("executor state test_runs invalid")
         if not isinstance(obs, list) or len(obs) > 10:
             raise ExecutorError("executor state observations invalid")
+        raw = _read_local(self.store_dir, "checkpoints/" + self.task_id + ".jsonl")
+        rows, steps, finished = _journal_trace(raw, self.task_id, self.worker_id)
+        digest = hashlib.sha256(raw).hexdigest()
+        if (finished or state.get("finished") is not False
+                or state.get("input_digest") != pw.input_digest(self.task)
+                or rows[0]["input_digest"] != pw.input_digest(self.task)
+                or type(state.get("journal_seq")) is not int or state["journal_seq"] != len(rows)
+                or state.get("journal_sha256") != digest or tc != len(steps)
+                or rows[-1].get("checkpoint_digest") != self._checkpoint_digest(state)):
+            raise ExecutorError("stale, incomplete or inconsistent checkpoint")
+        self.tool_calls = tc
         self.changed_files = list(files)
         self.test_runs = list(tests)
         self.observations = list(obs)
         self.started_at = state.get("started_at")
-        self._finished = bool(state.get("finished"))
-        self._append_journal({"phase": "resume", "tool_calls": self.tool_calls,
-                              "changed_files": self.changed_files})
+        self._finished = False
+        self._needs_restore = False
+        self._journal_hash = digest
+        self._journal_seq = len(rows)
 
     # ---------------- loop ----------------
     def _plan_context(self, step: int) -> dict:
@@ -378,6 +578,11 @@ class ImplementationExecutor:
         raise ExecutorError("step budget exhausted before finish")
 
     def finish(self, summary, *, step=None, started_at=None) -> dict:
+        with self._journal_lock():
+            self._assert_current()
+            return self._finish(summary, step=step, started_at=started_at)
+
+    def _finish(self, summary, *, step=None, started_at=None) -> dict:
         if self._finished:
             raise ExecutorError("executor task already finished")
         if not isinstance(summary, str) or not summary.strip() or len(summary) > 4000:
@@ -402,6 +607,7 @@ class ImplementationExecutor:
             "steps": step_value,
             "observations_count": len(self.observations),
             "journal": f"checkpoints/{self.task_id}.jsonl",
+            "journal_sha256": self._journal_hash,
         }
         deliverable = {
             "kind": "implemented_change",
