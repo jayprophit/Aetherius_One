@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 84,
+    "evidence_mapped": 86,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 536
+    "unmapped_or_unverified": 534
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -5002,15 +5002,52 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted actual local CLI, persisted execution evidence and tamper regressions; not autonomous or independent acceptance.",
+      "blocker": "Approved full acceptance criteria and independent verification pending.; Qualify additional memory categories, independently authenticated evidence channels and cross-runtime/host operation.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/evidence_memory.py:derive_execution_memory",
+        "harness/evidence_memory.py:EvidenceMemoryStore.remember_execution",
+        "harness/evidence_memory.py:EvidenceMemoryStore.recall_execution",
+        "tools/evidence_memory.py:main"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local execution replay-derived immutable memory keyed by externally supplied trusted receipt; recall revalidates current evidence, not general/distributed memory or independently authenticated provenance."
+      ],
       "name": "Evidence-bound memory",
+      "next_action": "Independently reproduce the protected evidence memory and extend explicit provenance policies to additional memory categories.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify additional memory categories, independently authenticated evidence channels and cross-runtime/host operation."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-239",
-      "test_evidence": []
+      "reviewed_source_revision": "f68e96ffe55f0e0395d97f7ae3c9b61b6fd4af019171d4ba4d3e406598031143",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_remember_and_recall_exact_evidence_across_processes"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_idempotent_write_and_freeform_memory_are_separate"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_missing_memory_recall_does_not_create_database"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_concurrent_identical_remember_is_one_immutable_row"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_memory_preserves_parent_observed_process_receipts_without_raw_content"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -6324,15 +6361,58 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted actual local CLI, persisted execution evidence and tamper regressions; not autonomous or independent acceptance.",
+      "blocker": "Approved full acceptance criteria and independent verification pending.; Qualify additional memory categories, independently authenticated evidence channels and cross-runtime/host operation.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/evidence_memory.py:derive_execution_memory",
+        "harness/evidence_memory.py:EvidenceMemoryStore._matching_row",
+        "harness/evidence_memory.py:EvidenceMemoryStore._table",
+        "harness/evidence_memory.py:EvidenceMemoryStore.remember_execution",
+        "harness/evidence_memory.py:EvidenceMemoryStore.recall_execution",
+        "tools/evidence_memory.py:main"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Protection is scoped to the separate verified execution-memory namespace and a prior trusted output receipt; general free-text/model memory, compromised receipt channels, hostile filesystem and distributed poisoning defenses remain unqualified."
+      ],
       "name": "Memory poisoning protection",
+      "next_action": "Independently reproduce the protected evidence memory and extend explicit provenance policies to additional memory categories.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify additional memory categories, independently authenticated evidence channels and cross-runtime/host operation."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-353",
-      "test_evidence": []
+      "reviewed_source_revision": "f68e96ffe55f0e0395d97f7ae3c9b61b6fd4af019171d4ba4d3e406598031143",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_wrong_trusted_receipt_never_creates_memory"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_rehashed_poisoned_memory_refused_not_overwritten"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_stale_source_evidence_rejects_recall"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_coherently_rehashed_source_cannot_satisfy_prior_trusted_receipt"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_unexpected_database_trigger_fails_closed"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_renamed_receipt_identity_cannot_be_silently_recreated"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
