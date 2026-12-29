@@ -129,6 +129,18 @@
       },
       "source_sha256": "3d7ffb5f40781f3383d91efac9ac407fbf8ef439f325c1033b21e12e069f9a7b"
     },
+    "harness/test_evidence.py": {
+      "destination_sha256": "758c5004e3784c5457e5f14368e600759eec5e48e7c3fbbc2b39b40d16a96294",
+      "destination_snapshot": "a9f8c0519b6bc9a42c046a44bce995146fe5a0c61ed7d29effe7062b02e951df",
+      "disposition": "Reject contradictory or incomplete local structured evidence; record explicit lifecycle flags in simulated package fixture; no new independent acceptance.",
+      "source_sha256": "4a6c285c7df274a382137485c82e2d5980d66f07004142e7122acf438570e580"
+    },
+    "harness/test_evidence_validate.py": {
+      "destination_sha256": "fdeb876896050244e59a5e529ee93d4b53949f966f338de72ecd2e6a49ce0227",
+      "destination_snapshot": "a9f8c0519b6bc9a42c046a44bce995146fe5a0c61ed7d29effe7062b02e951df",
+      "disposition": "Reject contradictory or incomplete local structured evidence; record explicit lifecycle flags in simulated package fixture; no new independent acceptance.",
+      "source_sha256": "609299066c2eeb85f5ba4a9b64563b8be7069109d86367f91ca5e5c26b1d7ddc"
+    },
     "harness/tests/test_cross_repo_programme.py": {
       "destination_sha256": "05fd63a779b24e5737dd45a7aacf9925de377e0c9daa78d1d21dd152c4224c80",
       "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
@@ -146,6 +158,12 @@
       "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
       "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
       "source_sha256": "b69b74abc0d2a4557f744f401d132b7a01c95a014995c9072152730b2287d28b"
+    },
+    "harness/tests/test_requirement_package_validator.py": {
+      "destination_sha256": "17286447f691800118ff0008131c2baacc7143251374ae26c314fca7d043158c",
+      "destination_snapshot": "a9f8c0519b6bc9a42c046a44bce995146fe5a0c61ed7d29effe7062b02e951df",
+      "disposition": "Reject contradictory or incomplete local structured evidence; record explicit lifecycle flags in simulated package fixture; no new independent acceptance.",
+      "source_sha256": "debc7f0d3f7eca95a18e38fc39dff725e93ae238a764345d418247cb52ac3e5d"
     },
     "harness/tests/test_requirements_cli_commands.py": {
       "destination_sha256": "9ba3207c8297039721a93d94f844e79a37caa03e9faae68ccdadd050eb0372fc",
