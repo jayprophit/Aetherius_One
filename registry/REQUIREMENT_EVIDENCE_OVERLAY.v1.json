@@ -284,6 +284,332 @@
           "test": "TestPlugins.test_registry_register_idempotent_list_disable"
         }
       ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "a7a08ea4f4652f71293864462f58710b2431679b7f106a5647943245bb451cc2",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/hive_mind_orchestrator.py:AgentSession",
+        "harness/hive_mind_orchestrator.py:UniversalHiveMind.register_agent",
+        "harness/hive_mind_orchestrator.py:UniversalHiveMind._agent_view"
+      ],
+      "known_limitations": [
+        "Local Hive Mind agent session and persisted metadata only; not universal interchange or agent packaging.",
+        "Token hashes excluded from public state snapshot; not external identity attestation."
+      ],
+      "next_action": "Specify and qualify a portable agent descriptor using existing authority boundaries.",
+      "outstanding_blockers": [
+        "Versioned cross-provider exchange, conformance and independent review pending."
+      ],
+      "requirement_id": "INF-072",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/hive_mind_orchestrator.py": "89334ca006db4783dd3d186194c3899508f063160fcd6af82f0d9ebe5aa15339",
+        "harness/tests/test_hive_mind_orchestrator.py": "d1f785a7cad99526f97c486489842102e40f5c43ccf9b46b14625091317cf38c"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_hive_mind_orchestrator.py",
+          "test": "TestHardening.test_empty_capabilities_cannot_bypass_permission_and_parent_ceiling"
+        },
+        {
+          "path": "harness/tests/test_hive_mind_orchestrator.py",
+          "test": "TestHardening.test_state_and_tokens_survive_restart_without_leaking_hashes"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "3b8a9072fcd8f34f603d16975219cc04f7c11cbf6cf1b3204d559a28bfcee93c",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/workflow.py:WorkflowStore",
+        "harness/workflow.py:WorkflowEngine"
+      ],
+      "known_limitations": [
+        "Local workflows/v1 durable records with synthetic lifecycle and recovery testing; not a universal workflow exchange format."
+      ],
+      "next_action": "Qualify explicit versioned exchange without bypassing execution authority.",
+      "outstanding_blockers": [
+        "External workflow compatibility, multi-runtime conformance and independent acceptance pending."
+      ],
+      "requirement_id": "INF-073",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/tests/test_round22.py": "1620ce29b64373cda82a6059a2bd51a4d18c1688bd2ffaeafc24276816983ded",
+        "harness/workflow.py": "0a775ee100ef4dbc6a69a362ba2dd6e99534f9ccbc7b7dfbada76130b7413c5d"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round22.py",
+          "test": "TestPCELifecycle.test_workflow_recovery_after_interruption_and_reinitialisation"
+        },
+        {
+          "path": "harness/tests/test_round22.py",
+          "test": "TestPCELifecycle.test_dependency_enforcement_and_cycle_rejection"
+        },
+        {
+          "path": "harness/tests/test_round22.py",
+          "test": "TestPCELifecycle.test_failed_acceptance_criteria_preventing_completion"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "9487c9c9981745d0df106eec9a013beb8b0dc4153689bb5dc08bf749a9e3dfe0",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/requirement_package_validator.py:validate_packages",
+        "harness/requirement_package_validator.py:load_and_validate"
+      ],
+      "known_limitations": [
+        "Versioned engineering requirement evidence package validation, not universal package format or generic installation."
+      ],
+      "next_action": "Define broader package interchange against qualified format and signing policy.",
+      "outstanding_blockers": [
+        "Cross-runtime package conformance, installation and independent review pending."
+      ],
+      "requirement_id": "INF-074",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/requirement_package_validator.py": "7d546c66ba5b3815fff6d06dab08bc346d97eea97b1cc04405f2f0b5566c8633",
+        "harness/tests/test_requirement_package_validator.py": "debc7f0d3f7eca95a18e38fc39dff725e93ae238a764345d418247cb52ac3e5d"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_self_contained_fixture_passes"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_rpk001_002_scope_substitution_rejected"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_rpk005_missing_criterion_mapping_rejected"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_incorrect_manifest_digest_rejected"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_strict_schema_rejects_unknown_fields_and_bad_shapes_without_raising"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "0c60c0e9c5bd068631e0a23ef36c8ee853a84951d5499adda2f3feaecc95b0bb",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/federation_orchestration.py:FederationOrchestrator.register_peer",
+        "harness/federation_orchestration.py:FederationOrchestrator.dispatch_task"
+      ],
+      "known_limitations": [
+        "Functional agent-to-agent analogue using project-specific federation protocol and local loopback fixtures; NOT conformance with external A2A wire standard."
+      ],
+      "next_action": "Implement and qualify A2A-standard wire adapter independently from local protocol.",
+      "outstanding_blockers": [
+        "Standards adapter, independent cross-provider interoperability and security review pending."
+      ],
+      "requirement_id": "INF-082",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/federation_orchestration.py": "cbcd516303830d5e0e3ecd1ceba55d67049e46c0ea04b9b63f04689a9050bd71",
+        "harness/tests/test_federation_orchestration.py": "df2978182b49eb862c2eb39e97ea4524fd2ae765c8a44cfed9ffe5ff344e6275"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_capabilities_and_discovery"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_full_dispatch_completes_task_with_verified_evidence"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_conflicting_payload_same_task_refused"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_invalid_authentication_classified"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_restart_recovery_preserves_completed_state_and_evidence"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "e87254fb2de120cffa96191eef597700ed8558da4d0c6c67ae2af75fd2401ad8",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/mcp_client.py:MCPHttpClient.initialize",
+        "harness/mcp_client.py:MCPHttpClient.call_tool"
+      ],
+      "known_limitations": [
+        "One MCP HTTP/JSON-RPC adapter with injected local/mock transport; no universal API compatibility or live external service qualification claimed."
+      ],
+      "next_action": "Qualify additional adapter types with exact protocol and authorization receipts.",
+      "outstanding_blockers": [
+        "Authenticated live authorized endpoints, other adapter protocols and independent review pending."
+      ],
+      "requirement_id": "INF-083",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/mcp_client.py": "b82ed852f65e6b22cbbb14802b7dbcb4aa95e80ec7605b0f52986ae80f484c47",
+        "harness/tests/test_agent_bridge_integration.py": "10f8bcb2fd0e1d2877a6e9ee4a7b834a332b05899193543a1c567bed0531b2dc",
+        "harness/tests/test_mcp_client_web.py": "98b8700e29e1c6d27d7984402331062ecf35ac90a98d1bc2127635ebefebabb9"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_mcp_client_web.py",
+          "test": "TestMCPClient.test_endpoint_policy_and_mock_transport"
+        },
+        {
+          "path": "harness/tests/test_agent_bridge_integration.py",
+          "test": "TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "98f7de2a072adf4d114af80674218d0311ffcd493334715dd33bd225d02d4ce8",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/skills.py:discover",
+        "harness/skills.py:load_skill"
+      ],
+      "known_limitations": [
+        "Dynamic discovery and metadata loading of local SKILL.md only; does not execute or grant arbitrary skill code."
+      ],
+      "next_action": "Qualify explicit lifecycle and runtime admission while retaining capability policy.",
+      "outstanding_blockers": [
+        "Versioned lifecycle, signed provenance, isolated execution and independent acceptance pending."
+      ],
+      "requirement_id": "INF-085",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/skills.py": "7cbaf53a8b33b2d237d4b05e897226ffcb77b9ff9687a7b8987a30500bde6142",
+        "harness/tests/test_p1_modules.py": "515d78cd19da4d35ce893e1e96d6bc5ba4ad393521775d3d9576cc4ff5239471"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_p1_modules.py",
+          "test": "TestSkills.test_discover_valid_and_invalid"
+        },
+        {
+          "path": "harness/tests/test_p1_modules.py",
+          "test": "TestSkills.test_unrestricted_permission_rejected"
+        },
+        {
+          "path": "harness/tests/test_p1_modules.py",
+          "test": "TestSkills.test_declared_permissions_kept_and_frontmatter_parsed"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "5d524406804d0f923836bc89fcca7b6303a0f5108cf756c896a2dc2e622e0c2f",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/sandbox.py:ToolSandbox.register",
+        "harness/sandbox.py:ToolSandbox.call"
+      ],
+      "known_limitations": [
+        "Logical in-process boundary for trusted registered callables only, no OS/process/memory isolation or malicious-code sandbox.",
+        "Supported schema subset and output-size check, no universal JSON Schema semantics or streaming output bound."
+      ],
+      "next_action": "Integrate this admission control with qualified isolated plugin execution; do not run untrusted code in-process.",
+      "outstanding_blockers": [
+        "Real isolated plugin worker, executable provenance, resource limits and independent review pending."
+      ],
+      "requirement_id": "INF-096",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/sandbox.py": "b804a565f6da6adb6d74501b8d323a372e49fee1230ef24dc4d2a0090d41d2d3",
+        "harness/tests/test_capability_permission_boundary.py": "06b4b86537867d3004544ebb5697aea99796bac915763e19e4dd47ffa1fb2d56"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_explicit_empty_permissions_never_default_to_read"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_revocation_before_dispatch_refuses_callable"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_mutated_registration_or_schema_does_not_change_authority"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_falsey_invalid_arguments_and_schema_refused"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_bad_schema_and_nonfinite_result_refused"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_callable_exception_not_exposed_in_audit"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_capabilities_remain_explicitly_logical"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "6e179a7f7b9aaa75bbfcd2297ad577a187674e7a9ce222577de0293d139dfd20",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/capability_registry.py:CapabilityRegistry.register",
+        "harness/capability_registry.py:CapabilityRegistry.unregister",
+        "harness/capability_registry.py:CapabilityRegistry.request"
+      ],
+      "known_limitations": [
+        "Local metadata authority and explicit permission/environment admission; trusted caller supplies granted permission set.",
+        "No cryptographic universal identity, distributed authorization or isolation from arbitrary Python code."
+      ],
+      "next_action": "Connect the bounded descriptor gate to authoritative execution identities and independently reproduce denied cases.",
+      "outstanding_blockers": [
+        "Cross-device/provider identity and execution-time policy binding plus independent review pending."
+      ],
+      "requirement_id": "INF-101",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/capability_registry.py": "cceadaa777283d240cfa73b6e25293ad0cf62654f703616d05fdc8e6458b4a01",
+        "harness/tests/test_capability_permission_boundary.py": "06b4b86537867d3004544ebb5697aea99796bac915763e19e4dd47ffa1fb2d56"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_registration_receipt_cannot_change_stored_authority"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_unregister_requires_registration_authority"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_pending_and_unconfigured_remote_are_not_available"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_malformed_grants_or_descriptors_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_valid_request_returns_detached_metadata"
+        }
+      ]
     }
   ],
   "schema": "aetherius.requirement-evidence-overlay/v1"
