@@ -12,11 +12,13 @@ Commands:
   apply-tool <state.json> <action.json>
   finish <state.json> <payload.json>
   context <state.json>
+  replay <store_dir> <task_id> <trusted_output_digest>
   run-test <work_root> <target> <sandbox_home>
 """
 from __future__ import annotations
 
 import json
+import hmac
 import os
 import shutil
 import sys
@@ -253,9 +255,24 @@ def cmd_context(state_path):
             "context": ex._plan_context(len(ex.observations) + 1)}
 
 
+
+def cmd_replay(store_dir, task_id, trusted_output_digest):
+    """Expose the verified local recorded trace only for a prior trusted receipt."""
+    if not isinstance(trusted_output_digest, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", trusted_output_digest):
+        raise ie.ExecutorError("replay requires an exact trusted output digest")
+    replay = ie.replay_completed_execution(store_dir, task_id)
+    if not hmac.compare_digest(replay["output_digest"], trusted_output_digest):
+        raise ie.ExecutorError("completed execution output does not match trusted receipt")
+    return {"ok": True, "replay": replay}
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     try:
+        if argv and argv[0] == "replay":
+            if len(argv) != 4:
+                raise ie.ExecutorError("replay requires store, task and trusted output digest")
+            _print(cmd_replay(argv[1], argv[2], argv[3])); return 0
         if len(argv) == 2 and argv[0] == "prepare":
             _print(cmd_prepare(argv[1])); return 0
         if len(argv) == 3 and argv[0] == "validate-tool":
