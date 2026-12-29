@@ -1249,6 +1249,169 @@
           "test": "TestProviders.test_advanced_tier_model"
         }
       ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "8d9f288b6262e90f9f3688c9e7f1729d7c0f1c09eaacc03e1cc4aa51ae35bb17",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/agent_runtime.py:AgentRuntime.run",
+        "harness/agent_runtime.py:check_guardrails",
+        "harness/agent_runtime.py:evaluate_runtime"
+      ],
+      "known_limitations": [
+        "Native Python loop with injected trusted model/tool callables, finite bounded usage, explicit tool permission, complete call-batch preflight, structured callback errors and deterministic local expected-error evaluation.",
+        "No external model calls, independent runtime qualification, OS sandbox, untrusted tool execution or complete prompt-injection/secret protection. Local MessageBus/queue not upgraded in this batch."
+      ],
+      "next_action": "Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution."
+      ],
+      "requirement_id": "INF-132",
+      "reviewed_source_revision": "5ff17c620f4c95e7784f95be914c0245c3bb222925c08f9950c858294ce0bb93",
+      "source_files_sha256": {
+        "harness/agent_runtime.py": "9fa3449214ee34a397f6a43450c94f6910391a9e52baf8f8806cc59841b9f058",
+        "harness/tests/test_native_agent_boundary.py": "8ee6c1457f27e116e12fc419346d66b0e62d7b3674e3c96ccc2ae1cc646c7136",
+        "harness/tests/test_roadmap_modules.py": "ea135fc504d9fa34b45f3f6765239858a2927bc8164d3e4b961629f9c15e3d11"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_explicit_empty_allowlist_denies_tool_and_hides_metadata"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_entire_tool_batch_preflight_prevents_partial_effects"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_tool_argument_patterns_and_invalid_json_refuse_before_call"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_missing_or_invalid_usage_and_call_shape_are_not_success"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_messages_and_traces_isolate_runs"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_tool_result_finite_and_exception_sanitisation"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_strict_bounds_and_context_mutation"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_usage_and_batch_bounds_precede_tool_call"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_expected_error_evaluation_never_passes_success"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_trace_metadata_does_not_store_raw_tool_arguments_or_results"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_mutation_cannot_change_prior_message_on_second_step"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_context_overrun_stops_remaining_tool_calls"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_custom_pattern_list_cannot_disable_baseline_patterns"
+        },
+        {
+          "path": "harness/tests/test_roadmap_modules.py",
+          "test": "TestAgentRuntime.test_tool_loop_handoff_and_guardrails"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "f29b83f460deee56ea87f7b527c2da118e45468a53f3780da595dfc22ab9b77c",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/agent_runtime.py:AgentRuntime.run"
+      ],
+      "known_limitations": [
+        "Local structured message history maintained across injected steps with context-size and token bounds, detached model snapshots and stop on context overflow.",
+        "No persistent multi-agent memory retrieval, context compression, long-context relevance or cross-device context manager."
+      ],
+      "next_action": "Specify versioned context management including authorised retrieval, compression fidelity, context accounting and independent large-workload qualification.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Specify versioned context management including authorised retrieval, compression fidelity, context accounting and independent large-workload qualification."
+      ],
+      "requirement_id": "INF-134",
+      "reviewed_source_revision": "5ff17c620f4c95e7784f95be914c0245c3bb222925c08f9950c858294ce0bb93",
+      "source_files_sha256": {
+        "harness/agent_runtime.py": "9fa3449214ee34a397f6a43450c94f6910391a9e52baf8f8806cc59841b9f058",
+        "harness/tests/test_native_agent_boundary.py": "8ee6c1457f27e116e12fc419346d66b0e62d7b3674e3c96ccc2ae1cc646c7136"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_mutation_cannot_change_prior_message_on_second_step"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_context_overrun_stops_remaining_tool_calls"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_usage_and_batch_bounds_precede_tool_call"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "ec84fe10d8cb5b19d5d7e353babb897f4f799408596806db40fa15fd5b0dbe96",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/agent_runtime.py:AgentRuntime.run",
+        "harness/agent_runtime.py:AgentRuntime.trace"
+      ],
+      "known_limitations": [
+        "Logical per-run context and traces, defensive model/callable arguments and digest-only tool trace metadata on local fixtures.",
+        "Not OS/process isolation, tenant confidentiality, full secret detection or externally authenticated runtime identity."
+      ],
+      "next_action": "Qualify actual isolated context across host/process/tenant boundaries with synthetic negative access fixtures and independent verification.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify actual isolated context across host/process/tenant boundaries with synthetic negative access fixtures and independent verification."
+      ],
+      "requirement_id": "INF-136",
+      "reviewed_source_revision": "5ff17c620f4c95e7784f95be914c0245c3bb222925c08f9950c858294ce0bb93",
+      "source_files_sha256": {
+        "harness/agent_runtime.py": "9fa3449214ee34a397f6a43450c94f6910391a9e52baf8f8806cc59841b9f058",
+        "harness/tests/test_native_agent_boundary.py": "8ee6c1457f27e116e12fc419346d66b0e62d7b3674e3c96ccc2ae1cc646c7136"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_messages_and_traces_isolate_runs"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_mutation_cannot_change_prior_message_on_second_step"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_trace_metadata_does_not_store_raw_tool_arguments_or_results"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_strict_bounds_and_context_mutation"
+        }
+      ]
     }
   ],
   "schema": "aetherius.requirement-evidence-overlay/v1"

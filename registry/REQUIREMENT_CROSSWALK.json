@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 74,
+    "evidence_mapped": 77,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 546
+    "unmapped_or_unverified": 543
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -2673,15 +2673,88 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/agent_runtime.py:AgentRuntime.run",
+        "harness/agent_runtime.py:check_guardrails",
+        "harness/agent_runtime.py:evaluate_runtime"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Native Python loop with injected trusted model/tool callables, finite bounded usage, explicit tool permission, complete call-batch preflight, structured callback errors and deterministic local expected-error evaluation.",
+        "No external model calls, independent runtime qualification, OS sandbox, untrusted tool execution or complete prompt-injection/secret protection. Local MessageBus/queue not upgraded in this batch."
+      ],
       "name": "Native agent runtime",
+      "next_action": "Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-132",
-      "test_evidence": []
+      "reviewed_source_revision": "5ff17c620f4c95e7784f95be914c0245c3bb222925c08f9950c858294ce0bb93",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_explicit_empty_allowlist_denies_tool_and_hides_metadata"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_entire_tool_batch_preflight_prevents_partial_effects"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_tool_argument_patterns_and_invalid_json_refuse_before_call"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_missing_or_invalid_usage_and_call_shape_are_not_success"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_messages_and_traces_isolate_runs"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_tool_result_finite_and_exception_sanitisation"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_strict_bounds_and_context_mutation"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_usage_and_batch_bounds_precede_tool_call"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_expected_error_evaluation_never_passes_success"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_trace_metadata_does_not_store_raw_tool_arguments_or_results"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_mutation_cannot_change_prior_message_on_second_step"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_context_overrun_stops_remaining_tool_calls"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_custom_pattern_list_cannot_disable_baseline_patterns"
+        },
+        {
+          "path": "harness/tests/test_roadmap_modules.py",
+          "test": "TestAgentRuntime.test_tool_loop_handoff_and_guardrails"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
@@ -2717,15 +2790,42 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Specify versioned context management including authorised retrieval, compression fidelity, context accounting and independent large-workload qualification.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/agent_runtime.py:AgentRuntime.run"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local structured message history maintained across injected steps with context-size and token bounds, detached model snapshots and stop on context overflow.",
+        "No persistent multi-agent memory retrieval, context compression, long-context relevance or cross-device context manager."
+      ],
       "name": "Context management engine",
+      "next_action": "Specify versioned context management including authorised retrieval, compression fidelity, context accounting and independent large-workload qualification.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Specify versioned context management including authorised retrieval, compression fidelity, context accounting and independent large-workload qualification."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-134",
-      "test_evidence": []
+      "reviewed_source_revision": "5ff17c620f4c95e7784f95be914c0245c3bb222925c08f9950c858294ce0bb93",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_mutation_cannot_change_prior_message_on_second_step"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_context_overrun_stops_remaining_tool_calls"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_usage_and_batch_bounds_precede_tool_call"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -2739,15 +2839,47 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Qualify actual isolated context across host/process/tenant boundaries with synthetic negative access fixtures and independent verification.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/agent_runtime.py:AgentRuntime.run",
+        "harness/agent_runtime.py:AgentRuntime.trace"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Logical per-run context and traces, defensive model/callable arguments and digest-only tool trace metadata on local fixtures.",
+        "Not OS/process isolation, tenant confidentiality, full secret detection or externally authenticated runtime identity."
+      ],
       "name": "Context isolation",
+      "next_action": "Qualify actual isolated context across host/process/tenant boundaries with synthetic negative access fixtures and independent verification.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify actual isolated context across host/process/tenant boundaries with synthetic negative access fixtures and independent verification."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-136",
-      "test_evidence": []
+      "reviewed_source_revision": "5ff17c620f4c95e7784f95be914c0245c3bb222925c08f9950c858294ce0bb93",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_messages_and_traces_isolate_runs"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_mutation_cannot_change_prior_message_on_second_step"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_trace_metadata_does_not_store_raw_tool_arguments_or_results"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_strict_bounds_and_context_mutation"
+        }
+      ]
     },
     {
       "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
