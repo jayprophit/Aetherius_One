@@ -26,8 +26,9 @@ CAPS = ["engineering.discover", "engineering.source_read", "engineering.test_dis
         "engineering.verify", "engineering.checkpoint"]
 VERIFY = {"expected_source_runtime": "Ergynth", "expected_protocol_version": "ergynth.engineering-capability/v1"}
 APP_SOURCE = "LIMIT = 10\n\n\ndef clamp(value):\n    return min(value, LIMIT)\n"
-TEST_SOURCE = ("import unittest\nfrom src.app import clamp\n\n\nclass ClampTests(unittest.TestCase):\n"
-               "    def test_clamp(self):\n        self.assertEqual(clamp(3), 3)\n")
+TEST_SOURCE = ("import unittest\nfrom pathlib import Path\nfrom src.app import clamp\n\n\nclass ClampTests(unittest.TestCase):\n"
+               "    def test_clamp(self):\n        self.assertEqual(clamp(3), 3)\n"
+               "    def test_unselected_inputs(self):\n        self.assertFalse(Path('unselected').exists())\n")
 
 
 def free_port():
@@ -84,6 +85,8 @@ def main():
             (ws / "src" / "app.py").write_text(APP_SOURCE, encoding="utf-8")
             (ws / "tests" / "test_app.py").write_text(TEST_SOURCE, encoding="utf-8")
             (ws / "README.md").write_text("# fixture\n", encoding="utf-8")
+            (ws / "unselected").mkdir()
+            (ws / "unselected" / "fixture.txt").write_text("not an authorised test input", encoding="utf-8")
             upstream_token = secrets.token_hex(16)
             client_token = secrets.token_hex(16)
             scoped_token = secrets.token_hex(16)
@@ -148,19 +151,51 @@ def main():
                   "budget": {"max_steps": 8}, "deadline_seconds": 300}
             out, env = run("TASK-109D-004", "engineering.work_package", wp)
             checks["work_package_digest_returned"] = bool(out.get("ok")) and env["result"]["work_package_id"].startswith("wp_")
-            out, env = run("TASK-109D-005", "engineering.implement",
-                           {"edits": [{"path": "src/app.py", "find": "LIMIT = 10", "replace": "LIMIT = 25"}],
-                            "allowed_paths": ["src"]})
+            edit_payload={"edits": [{"path": "src/app.py", "find": "LIMIT = 10", "replace": "LIMIT = 25"}],
+                          "allowed_paths": ["src"]}
+            out, env = run("TASK-109D-005", "engineering.implement", edit_payload)
             checks["bounded_implement_through_proxy"] = bool(out.get("ok")) and "LIMIT = 25" in (ws / "src" / "app.py").read_text()
             details["implement_diff_digest"] = env["result"]["diff_digest"] if env else None
+            # An exact, scoped receipt lookup is a read-only reconciliation
+            # path. It must not issue a second edit or disclose another caller's
+            # result. Bind to the actual Hive transport's emitted operation ID.
+            transport = (env or {}).get("transport") or {}
+            receipt_body = {"payload": edit_payload, "task_id": "", "agent_id": "hive-eng-1",
+                            "idempotency_key": transport.get("idempotency_key"),
+                            "correlation_id": transport.get("correlation_id")}
+            before_calls = http_json(proxy_url + "/health").get("upstream_calls")
+            before_edit = (ws / "src" / "app.py").read_bytes()
+            receipt = http_json(proxy_url + "/v1/receipt/engineering.implement", client_token,
+                                method="POST", body=receipt_body)
+            checks["exact_proxy_receipt_preserves_effect_evidence"] = (
+                receipt.get("ok") is True and receipt.get("duplicate_suppressed") is True
+                and receipt.get("evidence_digest") == (env or {}).get("evidence_digest")
+                and receipt.get("result", {}).get("diff_digest") == details["implement_diff_digest"])
+            try:
+                http_json(proxy_url + "/v1/receipt/engineering.implement", client_token,
+                          method="POST", body={**receipt_body, "agent_id": "another-agent"})
+                checks["conflicting_proxy_receipt_refused"] = False
+            except urllib.error.HTTPError as exc:
+                checks["conflicting_proxy_receipt_refused"] = exc.code == 409
+            checks["proxy_receipt_never_reinvokes_effect"] = (
+                http_json(proxy_url + "/health").get("upstream_calls") == before_calls
+                and (ws / "src" / "app.py").read_bytes() == before_edit)
             out, env = run("TASK-109D-006", "engineering.test_execute",
-                           {"argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"], "timeout_seconds": 60})
+                           {"argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
+                            "timeout_seconds": 60, "include_paths": ["src", "tests"]})
             details["test_execute"] = {k: env["result"].get(k) for k in ("status", "exit_code")} if env else None
             details["sandbox"] = env["result"].get("sandbox") if env else None
             checks["isolated_test_execution_passed"] = bool(out.get("ok")) and env["result"]["status"] == "passed" and env["result"]["exit_code"] == 0
             checks["sandbox_bwrap_network_isolated"] = bool(env) and env["result"].get("sandbox", {}).get("mode") == "bwrap" and env["result"]["sandbox"].get("network") == "isolated"
+            checks["explicit_sandbox_input_selection"] = (bool(env) and env["result"].get("sandbox", {}).get("explicit_selection") is True
+                and env["result"]["sandbox"].get("files_copied") == 2 and env["result"].get("status") == "passed")
+            checks["test_execution_never_false_completed"] = (
+                (store.get_task("TASK-109D-006")["status"] == "completed")
+                == checks["isolated_test_execution_passed"])
+            checkpoint_note = ("after implement and passed isolated tests" if checks["isolated_test_execution_passed"]
+                               else "diagnostic snapshot only; isolated test did not pass")
             out, env = run("TASK-109D-007", "engineering.checkpoint",
-                           {"task_id": "TASK-109D-001", "note": "after implement/tests via proxy", "files": ["src/app.py"]})
+                           {"task_id": "TASK-109D-001", "note": checkpoint_note, "files": ["src/app.py"]})
             checkpoint_id = env["result"]["checkpoint"]["checkpoint_id"] if env else None
             checks["checkpoint_created"] = bool(out.get("ok")) and bool(checkpoint_id)
             out, env = run("TASK-109D-008", "engineering.verify",
