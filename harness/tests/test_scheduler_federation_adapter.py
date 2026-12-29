@@ -60,6 +60,7 @@ class FakeNode:
         self.verify_wrong_task = None
         self.tamper_plan_digest = False
         self.drop_next_response = False
+        self.failure_code = "evidence_mismatch"
         node = self
 
         class H(BaseHTTPRequestHandler):
@@ -100,7 +101,7 @@ class FakeNode:
                 node.calls.append({"task_id": tid, "capability": body.get("capability")})
                 if node.mode == "fail":
                     rec = {"task_id": tid, "status": "completed", "node_id": "node-ergynth-eng",
-                           "project_id": "Ergynth", "output": {"ok": False, "error": {"code": "evidence_mismatch"}}}
+                           "project_id": "Ergynth", "output": {"ok": False, "error": {"code": node.failure_code}}}
                 else:
                     cap = body.get("capability")
                     result = valid_result(cap, body.get("payload"))
@@ -412,6 +413,39 @@ class AdapterTests(unittest.TestCase):
         # durable evidence still validates
         digest = self.store.get_task("TASK-SF-MUT")["body"]["completion"]["evidence_digest"]
         self.assertTrue(self.sched.verify_evidence("TASK-SF-MUT", digest)["valid"])
+
+    def test_mutating_failure_never_rotates_identity(self):
+        self.store.register_task(task("TASK-SF-UNKNOWN-EFFECT", "engineering.implement"), session="s")
+        self.node.mode = "fail"
+        self.node.failure_code = "reconcile_required"
+        first = self.sched.run_cycle(now=self.clock["t"])
+        self.assertFalse(first["processed"][0]["ok"])
+        self.assertEqual(len(self.node.calls), 1)
+        self.clock["t"] += 5.0
+        second = self.sched.run_cycle(now=self.clock["t"])
+        self.assertFalse(second["processed"][0]["ok"])
+        self.assertEqual(len(self.node.calls), 1, "new operation identity duplicated uncertain effect")
+        self.assertNotEqual(self.store.get_task("TASK-SF-UNKNOWN-EFFECT")["status"], "completed")
+
+    def test_corrupt_operation_identity_state_does_not_dispatch(self):
+        self.store.register_task(task("TASK-SF-CORRUPT", "engineering.implement"), session="s")
+        path = Path(self.state_dir) / "scheduler-op-identity.json"
+        path.write_text("{corrupt", encoding="utf-8")
+        out = self.sched.run_cycle(now=self.clock["t"])
+        self.assertEqual(out["processed"][0]["classification"], "operation_identity_unavailable")
+        self.assertEqual(self.node.calls, [])
+        self.assertEqual(path.read_text(encoding="utf-8"), "{corrupt")
+
+    def test_deleted_operation_identity_ledger_does_not_redispatch(self):
+        self.store.register_task(task("TASK-SF-DELETE-ID", "engineering.implement"), session="s")
+        self.node.mode = "fail"
+        self.sched.run_cycle(now=self.clock["t"])
+        self.assertEqual(len(self.node.calls), 1)
+        os.unlink(Path(self.state_dir) / "scheduler-op-identity.json")
+        self.clock["t"] += 5.0
+        out = self.sched.run_cycle(now=self.clock["t"])
+        self.assertEqual(out["processed"][0]["classification"], "operation_identity_unavailable")
+        self.assertEqual(len(self.node.calls), 1)
 
     def test_f014_checkpoint_from_another_task_never_completes(self):
         for mode in ("id_mismatch", "task_mismatch"):
