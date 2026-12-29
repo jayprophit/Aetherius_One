@@ -46,9 +46,12 @@ jobs:
           PY
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - name: Verify source archive, manifest and integrated harness parity
+      - name: Verify immutable source archive and exact destination evolution
         working-directory: src
         run: python migrations/consolidated/pi-agent/verify_migration.py .
+      - name: Retained mirror and exact evolution negative controls
+        working-directory: src
+        run: python -m unittest migrations.consolidated.pi-agent.test_retained_mirror_input
       - name: History restoration verifier v2 regression tests
         working-directory: src
         run: python migrations/consolidated/pi-agent/test_history_restore_verify_v2.py
@@ -91,10 +94,26 @@ jobs:
           mkdir src
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
           tar -xzf repo.tar.gz -C src --strip-components=1
-      - name: Native Git mirror, durable bundle and exact restoration verification
+      - name: Fetch pinned canonical OS retirement archives
         run: |
+          set -eu
+          mkdir os-preserved
+          git -C os-preserved init -q
+          git -C os-preserved remote add origin https://github.com/jayprophit/Aetherius-OS.git
+          git -C os-preserved fetch --depth 1 --filter=blob:none origin b05a44c9e4ab6f9282535ecac344c1b239c44feb
+          git -C os-preserved sparse-checkout init --cone
+          git -C os-preserved sparse-checkout set migrations/retirement
+          git -C os-preserved checkout --detach FETCH_HEAD
+          test "$(git -C os-preserved rev-parse HEAD)" = b05a44c9e4ab6f9282535ecac344c1b239c44feb
+      - name: Verify retained archive and restore native mirror without predecessor access
+        run: |
+          set -eu
+          python src/migrations/consolidated/pi-agent/retained_mirror_input.py \
+            --retirement-root os-preserved/migrations/retirement \
+            --repository "${{ matrix.repo }}" --out mirror-input \
+            --report "retained-input-${{ matrix.repo }}.json"
           python src/migrations/consolidated/pi-agent/native_git_backup_verify.py \
-            --repo "jayprophit/${{ matrix.repo }}" \
+            --repo "$PWD/mirror-input/${{ matrix.repo }}.git" \
             --out "native-${{ matrix.repo }}.json" \
             --bundle-out "native-${{ matrix.repo }}.bundle" \
             --expected-revision "${{ matrix.rev }}" \
@@ -107,6 +126,7 @@ jobs:
           path: |
             native-${{ matrix.repo }}.bundle
             native-${{ matrix.repo }}.json
+            retained-input-${{ matrix.repo }}.json
 
   native-restore-from-retained:
     needs: native-git-preservation
