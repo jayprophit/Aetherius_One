@@ -1,9 +1,8 @@
 """Structured unittest evidence adapter v3 (G19-F009). Fail-closed."""
 import argparse, hashlib, json, os, platform, subprocess, sys, time, traceback, unittest, warnings
-if __package__:
-    from .test_evidence_validate import row_integrity_errors
-else:  # Preserve the direct-script CI entry point.
-    from test_evidence_validate import row_integrity_errors
+if not __package__:  # Preserve direct-script CI and ordinary discovery imports.
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from harness.test_evidence_validate import row_integrity_errors
 
 VALID = {"pass", "failure", "error", "skip", "expected_failure", "unexpected_success"}
 SEVERITY = {"pass": 0, "skip": 1, "expected_failure": 1, "failure": 2, "unexpected_success": 3, "error": 4}
