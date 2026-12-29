@@ -75,7 +75,17 @@ class AcceptanceReviewTests(unittest.TestCase):
     def test_register_summary_matches_decisions(self):
         s = self.register["summary"]
         self.assertEqual(s["decisions_recorded"], len(self.decisions))
-        self.assertEqual(s["accepted_with_conditions"] + s["accepted"] + s["returned_for_remediation"] + s["rejected"], len(self.decisions))
+        self.assertEqual(sum(s["decision_states"].values()), len(self.decisions))
+        self.assertEqual(s["historical_accepted_decisions"],
+                         sum(d["decision"] in ("accepted", "accepted_with_conditions") for d in self.decisions))
+        current = [d for d in self.register["decisions"] if d["state"] == "current"]
+        self.assertTrue(all(d["active"] and d["decision"] in ("accepted", "accepted_with_conditions")
+                            for d in current))
+        self.assertEqual(s["active_accepted"], len(current))
+        self.assertEqual(s["accepted"] + s["accepted_with_conditions"], len(current))
+        inactive = [d for d in self.register["decisions"] if d["state"] in ("stale", "superseded", "invalid")]
+        self.assertTrue(all(not d["active"] for d in inactive))
+        self.assertEqual(len(inactive), s["stale_decisions"] + s["superseded_decisions"] + s["invalid_decisions"])
         self.assertEqual(s["requirements_with_criteria"], 47)
         self.assertEqual(s["requirements_total_population"], 620)
 
