@@ -130,9 +130,14 @@
       "source_sha256": "3d7ffb5f40781f3383d91efac9ac407fbf8ef439f325c1033b21e12e069f9a7b"
     },
     "harness/test_evidence.py": {
-      "destination_sha256": "758c5004e3784c5457e5f14368e600759eec5e48e7c3fbbc2b39b40d16a96294",
-      "destination_snapshot": "a9f8c0519b6bc9a42c046a44bce995146fe5a0c61ed7d29effe7062b02e951df",
-      "disposition": "Reject contradictory or incomplete local structured evidence; record explicit lifecycle flags in simulated package fixture; no new independent acceptance.",
+      "destination_sha256": "b093642ad459e125f5b6f6f9bce30e2a81bec0e45637be6a81e3604033689f13",
+      "destination_snapshot": "fc2ff4eef6b20b9a986aaac3f6fa2e12053c9f68b3d3b748c0d41db1d3ed8b7e",
+      "disposition": "Preserve direct-script collector package imports and reject contradictory/incomplete structured evidence; no new independent acceptance.",
+      "previous_destination": {
+        "destination_sha256": "758c5004e3784c5457e5f14368e600759eec5e48e7c3fbbc2b39b40d16a96294",
+        "destination_snapshot": "a9f8c0519b6bc9a42c046a44bce995146fe5a0c61ed7d29effe7062b02e951df",
+        "disposition": "Reject contradictory or incomplete local structured evidence; record explicit lifecycle flags in simulated package fixture; no new independent acceptance."
+      },
       "source_sha256": "4a6c285c7df274a382137485c82e2d5980d66f07004142e7122acf438570e580"
     },
     "harness/test_evidence_validate.py": {
