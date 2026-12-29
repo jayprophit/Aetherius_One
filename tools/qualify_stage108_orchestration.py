@@ -281,9 +281,16 @@ def main():
             checks["single_handler_invocation_measured"] = inv_after_main == 1
 
             # 7. duplicate suppression measured at execution layer
+            exact_verify = store.get_task("TASK-108-QUAL-001")["body"]["federation_verify"]
             dup = orch.dispatch_task("TASK-108-QUAL-001", capability="engineering.file_read",
-                                     payload={"path": "manifest.json"},
-                                     verify={"expected_sha256": manifest_sha})
+                                     payload={"path": "manifest.json"}, verify=exact_verify)
+            try:
+                orch.dispatch_task("TASK-108-QUAL-001", capability="engineering.file_read",
+                                   payload={"path": "manifest.json"},
+                                   verify={"expected_sha256": manifest_sha})
+                checks["weakened_verification_replay_refused"] = False
+            except OrchestrationError as exc:
+                checks["weakened_verification_replay_refused"] = exc.code == "conflict"
             checks["duplicate_dispatch_suppressed_locally"] = bool(dup.get("duplicate_suppressed"))
             checks["duplicate_dispatch_no_second_invocation"] = (
                 count_invocations(inv_log, "engineering.file_read") == 1)
