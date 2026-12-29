@@ -3995,7 +3995,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-170",
-      "reviewed_source_revision": "43e08e7f0b841d3bccad5753c1a1443c7ef96c31459f53bff0078c8061452699",
+      "reviewed_source_revision": "351f41d622a7055cd899bf3e7f297bed60b01ec4f9e528685206c7361f0275f9",
       "test_evidence": [
         {
           "path": "harness/tests/test_authoritative_process_receipt.py",
@@ -4020,6 +4020,10 @@
         {
           "path": "harness/tests/test_authoritative_process_receipt.py",
           "test": "AuthoritativeProcessReceiptTests.test_replay_refuses_forged_receipt_with_rehashed_raw_record"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_stale_workspace_bytecode_cannot_mask_current_source_failure"
         }
       ]
     },
@@ -5635,7 +5639,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-295",
-      "reviewed_source_revision": "43e08e7f0b841d3bccad5753c1a1443c7ef96c31459f53bff0078c8061452699",
+      "reviewed_source_revision": "351f41d622a7055cd899bf3e7f297bed60b01ec4f9e528685206c7361f0275f9",
       "test_evidence": [
         {
           "path": "harness/tests/test_execution_replay_interface.py",
