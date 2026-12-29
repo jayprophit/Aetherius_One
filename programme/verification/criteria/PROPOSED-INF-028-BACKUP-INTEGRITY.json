@@ -1,0 +1,62 @@
+{
+  "schema": "aetherius.supplemental-requirement-evidence/v1",
+  "requirement_id": "INF-028",
+  "source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+  "status": "EXPERIMENTAL_LOCAL_FIXTURE_ONLY",
+  "source_sha256": {
+    "harness/vault.py": "f99ec3e091de0d2fb6c1e554a761980ded065e05b72ecadb16af8bfedf199269",
+    "harness/tests/test_backup_integrity.py": "cd45c212e3ebb3375d6addbe25c126f9db1e7d4e280d6d6d67cb98f830d7113c"
+  },
+  "test_citations": [
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_collection_excludes_unselected_and_secret_named_files"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_collection_refuses_symlink_and_hardlink_content"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_archive_destination_cannot_overwrite_existing_file_or_link"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_all_records_validate_before_any_write"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_reject_size_mismatch_and_noncanonical_encoding"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_reject_unsafe_paths_and_case_collisions"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_existing_destination_or_symlink_ancestor_refused"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_duplicate_json_keys_fail_closed"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_custom_aad_and_restore_receipt"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_bounded_decompression_and_malformed_gzip"
+    },
+    {
+      "path": "harness/tests/test_backup_integrity.py",
+      "test": "BackupIntegrityTests.test_rfc8439_full_chacha20_vector"
+    }
+  ],
+  "scope": "Bounded selected local UTF-8 backup, no links, common secret-name exclusions, verify all records before fresh restore, no overwrite, integrity and RFC vector.",
+  "limitations": [
+    "Experimental local crypto; external audit, source-content secret detection, secure deletion, off-device scheduled backup, full crash recovery and same-user hostile filesystem race containment not qualified.",
+    "Existing baseline remains experimental; no credential vault or production disaster-recovery acceptance."
+  ],
+  "independent_acceptance": false
+}
