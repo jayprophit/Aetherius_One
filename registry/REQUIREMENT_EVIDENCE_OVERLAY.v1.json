@@ -371,10 +371,10 @@
         "Cross-runtime package conformance, installation and independent review pending."
       ],
       "requirement_id": "INF-074",
-      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "reviewed_source_revision": "fc2ff4eef6b20b9a986aaac3f6fa2e12053c9f68b3d3b748c0d41db1d3ed8b7e",
       "source_files_sha256": {
         "harness/requirement_package_validator.py": "7d546c66ba5b3815fff6d06dab08bc346d97eea97b1cc04405f2f0b5566c8633",
-        "harness/tests/test_requirement_package_validator.py": "debc7f0d3f7eca95a18e38fc39dff725e93ae238a764345d418247cb52ac3e5d"
+        "harness/tests/test_requirement_package_validator.py": "17286447f691800118ff0008131c2baacc7143251374ae26c314fca7d043158c"
       },
       "test_evidence": [
         {
