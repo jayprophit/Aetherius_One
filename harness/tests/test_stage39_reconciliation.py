@@ -21,10 +21,12 @@ class Stage39ReconciliationTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(raw).hexdigest(),source["sha256"])
 
     def test_candidate_links(self):
-        source=ROOT/"registry/REQUIREMENT_CROSSWALK.json"
+        from harness.crosswalk_evolution import BASELINE_PATH, verify
+        source=ROOT/BASELINE_PATH
         d=read(PROGRAMME/"reconciliation/HANDOFF_REQUIREMENT_CANDIDATES.json")
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),d["baseline_sha256"])
         ids={r["requirement_id"] for r in read(source)["requirements"]}
+        self.assertEqual(ids, {r["requirement_id"] for r in verify(ROOT)["requirements"]})
         self.assertEqual(len(ids),620)
         loc=d["section_locators"]
         self.assertEqual(set(loc),{f"master:{i}" for i in range(1,103)}|{f"low-bit:{i}" for i in range(1,44)})

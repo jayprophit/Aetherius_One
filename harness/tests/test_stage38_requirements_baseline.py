@@ -31,14 +31,12 @@ class RequirementsBaselineTests(unittest.TestCase):
         self.assertEqual(doc["requirements_total"], 620)
         self.assertEqual(doc["independent_verified"], 0)
 
-    def test_recovered_and_registry_crosswalk_are_byte_identical(self):
+    def test_recovered_baseline_pinned_and_live_crosswalk_is_valid_evolution(self):
+        from harness.crosswalk_evolution import BASELINE_SHA, verify
         with open(RECOVERED, "rb") as f:
-            a = hashlib.sha256(f.read()).hexdigest()
-        with open(REGISTRY, "rb") as f:
-            b = hashlib.sha256(f.read()).hexdigest()
-        self.assertEqual(a, b)
+            self.assertEqual(hashlib.sha256(f.read()).hexdigest(), BASELINE_SHA)
         recovered = _load(RECOVERED)["requirements"]
-        registry = _load(REGISTRY)["requirements"]
+        registry = verify(ROOT)["requirements"]
         self.assertEqual(len(recovered), 620)
         self.assertEqual([r["requirement_id"] for r in recovered],
                          [r["requirement_id"] for r in registry])

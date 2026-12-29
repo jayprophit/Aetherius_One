@@ -40,6 +40,11 @@ class TestRound10(unittest.TestCase):
                            "outstanding_blockers", "next_action"]
         for rid in ["INF-001", "INF-002", "INF-004", "INF-008", "INF-017", "INF-022", "INF-023", "INF-024", "INF-025", "INF-026", "INF-027", "INF-028", "INF-047", "INF-049", "INF-140", "INF-296", "INF-357", "INF-064", "INF-003", "INF-138", "INF-161", "INF-176"]:
             self.assertIn(rid, [m["requirement_id"] for m in mapped])
+        from harness.crosswalk_evolution import load_baseline, verify
+        verified = verify(REPO)
+        self.assertEqual(verified, d)
+        historical_mapped = {r["requirement_id"]: r for r in load_baseline(REPO)["requirements"]
+                             if r.get("implementation_evidence")}
         for m in mapped:
             for f in required_fields:
                 self.assertIn(f, m)
@@ -50,7 +55,12 @@ class TestRound10(unittest.TestCase):
                 self.assertIn("def %s(" % te["test"].split(".")[-1], txt)
             self.assertFalse(m["independent_verification"])
             self.assertNotEqual(m["integration_status"], "operational")
-            self.assertIn("Pi-assisted", m["attribution"])
+            if m["requirement_id"] in historical_mapped:
+                self.assertEqual(m["attribution"], historical_mapped[m["requirement_id"]]["attribution"])
+                self.assertIn("Pi-assisted", m["attribution"])
+            else:
+                self.assertTrue(m["attribution"])
+                self.assertIn("not autonomous", m["attribution"])
         self.assertEqual(reqs["INF-027"]["integration_status"], "self-tested")
         self.assertEqual(reqs["INF-028"]["evidence_status"], "experimental")
         unmapped = [r for r in d["requirements"] if not r.get("implementation_evidence")]

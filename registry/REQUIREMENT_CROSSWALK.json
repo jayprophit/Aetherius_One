@@ -1,13 +1,13 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 47,
+    "evidence_mapped": 48,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 573
+    "unmapped_or_unverified": 572
   },
-  "evidence_note": "A mapping is partial evidence at the stated reviewed revision; it is not a claim of full implementation or operational status.",
-  "mapping_round": "Continuous evidence reconciliation (partial; unmapped preserved)",
+  "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
+  "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
   "patent_note": "PAT records are research candidates, not implemented features or granted patents.",
   "requirements": [
     {
@@ -5259,15 +5259,75 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted implementation and tests using a verified source revision; not autonomous Aetherius execution.",
+      "blocker": "Independent requirement review and approved complete acceptance criteria pending.; Authenticated signing, independent anchoring, retention and legacy provenance coverage unqualified.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/audit_chain.py:AuditChain.append",
+        "harness/audit_chain.py:AuditChain.verify"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local hash-chained audit events and local head anchor only; legacy unchained events excluded.",
+        "No authenticated external signing, WORM retention, or protection against an attacker rewriting both log and head; no crash-durable fsync guarantee."
+      ],
       "name": "Evidence chain of custody",
+      "next_action": "Independently reproduce exact local controls; specify and qualify externally anchored chain of custody without conflating local tamper evidence with immutable custody.",
+      "outstanding_blockers": [
+        "Independent requirement review and approved complete acceptance criteria pending.",
+        "Authenticated signing, independent anchoring, retention and legacy provenance coverage unqualified."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-375",
-      "test_evidence": []
+      "reviewed_source_revision": "5b8e85d4b203c17faac07c7eebd9b819b0cedc95683ddaa9d9085c1941c98a01",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_reserved_fields_rejected_without_writing"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_empty_truncation_with_surviving_head_is_invalid"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_corrupt_head_cannot_be_reanchored_by_append"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_event_identity_is_derived_and_head_matches"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_corruption_is_structured_and_refuses_append"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_interrupted_head_write_cannot_silently_recover"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_schema_changed_to_legacy_detected_and_legacy_not_counted"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_verify_refuses_unavailable_snapshot_lock"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_canonical_fields_snapshot_and_round_trip"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_symlinked_audit_path_refused"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_good_chain_with_interleaved_legacy_rows"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",

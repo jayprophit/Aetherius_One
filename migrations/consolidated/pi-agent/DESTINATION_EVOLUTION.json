@@ -30,10 +30,21 @@
       "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
       "source_sha256": "369ef01448cf27d649bedd67216823ada8f33a08d341a1c90defa12c8190bc74"
     },
+    "harness/audit_chain.py": {
+      "destination_sha256": "aa20db073765c78af9ead680749070a92bed848a4df95dd3685aca97c096878f",
+      "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+      "disposition": "Local audit integrity hardening: fail closed on corrupt or truncated state and reserved metadata; no external trust/retention qualification.",
+      "source_sha256": "96b2672d800aedc7bdfe66a8c8cc7a8b9147ade0e7f568d7762563844b387af6"
+    },
     "harness/crosswalk.py": {
-      "destination_sha256": "7c614b2b69c0c9665d402843504e5320cee0637c434de52c9e6ed955905a0c5a",
-      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
-      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "destination_sha256": "87586ff07b71c59e8e2d77b49cbdc63954eccee7acbcf9030e35887705b027f2",
+      "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+      "disposition": "Explicit deterministic evidence-overlay evolution while preserving immutable recovered baseline; no acceptance inferred.",
+      "previous_destination": {
+        "destination_sha256": "7c614b2b69c0c9665d402843504e5320cee0637c434de52c9e6ed955905a0c5a",
+        "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+        "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+      },
       "source_sha256": "0b539e5b8943fb3139531cb9538f87ca14d42dbebaa42bbbc65251fe452b37a4"
     },
     "harness/openrouter.py": {
@@ -73,9 +84,14 @@
       "source_sha256": "797061ab9a01b6a6c31b1fd91db737c2183a6f2726b2b342dc418205c271640b"
     },
     "harness/tests/test_round10.py": {
-      "destination_sha256": "86c024fe576a03153f1bae1cee71224293426d4d245cc1c807456a020ebf51e4",
-      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
-      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "destination_sha256": "19c3e4a02924d0cf56166e34c9cfa244334b3a978a140292af9961a319234a40",
+      "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+      "disposition": "Historical attribution remains exact; live forward mapping validates source-attribution without claiming Pi authored new Dot work.",
+      "previous_destination": {
+        "destination_sha256": "86c024fe576a03153f1bae1cee71224293426d4d245cc1c807456a020ebf51e4",
+        "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+        "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+      },
       "source_sha256": "b30b307ad273cb44f82cb3434654d6cf9488072a074907f29dcee0eeb638b46c"
     },
     "harness/tests/test_round23.py": {
@@ -109,9 +125,14 @@
       "source_sha256": "47aa18c6ae91b22c639de73d228ae30d5cf3d722d0a0ad6c7b34141ec9d156b7"
     },
     "registry/REQUIREMENT_CROSSWALK.json": {
-      "destination_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
-      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
-      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "destination_sha256": "dd3de77d1bf594e05eb70ac439cb4d8b30a5675e3fe55da09817a343cad41a69",
+      "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+      "disposition": "Preserved original 620 IDs and all 47 prior evidence rows; explicit overlay adds partial INF-375 local chain evidence only.",
+      "previous_destination": {
+        "destination_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
+        "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+        "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+      },
       "source_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1"
     },
     "registry/WORK_PACKAGES.json": {
