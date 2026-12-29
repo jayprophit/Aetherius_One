@@ -1,0 +1,27 @@
+{
+  "schema": "aetherius.requirement-criteria-proposals/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "requirements": [
+    {"requirement_id": "INF-007", "criteria": [
+      "Local CAS acquisition has one winner, expired leases cannot publish and duplicate execution is rejected; reproduce scoped tests.",
+      "Actual multi-host compute workers run with authenticated fencing, bounded resources and recoverable task state; not yet qualified."
+    ]},
+    {"requirement_id": "INF-018", "criteria": [
+      "Authorized bounded repository scan excludes symlinks and protected data, binds inspected source bytes, and outputs labeled static/inferred/unknown observations.",
+      "Broader source language and runtime behavior analysis, authorisation gates and hostile-filesystem isolation receive independent qualification."
+    ]},
+    {"requirement_id": "INF-019", "criteria": [
+      "Clean-room task planning records exact specification digest and cannot silently reuse changed or legacy unbound requests.",
+      "Actual product implementation, test, licence, evidence, review and authorized delivery pass end-to-end qualification."
+    ]},
+    {"requirement_id": "INF-070", "criteria": [
+      "Bounded local SKILL.md read produces named metadata and rejects selected unsafe inputs without executing scripts.",
+      "Formal versioned skill schema, exact provider compatibility and runtime policy enforcement are independently tested."
+    ]},
+    {"requirement_id": "INF-071", "criteria": [
+      "Versioned plugin manifest validates safe declared permissions and registry lifecycle without running plugins.",
+      "Signed provenance and isolated authorized plugin execution across documented supported adapters are independently qualified."
+    ]}
+  ],
+  "note": "Partial tested source mappings are recorded separately. These are proposed criteria, not delegated approval or independent acceptance."
+}
