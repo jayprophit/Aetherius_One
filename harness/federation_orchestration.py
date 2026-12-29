@@ -75,6 +75,7 @@ ERROR_CODES = (
     "lease_expired",
     "lease_conflict",
     "interrupted",
+    "reconciliation_required",
     "store_error",
 )
 
@@ -414,9 +415,12 @@ class FederationOrchestrator:
         existing = requests["requests"].get(idem)
 
         if existing is not None:
-            if existing.get("capability") != capability or existing.get("payload_sha256") != payload_digest:
+            if (existing.get("task_id") != task_id or existing.get("capability") != capability
+                    or existing.get("payload_sha256") != payload_digest
+                    or (existing.get("verify") or {}) != (verify or {})
+                    or (peer_id is not None and existing.get("peer_id") not in (None, peer_id))):
                 raise OrchestrationError(
-                    "conflicting request for idempotency key %s: task already bound to a different capability/payload" % idem,
+                    "conflicting request for idempotency key %s: task, capability, payload, verification or peer differs" % idem,
                     "conflict",
                     {"task_id": existing.get("task_id"), "capability": existing.get("capability")})
             if existing.get("state") == "completed":
@@ -430,8 +434,17 @@ class FederationOrchestrator:
                         "error": {"code": "cancelled", "detail": "request was cancelled"},
                         "classification": "cancelled",
                         "federation_task_id": existing.get("federation_task_id")}
-            # prepared / dispatched / interrupted / failed: continue with the SAME
-            # federation task id so a remote node suppresses duplicate execution.
+            # A retry must remain on the original authority. A different peer
+            # could execute the same logical operation as a completely new task.
+            bound_peer = existing.get("peer_id")
+            if bound_peer:
+                peer_id = bound_peer
+            elif existing.get("state") in ("dispatched", "interrupted", "failed") and capability in (
+                    "engineering.implement", "engineering.checkpoint", "engineering.test_execute"):
+                return {"ok": False, "task_id": task_id, "status": "failed",
+                        "classification": "reconciliation_required",
+                        "error": {"code": "reconciliation_required",
+                                  "detail": "uncertain mutating dispatch lacks bound peer"}}
             request = existing
             request["attempts"] = int(request.get("attempts", 0)) + 1
         else:
@@ -499,6 +512,13 @@ class FederationOrchestrator:
         if capability not in (peer_rec["descriptor"].get("capabilities") or []):
             return self._fail_with_release(requests, request, "missing_capability",
                                            "peer %s does not advertise %s" % (pid, capability), release=manage_lease)
+        bound_endpoint = request.get("destination_endpoint")
+        bound_project = request.get("destination_runtime")
+        if ((bound_endpoint and bound_endpoint != peer_rec["endpoint"])
+                or (bound_project and bound_project != peer_rec["descriptor"].get("project_id"))):
+            return self._fail_with_release(requests, request, "reconciliation_required",
+                                           "previous dispatch authority changed endpoint/project; do not replay",
+                                           release=manage_lease)
         request["peer_id"] = pid
         request["destination_runtime"] = peer_rec["descriptor"].get("project_id")
         request["destination_endpoint"] = peer_rec["endpoint"]
