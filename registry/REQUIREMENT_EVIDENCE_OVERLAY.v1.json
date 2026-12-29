@@ -415,9 +415,9 @@
         "Standards adapter, independent cross-provider interoperability and security review pending."
       ],
       "requirement_id": "INF-082",
-      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "reviewed_source_revision": "9bae8225654298f71adff2f1478a00802ad294d8e661fb888a95e69fa9784058",
       "source_files_sha256": {
-        "harness/federation_orchestration.py": "cbcd516303830d5e0e3ecd1ceba55d67049e46c0ea04b9b63f04689a9050bd71",
+        "harness/federation_orchestration.py": "d85944021357d036985e7b509ca535fcc68b2a51dd249a2cffd83946c986293e",
         "harness/tests/test_federation_orchestration.py": "df2978182b49eb862c2eb39e97ea4524fd2ae765c8a44cfed9ffe5ff344e6275"
       },
       "test_evidence": [
@@ -1477,9 +1477,9 @@
         "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria."
       ],
       "requirement_id": "INF-145",
-      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "reviewed_source_revision": "9bae8225654298f71adff2f1478a00802ad294d8e661fb888a95e69fa9784058",
       "source_files_sha256": {
-        "harness/federation_orchestration.py": "cbcd516303830d5e0e3ecd1ceba55d67049e46c0ea04b9b63f04689a9050bd71",
+        "harness/federation_orchestration.py": "d85944021357d036985e7b509ca535fcc68b2a51dd249a2cffd83946c986293e",
         "harness/programme_control.py": "8001363bb0ebcccd65d72d73e18968538304d3bf6d78335f7eba91f8853e4c6b",
         "harness/queue.py": "257054ace125955d2230bba7dbe2aacc41590fd45fa5079acd5f49cc20786ad5",
         "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",

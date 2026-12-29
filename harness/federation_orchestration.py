@@ -36,6 +36,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import tempfile
 import time
 import urllib.error
@@ -131,6 +132,35 @@ def _read_json(path, default):
         return copy.deepcopy(default)
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def _handoff_token(value):
+    return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", value) is not None
+
+
+def _handoff_hash(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def _strict_handoff_json(path):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("duplicate JSON field")
+            result[key] = value
+        return result
+
+    def bad_constant(_):
+        raise ValueError("non-finite JSON constant")
+
+    with open(path, encoding="utf-8") as file:
+        result = json.load(file, object_pairs_hook=pairs, parse_constant=bad_constant)
+    # Also rejects floating-point overflow, invalid Unicode or non-finite nested data.
+    json.dumps(result, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    if not isinstance(result, dict):
+        raise ValueError("JSON object required")
+    return result
 
 
 class HttpFederationClient:
@@ -381,6 +411,94 @@ class FederationOrchestrator:
         body = {k: v for k, v in evidence.items() if k != "evidence_digest"}
         actual = "sha256:" + _sha256_obj(body)
         return {"evidence": evidence, "digest": digest, "digest_valid": actual == digest}
+
+    def export_review_handoff(self, task_id):
+        """Return only a verified local file-read binding, without dispatch or mutation.
+
+        This is not an independent review, authenticated attestation or evidence
+        that a subsequently changed task remains completed.
+        """
+        def require(condition):
+            if not condition:
+                raise ValueError("handoff binding invalid")
+
+        def authoritative():
+            # Store getter supplies task authority; strict decoding additionally
+            # refuses ambiguous persisted state (the regular getter uses JSON).
+            current = self.store.get_task(task_id)
+            snapshot = _strict_handoff_json(self.store.state_path)
+            body = current.get("body")
+            require(isinstance(body, dict) and body.get("task_id") == task_id)
+            require(current.get("status") == "completed" and current.get("lease") is None
+                    and body.get("status") == "completed")
+            require(snapshot.get("tasks", {}).get(task_id, {}).get("body") == body
+                    and task_id not in snapshot.get("leases", {}))
+            completion = body.get("completion")
+            require(isinstance(completion, dict))
+            digest = completion.get("evidence_digest")
+            require(isinstance(digest, str) and digest.startswith("sha256:") and _handoff_hash(digest[7:]))
+            return body, digest
+
+        try:
+            require(_handoff_token(task_id) and task_id.startswith("TASK-"))
+            first_body, digest = authoritative()
+            path = self._evidence_path(task_id)
+            require(os.path.realpath(path) == os.path.join(os.path.realpath(self.evidence_dir), task_id + ".json")
+                    and os.path.realpath(self.evidence_dir) == os.path.join(os.path.realpath(self.state_dir), EVIDENCE_DIR)
+                    and os.path.isfile(path))
+            record = _strict_handoff_json(path)
+            require(record.get("schema") == EVIDENCE_SCHEMA and record.get("task_id") == task_id
+                    and record.get("capability") == "engineering.file_read"
+                    and record.get("source_runtime") == SOURCE_PROJECT)
+            require(record.get("evidence_digest") == digest
+                    and "sha256:" + _sha256_obj({k: v for k, v in record.items() if k != "evidence_digest"}) == digest)
+            idem = record.get("idempotency_key")
+            payload_sha = record.get("payload_sha256")
+            node = record.get("destination_node")
+            runtime = record.get("destination_runtime")
+            require(all(_handoff_token(value) for value in (idem, node, runtime)) and _handoff_hash(payload_sha))
+            fed_id = record.get("federation_task_id")
+            require(fed_id == "%s|engineering.file_read|%s" % (idem, payload_sha[:16]))
+            requests = _strict_handoff_json(self.requests_path)
+            require(requests.get("schema") == REQUEST_SCHEMA)
+            req = requests.get("requests", {}).get(idem)
+            require(isinstance(req, dict) and req.get("schema") == REQUEST_SCHEMA and req.get("state") == "completed")
+            require(all(req.get(key) == value for key, value in {
+                "task_id": task_id, "idempotency_key": idem, "federation_task_id": fed_id,
+                "capability": "engineering.file_read", "source_project": SOURCE_PROJECT,
+                "payload_sha256": payload_sha, "peer_id": node, "destination_runtime": runtime,
+                "evidence_digest": digest, "correlation_id": record.get("correlation_id")
+            }.items()))
+            require(isinstance(req.get("payload"), dict) and _sha256_obj(req["payload"]) == payload_sha)
+            result = record.get("result")
+            require(isinstance(result, dict) and result.get("ok") is True)
+            require(record.get("result_runtime") == result.get("source_runtime") == "Agent-Bridge"
+                    and record.get("result_protocol_version") == result.get("protocol_version") == "agent-bridge.v1")
+            require(isinstance(result.get("content"), str))
+            data = result["content"].encode("utf-8")
+            result_bytes = result.get("bytes")
+            result_sha = result.get("sha256")
+            require(type(result_bytes) is int and 0 <= result_bytes <= 2**63 - 1
+                    and result_bytes == len(data) and _handoff_hash(result_sha) and _sha256_bytes(data) == result_sha)
+            verification = req.get("verify")
+            validation = record.get("validation")
+            require(isinstance(verification, dict) and isinstance(validation, dict)
+                    and validation.get("ok") is True and validation.get("checks") == sorted(verification))
+            require(not validate_result(result, {"node_id": node, "project_id": runtime}, verification))
+            require(authoritative() == (first_body, digest))
+            handoff = {
+                "schema": "aetherius.federation-review-handoff/v1", "task_id": task_id,
+                "federation_task_id": fed_id, "capability": "engineering.file_read",
+                "destination_node": node, "destination_runtime": runtime,
+                "result_runtime": "Agent-Bridge", "result_protocol_version": "agent-bridge.v1",
+                "evidence_digest": digest, "result_sha256": result_sha, "result_bytes": result_bytes,
+                "scope": "verified-local-file-read-not-independent-acceptance",
+            }
+            handoff["handoff_digest"] = "sha256:" + _sha256_obj(handoff)
+            return handoff
+        except (OSError, ValueError, TypeError, AttributeError, KeyError, OverflowError, RecursionError) as exc:
+            raise OrchestrationError("local review handoff refused: invalid or unavailable evidence binding",
+                                     "evidence_mismatch") from None
 
     # ----- dispatch -----
 

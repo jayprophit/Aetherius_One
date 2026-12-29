@@ -1751,7 +1751,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-082",
-      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "reviewed_source_revision": "9bae8225654298f71adff2f1478a00802ad294d8e661fb888a95e69fa9784058",
       "test_evidence": [
         {
           "path": "harness/tests/test_federation_orchestration.py",
@@ -3272,7 +3272,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-145",
-      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "reviewed_source_revision": "9bae8225654298f71adff2f1478a00802ad294d8e661fb888a95e69fa9784058",
       "test_evidence": [
         {
           "path": "harness/tests/test_durable_queue_message_boundary.py",
