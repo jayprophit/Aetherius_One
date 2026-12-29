@@ -1,0 +1,21 @@
+{
+  "schema": "aetherius.requirement-criteria-proposals/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "requirements": [
+    {
+      "requirement_id": "INF-121",
+      "criteria": [
+        "Atomically bind local approved-configured policy to one-use provider gate dispatch, estimate admission and intent; settle actual or conservative usage exactly once in both ledgers; no callback on denied request.",
+        "Authenticate owner activation/revocation, qualify real authorised transport and late usage reconciliation."
+      ]
+    },
+    {
+      "requirement_id": "INF-141",
+      "criteria": [
+        "Persist local standing-policy session and request intent, preserving exact counters across reopen and closure, with confirmed-stopped recovery.",
+        "Qualify authenticated sessions across device/host and process restart, revocation and independently reproduced evidence."
+      ]
+    }
+  ],
+  "note": "Supplemental proposed criteria; prior proposal and original historical crosswalk preserved. Local fixtures only; no independent acceptance or provider execution."
+}

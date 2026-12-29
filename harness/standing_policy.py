@@ -57,26 +57,27 @@ class StandingPolicy:
     def policy(self):
         return copy.deepcopy(self._policy)
 
+    def _usage_in(self, d):
+        usage = d.setdefault(self.DOC, {"schema":"standing-policy-usage/v1","sessions":{},
+                                       "aggregate":{"requests":0,"tokens":0,"seconds":0.0}})
+        if not isinstance(usage,dict) or usage.get("schema") != "standing-policy-usage/v1":
+            raise PolicyError("standing policy usage malformed")
+        sessions, agg = usage.get("sessions"), usage.get("aggregate")
+        if not isinstance(sessions,dict) or not isinstance(agg,dict):
+            raise PolicyError("standing policy usage malformed")
+        _count(agg.get("requests")); _count(agg.get("tokens")); _seconds(agg.get("seconds"))
+        for sid, session in sessions.items():
+            if not isinstance(sid,str) or not isinstance(session,dict) or type(session.get("active")) is not bool:
+                raise PolicyError("standing session malformed")
+            _count(session.get("requests")); _count(session.get("tokens")); _seconds(session.get("elapsed")); _seconds(session.get("started"))
+        if (agg["requests"] != sum(s["requests"] for s in sessions.values())
+                or agg["tokens"] != sum(s["tokens"] for s in sessions.values())
+                or not math.isclose(agg["seconds"],sum(s["elapsed"] for s in sessions.values()),rel_tol=1e-12,abs_tol=1e-9)):
+            raise PolicyError("standing aggregate inconsistent with sessions")
+        return usage
+
     def _tx(self, fn):
-        def _wrap(d):
-            usage = d.setdefault(self.DOC, {"schema":"standing-policy-usage/v1","sessions":{},
-                                           "aggregate":{"requests":0,"tokens":0,"seconds":0.0}})
-            if not isinstance(usage,dict) or usage.get("schema") != "standing-policy-usage/v1":
-                raise PolicyError("standing policy usage malformed")
-            sessions, agg = usage.get("sessions"), usage.get("aggregate")
-            if not isinstance(sessions,dict) or not isinstance(agg,dict):
-                raise PolicyError("standing policy usage malformed")
-            _count(agg.get("requests")); _count(agg.get("tokens")); _seconds(agg.get("seconds"))
-            for sid, session in sessions.items():
-                if not isinstance(sid,str) or not isinstance(session,dict) or type(session.get("active")) is not bool:
-                    raise PolicyError("standing session malformed")
-                _count(session.get("requests")); _count(session.get("tokens")); _seconds(session.get("elapsed")); _seconds(session.get("started"))
-            if (agg["requests"] != sum(s["requests"] for s in sessions.values())
-                    or agg["tokens"] != sum(s["tokens"] for s in sessions.values())
-                    or not math.isclose(agg["seconds"],sum(s["elapsed"] for s in sessions.values()),rel_tol=1e-12,abs_tol=1e-9)):
-                raise PolicyError("standing aggregate inconsistent with sessions")
-            return fn(d, usage)
-        return self.store.transact(_wrap, internal=True)
+        return self.store.transact(lambda d: fn(d, self._usage_in(d)), internal=True)
 
     def validate(self, policy=None):
         p = self._policy if policy is None else policy
@@ -245,7 +246,7 @@ class StandingPolicy:
                 raise PolicyError("reservation ID required")
             r=self._reservations(usage).get(reservation_id)
             native=b["reservations"].get(reservation_id)
-            if (not r or r["session_id"]!=session_id or not native or native.get("agent")!="standing-policy"
+            if (not r or r.get("bridge_intent_id") is not None or r["session_id"]!=session_id or not native or native.get("agent")!="standing-policy"
                     or any(native.get(k)!=r[k] for k in ("project","task","estimate"))):
                 raise PolicyError("reservation ownership/authority mismatch")
             if r["status"]=="settled":

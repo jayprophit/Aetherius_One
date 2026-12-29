@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 71,
+    "evidence_mapped": 72,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 549
+    "unmapped_or_unverified": 548
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -2373,30 +2373,34 @@
     },
     {
       "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
-      "blocker": "Approved criteria and independent acceptance pending.; Bind policy activation/revocation to an authenticated owner approval, qualify full limits at actual dispatch and independently reproduce evidence; retain proposed policy status.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Authenticated owner activation/revocation and actual provider transport, per-requirement attempts and late reconciliation workflow require further qualification.",
       "capability_refs": [],
       "evidence_status": "partial",
       "implementation_evidence": [
         "harness/standing_policy.py:StandingPolicy.start_session",
         "harness/standing_policy.py:StandingPolicy.record",
         "harness/standing_policy.py:StandingPolicy.reserve_provider_request",
-        "harness/standing_policy.py:StandingPolicy.settle_provider_request"
+        "harness/standing_policy.py:StandingPolicy.settle_provider_request",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge.dispatch",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge.recover",
+        "harness/provider_gate.py:ProviderGate.consume",
+        "harness/provider_gate.py:ProviderGate.settle"
       ],
       "independent_verification": false,
       "integration_status": "self-tested",
       "known_limitations": [
-        "Configured local policy snapshot and digest binding, typed nonnegative counters, shared session and aggregate limits, wall-time expiry, pending estimates, scoped reservation/settlement and actual overrun accounting.",
-        "Approved status is caller-supplied, not owner identity proof. Per-requirement attempts, independent input/output usage, real provider dispatch and cross-device revocation not qualified."
+        "Configured local standing policy digest, finite nonnegative counters, shared session/aggregate limits and pending estimates, per-request input/output limits, optional configured provider/model scope, exact one-use irreversible dispatch and atomic provider + policy settlement verified with injected local transport.",
+        "Caller-configured approved status is not owner-authenticated; no real provider calls, universal delegated credentials, external payment, complete attempt limits or independent acceptance. Explicit stopped recovery conservatively charges estimate; late actual response requires separate review."
       ],
       "name": "Standing authorisation",
-      "next_action": "Bind policy activation/revocation to an authenticated owner approval, qualify full limits at actual dispatch and independently reproduce evidence; retain proposed policy status.",
+      "next_action": "Bind policy activation/revocation to authenticated owner evidence, route actual approved transport through atomic bridge, qualify attempt and late reconciliation semantics without charging any real provider now.",
       "outstanding_blockers": [
-        "Approved criteria and independent acceptance pending.",
-        "Bind policy activation/revocation to an authenticated owner approval, qualify full limits at actual dispatch and independently reproduce evidence; retain proposed policy status."
+        "Complete approved criteria and independent acceptance pending.",
+        "Authenticated owner activation/revocation and actual provider transport, per-requirement attempts and late reconciliation workflow require further qualification."
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-121",
-      "reviewed_source_revision": "45bf4844e9e7d9aadb81b97af1fa46dc9136510e77659969075d3f8394b247a5",
+      "reviewed_source_revision": "afb201d8fb9652a962b8c8b0cf42d9b6e1fb6e8807c27a7cbe4f109013c7369c",
       "test_evidence": [
         {
           "path": "harness/tests/test_standing_policy_integrity.py",
@@ -2445,6 +2449,58 @@
         {
           "path": "harness/tests/test_targeted_requirement_slice.py",
           "test": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_malformed_auth_and_replay_do_not_account_or_touch_transport"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_invalid_usage_is_uncertain_and_charged_in_both_ledgers"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_transport_exception_is_conservative_without_private_error"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_closed_session_during_injected_transport_does_not_lose_usage"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_gate_direct_settlement_cannot_bypass_bridge_accounting"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_gate_and_policy_must_share_canonical_root"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_input_output_bound_and_pending_aggregate_refuse_before_transport"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_recovery_explicitly_confirmed_stopped_charges_once"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_exact_output_allowance_refused"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_settlement_failure_rolls_back_both_ledgers_and_recovery_is_exact"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_late_result_after_explicit_recovery_is_not_reported_completed"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_provider_scope_and_input_bound_refuse_pre_dispatch"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_session_and_intent_survive_reopen_with_identical_bound_policy"
         }
       ]
     },
@@ -2785,15 +2841,45 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source implementation and local fixture review; not autonomous Aetherius execution.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Authenticated sessions and cross-device/host recovery remain unqualified.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/standing_policy.py:StandingPolicy.start_session",
+        "harness/standing_policy.py:StandingPolicy.close_session",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge.dispatch",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge.intents"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local configured standing policy session, intent and accounting resume across re-opened store instances. Closed sessions cannot start new work; recovery requires explicit stopped confirmation.",
+        "Not universal persistent UI/chat/remote identity sessions or production crash/host-loss qualification."
+      ],
       "name": "Persistent session management",
+      "next_action": "Qualify actual persisted session lifecycle across supported authenticated runtimes, including process/device restart and owner revocation.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Authenticated sessions and cross-device/host recovery remain unqualified."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-141",
-      "test_evidence": []
+      "reviewed_source_revision": "afb201d8fb9652a962b8c8b0cf42d9b6e1fb6e8807c27a7cbe4f109013c7369c",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_session_and_intent_survive_reopen_with_identical_bound_policy"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_closed_session_during_injected_transport_does_not_lose_usage"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_recovery_explicitly_confirmed_stopped_charges_once"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted harness lineage; Kai-assisted controller implementation, exact-revision tests and evidence mapping; not autonomous Aetherius execution",

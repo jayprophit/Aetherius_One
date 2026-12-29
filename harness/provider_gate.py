@@ -263,10 +263,15 @@ class ProviderGate:
                 "reservation_bound": bound}
 
     def consume(self, auth, project, task, agent, provider, model, system, user, max_output,
-                identity=None, approval=None, tools=None, request_options=None):
+                identity=None, approval=None, tools=None, request_options=None, _bridge_prepare=None):
         if not isinstance(auth, dict):
             raise ProviderGateError("authoritative request authorisation required")
         req, token = auth.get("request_id"), auth.get("token")
+        if not isinstance(req,str) or not isinstance(token,str) or not token:
+            raise ProviderGateError("authoritative request authorisation required")
+        if _bridge_prepare is not None and not callable(_bridge_prepare):
+            raise ProviderGateError("invalid internal bridge callback")
+        candidate_bound=reservation_estimate(system,user,max_output,tools=tools,request_options=request_options)
 
         def _do(d, b, prs):
             r = prs["requests"].get(req)
@@ -290,6 +295,8 @@ class ProviderGate:
             for k, v in actual.items():
                 if r.get(k) != v:
                     raise ProviderGateError("request binding mismatch: %s" % k)
+            if r.get("reservation_bound") is not None and r["reservation_bound"] != candidate_bound:
+                raise ProviderGateError("request reservation bound mismatch")
             if r.get("identity") is not None or identity is not None:
                 if r.get("identity") != identity:
                     raise ProviderGateError("request binding mismatch: identity")
@@ -323,12 +330,30 @@ class ProviderGate:
             r["state"] = "dispatch-ready"
             r["consumed_at"] = time.time()
             _history(r, "dispatch-ready")
+            if _bridge_prepare is not None:
+                # Internal trusted local coordinator only. Policy preflight, intent
+                # creation and irreversible gate dispatch share this transaction.
+                iid=_bridge_prepare(d,b,r)
+                if not isinstance(iid,str) or not iid:
+                    raise ProviderGateError("invalid internal bridge intent")
+                r["bridge_intent_id"]=iid
+                self._mark_dispatched_in(r,req)
             return dict(r)
 
         res = self._tx(_do)
         if "_error" in res:
             raise ProviderGateError(res["_error"])
         return res
+
+    def _mark_dispatched_in(self, r, request_id):
+        now = time.time()
+        r["status"] = "dispatched"
+        r["state"] = "dispatched"
+        r["dispatched_at"] = now
+        r["dispatch_decision"] = {"request_id": request_id, "reservation": r.get("reservation"),
+                                  "payload_digest": r.get("payload_digest"), "at": now,
+                                  "irreversible": True}
+        _history(r, "dispatched")
 
     def dispatch(self, request_id):
         """Synchronised dispatch boundary: re-check stop/cancel/cooldown/reservation immediately before
@@ -356,14 +381,7 @@ class ProviderGate:
                 _history(r, "cancelled")
                 rel = self.budget._release_unused_in(b, prs, r.get("reservation"), reason=err)
                 return {"_error": err, "_released": rel}
-            now = time.time()
-            r["status"] = "dispatched"
-            r["state"] = "dispatched"
-            r["dispatched_at"] = now
-            r["dispatch_decision"] = {"request_id": request_id, "reservation": r.get("reservation"),
-                                      "payload_digest": r.get("payload_digest"), "at": now,
-                                      "irreversible": True}
-            _history(r, "dispatched")
+            self._mark_dispatched_in(r,request_id)
             return dict(r)
 
         res = self._tx(_do)
@@ -384,11 +402,20 @@ class ProviderGate:
         self._validate_prs(d.get("provider_requests") or {})
         return self._validate_settlement_in(d, rid, request_id)
 
-    def settle(self, request_id, usage=None, uncertain=False, evidence=None):
+    def settle(self, request_id, usage=None, uncertain=False, evidence=None, *, _bridge_intent=None, _bridge_settle=None):
         def _do(d, b, prs):
             r = prs["requests"].get(request_id)
             if not r:
                 raise ProviderGateError("request is not dispatched; settlement refused")
+            bridge_id=r.get("bridge_intent_id")
+            if bridge_id is not None:
+                if _bridge_intent != bridge_id or not callable(_bridge_settle):
+                    raise ProviderGateError("bridge-owned settlement requires atomic policy accounting")
+                if r.get("status") == "uncertain" and r.get("reconciliation") is not None:
+                    rec0=dict(r["reconciliation"]); rec0["already_settled"]=True
+                    return rec0
+            elif _bridge_intent is not None or _bridge_settle is not None:
+                raise ProviderGateError("request is not owned by bridge")
             if r.get("status") in ("settled", "verified"):
                 rec0 = dict(r.get("reconciliation") or {})
                 rec0["already_settled"] = True
@@ -422,6 +449,8 @@ class ProviderGate:
                 r["settled_at"] = now
                 _history(r, "settled")
             r["reconciliation"] = rec
+            if bridge_id is not None:
+                _bridge_settle(d,b,r,rec,uncertain)
             if evidence is not None:
                 r["evidence"] = evidence
                 if not uncertain and self._evidence_error(r, request_id, evidence) is None:
