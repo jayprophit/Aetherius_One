@@ -200,14 +200,32 @@ def main():
             zero_out, _ = run("TASK-109D-ZERO", "engineering.test_execute", zero_payload)
             details["zero_test_execution"] = {"classification": zero_out.get("classification"),
                                                "completed": store.get_task("TASK-109D-ZERO")["status"] == "completed"}
-            checks["zero_test_exit_zero_not_accepted"] = (
-                not zero_out.get("ok") and zero_out.get("classification") == "test_count_unconfirmed"
+            # Python 3.12+ exits nonzero for discovery with zero tests; older
+            # versions can exit zero. The real provider receipt is checked below.
+            checks["zero_test_not_accepted"] = (
+                not zero_out.get("ok") and zero_out.get("classification") in ("failed", "test_count_unconfirmed")
                 and not details["zero_test_execution"]["completed"])
+            (ws / "tests" / "skip_only.py").write_text(
+                "import unittest\n"
+                "class SkipOnly(unittest.TestCase):\n"
+                "    @unittest.skip('negative control')\n"
+                "    def test_skip(self): pass\n", encoding="utf-8")
+            skip_payload = {"argv": ["python3", "-m", "unittest", "discover", "-s", "tests",
+                                     "-p", "skip_only.py"],
+                            "timeout_seconds": 60, "include_paths": ["src", "tests"]}
+            skip_out, _ = run("TASK-109D-SKIP", "engineering.test_execute", skip_payload)
+            details["all_skipped_execution"] = {"classification": skip_out.get("classification"),
+                                               "completed": store.get_task("TASK-109D-SKIP")["status"] == "completed"}
+            checks["all_skipped_exit_zero_not_accepted"] = (
+                not skip_out.get("ok") and skip_out.get("classification") == "test_count_unconfirmed"
+                and not details["all_skipped_execution"]["completed"])
+            before_no_scope = http_json(proxy_url + "/health").get("upstream_calls")
             no_scope, _ = run("TASK-109D-NOSCOPE", "engineering.test_execute",
                               {"argv": zero_payload["argv"]})
             checks["no_explicit_input_selection_not_dispatched"] = (
                 not no_scope.get("ok") and no_scope.get("classification") == "invalid_test_request"
-                and store.get_task("TASK-109D-NOSCOPE")["status"] != "completed")
+                and store.get_task("TASK-109D-NOSCOPE")["status"] != "completed"
+                and http_json(proxy_url + "/health").get("upstream_calls") == before_no_scope)
             checkpoint_note = ("after implement and passed isolated tests" if checks["isolated_test_execution_passed"]
                                else "diagnostic snapshot only; isolated test did not pass")
             out, env = run("TASK-109D-007", "engineering.checkpoint",
@@ -264,6 +282,21 @@ def main():
                        "target_project": "Ergynth", "capability": capability, "payload": payload,
                        "trust_token": node_token}
                 return http_json(node_endpoint + "/task", method="POST", body=req)
+            zero_wire = raw_node("native-zero-test-count", "engineering.test_execute", zero_payload)
+            skip_wire = raw_node("native-all-skip-count", "engineering.test_execute", skip_payload)
+            zero_result = zero_wire.get("output", {}).get("result", {})
+            skip_result = skip_wire.get("output", {}).get("result", {})
+            details["zero_test_execution"]["wire_receipt"] = {k: zero_result.get(k) for k in
+                ("status", "exit_code", "executed", "stderr_tail", "argv_sha256")}
+            details["all_skipped_execution"]["wire_receipt"] = {k: skip_result.get(k) for k in
+                ("status", "exit_code", "executed", "stderr_tail", "argv_sha256")}
+            checks["native_zero_test_wire_confirmed"] = (
+                zero_result.get("executed") is True and zero_result.get("exit_code") in (0, 5)
+                and "Ran 0 tests" in (zero_result.get("stderr_tail") or ""))
+            checks["native_all_skipped_wire_exit_zero_confirmed"] = (
+                skip_result.get("executed") is True and skip_result.get("exit_code") == 0
+                and "Ran 1 test" in (skip_result.get("stderr_tail") or "")
+                and "OK (skipped=1)" in (skip_result.get("stderr_tail") or ""))
             r = raw_node("neg-escape", "engineering.source_read", {"path": "../../etc/passwd"})
             checks["path_traversal_refused_via_proxy"] = r.get("output", {}).get("ok") is False and r["output"]["error"]["code"] in ("path_escape", "invalid_path")
             r = raw_node("neg-argv", "engineering.test_execute", {"argv": ["bash", "-c", "id"]})
