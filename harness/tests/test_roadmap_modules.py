@@ -73,7 +73,7 @@ class TestMemoryObservabilityQueueSDK(unittest.TestCase):
             q = queue.DurableQueue(os.path.join(td, "q.json"))
             a = q.enqueue({"job": 1}, client_key="k"); b = q.enqueue({"job": 1}, client_key="k")
             self.assertEqual(a["id"], b["id"])
-            it = q.reserve("w1", lease_seconds=0.01); self.assertEqual(it["id"], a["id"])
+            it = q.reserve("w1", lease_seconds=30); self.assertEqual(it["id"], a["id"])
             q.nack(it["id"], "boom"); self.assertEqual(q.data["items"][a["id"]]["state"], "queued")
             it2 = q.reserve("w2"); q.ack(it2["id"],lease_id=it2["lease_id"]); self.assertEqual(q.stats()["counts"]["done"], 1)
 
