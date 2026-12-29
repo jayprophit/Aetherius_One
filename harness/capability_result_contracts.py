@@ -13,6 +13,12 @@ import re
 from pathlib import PurePosixPath
 
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+READ_MAX_FILES = 500
+READ_MAX_HASH_BYTES = 250000
+TEST_FILE_RE = re.compile(r"(?:test_.*\.py|.*_test\.py|.*\.test\.(?:js|ts|tsx))")
+ENGINEERING_CAPABILITIES = {"engineering." + c for c in (
+    "discover", "source_read", "test_discover", "plan", "work_package",
+    "implement", "test_execute", "checkpoint", "verify")}
 PLAN_ROLES = ["requirements_analyst", "backend_engineer", "test_engineer", "independent_reviewer"]
 EXEC_FAIL_STATUSES = ("isolation_unavailable", "execution_unavailable", "timeout", "failed",
                       "sandbox_limit_exceeded", "error")
@@ -34,7 +40,7 @@ def _hex_ok(value):
 def _safe_path(value):
     # Require unambiguous, canonical workspace-relative identities.
     return (isinstance(value, str) and bool(value) and "\x00" not in value
-            and "\\" not in value and not value.startswith("/")
+            and "\\" not in value and not value.startswith("/") and not re.match(r"^[A-Za-z]:", value)
             and all(part not in ("", ".", "..") for part in value.split("/"))
             and PurePosixPath(value).as_posix() == value)
 
@@ -132,12 +138,25 @@ def validate_capability_result(capability, envelope, payload=None):
         return True, "completed", ""
 
     if capability == "engineering.discover":
-        if not isinstance(result.get("files"), list) or type(result.get("count")) is not int:
-            return _fail("malformed_capability_result", "discover files/count missing")
-        if result["count"] != len(result["files"]):
-            return _fail("malformed_capability_result", "discover count does not match files length")
-        if not _digest_ok(result.get("tree_digest")):
-            return _fail("malformed_capability_result", "tree_digest malformed")
+        files, count, truncated = result.get("files"), result.get("count"), result.get("truncated")
+        limit = payload.get("max_files", 200)
+        if (not isinstance(files, list) or type(count) is not int or count != len(files)
+                or type(limit) is not int or not 1 <= limit <= READ_MAX_FILES or count > limit
+                or type(truncated) is not bool or (truncated and count != limit)):
+            return _fail("discovery_identity_mismatch", "discovery count, limit, or truncation is invalid")
+        seen, material = set(), []
+        for row in files:
+            if not isinstance(row, dict) or not _safe_path(row.get("path")):
+                return _fail("discovery_identity_mismatch", "malformed or unsafe discovered path")
+            path, size, sha = row["path"], row.get("bytes"), row.get("sha256")
+            if (path in seen or type(size) is not int or size < 0 or "sha256" not in row
+                    or (size <= READ_MAX_HASH_BYTES and not _hex_ok(sha))
+                    or (size > READ_MAX_HASH_BYTES and sha is not None)):
+                return _fail("discovery_identity_mismatch", "duplicate path or invalid file metadata")
+            seen.add(path)
+            material.append([path, size, sha])
+        if result.get("tree_digest") != _canon_sha(material):
+            return _fail("content_digest_mismatch", "tree_digest does not bind reported inventory")
         return True, "completed", ""
 
     if capability == "engineering.source_read":
@@ -159,28 +178,69 @@ def validate_capability_result(capability, envelope, payload=None):
         return True, "completed", ""
 
     if capability == "engineering.test_discover":
-        if not isinstance(result.get("tests"), list) or type(result.get("count")) is not int:
-            return _fail("malformed_capability_result", "tests/count missing")
-        if result["count"] != len(result["tests"]):
-            return _fail("malformed_capability_result", "test_discover count does not match tests length")
+        tests, count = result.get("tests"), result.get("count")
+        if (not isinstance(tests, list) or type(count) is not int or count != len(tests)
+                or count > READ_MAX_FILES or type(result.get("truncated")) is not bool
+                or not all(_safe_path(p) and TEST_FILE_RE.fullmatch(PurePosixPath(p).name) for p in tests)
+                or len(set(tests)) != count):
+            return _fail("discovery_identity_mismatch", "invalid, unsafe, or duplicate test discovery")
+        if result.get("tests_digest") != _canon_sha(tests):
+            return _fail("content_digest_mismatch", "tests_digest does not bind reported test inventory")
         return True, "completed", ""
 
     if capability == "engineering.plan":
         plan = result.get("plan")
         if not isinstance(plan, dict) or not isinstance(plan.get("steps"), list):
             return _fail("malformed_capability_result", "plan structure missing")
-        roles = [s.get("role") for s in plan["steps"] if isinstance(s, dict)]
-        if roles != PLAN_ROLES:
-            return _fail("malformed_capability_result", "plan roles mismatch: %r" % (roles,))
-        if not _digest_ok(result.get("plan_digest")) or result["plan_digest"] != _canon_sha(plan):
+        goal, criteria, steps = payload.get("goal"), payload.get("acceptance_criteria"), plan["steps"]
+        if (not isinstance(goal, str) or not 10 <= len(goal) <= 2000
+                or not isinstance(criteria, list) or not criteria
+                or not all(isinstance(c, str) and c for c in criteria)
+                or plan.get("goal") != goal or plan.get("acceptance_criteria") != criteria):
+            return _fail("plan_identity_mismatch", "plan goal/criteria not bound to explicit request")
+        if len(steps) != len(PLAN_ROLES):
+            return _fail("malformed_capability_result", "plan step count mismatch")
+        for i, (step, role) in enumerate(zip(steps, PLAN_ROLES)):
+            if (not isinstance(step, dict) or type(step.get("idx")) is not int or step["idx"] != i
+                    or step.get("role") != role or not isinstance(step.get("action"), str)
+                    or not step["action"].strip() or not isinstance(step.get("depends_on"), list)
+                    or not all(type(dep) is int for dep in step["depends_on"])
+                    or step["depends_on"] != ([] if i == 0 else [i - 1])):
+                return _fail("plan_identity_mismatch", "plan role, action, or dependency order mismatch")
+        if result.get("plan_digest") != _canon_sha(plan):
             return _fail("content_digest_mismatch", "plan_digest does not match canonical plan content")
         return True, "completed", ""
 
     if capability == "engineering.work_package":
-        if not isinstance(result.get("work_package_id"), str) or not result["work_package_id"].startswith("wp_"):
-            return _fail("malformed_capability_result", "work_package_id missing")
-        if not _digest_ok(result.get("work_package_digest")):
-            return _fail("malformed_capability_result", "work_package_digest malformed")
+        package = result.get("work_package")
+        if not isinstance(package, dict):
+            return _fail("malformed_capability_result", "embedded work package missing")
+        goal, paths, caps = payload.get("goal"), payload.get("allowed_paths"), payload.get("capabilities")
+        criteria, budget = payload.get("acceptance_criteria"), payload.get("budget", {})
+        deadline, base = payload.get("deadline_seconds", 600), payload.get("base_commit", "")
+        if (not all(isinstance(payload.get(key), str) and payload[key] for key in ("task_id", "requirement_id", "repository"))
+                or not isinstance(goal, str) or not 10 <= len(goal) <= 4000
+                or not isinstance(paths, list) or not paths or not all(_safe_path(p) for p in paths)
+                or not isinstance(caps, list) or not caps
+                or not all(isinstance(c, str) and c in ENGINEERING_CAPABILITIES for c in caps)
+                or not isinstance(criteria, list) or not criteria or not all(isinstance(c, str) and c for c in criteria)
+                or not isinstance(base, str) or (base and not re.fullmatch(r"[0-9a-f]{7,64}", base))
+                or not isinstance(budget, dict) or type(budget.get("max_steps", 10)) is not int
+                or not 1 <= budget.get("max_steps", 10) <= 50
+                or type(deadline) is not int or not 1 <= deadline <= 3600):
+            return _fail("work_package_identity_mismatch", "explicit bounded work package request required")
+        expected = {"task_id": payload["task_id"], "requirement_id": payload["requirement_id"],
+                    "goal": goal, "repository": payload["repository"], "base_commit": base,
+                    "allowed_paths": sorted(set(paths)), "acceptance_criteria": list(criteria),
+                    "capabilities": sorted(set(caps)), "budget": {"max_steps": budget.get("max_steps", 10)},
+                    "deadline_seconds": deadline, "source_runtime": "Ergynth",
+                    "protocol_version": "ergynth.engineering-capability/v1"}
+        expected_digest = _canon_sha(expected)
+        if _canon_sha(package) != expected_digest:
+            return _fail("work_package_identity_mismatch", "package content differs from canonical request")
+        if (result.get("work_package_digest") != expected_digest
+                or result.get("work_package_id") != "wp_" + expected_digest[7:23]):
+            return _fail("content_digest_mismatch", "work package digest or derived id mismatch")
         return True, "completed", ""
 
     if capability == "engineering.implement":

@@ -6,6 +6,7 @@ on:
       - harness/federation_orchestration.py
       - harness/capability_result_contracts.py
       - harness/tests/test_capability_result_binding.py
+      - harness/tests/test_capability_read_contracts.py
       - harness/tests/test_scheduler_federation_adapter.py
       - tools/stage109_hive_node.py
       - tools/qualify_stage109d_engineering.py
@@ -15,6 +16,7 @@ on:
       - harness/federation_orchestration.py
       - harness/capability_result_contracts.py
       - harness/tests/test_capability_result_binding.py
+      - harness/tests/test_capability_read_contracts.py
       - harness/tests/test_scheduler_federation_adapter.py
       - tools/stage109_hive_node.py
       - tools/qualify_stage109d_engineering.py
@@ -61,7 +63,7 @@ jobs:
           sudo apt-get install -y -qq bubblewrap
           bwrap --version || true
       - name: Federation orchestration unit tests
-        run: python3 -m unittest harness.tests.test_federation_orchestration harness.tests.test_scheduler_federation_adapter harness.tests.test_capability_result_binding -v
+        run: python3 -m unittest harness.tests.test_federation_orchestration harness.tests.test_scheduler_federation_adapter harness.tests.test_capability_result_binding harness.tests.test_capability_read_contracts -v
       - name: Live four-component federation qualification through the Agent-Bridge proxy
         env:
           STAGE109_ERGINTH_DIR: /tmp/ergynth
