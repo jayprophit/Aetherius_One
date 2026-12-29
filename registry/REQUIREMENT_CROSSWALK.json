@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 72,
+    "evidence_mapped": 74,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 548
+    "unmapped_or_unverified": 546
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -2750,15 +2750,109 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Independently qualify live approved provider catalog, economic evidence, persistent quota and authenticated local/remote adapters. No new paid route or live call implied.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/providers.py:ProviderRegistry.candidates",
+        "harness/providers.py:ProviderRegistry.mark_quota",
+        "harness/llm.py:route_and_call",
+        "harness/llm.py:chat"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local declared subscription/free/local selection, unknown/inconsistent economic route refusal, typed inputs, immutable descriptors, cooldown expiry, exact gate admission and injected transport outcome tests.",
+        "No live pricing/provider verification, local backend transport, arbitrary model integration, cross-device quota persistence or universal API qualification. Explicit quota-only fallback is scoped to the injected HTTP fixture."
+      ],
       "name": "Universal model routing",
+      "next_action": "Independently qualify live approved provider catalog, economic evidence, persistent quota and authenticated local/remote adapters. No new paid route or live call implied.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Independently qualify live approved provider catalog, economic evidence, persistent quota and authenticated local/remote adapters. No new paid route or live call implied."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-137",
-      "test_evidence": []
+      "reviewed_source_revision": "d91322850f58272c6662777f6ddbdd91460e5b7509946bdebdedf1e50cae0075",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_explicit_empty_registry_does_not_restore_defaults"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_default_and_configured_snapshots_are_detached"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_available_and_configuration_results_are_detached"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_economic_identity_cannot_be_reclassified"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_unregistered_provider_is_never_selected_as_free"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_malformed_policy_and_capability_inputs_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_duplicate_provider_id_and_malformed_descriptors_refused"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_clock_default_and_cooldown_expiry_monotonic"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_declared_capabilities_and_model_name_bounds"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_no_injected_transport_never_reserves"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_ambiguous_callback_failure_never_retries_other_provider"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_missing_or_invalid_usage_never_succeeds_or_falls_back"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_malformed_result_and_non_success_status_refuse"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_explicit_quota_fallback_and_model_labels"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_prior_contradictory_settlement_cannot_return_success"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_reported_overrun_is_charged_without_returning_success"
+        },
+        {
+          "path": "harness/tests/test_llm.py",
+          "test": "TestLLM.test_primary_route_uses_go_and_sends_session_header"
+        },
+        {
+          "path": "harness/tests/test_llm.py",
+          "test": "TestLLM.test_advanced_uses_pro_model"
+        },
+        {
+          "path": "harness/tests/test_llm.py",
+          "test": "TestLLM.test_quota_falls_back_to_free_only"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
@@ -2799,15 +2893,46 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "blocker": "Complete approved criteria and independent acceptance pending.; Specify and independently qualify real authenticated capability negotiation with versioned descriptors, incompatible requests and provider evidence.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/providers.py:ProviderRegistry.candidates",
+        "harness/providers.py:ProviderRegistry.configure"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local requested capability matching against validated declared provider metadata and configured model choice. No actual external model capability discovery, handshake, multimodal negotiation or verified compatibility."
+      ],
       "name": "Model capability negotiation",
+      "next_action": "Specify and independently qualify real authenticated capability negotiation with versioned descriptors, incompatible requests and provider evidence.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Specify and independently qualify real authenticated capability negotiation with versioned descriptors, incompatible requests and provider evidence."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-139",
-      "test_evidence": []
+      "reviewed_source_revision": "d91322850f58272c6662777f6ddbdd91460e5b7509946bdebdedf1e50cae0075",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_declared_capabilities_and_model_name_bounds"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_malformed_policy_and_capability_inputs_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_default_and_configured_snapshots_are_detached"
+        },
+        {
+          "path": "harness/tests/test_harness.py",
+          "test": "TestProviders.test_advanced_tier_model"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",

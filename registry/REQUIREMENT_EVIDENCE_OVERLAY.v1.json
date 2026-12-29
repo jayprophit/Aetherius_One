@@ -1100,6 +1100,155 @@
           "test": "ProviderPolicyBoundaryTests.test_recovery_explicitly_confirmed_stopped_charges_once"
         }
       ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "bc0316c236b14fadd40eeba34dc8547dd69964c6326e6dac7a107369ac2f2424",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/providers.py:ProviderRegistry.candidates",
+        "harness/providers.py:ProviderRegistry.mark_quota",
+        "harness/llm.py:route_and_call",
+        "harness/llm.py:chat"
+      ],
+      "known_limitations": [
+        "Local declared subscription/free/local selection, unknown/inconsistent economic route refusal, typed inputs, immutable descriptors, cooldown expiry, exact gate admission and injected transport outcome tests.",
+        "No live pricing/provider verification, local backend transport, arbitrary model integration, cross-device quota persistence or universal API qualification. Explicit quota-only fallback is scoped to the injected HTTP fixture."
+      ],
+      "next_action": "Independently qualify live approved provider catalog, economic evidence, persistent quota and authenticated local/remote adapters. No new paid route or live call implied.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Independently qualify live approved provider catalog, economic evidence, persistent quota and authenticated local/remote adapters. No new paid route or live call implied."
+      ],
+      "requirement_id": "INF-137",
+      "reviewed_source_revision": "d91322850f58272c6662777f6ddbdd91460e5b7509946bdebdedf1e50cae0075",
+      "source_files_sha256": {
+        "harness/llm.py": "8d3115d4afa12fee5977c824495178443a679e72efe3b2a54ffb6e6d163977a0",
+        "harness/providers.py": "2d54b167cead22176cedc75d8440df995a58e59629e5519f16f3d6d3672f39c6",
+        "harness/tests/test_llm.py": "6bc2ce42ed0789e729c9d3cace82a7c62f96856dafabbccd677174ac85d21dbf",
+        "harness/tests/test_llm_transport_boundary.py": "3a5fe41f8b01cf3843b426aa8c4e690bb62c4d4b5fcca8e5557384577342be0f",
+        "harness/tests/test_provider_registry_boundary.py": "4bf0c5528f1e2ea403b26e75a3398fb1d3d8e7adac3c26f1ef743fafc7a0bfa1"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_explicit_empty_registry_does_not_restore_defaults"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_default_and_configured_snapshots_are_detached"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_available_and_configuration_results_are_detached"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_economic_identity_cannot_be_reclassified"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_unregistered_provider_is_never_selected_as_free"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_malformed_policy_and_capability_inputs_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_duplicate_provider_id_and_malformed_descriptors_refused"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_clock_default_and_cooldown_expiry_monotonic"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_declared_capabilities_and_model_name_bounds"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_no_injected_transport_never_reserves"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_ambiguous_callback_failure_never_retries_other_provider"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_missing_or_invalid_usage_never_succeeds_or_falls_back"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_malformed_result_and_non_success_status_refuse"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_explicit_quota_fallback_and_model_labels"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_prior_contradictory_settlement_cannot_return_success"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_reported_overrun_is_charged_without_returning_success"
+        },
+        {
+          "path": "harness/tests/test_llm.py",
+          "test": "TestLLM.test_primary_route_uses_go_and_sends_session_header"
+        },
+        {
+          "path": "harness/tests/test_llm.py",
+          "test": "TestLLM.test_advanced_uses_pro_model"
+        },
+        {
+          "path": "harness/tests/test_llm.py",
+          "test": "TestLLM.test_quota_falls_back_to_free_only"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "d293cd4acaf877521a9784dae46c5c5b6a1a07c80217f64320bc7ca4706e582a",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/providers.py:ProviderRegistry.candidates",
+        "harness/providers.py:ProviderRegistry.configure"
+      ],
+      "known_limitations": [
+        "Local requested capability matching against validated declared provider metadata and configured model choice. No actual external model capability discovery, handshake, multimodal negotiation or verified compatibility."
+      ],
+      "next_action": "Specify and independently qualify real authenticated capability negotiation with versioned descriptors, incompatible requests and provider evidence.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Specify and independently qualify real authenticated capability negotiation with versioned descriptors, incompatible requests and provider evidence."
+      ],
+      "requirement_id": "INF-139",
+      "reviewed_source_revision": "d91322850f58272c6662777f6ddbdd91460e5b7509946bdebdedf1e50cae0075",
+      "source_files_sha256": {
+        "harness/providers.py": "2d54b167cead22176cedc75d8440df995a58e59629e5519f16f3d6d3672f39c6",
+        "harness/tests/test_harness.py": "be25bca4af2251a96724d9e953af647a3545c96d5d42da7df47cf142c1123018",
+        "harness/tests/test_provider_registry_boundary.py": "4bf0c5528f1e2ea403b26e75a3398fb1d3d8e7adac3c26f1ef743fafc7a0bfa1"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_declared_capabilities_and_model_name_bounds"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_malformed_policy_and_capability_inputs_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_default_and_configured_snapshots_are_detached"
+        },
+        {
+          "path": "harness/tests/test_harness.py",
+          "test": "TestProviders.test_advanced_tier_model"
+        }
+      ]
     }
   ],
   "schema": "aetherius.requirement-evidence-overlay/v1"
