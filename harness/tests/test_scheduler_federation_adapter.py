@@ -295,6 +295,51 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(len(completed), state["actions_used"])
         self.assertGreaterEqual(state["actions_used"], 1)
 
+    def test_direct_orchestrator_refuses_unexecuted_test_result(self):
+        self.store.register_task(task("TASK-DIRECT-T", "engineering.test_execute",payload={"argv":["x"]}),session="s")
+        self.store.register_task(task("TASK-DIRECT-DEP",deps=["TASK-DIRECT-T"]),session="s")
+        self.node.test_execute_status="isolation_unavailable"
+        outcome=self.orch.dispatch_next_eligible(capability="engineering.test_execute")
+        self.assertFalse(outcome["ok"])
+        self.assertEqual(outcome["classification"],"isolation_unavailable")
+        self.assertNotEqual(self.store.get_task("TASK-DIRECT-T")["status"],"completed")
+        self.assertNotIn("TASK-DIRECT-DEP",[t["task_id"] for t in self.store.eligible_tasks(session="scheduler-federated")])
+
+    def test_direct_orchestrator_refuses_wrong_checkpoint_task(self):
+        payload={"checkpoint_id":"cp_fixture_1","expected_task_id":"TASK-CHK"}
+        self.store.register_task(task("TASK-DIRECT-V","engineering.verify",payload=payload),session="s")
+        self.node.verify_wrong_task="task_mismatch"
+        outcome=self.orch.dispatch_next_eligible(capability="engineering.verify")
+        self.assertFalse(outcome["ok"])
+        self.assertEqual(outcome["classification"],"checkpoint_identity_mismatch")
+        self.assertNotEqual(self.store.get_task("TASK-DIRECT-V")["status"],"completed")
+
+    def test_direct_late_result_cannot_complete_or_release_new_same_session_lease(self):
+        self.store.register_task(task("TASK-DIRECT-LATE","engineering.discover"),session="s")
+        original=self.orch.client.delegate
+        holder={}
+        def late(*args,**kwargs):
+            response=original(*args,**kwargs)
+            time.sleep(0.08)
+            self.store.recover_expired_leases(now=time.time(),session="recovery")
+            lease=self.store.acquire_lease("TASK-DIRECT-LATE",session=self.orch.session,lease_seconds=60)
+            holder["lease_id"]=lease["lease"]["lease_id"]
+            return response
+        self.orch.client.delegate=late
+        outcome=self.orch.dispatch_task("TASK-DIRECT-LATE",capability="engineering.discover",
+                                        payload={"max_files":5},verify=dict(VERIFY),lease_seconds=0.04)
+        self.assertFalse(outcome["ok"])
+        self.assertEqual(outcome["classification"],"lease_expired")
+        current=self.store.get_task("TASK-DIRECT-LATE")
+        self.assertEqual(current["lease"]["lease_id"],holder["lease_id"])
+        self.assertFalse(Path(self.orch._evidence_path("TASK-DIRECT-LATE")).exists())
+
+    def test_direct_orchestrator_accepts_contract_valid_execution(self):
+        self.store.register_task(task("TASK-DIRECT-OK","engineering.test_execute",payload={"argv":["x"]}),session="s")
+        outcome=self.orch.dispatch_next_eligible(capability="engineering.test_execute")
+        self.assertTrue(outcome["ok"])
+        self.assertEqual(self.store.get_task("TASK-DIRECT-OK")["status"],"completed")
+
     def test_f011_isolation_unavailable_never_completes_or_releases_dependent(self):
         self.store.register_task(task("TASK-SF-T", "engineering.test_execute", payload={"argv": ["x"]}), session="s")
         self.store.register_task(task("TASK-SF-DEP", "engineering.discover", deps=["TASK-SF-T"]), session="s")
