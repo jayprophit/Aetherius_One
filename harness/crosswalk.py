@@ -4,8 +4,10 @@ not proof that the entire requirement is implemented or operational."""
 import json, os, re, sys
 if __package__:
     from .evidence_paths import implementation_reference_valid, test_reference_valid
+    from . import crosswalk_evolution
 else:  # supported direct invocation: python3 harness/crosswalk.py --check .
     from evidence_paths import implementation_reference_valid, test_reference_valid
+    import crosswalk_evolution
 
 REVIEWED = "7e3ef72788e2dafab1190c7a94ec0c143bb1d61e"
 CURRENT_REVIEWED = "b4fe4f2c192ff6b10343c6c3b7c6a15bb36eb1f4"
@@ -233,6 +235,9 @@ EVIDENCE.extend([
 ])
 
 def merge(root):
+    if os.path.isfile(os.path.join(root, crosswalk_evolution.OVERLAY_PATH)):
+        # The historical EVIDENCE table must not erase explicit later mappings.
+        return crosswalk_evolution.materialize(root)
     p = os.path.join(root, "registry", "REQUIREMENT_CROSSWALK.json")
     d = json.load(open(p, encoding="utf-8"))
     by = {r["requirement_id"]: r for r in d["requirements"]}
@@ -277,6 +282,11 @@ def merge(root):
 def verify(root="."):
     """CI guard (PI-005): mapped evidence paths/tests must exist; unmapped records must stay explicit."""
     reasons = []
+    if os.path.isfile(os.path.join(root, crosswalk_evolution.BASELINE_PATH)) or os.path.exists(os.path.join(root, crosswalk_evolution.OVERLAY_PATH)):
+        try:
+            crosswalk_evolution.verify(root)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            reasons.append("crosswalk evolution integrity: " + str(exc))
     try:
         d = json.load(open(os.path.join(root, "registry", "REQUIREMENT_CROSSWALK.json"), encoding="utf-8"))
     except Exception as e:
