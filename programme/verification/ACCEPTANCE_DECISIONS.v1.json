@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-decisions/v1",
- "generated_at": "2026-12-29T18:42:22Z",
+ "generated_at": "2026-12-29T18:53:53Z",
  "packets_schema": "aetherius.acceptance-review-packets/v1",
  "reports_registry": [
   {
@@ -301,19 +301,19 @@
  "summary": {
   "requirements_with_criteria": 47,
   "decisions_recorded": 46,
-  "accepted": 35,
+  "accepted": 34,
   "accepted_with_conditions": 0,
   "returned_for_remediation": 0,
   "rejected": 0,
-  "awaiting_reviewer": 12,
-  "stale_decisions": 11,
+  "awaiting_reviewer": 13,
+  "stale_decisions": 12,
   "superseded_decisions": 0,
   "invalid_decisions": 0,
-  "active_accepted": 35,
+  "active_accepted": 34,
   "historical_accepted_decisions": 46,
   "decision_states": {
-   "current": 35,
-   "stale": 11
+   "current": 34,
+   "stale": 12
   },
   "requirements_total_population": 620
  },
@@ -607,8 +607,8 @@
   {
    "requirement_id": "INF-133",
    "decision": "accepted",
-   "state": "current",
-   "active": true,
+   "state": "stale",
+   "active": false,
    "assurance_level": "L3",
    "reviewer": "pi-stage67-batch-a-reviewer",
    "report": "ACCEPTANCE_CHECKS_52029397537.json",
@@ -839,6 +839,7 @@
    "INF-069: bound file harness/capability_registry.py changed since review \u2014 re-review required",
    "INF-084: bound file harness/capability_registry.py changed since review \u2014 re-review required",
    "INF-120: bound file harness/capability_registry.py changed since review \u2014 re-review required",
+   "INF-133: bound file harness/agent_runtime.py changed since review \u2014 re-review required",
    "INF-138: bound file harness/llm.py changed since review \u2014 re-review required",
    "INF-138: bound file harness/providers.py changed since review \u2014 re-review required",
    "INF-176: bound file harness/crosswalk.py changed since review \u2014 re-review required",

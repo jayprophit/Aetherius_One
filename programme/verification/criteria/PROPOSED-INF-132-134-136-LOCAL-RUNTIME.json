@@ -1,0 +1,28 @@
+{
+  "schema": "aetherius.requirement-criteria-proposals/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "requirements": [
+    {
+      "requirement_id": "INF-132",
+      "criteria": [
+        "Native Python loop with injected trusted model/tool callables, finite bounded usage, explicit tool permission, complete call-batch preflight, structured callback errors and deterministic local expected-error evaluation.",
+        "Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution."
+      ]
+    },
+    {
+      "requirement_id": "INF-134",
+      "criteria": [
+        "Local structured message history maintained across injected steps with context-size and token bounds, detached model snapshots and stop on context overflow.",
+        "Specify versioned context management including authorised retrieval, compression fidelity, context accounting and independent large-workload qualification."
+      ]
+    },
+    {
+      "requirement_id": "INF-136",
+      "criteria": [
+        "Logical per-run context and traces, defensive model/callable arguments and digest-only tool trace metadata on local fixtures.",
+        "Qualify actual isolated context across host/process/tenant boundaries with synthetic negative access fixtures and independent verification."
+      ]
+    }
+  ],
+  "note": "Local runtime fixture scope only. Historical INF133 mapping remains unchanged; no independent acceptance, OS sandbox or external model execution."
+}
