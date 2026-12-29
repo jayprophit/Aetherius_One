@@ -9,10 +9,17 @@ class UnifiedAuditTests(unittest.TestCase):
     def test_real_repo_counts_match_authoritative_registries(self):
         r = audit.audit(ROOT)
         o = r["original_requirements"]
-        self.assertEqual(o["total"], 620); self.assertEqual(o["accepted"], 46)
-        self.assertEqual(o["criteria_mapped"], 47); self.assertEqual(o["evidence_mapped"], 47)
-        self.assertEqual(o["unmapped_or_unverified"], 573)
-        self.assertAlmostEqual(o["accepted_percent"], 7.42, places=2)
+        register = json.loads((ROOT / "programme/verification/ACCEPTANCE_DECISIONS.v1.json").read_text())
+        crosswalk = json.loads((ROOT / "registry/REQUIREMENT_CROSSWALK.json").read_text())
+        active = [d for d in register["decisions"] if d["state"] == "current"
+                  and d["active"] and d["decision"] in ("accepted", "accepted_with_conditions")]
+        mapped = sum(bool(r.get("implementation_evidence")) for r in crosswalk["requirements"])
+        self.assertEqual(o["total"], 620)
+        self.assertEqual(o["accepted"], len(active))
+        self.assertEqual(o["criteria_mapped"], register["summary"]["requirements_with_criteria"])
+        self.assertEqual(o["evidence_mapped"], mapped)
+        self.assertEqual(o["unmapped_or_unverified"], 620 - mapped)
+        self.assertEqual(o["accepted_percent"], round(100 * len(active) / 620, 2))
         t = r["registered_tasks"]
         self.assertEqual(t["total"], 173); self.assertEqual(t["completed"], 14); self.assertEqual(t["remaining"], 159)
         self.assertEqual(t["by_project"]["Aetherius-OS"]["total"], 56)

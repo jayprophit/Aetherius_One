@@ -18,6 +18,16 @@ on:
       - harness/ternary.py
       - harness/compute_reference.py
       - .github/workflows/independent-acceptance.yml
+  pull_request:
+    paths:
+      - registry/REQUIREMENT_CROSSWALK.json
+      - tools/independent_acceptance.py
+      - harness/tests/**
+      - harness/ternary.py
+      - harness/compute_reference.py
+      - .github/workflows/independent-acceptance.yml
+permissions:
+  contents: read
 jobs:
   acceptance-checks:
     runs-on: ubuntu-latest
@@ -26,10 +36,17 @@ jobs:
       AETHERIUS_TS_DEPS_READY: "1"
     steps:
       - name: Materialize exact-commit archive
+        shell: bash
+        env:
+          REQUESTED_COMMIT: ${{ inputs.commit }}
         run: |
-          set -eu
-          SHA="${{ inputs.commit }}"
-          if [ -z "$SHA" ]; then SHA="${{ github.sha }}"; fi
+          set -euo pipefail
+          SHA="$REQUESTED_COMMIT"
+          if [ -z "$SHA" ]; then SHA="$GITHUB_SHA"; fi
+          if ! [[ "$SHA" =~ ^([a-f0-9]{40}|[a-f0-9]{64})$ ]]; then
+            echo "Expected an exact full Git commit SHA" >&2
+            exit 2
+          fi
           echo "ASSESSED_COMMIT=$SHA" >> "$GITHUB_ENV"
           curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/tarball/$SHA" -o repo.tar.gz
@@ -41,12 +58,18 @@ jobs:
           node-version: '22'
       - name: Install TypeScript test runtime for cited TS evidence
         run: npm install --no-save --no-package-lock tsx@4 @earendil-works/pi-ai@0.74.2
+      - name: Exercise acceptance-runner negative controls
+        run: python3 -m unittest harness.tests.test_independent_acceptance_runner -v
       - name: Run cited-test acceptance checks
+        shell: bash
         run: |
           set +e
+          set -o pipefail
           mkdir -p dist
           python3 tools/independent_acceptance.py --commit "$ASSESSED_COMMIT" --out dist/independent-acceptance-report.json | tee dist/acceptance-summary.txt
-          RC=${PIPESTATUS[0]}
+          PIPE_RESULTS=("${PIPESTATUS[@]}")
+          RC="${PIPE_RESULTS[0]}"
+          if [ "${PIPE_RESULTS[1]}" -ne 0 ]; then RC="${PIPE_RESULTS[1]}"; fi
           echo "ACCEPTANCE_RC=$RC" >> "$GITHUB_ENV"
           {
             echo "### Acceptance checks (automated, clean runner)"
@@ -65,4 +88,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: independent-acceptance-report
-          path: dist/independent-acceptance-report.json
+          path: |
+            dist/independent-acceptance-report.json
+            dist/acceptance-summary.txt
+          if-no-files-found: error

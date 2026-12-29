@@ -1,6 +1,6 @@
 {
  "schema": "aetherius.acceptance-decisions/v1",
- "generated_at": "2026-12-27T14:34:11Z",
+ "generated_at": "2026-12-29T17:37:45Z",
  "packets_schema": "aetherius.acceptance-review-packets/v1",
  "reports_registry": [
   {
@@ -301,18 +301,19 @@
  "summary": {
   "requirements_with_criteria": 47,
   "decisions_recorded": 46,
-  "accepted": 46,
+  "accepted": 45,
   "accepted_with_conditions": 0,
   "returned_for_remediation": 0,
   "rejected": 0,
-  "awaiting_reviewer": 1,
-  "stale_decisions": 0,
+  "awaiting_reviewer": 2,
+  "stale_decisions": 1,
   "superseded_decisions": 0,
   "invalid_decisions": 0,
-  "active_accepted": 46,
+  "active_accepted": 45,
   "historical_accepted_decisions": 46,
   "decision_states": {
-   "current": 46
+   "current": 45,
+   "stale": 1
   },
   "requirements_total_population": 620
  },
@@ -353,8 +354,8 @@
   {
    "requirement_id": "INF-004",
    "decision": "accepted",
-   "state": "current",
-   "active": true,
+   "state": "stale",
+   "active": false,
    "assurance_level": "L3",
    "reviewer": "pi-stage73-governed-reviewer",
    "report": "ACCEPTANCE_CHECKS_52088933010.json",
@@ -826,7 +827,9 @@
  ],
  "validation": {
   "problems": [],
-  "stale": [],
+  "stale": [
+   "INF-004: bound file .github/workflows/independent-acceptance.yml changed since review \u2014 re-review required"
+  ],
   "valid": true
  }
 }
