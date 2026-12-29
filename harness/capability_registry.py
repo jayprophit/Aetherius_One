@@ -11,11 +11,13 @@ existing authoritative executors/backends (no duplicate orchestration authority)
 from __future__ import annotations
 
 import copy
+import json
 import time
 
 SCHEMA = "aetherius.capability-registry/v1"
 SECURITY_CLASSES = {"trusted_local", "untrusted_generated", "remote_isolated", "read_only_external"}
 STATUSES = {"available", "implemented", "experimental", "requires_remote", "pending"}
+UNAVAILABLE_STATUSES = {"pending", "requires_remote"}
 
 
 class CapabilityError(ValueError):
@@ -39,9 +41,12 @@ class CapabilityRegistry:
         self._audit = []
         self._registration_authority = registration_authority
 
-    def register(self, descriptor: dict, registrar=None) -> dict:
+    def _require_registration_authority(self, registrar):
         if self._registration_authority is None or registrar is not self._registration_authority:
-            raise CapabilityError("unauthorised tool registration: valid registration authority required")
+            raise CapabilityError("unauthorised registry mutation: valid registration authority required")
+
+    def register(self, descriptor: dict, registrar=None) -> dict:
+        self._require_registration_authority(registrar)
         audit_entry = {"at": __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime()),
                        "tool": descriptor.get("name") if isinstance(descriptor, dict) else None,
                        "authorised": True}
@@ -56,37 +61,48 @@ class CapabilityRegistry:
         name = descriptor["name"]
         if not isinstance(name, str) or not name or name in self._tools:
             raise CapabilityError(f"invalid or duplicate tool name: {name!r}")
-        if not isinstance(descriptor["capabilities"], list) or not descriptor["capabilities"]:
-            raise CapabilityError("capabilities must be a non-empty list")
-        if descriptor["security_classification"] not in SECURITY_CLASSES:
+        if (not isinstance(descriptor["capabilities"], list) or not descriptor["capabilities"]
+                or not all(isinstance(x, str) and x.strip() for x in descriptor["capabilities"])):
+            raise CapabilityError("capabilities must be a non-empty string list")
+        if not isinstance(descriptor["security_classification"], str) or descriptor["security_classification"] not in SECURITY_CLASSES:
             raise CapabilityError("invalid security_classification")
-        if descriptor["status"] not in STATUSES:
+        if not isinstance(descriptor["status"], str) or descriptor["status"] not in STATUSES:
             raise CapabilityError("invalid status")
-        if not isinstance(descriptor["environments"], list) or not descriptor["environments"]:
-            raise CapabilityError("environments must be a non-empty list")
+        if (not isinstance(descriptor["environments"], list) or not descriptor["environments"]
+                or not all(isinstance(x, str) and x.strip() for x in descriptor["environments"])):
+            raise CapabilityError("environments must be a non-empty string list")
         if not isinstance(descriptor["input_schema"], dict):
             raise CapabilityError("input_schema must be an object")
         perms = descriptor["required_permissions"]
-        if not isinstance(perms, list) or not isinstance(descriptor["evidence_requirements"], list):
-            raise CapabilityError("permissions and evidence_requirements must be lists")
+        if (not isinstance(perms, list) or not isinstance(descriptor["evidence_requirements"], list)
+                or not all(isinstance(x, str) and x.strip() for x in descriptor["evidence_requirements"])):
+            raise CapabilityError("permissions and evidence_requirements must be lists of strings")
+        if not all(isinstance(descriptor[k], str) and descriptor[k].strip() for k in ("backend", "result_format")):
+            raise CapabilityError("backend and result_format must be nonempty strings")
         for perm in perms:
             if not isinstance(perm, str) or perm.lower() in FORBIDDEN_PERMISSIONS or not ALLOWED_PERMISSION_RE.fullmatch(perm):
                 raise CapabilityError(f"invalid or privileged permission refused: {perm!r}")
         if descriptor.get("security_classification") == "untrusted_generated" and any(
                 p in ("repository.write", "github.authorised", "ai.provider.authorised") for p in perms):
             raise CapabilityError("untrusted tool may not request repository/provider authority permissions")
-        desc = copy.deepcopy(descriptor)
+        try:
+            desc = json.loads(json.dumps(descriptor, allow_nan=False, sort_keys=True))
+        except (TypeError, ValueError, UnicodeError) as exc:
+            raise CapabilityError("descriptor must be finite JSON metadata") from exc
         desc.setdefault("resource_requirements", {})
         desc.setdefault("description", "")
         desc["registered_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         self._tools[name] = desc
         self._audit.append(audit_entry)
-        return desc
+        return copy.deepcopy(desc)
 
-    def unregister(self, name: str) -> None:
-        if name not in self._tools:
+    def unregister(self, name: str, registrar=None) -> None:
+        self._require_registration_authority(registrar)
+        if not isinstance(name, str) or name not in self._tools:
             raise CapabilityError(f"unknown tool: {name}")
         del self._tools[name]
+        self._audit.append({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                            "tool": name, "authorised": True, "event": "unregistered"})
 
     def get(self, name: str) -> dict:
         if name not in self._tools:
@@ -103,16 +119,24 @@ class CapabilityRegistry:
                 continue
             if permission and permission not in d["required_permissions"]:
                 continue
-            if not include_unavailable and d["status"] in ("pending", "requires_remote") and (environment and environment not in d["environments"]):
+            if not include_unavailable and d["status"] in UNAVAILABLE_STATUSES:
                 continue
             out.append(copy.deepcopy(d))
         return sorted(out, key=lambda x: x["name"])
 
     def request(self, name: str, environment: str, granted_permissions: list,
                 untrusted: bool = False) -> dict:
-        if name not in self._tools:
-            raise CapabilityError(f"tool {name!r} is not registered")
+        if not isinstance(name, str) or name not in self._tools:
+            raise CapabilityError("tool is not registered")
+        if (not isinstance(environment, str) or not environment
+                or not isinstance(granted_permissions, list)
+                or not all(isinstance(x, str) and ALLOWED_PERMISSION_RE.fullmatch(x)
+                           and x.lower() not in FORBIDDEN_PERMISSIONS for x in granted_permissions)
+                or type(untrusted) is not bool):
+            raise CapabilityError("invalid environment, permission list or trust classification")
         d = self._tools[name]
+        if d["status"] in UNAVAILABLE_STATUSES:
+            raise CapabilityError(f"tool {name} status {d['status']} is not available")
         if environment not in d["environments"] and "any" not in d["environments"]:
             raise CapabilityError(
                 f"tool {name} is not supported in environment {environment}; supported={d['environments']}"
@@ -124,8 +148,6 @@ class CapabilityRegistry:
             raise CapabilityError(
                 f"untrusted worker cannot request {d['security_classification']} tool {name} on host"
             )
-        if d["status"] in ("pending", "requires_remote") and environment not in d["environments"]:
-            raise CapabilityError(f"tool {name} status {d['status']} not available in {environment}")
         self._audit.append({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                             "tool": name, "environment": environment,
                             "granted_permissions": sorted(granted_permissions), "untrusted": bool(untrusted)})
@@ -152,7 +174,6 @@ def default_registry() -> CapabilityRegistry:
     """
     token = object()
     r = CapabilityRegistry(registration_authority=token)
-    r._internal_registration_authority = token  # retained only for module-internal default registration
     def add(**kw):
         kw.setdefault("description", "")
         kw.setdefault("resource_requirements", {})
@@ -279,4 +300,8 @@ def default_registry() -> CapabilityRegistry:
         environments=["multi_host_authoritative_store"], backend="AgentBridge/ProgrammeControlStore extension (pending multi-host qualification)",
         security_classification="remote_isolated", result_format="json",
         evidence_requirements=["multi_host_test"], status="pending")
+    # Built-in catalogue is frozen after registration; dynamic registries
+    # require a separate trusted caller-owned authority. This is a local
+    # object boundary, not protection against arbitrary in-process Python.
+    r._registration_authority = None
     return r

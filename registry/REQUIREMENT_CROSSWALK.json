@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 53,
+    "evidence_mapped": 61,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 567
+    "unmapped_or_unverified": 559
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -1511,37 +1511,121 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Versioned cross-provider exchange, conformance and independent review pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/hive_mind_orchestrator.py:AgentSession",
+        "harness/hive_mind_orchestrator.py:UniversalHiveMind.register_agent",
+        "harness/hive_mind_orchestrator.py:UniversalHiveMind._agent_view"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local Hive Mind agent session and persisted metadata only; not universal interchange or agent packaging.",
+        "Token hashes excluded from public state snapshot; not external identity attestation."
+      ],
       "name": "Universal Agent Format",
+      "next_action": "Specify and qualify a portable agent descriptor using existing authority boundaries.",
+      "outstanding_blockers": [
+        "Versioned cross-provider exchange, conformance and independent review pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-072",
-      "test_evidence": []
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_hive_mind_orchestrator.py",
+          "test": "TestHardening.test_empty_capabilities_cannot_bypass_permission_and_parent_ceiling"
+        },
+        {
+          "path": "harness/tests/test_hive_mind_orchestrator.py",
+          "test": "TestHardening.test_state_and_tokens_survive_restart_without_leaking_hashes"
+        }
+      ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "External workflow compatibility, multi-runtime conformance and independent acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/workflow.py:WorkflowStore",
+        "harness/workflow.py:WorkflowEngine"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local workflows/v1 durable records with synthetic lifecycle and recovery testing; not a universal workflow exchange format."
+      ],
       "name": "Universal Workflow Format",
+      "next_action": "Qualify explicit versioned exchange without bypassing execution authority.",
+      "outstanding_blockers": [
+        "External workflow compatibility, multi-runtime conformance and independent acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-073",
-      "test_evidence": []
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round22.py",
+          "test": "TestPCELifecycle.test_workflow_recovery_after_interruption_and_reinitialisation"
+        },
+        {
+          "path": "harness/tests/test_round22.py",
+          "test": "TestPCELifecycle.test_dependency_enforcement_and_cycle_rejection"
+        },
+        {
+          "path": "harness/tests/test_round22.py",
+          "test": "TestPCELifecycle.test_failed_acceptance_criteria_preventing_completion"
+        }
+      ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Cross-runtime package conformance, installation and independent review pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/requirement_package_validator.py:validate_packages",
+        "harness/requirement_package_validator.py:load_and_validate"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Versioned engineering requirement evidence package validation, not universal package format or generic installation."
+      ],
       "name": "Universal Package Format",
+      "next_action": "Define broader package interchange against qualified format and signing policy.",
+      "outstanding_blockers": [
+        "Cross-runtime package conformance, installation and independent review pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-074",
-      "test_evidence": []
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_self_contained_fixture_passes"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_rpk001_002_scope_substitution_rejected"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_rpk005_missing_criterion_mapping_rejected"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_incorrect_manifest_digest_rejected"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_strict_schema_rejects_unknown_fields_and_bad_shapes_without_raising"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -1647,26 +1731,82 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Standards adapter, independent cross-provider interoperability and security review pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/federation_orchestration.py:FederationOrchestrator.register_peer",
+        "harness/federation_orchestration.py:FederationOrchestrator.dispatch_task"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Functional agent-to-agent analogue using project-specific federation protocol and local loopback fixtures; NOT conformance with external A2A wire standard."
+      ],
       "name": "A2A interoperability",
+      "next_action": "Implement and qualify A2A-standard wire adapter independently from local protocol.",
+      "outstanding_blockers": [
+        "Standards adapter, independent cross-provider interoperability and security review pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-082",
-      "test_evidence": []
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_capabilities_and_discovery"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_full_dispatch_completes_task_with_verified_evidence"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_conflicting_payload_same_task_refused"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_invalid_authentication_classified"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_restart_recovery_preserves_completed_state_and_evidence"
+        }
+      ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Authenticated live authorized endpoints, other adapter protocols and independent review pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/mcp_client.py:MCPHttpClient.initialize",
+        "harness/mcp_client.py:MCPHttpClient.call_tool"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "One MCP HTTP/JSON-RPC adapter with injected local/mock transport; no universal API compatibility or live external service qualification claimed."
+      ],
       "name": "Universal API adapters",
+      "next_action": "Qualify additional adapter types with exact protocol and authorization receipts.",
+      "outstanding_blockers": [
+        "Authenticated live authorized endpoints, other adapter protocols and independent review pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-083",
-      "test_evidence": []
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_mcp_client_web.py",
+          "test": "TestMCPClient.test_endpoint_policy_and_mock_transport"
+        },
+        {
+          "path": "harness/tests/test_agent_bridge_integration.py",
+          "test": "TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls"
+        }
+      ]
     },
     {
       "attribution": "Pi-assisted work in the ordinary Pi session; not autonomous Aetherius execution",
@@ -1697,15 +1837,41 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Versioned lifecycle, signed provenance, isolated execution and independent acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/skills.py:discover",
+        "harness/skills.py:load_skill"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Dynamic discovery and metadata loading of local SKILL.md only; does not execute or grant arbitrary skill code."
+      ],
       "name": "Dynamic skill loading",
+      "next_action": "Qualify explicit lifecycle and runtime admission while retaining capability policy.",
+      "outstanding_blockers": [
+        "Versioned lifecycle, signed provenance, isolated execution and independent acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-085",
-      "test_evidence": []
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_p1_modules.py",
+          "test": "TestSkills.test_discover_valid_and_invalid"
+        },
+        {
+          "path": "harness/tests/test_p1_modules.py",
+          "test": "TestSkills.test_unrestricted_permission_rejected"
+        },
+        {
+          "path": "harness/tests/test_p1_modules.py",
+          "test": "TestSkills.test_declared_permissions_kept_and_frontmatter_parsed"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -1818,15 +1984,58 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Real isolated plugin worker, executable provenance, resource limits and independent review pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/sandbox.py:ToolSandbox.register",
+        "harness/sandbox.py:ToolSandbox.call"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Logical in-process boundary for trusted registered callables only, no OS/process/memory isolation or malicious-code sandbox.",
+        "Supported schema subset and output-size check, no universal JSON Schema semantics or streaming output bound."
+      ],
       "name": "Plugin sandboxing",
+      "next_action": "Integrate this admission control with qualified isolated plugin execution; do not run untrusted code in-process.",
+      "outstanding_blockers": [
+        "Real isolated plugin worker, executable provenance, resource limits and independent review pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-096",
-      "test_evidence": []
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_explicit_empty_permissions_never_default_to_read"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_revocation_before_dispatch_refuses_callable"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_mutated_registration_or_schema_does_not_change_authority"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_falsey_invalid_arguments_and_schema_refused"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_bad_schema_and_nonfinite_result_refused"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_callable_exception_not_exposed_in_audit"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_capabilities_remain_explicitly_logical"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -1890,15 +2099,51 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "blocker": "Cross-device/provider identity and execution-time policy binding plus independent review pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/capability_registry.py:CapabilityRegistry.register",
+        "harness/capability_registry.py:CapabilityRegistry.unregister",
+        "harness/capability_registry.py:CapabilityRegistry.request"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local metadata authority and explicit permission/environment admission; trusted caller supplies granted permission set.",
+        "No cryptographic universal identity, distributed authorization or isolation from arbitrary Python code."
+      ],
       "name": "Universal Access and Permission Engine",
+      "next_action": "Connect the bounded descriptor gate to authoritative execution identities and independently reproduce denied cases.",
+      "outstanding_blockers": [
+        "Cross-device/provider identity and execution-time policy binding plus independent review pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-101",
-      "test_evidence": []
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_registration_receipt_cannot_change_stored_authority"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_unregister_requires_registration_authority"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_pending_and_unconfigured_remote_are_not_available"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_malformed_grants_or_descriptors_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_valid_request_returns_detached_metadata"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",

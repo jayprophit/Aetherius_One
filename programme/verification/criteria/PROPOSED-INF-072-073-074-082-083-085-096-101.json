@@ -1,0 +1,15 @@
+{
+  "schema": "aetherius.requirement-criteria-proposals/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "requirements": [
+    {"requirement_id": "INF-072", "criteria": ["Local agent metadata binds capability, permission, provider and budget without exposing stored token hashes.", "Specify and independently qualify versioned portable agent descriptors across supported providers."]},
+    {"requirement_id": "INF-073", "criteria": ["Durable workflow record preserves explicit lifecycle, dependency and recovery state and refuses failed-acceptance completion.", "Qualify portable workflow exchange and external-engine conformance without bypassing authoritative execution."]},
+    {"requirement_id": "INF-074", "criteria": ["Versioned requirement evidence package rejects substituted scope, missing criterion mapping, manifest mismatch and malformed schema.", "Qualify universal package interchange, provenance and authorized installation across supported runtimes."]},
+    {"requirement_id": "INF-082", "criteria": ["Project-local federation authenticates peers, binds task/result and rejects conflicts.", "Qualify an actual external A2A wire-standard adapter and cross-provider interoperability; custom federation alone is not conformance."]},
+    {"requirement_id": "INF-083", "criteria": ["MCP adapter bounds endpoint and response policies and exercises injected transport under explicit authorization.", "Independently qualify authenticated external API adapters across defined protocols with invocation evidence."]},
+    {"requirement_id": "INF-085", "criteria": ["Local skill metadata discovery refuses unauthorized or malformed fixture inputs without executing skill scripts.", "Qualify signed dynamic skill lifecycle and isolated authorized runtime execution."]},
+    {"requirement_id": "INF-096", "criteria": ["Trusted logical tool registration and dispatch refuse permission revocation, schema mismatch and oversized or invalid outputs.", "Separately qualify real isolated plugin execution, provenance, process/resource quotas and recovery."]},
+    {"requirement_id": "INF-101", "criteria": ["Local registry authority gates registration and deletion, detaches descriptors and refuses invalid, pending or unauthorized tool requests.", "Independently qualify universal identity, cross-device grants/revocation and execution-time authorization."]}
+  ],
+  "note": "Scoped local or mocked evidence is bound in the overlay; proposed criteria are not approval, full implementation or independent acceptance."
+}
