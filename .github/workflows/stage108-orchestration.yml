@@ -1,6 +1,14 @@
 name: stage108-orchestration
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - harness/federation_orchestration.py
+      - harness/tests/test_federation_orchestration.py
+      - tools/qualify_stage108_orchestration.py
+      - tools/stage108_hive_node.py
+      - tools/stage108_agent_bridge_launcher.py
+      - .github/workflows/stage108-orchestration.yml
   push:
     paths:
       - harness/federation_orchestration.py
