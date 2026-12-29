@@ -1,0 +1,28 @@
+{
+  "schema": "aetherius.requirement-criteria-proposals/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "requirements": [
+    {
+      "requirement_id": "INF-145",
+      "criteria": [
+        "Cooperating local subprocess queue lease fencing and existing programme-control/federation task routes exercised with a local fake peer and verified evidence bindings.",
+        "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria."
+      ]
+    },
+    {
+      "requirement_id": "INF-171",
+      "criteria": [
+        "Valid historical local queued shape remains readable and fenced when freshly claimed; old active unbound lease explicitly refused, malformed state not reset. Existing local execution-store legacy migration and rollback fixtures preserved usage.",
+        "Define supported version matrix, authenticated migration/reconciliation of active legacy leases, upgrade/rollback evidence and independent acceptance."
+      ]
+    },
+    {
+      "requirement_id": "INF-177",
+      "criteria": [
+        "Local canonical JSON execution store authority for provider-budget-policy accounting and transactional failure/recovery fixtures.",
+        "Qualify explicit per-domain authoritative owners and cross-service consistency/reconciliation against real independent deployments and accepted criteria."
+      ]
+    }
+  ],
+  "note": "Supplemental local durability evidence for INF132/148 and historical INF133/149; original baseline unchanged. No distributed broker or independent acceptance."
+}
