@@ -2012,24 +2012,31 @@
         "harness/portable_evidence.py:_write_private",
         "harness/recovery_rehearsal.py:verified_archive_restore",
         "harness/implementation_executor.py:replay_completed_execution",
-        "tools/portable_evidence.py:main"
+        "tools/portable_evidence.py:main",
+        "tools/qualify_cross_host_portability.py:produce",
+        "tools/qualify_cross_host_portability.py:checked_manifest",
+        "tools/qualify_cross_host_portability.py:consume",
+        ".github/workflows/cross-host-portability.yml"
       ],
       "known_limitations": [
-        "Local selective restoration of the exact completed-execution record/raw response/journal from an existing encrypted A1 archive into a new private evidence store, validated with two prior trusted receipt digests. The destination contains original potentially sensitive evidence bytes, not encrypted storage. No universal schema interchange, active task migration, live-state merge, cross-host qualification, hostile filesystem isolation, or independent acceptance. Directory fsync only on hosts exposing O_DIRECTORY."
+        "Local selective import of exact task record/raw response/journal; destination contains potentially sensitive original plaintext. Dedicated Linux-to-Windows artifact workflow uses synthetic fixture only and requires exact hosted report evidence; same-host negative-control tests do not themselves establish cross-host qualification. No universal schema interchange, active-task migration, live-state merge, confidential credential transfer, production data or independent acceptance."
       ],
-      "next_action": "Independently reproduce the exact portable completed evidence import on another host and qualify explicit schema/version migration for additional data classes.",
+      "next_action": "Reproduce synthetic hosted artifact qualification independently, then qualify approved real-world cross-device transfer and explicit schema/version migration.",
       "outstanding_blockers": [
         "Approved full acceptance criteria and independent verification pending.",
-        "Qualify cross-device/host portable transfer, other state classes and active tasks under explicit authority."
+        "Qualify real user data and cross-device/host transfer under explicit privacy and authentication authority, additional data classes, active tasks and version migration."
       ],
       "requirement_id": "INF-184",
-      "reviewed_source_revision": "f7b1bac27178f6a87b5e5483631268cdfce08ed9000a0cfef71bb15095705a55",
+      "reviewed_source_revision": "e912a7d28dbf75a312dc617ce83f54b2027dce0d74a18d37597d861a4ec55524",
       "source_files_sha256": {
+        ".github/workflows/cross-host-portability.yml": "0ee74e26edacd710074f56cf38199ceede48619e975721469cbe303ef0e2e77b",
         "harness/implementation_executor.py": "bbbf83b36e63c9421775601219b66305037d1e3e380ebe79b31235413b553c01",
         "harness/portable_evidence.py": "cdaf03f99a1cebc5b737a129e36aa036399a383258d2020cca0863b5442fa2c6",
         "harness/recovery_rehearsal.py": "aa8a43bbdd46f4cbebb37b276f7ff2107dc41aea550ae4459455d334e2c3812a",
+        "harness/tests/test_cross_host_portability.py": "64d9a6b38ee08c74a711df9e454ccdb50483b5f09a969365c008bfbee8f88f02",
         "harness/tests/test_portable_evidence.py": "166b09c5648b38b2cc8abb2b3c1ff2f5c138cb64e31733638d118c2101788482",
-        "tools/portable_evidence.py": "799e58baaad9a9d9ffafa3782893a925a3df989966a686a303f8335201627dd8"
+        "tools/portable_evidence.py": "799e58baaad9a9d9ffafa3782893a925a3df989966a686a303f8335201627dd8",
+        "tools/qualify_cross_host_portability.py": "d354d603ef13b2bc7fb5405a5a06fdb1cfbc51e4cc1f5390d000358a267aa737"
       },
       "test_evidence": [
         {
@@ -2063,6 +2070,22 @@
         {
           "path": "harness/tests/test_portable_evidence.py",
           "test": "PortableEvidenceTests.test_imported_process_receipt_still_verified"
+        },
+        {
+          "path": "harness/tests/test_cross_host_portability.py",
+          "test": "CrossHostPortabilityProtocolTests.test_local_fixture_protocol_rehearsal_is_not_cross_host_claim"
+        },
+        {
+          "path": "harness/tests/test_cross_host_portability.py",
+          "test": "CrossHostPortabilityProtocolTests.test_manifest_rehash_cannot_match_prior_job_output"
+        },
+        {
+          "path": "harness/tests/test_cross_host_portability.py",
+          "test": "CrossHostPortabilityProtocolTests.test_workflow_identity_and_wrong_platform_are_rejected"
+        },
+        {
+          "path": "harness/tests/test_cross_host_portability.py",
+          "test": "CrossHostPortabilityProtocolTests.test_altered_archive_rejected_before_import"
         }
       ]
     }
