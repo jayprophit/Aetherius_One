@@ -49,6 +49,68 @@ def _fail(classification, detail):
     return False, classification, detail
 
 
+def test_request_digest(payload):
+    """Return the pinned provider's normalized unittest argv digest or None.
+
+    Enforce explicit input selection *before* dispatch. The provider's v1
+    receipt binds argv, not selected file identities; explicit_selection and
+    copy statistics are provider assertions, not independent file attestation.
+    """
+    if not isinstance(payload, dict):
+        return None
+    argv, paths = payload.get("argv"), payload.get("include_paths")
+    timeout = payload.get("timeout_seconds", 120)
+    if (not isinstance(argv, list) or len(argv) < 4 or not all(isinstance(a, str) for a in argv)
+            or argv[0] not in ("python", "python3") or argv[1:3] != ["-m", "unittest"]
+            or not isinstance(paths, list) or not 1 <= len(paths) <= 100
+            or not all(_safe_path(path) for path in paths) or len(set(paths)) != len(paths)
+            or any(a != b and b.startswith(a + "/") for a in paths for b in paths)
+            or type(timeout) is not int or not 1 <= timeout <= 300):
+        return None
+    rest = argv[3:]
+    i, selected = 0, False
+    while i < len(rest):
+        token = rest[i]
+        if token == "-v":
+            i += 1
+            continue
+        if token == "discover":
+            if selected:
+                return None
+            selected = True
+            i += 1
+            flags = set()
+            while i < len(rest):
+                flag = rest[i]
+                if flag not in ("-s", "-p", "-t") or flag in flags or i + 1 >= len(rest):
+                    return None
+                flags.add(flag)
+                value = rest[i + 1]
+                if flag == "-p":
+                    if not re.fullmatch(r"[A-Za-z0-9_*?.\-]{1,100}", value):
+                        return None
+                elif not _safe_path(value) or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_./-]{0,200}", value):
+                    return None
+                i += 2
+            break
+        if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_./-]{0,200}", token) or ".." in token:
+            return None
+        selected = True
+        i += 1
+    return _canon_sha(argv[1:])[7:] if selected else None
+
+
+def _reported_nonempty_unittest(result):
+    # Pinned provider captures the bounded stderr tail. Standard unittest
+    # reports the run count here; a zero-exit empty/all-skipped run is not
+    # functional success. This is not cryptographic test attestation.
+    tail = result.get("stderr_tail")
+    if not isinstance(tail, str) or len(tail) > 2000:
+        return False
+    match = re.search(r"(?:^|\n)Ran ([0-9]{1,9}) tests? in [0-9]+(?:\.[0-9]+)?s\n\s*OK(?: \(skipped=([0-9]{1,9})\))?\s*\Z", tail)
+    return bool(match and int(match[1]) > int(match[2] or 0))
+
+
 def validate_capability_result(capability, envelope, payload=None):
     """Return (ok, classification, detail). envelope is the capability service envelope
     as returned through the federation route: {"ok": bool, "result": {...}, ...}."""
@@ -78,8 +140,23 @@ def validate_capability_result(capability, envelope, payload=None):
             return _fail("test_not_verified", "verified=%r" % (result.get("verified"),))
         sb = result.get("sandbox") if isinstance(result.get("sandbox"), dict) else {}
         if sb.get("required_isolation") is not True or sb.get("network") != "isolated" \
-                or sb.get("mode") in (None, "", "none") or sb.get("workspace") != "copy":
+                or sb.get("mode") != "bwrap" or sb.get("workspace") != "copy":
             return _fail("isolation_not_confirmed", "sandbox=%r" % (sb,))
+        expected = test_request_digest(payload)
+        if expected is None:
+            return _fail("invalid_test_request", "explicit bounded unittest and input selection required")
+        if result.get("argv_sha256") != expected:
+            return _fail("test_identity_mismatch", "normalized argv digest differs from request")
+        if (any(sb.get(key) is not True for key in ("git_dir_absent", "aetherius_state_absent",
+                                                  "writes_contained", "explicit_selection"))
+                or type(sb.get("files_copied")) is not int or not 1 <= sb["files_copied"] <= 2000
+                or type(sb.get("bytes_copied")) is not int or not 0 <= sb["bytes_copied"] <= 50*1024*1024
+                or any(type(sb.get(key)) is not int or sb[key] < 0
+                       for key in ("symlinks_skipped", "excluded_credentials"))
+                or type(result.get("duration_ms")) is not int or result["duration_ms"] < 0):
+            return _fail("isolation_not_confirmed", "explicit bounded copy evidence missing or invalid")
+        if not _reported_nonempty_unittest(result):
+            return _fail("test_count_unconfirmed", "no positive non-skipped unittest count in receipt")
         return True, "completed", ""
 
     if capability == "engineering.verify":

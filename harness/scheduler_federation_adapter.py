@@ -21,7 +21,7 @@ import json
 import os
 import tempfile
 
-from harness.capability_result_contracts import validate_capability_result
+from harness.capability_result_contracts import validate_capability_result, test_request_digest
 from harness.engineering_scheduler import EngineeringScheduler, fcntl
 from harness.federation_orchestration import FederationOrchestrator
 
@@ -100,7 +100,7 @@ def _rotation_guard(orchestrator):
             os.close(fd)
 
 
-def _safe_rotation_reason(capability, envelope):
+def _safe_rotation_reason(capability, envelope, payload):
     # Transport failure, unknown contract, and malformed or rejected mutating
     # evidence never grant permission to dispatch a new operation identity.
     if not isinstance(envelope, dict) or envelope.get("ok") is not True:
@@ -112,7 +112,9 @@ def _safe_rotation_reason(capability, envelope):
         if (isinstance(result, dict)
                 and result.get("status") in ("isolation_unavailable", "execution_unavailable")
                 and result.get("executed") is False and result.get("exit_code") is None
-                and result.get("verified") is False):
+                and result.get("verified") is False
+                and test_request_digest(payload) is not None
+                and result.get("argv_sha256") == test_request_digest(payload)):
             return "confirmed_non_execution"
     return None
 
@@ -158,7 +160,7 @@ def make_federation_executor(orchestrator, *, default_capability=None, default_p
             envelope = outcome.get("result")
             valid, classification, why = validate_capability_result(capability, envelope, payload)
             if not valid:
-                safe_reason = _safe_rotation_reason(capability, envelope)
+                safe_reason = _safe_rotation_reason(capability, envelope, payload)
                 if safe_reason:
                     try:
                         with _rotation_guard(orchestrator) as notes:
