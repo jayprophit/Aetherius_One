@@ -179,7 +179,11 @@ class LiveImplementationCliTests(unittest.TestCase):
             (repo / "src").mkdir(parents=True)
             (repo / "tests").mkdir()
             (repo / "src/app.py").write_text("VALUE = 1\n")
-            (repo / "tests/test_app.py").write_text("x")
+            (repo / "src/__init__.py").write_text("")
+            (repo / "tests/__init__.py").write_text("")
+            (repo / "tests/test_app.py").write_text("import unittest\nfrom src.app import VALUE\n"
+                                                   "class TestValue(unittest.TestCase):\n"
+                                                   "    def test_value(self): self.assertEqual(VALUE, 2)\n")
             task = {
                 "worker_id": "W-CLI", "task_id": "CLI-T1", "parent_task_id": "P1", "batch_id": "B1",
                 "repository": "x/y", "base_commit": "a" * 64, "scope": "test",
@@ -215,8 +219,7 @@ class LiveImplementationCliTests(unittest.TestCase):
             self.assertEqual((ws / "work/src/app.py").read_text(), "VALUE = 2\n")
             test = ws / "test.json"
             test.write_text(json.dumps({"action": "tool", "worker_id": "W-CLI", "task_id": "CLI-T1",
-                                        "tool": "run_tests", "args": {"target": "tests/test_app.py"},
-                                        "test_result": {"ok": True, "total": 1}}))
+                                        "tool": "run_tests", "args": {"target": "tests/test_app.py"}}))
             rc, tested = self._run(["apply-tool", state, str(test)])
             self.assertTrue(tested["observation"]["ok"])
             fin = ws / "fin.json"
@@ -236,7 +239,11 @@ class LiveImplementationCliTests(unittest.TestCase):
         self.assertIn("run-test", ext)
         self.assertNotIn("execFile", ext)
         # test child environment must not include provider/repo tokens
-        test_section = ext.split("const runApprovedTests", 1)[1].split("let prepared", 1)[0]
+        self.assertNotIn("const runApprovedTests", ext)
+        self.assertNotIn(".test_result = ", ext)
+        test_section = src.split("def _run_approved_test", 1)[1].split("def _require_current_process_tests", 1)[0]
+        self.assertIn("subprocess.run", test_section)
+        self.assertIn("env=env", test_section)
         self.assertNotIn("OPENCODE_GO_API_KEY", test_section)
         self.assertNotIn("GITHUB_TOKEN", test_section)
 

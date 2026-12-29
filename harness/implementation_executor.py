@@ -23,6 +23,7 @@ from pathlib import Path
 
 from . import production_worker as pw
 from . import worker_results as wr
+from . import process_evidence as pe
 from .engineering_tools import WorkspaceTools, ToolError, TRUSTED_LOCAL
 from .local_json_state import canonical, LocalStateError
 
@@ -133,8 +134,13 @@ def _journal_trace(raw, task_id, worker_id):
             if (type(row.get("ok")) is not bool or not wr.DIGEST_RE.fullmatch(str(row.get("observation_digest", "")))
                     or not wr.DIGEST_RE.fullmatch(str(row.get("checkpoint_digest", "")))):
                 raise ExecutorError("invalid recorded observation")
-            steps.append({"intent_seq": pending["seq"], "result_seq": seq, "tool": row["tool"],
-                          "ok": row["ok"], "observation_digest": row["observation_digest"]})
+            step = {"intent_seq": pending["seq"], "result_seq": seq, "tool": row["tool"],
+                    "ok": row["ok"], "observation_digest": row["observation_digest"]}
+            if "process_receipt_digest" in row:
+                if row["tool"] != "run_tests" or not wr.DIGEST_RE.fullmatch(str(row["process_receipt_digest"])):
+                    raise ExecutorError("invalid journal process receipt binding")
+                step["process_receipt_digest"] = row["process_receipt_digest"]
+            steps.append(step)
             pending = None
         elif phase == "finish" and pending is None:
             finished = True
@@ -180,9 +186,23 @@ def replay_completed_execution(store_dir, task_id):
         require(finished and rows[0]["input_digest"] == record.get("input_digest")
                 and rows[0].get("base_commit") == record.get("base_commit")
                 and type(raw_result.get("tool_calls")) is int and raw_result["tool_calls"] == len(steps))
+        process_receipts = []
+        for test in raw_result.get("test_runs", []):
+            require(isinstance(test, dict) and isinstance(test.get("summary"), dict))
+            if "process_receipt" not in test["summary"]:
+                continue  # legacy/injected test-result trace, not a process receipt
+            receipt = pe.validate_receipt(test["summary"]["process_receipt"], task_id=task_id,
+                                          worker_id=worker, input_digest=record["input_digest"],
+                                          target=test.get("target"), passed=test.get("passed"))
+            process_receipts.append({"receipt_digest": receipt["receipt_digest"],
+                                     "scope_snapshot_sha256": receipt["scope_after_sha256"],
+                                     "process_returncode": receipt["process_returncode"],
+                                     "passed": receipt["passed"]})
+        require([p["receipt_digest"] for p in process_receipts] ==
+                [step["process_receipt_digest"] for step in steps if "process_receipt_digest" in step])
         return {"schema": REPLAY_SCHEMA, "task_id": task_id, "worker_id": worker,
                 "input_digest": record["input_digest"], "output_digest": record["output_digest"],
-                "journal_sha256": digest, "steps": steps, "read_only": True,
+                "journal_sha256": digest, "steps": steps, "process_receipts": process_receipts, "read_only": True,
                 "independent_acceptance": False}
     except (OSError, ValueError, TypeError, AttributeError, KeyError, OverflowError, RecursionError) as exc:
         if isinstance(exc, ExecutorError):
@@ -462,9 +482,13 @@ class ImplementationExecutor:
                 raw = self.tools.run_tests({"target": args["target"]})
                 result = raw if isinstance(raw, dict) else {"ok": bool(raw), "result": raw}
                 passed = bool(result.get("ok") is True or result.get("passed") is True) if isinstance(result, dict) else bool(result)
-                self.test_runs.append({"target": args["target"], "passed": passed,
-                                       "summary": {k: v for k, v in result.items() if k in ("ok", "passed", "total", "failed", "errors", "skipped")}
-                                       if isinstance(result, dict) else {}})
+                summary = {k:v for k,v in result.items() if k in ("ok", "passed", "total", "failed", "errors", "skipped")}
+                if "process_receipt" in result:
+                    receipt = pe.validate_receipt(result["process_receipt"], task_id=self.task_id,
+                                                   worker_id=self.worker_id, input_digest=pw.input_digest(self.task),
+                                                   target=args["target"], passed=passed)
+                    summary["process_receipt"] = receipt
+                self.test_runs.append({"target": args["target"], "passed": passed, "summary": summary})
             elif tool == "request_review":
                 result = {"recorded": True, "independent_review_required": True,
                           "summary": args["summary"], "evidence_count": len(args.get("evidence", []))}
@@ -481,10 +505,13 @@ class ImplementationExecutor:
         obs = {"tool": tool, "ok": ok, "observation": result if ok else err,
                "observation_digest": obs_digest}
         self.observations.append(obs)
-        self._append_journal({"phase": "result", "tool": tool, "ok": ok,
-                              "observation_digest": obs_digest,
-                              "observation_excerpt": (observation_text or "")[:500],
-                              "checkpoint_digest": self._checkpoint_digest()})
+        journal_result = {"phase": "result", "tool": tool, "ok": ok,
+                          "observation_digest": obs_digest,
+                          "observation_excerpt": (observation_text or "")[:500],
+                          "checkpoint_digest": self._checkpoint_digest()}
+        if ok and tool == "run_tests" and isinstance(result, dict) and "process_receipt" in result:
+            journal_result["process_receipt_digest"] = result["process_receipt"]["receipt_digest"]
+        self._append_journal(journal_result)
         return obs
 
     # ---------------- persistent state ----------------
