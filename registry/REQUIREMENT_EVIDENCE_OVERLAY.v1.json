@@ -1839,10 +1839,10 @@
         "Qualify additional memory categories, independently authenticated evidence channels and cross-runtime/host operation."
       ],
       "requirement_id": "INF-239",
-      "reviewed_source_revision": "6d2bbfeec38726b58b711eeed4a09314c533ebdede05404d1495cbc9b9bd0bb7",
+      "reviewed_source_revision": "f68e96ffe55f0e0395d97f7ae3c9b61b6fd4af019171d4ba4d3e406598031143",
       "source_files_sha256": {
-        "harness/evidence_memory.py": "14bcc1a90e1a3662c704046b59c8978573437a2b49e31521b7a3c39726610540",
-        "harness/tests/test_evidence_memory.py": "8ea52dc2b70bd3191f3fc728cf1495ed4cf83df134b5fd0d1967de790491165e",
+        "harness/evidence_memory.py": "9901d77a2a79a528df91b5f143b2c6081fad212362316941e7aa130919d914dd",
+        "harness/tests/test_evidence_memory.py": "96739966725477e2f446b389324e2b04378bbbffd37f648b853b96da8a2b908d",
         "tools/evidence_memory.py": "272505c8dc1166a7f6f760b73dbb4df710e550a8fc54af38c21eef676eaca918"
       },
       "test_evidence": [
@@ -1889,10 +1889,10 @@
         "Qualify additional memory categories, independently authenticated evidence channels and cross-runtime/host operation."
       ],
       "requirement_id": "INF-353",
-      "reviewed_source_revision": "6d2bbfeec38726b58b711eeed4a09314c533ebdede05404d1495cbc9b9bd0bb7",
+      "reviewed_source_revision": "f68e96ffe55f0e0395d97f7ae3c9b61b6fd4af019171d4ba4d3e406598031143",
       "source_files_sha256": {
-        "harness/evidence_memory.py": "14bcc1a90e1a3662c704046b59c8978573437a2b49e31521b7a3c39726610540",
-        "harness/tests/test_evidence_memory.py": "8ea52dc2b70bd3191f3fc728cf1495ed4cf83df134b5fd0d1967de790491165e",
+        "harness/evidence_memory.py": "9901d77a2a79a528df91b5f143b2c6081fad212362316941e7aa130919d914dd",
+        "harness/tests/test_evidence_memory.py": "96739966725477e2f446b389324e2b04378bbbffd37f648b853b96da8a2b908d",
         "tools/evidence_memory.py": "272505c8dc1166a7f6f760b73dbb4df710e550a8fc54af38c21eef676eaca918"
       },
       "test_evidence": [
@@ -1915,6 +1915,10 @@
         {
           "path": "harness/tests/test_evidence_memory.py",
           "test": "EvidenceMemoryTests.test_unexpected_database_trigger_fails_closed"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_renamed_receipt_identity_cannot_be_silently_recreated"
         }
       ]
     }

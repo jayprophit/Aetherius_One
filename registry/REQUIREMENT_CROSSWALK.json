@@ -5025,7 +5025,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-239",
-      "reviewed_source_revision": "6d2bbfeec38726b58b711eeed4a09314c533ebdede05404d1495cbc9b9bd0bb7",
+      "reviewed_source_revision": "f68e96ffe55f0e0395d97f7ae3c9b61b6fd4af019171d4ba4d3e406598031143",
       "test_evidence": [
         {
           "path": "harness/tests/test_evidence_memory.py",
@@ -6386,7 +6386,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-353",
-      "reviewed_source_revision": "6d2bbfeec38726b58b711eeed4a09314c533ebdede05404d1495cbc9b9bd0bb7",
+      "reviewed_source_revision": "f68e96ffe55f0e0395d97f7ae3c9b61b6fd4af019171d4ba4d3e406598031143",
       "test_evidence": [
         {
           "path": "harness/tests/test_evidence_memory.py",
@@ -6407,6 +6407,10 @@
         {
           "path": "harness/tests/test_evidence_memory.py",
           "test": "EvidenceMemoryTests.test_unexpected_database_trigger_fails_closed"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_renamed_receipt_identity_cannot_be_silently_recreated"
         }
       ]
     },
