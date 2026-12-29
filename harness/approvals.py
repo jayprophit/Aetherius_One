@@ -25,14 +25,14 @@ class Approvals:
         unique nonce. uses must be a positive int; ttl_seconds must be finite and > 0."""
         import math, time as _t
         if not action: raise ApprovalError("action required")
-        try:
-            if float(uses) != int(uses) or int(uses) < 1: raise ApprovalError("uses must be a positive integer")
-        except (TypeError, ValueError):
+        if type(uses) is not int or uses < 1:
             raise ApprovalError("uses must be a positive integer")
         expires = None
         if ttl_seconds is not None:
+            if isinstance(ttl_seconds, bool):
+                raise ApprovalError("ttl_seconds must be numeric")
             try: ttl = float(ttl_seconds)
-            except (TypeError, ValueError): raise ApprovalError("ttl_seconds must be numeric")
+            except (TypeError, ValueError, OverflowError): raise ApprovalError("ttl_seconds must be numeric")
             if not math.isfinite(ttl) or ttl <= 0: raise ApprovalError("ttl_seconds must be finite and > 0")
             expires = _t.time() + ttl
         aid = "APR-" + uuid.uuid4().hex[:8]
@@ -63,6 +63,8 @@ class Approvals:
 
     def decide(self, aid, by, approve, note=""):
         if by != OWNER: raise ApprovalError("only the owner may approve or deny (got %r)" % by)
+        if type(approve) is not bool:
+            raise ApprovalError("approval decision must be an explicit boolean")
         lock = self.store.lock("approvals")
         try:
             self._d = self.store.read(self.DOC, {"items": {}})
@@ -85,10 +87,10 @@ class Approvals:
             self._d = self.store.read(self.DOC, {"items": {}})
             it = self._d["items"].get(aid)
             if not it or it["state"] != "approved": return False
-            if it.get("expires_at") is not None and _t.time() > it["expires_at"]:
+            if it.get("expires_at") is not None and _t.time() >= it["expires_at"]:
                 it["state"] = "expired"; self.store.write(self.DOC, self._d); return False
             if it["agent"] != agent or it["action"] != action: return False
-            if it.get("task") is not None and task != it["task"]: return False
+            if task != it.get("task"): return False
             for name, got in (("resource", resource), ("payload_digest", payload_digest), ("nonce", nonce)):
                 required = it.get(name)
                 if required is not None and got != required:
@@ -102,7 +104,10 @@ class Approvals:
             self.store.unlock(lock)
 
     def pending(self):
-        return [v for v in self._d["items"].values() if v["state"] == "pending"]
+        return [v for v in self.all() if v["state"] == "pending"]
 
     def all(self):
-        return list(self._d["items"].values())
+        # Atomic replacement provides a coherent read-only snapshot; never use
+        # the construction-time cache to display another instance's decisions.
+        snapshot = self.store.read(self.DOC, {"items": {}})
+        return list(snapshot["items"].values())
