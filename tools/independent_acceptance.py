@@ -252,6 +252,10 @@ def main(argv=None):
                        "requirements_without_cited_tests": len(reqs) - len(results)},
         "summary": {
             "distinct_tests_run": len(distinct),
+            "distinct_resolved_test_identities": len({(x["module"], x["resolved_node"]) for x in distinct
+                                                    if not x["citation_resolution"].startswith("unresolved")}),
+            "distinct_successful_test_identities": len({(x["module"], x["resolved_node"]) for x in distinct
+                                                       if x["passed"]}),
             "distinct_tests_with_exact_started_node": sum(1 for x in distinct if x.get("execution_receipt_valid")
                 and x.get("tests_run") == 1 and x.get("executed_test_ids") == [x["module"] + "." + x["resolved_node"]]),
             "distinct_tests_skipped": sum(1 for x in distinct if x.get("skipped", 0)),
@@ -269,8 +273,10 @@ def main(argv=None):
     outp.write_text(json.dumps(report, indent=1) + "\n")
     s = report["summary"]
     print("INDEPENDENT ACCEPTANCE CHECKS — commit %s runner=%s" % (args.commit, report["runtime"]["runner"]))
-    print("requirements with cited tests: %d/%d | distinct tests: %d | passed: %d | failed: %d" % (
+    print("requirements with cited tests: %d/%d | distinct citations: %d | passed: %d | failed: %d" % (
         len(results), len(reqs), s["distinct_tests_run"], s["distinct_tests_passed"], s["distinct_tests_failed"]))
+    print("distinct resolved identities: %d | distinct successful identities: %d" %
+          (s["distinct_resolved_test_identities"], s["distinct_successful_test_identities"]))
     print("automated checks passed (AC-1,AC-2): %d | failed: %d | accepted: 0 | independent_reviewer_signoff: false" % (
         s["requirements_automated_checks_passed"], s["requirements_automated_checks_failed"]))
     for x in results:
