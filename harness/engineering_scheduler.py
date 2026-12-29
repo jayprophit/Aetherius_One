@@ -29,6 +29,7 @@ import contextlib
 import copy
 import hashlib
 import json
+import math
 import os
 import re
 import tempfile
@@ -57,7 +58,7 @@ RESERVED_CTX_KEYS = {"task_id", "session", "attempt", "lease_id", "lease", "now"
 
 
 def _canon(obj):
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 
 
 def _sha(obj):
@@ -121,7 +122,8 @@ class EngineeringScheduler:
     # ------------------------------------------------------------------ state (F002/F003/F009)
     def _default_state(self):
         return {"schema": STATE_SCHEMA, "revision": 0, "attempts": {}, "actions_used": 0,
-                "emergency_stop": False, "emergency_reason": "", "cycles": 0, "history": []}
+                "emergency_stop": False, "emergency_reason": "", "cycles": 0, "history": [],
+                "failure_memory": {}}
 
     def _quarantine(self, reason):
         try:
@@ -148,13 +150,55 @@ class EngineeringScheduler:
             for key in ("attempts", "history"):
                 if not isinstance(data.get(key), (dict if key == "attempts" else list)):
                     raise ValueError("invalid " + key)
-            if not isinstance(data.get("actions_used"), int):
-                raise ValueError("invalid actions_used")
+            for key in ("revision", "actions_used", "cycles"):
+                if type(data.get(key)) is not int or data[key] < 0:
+                    raise ValueError("invalid " + key)
+            if type(data.get("emergency_stop")) is not bool or not isinstance(data.get("emergency_reason"), str):
+                raise ValueError("invalid emergency stop")
+            for task_id, attempt in data["attempts"].items():
+                if (not task_id or not isinstance(attempt, dict)
+                        or type(attempt.get("count")) is not int or attempt["count"] < 0
+                        or not self._finite_nonnegative(attempt.get("next_eligible_at"))):
+                    raise ValueError("invalid attempt state")
+            # v2 snapshots predating failure memory are read without rewriting
+            # or inventing historical events. The next real mutation persists it.
+            memory = data.setdefault("failure_memory", {})
+            if not isinstance(memory, dict):
+                raise ValueError("invalid failure memory")
+            for task_id, record in memory.items():
+                if (not task_id or not isinstance(record, dict)
+                        or type(record.get("failure_count")) is not int or record["failure_count"] < 1
+                        or type(record.get("last_attempt")) is not int or record["last_attempt"] < 1
+                        or not self._finite_nonnegative(record.get("last_failed_at"))
+                        or not isinstance(record.get("last_classification"), str)
+                        or not re.fullmatch(r"[a-z][a-z0-9_-]{0,79}", record["last_classification"])):
+                    raise ValueError("invalid failure memory record")
             return data
         except (OSError, ValueError) as exc:
             quarantine = self._quarantine(str(exc))
             raise SchedulerError("scheduler state cannot be trusted (%s); quarantined at %s"
                                  % (type(exc).__name__, quarantine), "state_corrupt")
+
+    @staticmethod
+    def _finite_nonnegative(value):
+        return (type(value) in (int, float) and value >= 0
+                and (type(value) is int or math.isfinite(value)))
+
+    def failure_memory(self, task_id=None):
+        """Detached local failure summaries; no raw executor detail is retained."""
+        memory = self._read_state()["failure_memory"]
+        return copy.deepcopy(memory if task_id is None else memory.get(task_id))
+
+    @staticmethod
+    def _remember_failure(state, task_id, attempt, classification, at):
+        memory = state.setdefault("failure_memory", {})
+        old = memory.get(task_id, {})
+        classification = (classification if isinstance(classification, str)
+                          and re.fullmatch(r"[a-z][a-z0-9_-]{0,79}", classification)
+                          else "unclassified_failure")
+        memory[task_id] = {"failure_count": old.get("failure_count", 0) + 1,
+                           "last_classification": classification,
+                           "last_attempt": attempt, "last_failed_at": at}
 
     @contextlib.contextmanager
     def _tx(self):
@@ -340,6 +384,12 @@ class EngineeringScheduler:
             # F004/F006: re-check authoritative lease identity and expiry after execution
             if not self._owns_lease(task_id, lease_id, after):
                 return self._late(task_id, lease_id, attempt_count, after)
+            try:
+                # Reject non-JSON or non-finite result content before persistence.
+                _canon(result_payload)
+            except (TypeError, ValueError, OverflowError, RecursionError, UnicodeError):
+                return self._fail(task_id, lease_id, attempt_count, "invalid_executor_result",
+                                  "result cannot be encoded as finite JSON", after)
             digest = self._build_evidence(task_id, lease_id, attempt_count, result_payload, after)
             try:
                 completed = self.store.complete_task(task_id, session=self.session, evidence_digest=digest,
@@ -366,7 +416,12 @@ class EngineeringScheduler:
         with self._tx() as st:
             attempt = self._attempt_from(st, task_id)
             if int(attempt.get("count", 0)) != attempt_count:
-                return self._late(task_id, lease_id, attempt_count, after)
+                self._remember_failure(st, task_id, attempt_count, "lease_expired", after)
+                st["history"].append({"task_id": task_id, "ok": False, "classification": "lease_expired",
+                                      "attempt": attempt_count, "lease_id": lease_id, "at": after})
+                return {"ok": False, "processed": True, "task_id": task_id,
+                        "classification": "lease_expired", "attempt": attempt_count}
+            self._remember_failure(st, task_id, attempt_count, classification, after)
             if attempt_count >= self.max_retries + 1:
                 try:
                     self.store.release_lease(task_id, session=self.session, status="blocked", now=after, lease_id=lease_id)
@@ -393,25 +448,28 @@ class EngineeringScheduler:
                 "detail": str(raw.get("detail", ""))[:200], "attempt": attempt_count}
 
     def _fail(self, task_id, lease_id, attempt_count, classification, detail, after):
-        if self._owns_lease(task_id, lease_id, after):
-            try:
-                self.store.release_lease(task_id, session=self.session, status="queued", now=after,
-                                         lease_id=lease_id)
-            except ProgrammeControlError:
-                pass
         with self._tx() as st:
             attempt = self._attempt_from(st, task_id)
-            if int(attempt.get("count", 0)) == attempt_count:
-                if attempt_count >= self.max_retries + 1:
+            final = classification
+            if int(attempt.get("count", 0)) == attempt_count and self._owns_lease(task_id, lease_id, after):
+                exhausted = attempt_count >= self.max_retries + 1
+                if exhausted:
                     attempt["next_eligible_at"] = 0.0
                     final = "retry_exhausted"
                 else:
-                    final = classification
                     attempt["next_eligible_at"] = after + self.backoff_base ** attempt_count
-                st["attempts"][task_id] = attempt
+                try:
+                    self.store.release_lease(task_id, session=self.session,
+                                             status="blocked" if exhausted else "queued",
+                                             now=after, lease_id=lease_id)
+                except ProgrammeControlError:
+                    final = "lease_expired"
+                else:
+                    st["attempts"][task_id] = attempt
             else:
-                final = classification
-            st["history"].append({"task_id": task_id, "ok": False, "classification": classification,
+                final = "lease_expired"
+            self._remember_failure(st, task_id, attempt_count, classification, after)
+            st["history"].append({"task_id": task_id, "ok": False, "classification": final,
                                   "attempt": attempt_count, "lease_id": lease_id, "at": after,
                                   "detail": detail[:200]})
         return {"ok": False, "processed": True, "task_id": task_id, "classification": final,
@@ -419,6 +477,7 @@ class EngineeringScheduler:
 
     def _late(self, task_id, lease_id, attempt_count, after):
         with self._tx() as st:
+            self._remember_failure(st, task_id, attempt_count, "lease_expired", after)
             st["history"].append({"task_id": task_id, "ok": False, "classification": "lease_expired",
                                   "attempt": attempt_count, "lease_id": lease_id, "at": after})
         return {"ok": False, "processed": True, "task_id": task_id, "classification": "lease_expired",

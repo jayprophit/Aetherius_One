@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 80,
+    "evidence_mapped": 81,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 540
+    "unmapped_or_unverified": 539
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -3216,7 +3216,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-143",
-      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "reviewed_source_revision": "f32afbe05ca67ea06761d4f68eb72dd3c51d844431e1bedd8abee821f07a34c8",
       "test_evidence": [
         {
           "path": "harness/tests/test_engineering_scheduler.py",
@@ -4825,15 +4825,60 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Dot-assisted implementation and local injected-executor regression tests; not autonomous or independent acceptance.",
+      "blocker": "Approved full acceptance criteria and independent verification pending.; Qualify crash-event reconstruction, searchable retention and cross-runtime failure memory before operational acceptance.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/engineering_scheduler.py:EngineeringScheduler.failure_memory",
+        "harness/engineering_scheduler.py:EngineeringScheduler._remember_failure",
+        "harness/engineering_scheduler.py:EngineeringScheduler._fail",
+        "harness/engineering_scheduler.py:EngineeringScheduler._late"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local scheduler retains per-task observed failure summaries only; no process-death attribution, cross-host replication, root-cause synthesis or production provider qualification."
+      ],
       "name": "Failure memory",
+      "next_action": "Qualify failure memory retrieval and crash recovery across independent sessions and additional runtime implementations.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify crash-event reconstruction, searchable retention and cross-runtime failure memory before operational acceptance."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-236",
-      "test_evidence": []
+      "reviewed_source_revision": "f32afbe05ca67ea06761d4f68eb72dd3c51d844431e1bedd8abee821f07a34c8",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_failure_memory_survives_restart_and_success"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_invalid_result_exhaustion_blocks_authoritative_task"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_invalid_result_payload_does_not_strand_lease"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_late_result_is_remembered_without_completion"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_legacy_state_migrates_without_inventing_prior_failures"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_malformed_failure_memory_fails_closed"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_failure_summary_outlives_bounded_dispatch_history"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
