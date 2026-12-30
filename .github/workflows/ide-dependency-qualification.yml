@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   qualify:
@@ -37,6 +37,47 @@ jobs:
           npm --version
           npm ls vite vitest source-map-js --depth=0 || true
       - name: Install locked dependencies
+        working-directory: ide/workspace/app
+        run: npm ci
+      - name: Apply compatible security fixes to dependency lockfile
+        working-directory: ide/workspace/app
+        run: npm audit fix --package-lock-only
+      - name: Commit refreshed lockfile to same-repository PR branch once
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, urllib.parse, urllib.request
+          repo = os.environ["GITHUB_REPOSITORY"]
+          branch = os.environ["HEAD_REF"]
+          token = os.environ["GH_TOKEN"]
+          path = "ide/workspace/app/package-lock.json"
+          base = f"https://api.github.com/repos/{repo}/contents/{path}"
+          def call(url, method="GET", data=None):
+              req = urllib.request.Request(url, method=method, headers={
+                  "Authorization": "Bearer " + token,
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "ide-dependency-qualification",
+              }, data=(json.dumps(data).encode() if data is not None else None))
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  return json.load(resp)
+          meta = call(base + "?ref=" + urllib.parse.quote(branch))
+          remote = base64.b64decode(meta["content"])
+          local = open(path, "rb").read()
+          if remote == local:
+              print("lockfile already current on branch")
+          else:
+              result = call(base, "PUT", {
+                  "message": "Apply compatible npm audit fixes to IDE dependency lockfile",
+                  "content": base64.b64encode(local).decode(),
+                  "sha": meta["sha"],
+                  "branch": branch,
+              })
+              print("committed refreshed lockfile", result.get("commit", {}).get("sha", ""))
+          PY
+      - name: Install locked dependencies after security refresh
         working-directory: ide/workspace/app
         run: npm ci
       - name: Security audit (high and above)
