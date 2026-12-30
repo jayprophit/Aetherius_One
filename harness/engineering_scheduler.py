@@ -32,6 +32,7 @@ import json
 import math
 import os
 import re
+import stat
 import tempfile
 import time
 
@@ -52,6 +53,7 @@ STATE_SCHEMA = "aetherius.engineering-scheduler-state/v2"
 EVIDENCE_SCHEMA = "aetherius.scheduler-evidence/v1"
 DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 HISTORY_LIMIT = 100
+MAX_STATE_BYTES = 16 * 1024 * 1024
 RESERVED_CTX_KEYS = {"task_id", "session", "attempt", "lease_id", "lease", "now", "at",
                      "permissions", "budget", "evidence", "evidence_requirements",
                      "repository", "repo", "revision", "deadline", "expires_at"}
@@ -125,26 +127,75 @@ class EngineeringScheduler:
                 "emergency_stop": False, "emergency_reason": "", "cycles": 0, "history": [],
                 "failure_memory": {}}
 
-    def _quarantine(self, reason):
+    @staticmethod
+    def _state_pairs(pairs):
+        value = {}
+        for key, item in pairs:
+            if key in value:
+                raise ValueError("duplicate scheduler state key")
+            value[key] = item
+        return value
+
+    def _read_state_bytes(self):
+        # Fail closed for linked/special files, and bound corrupted input
+        # before parsing. The state directory is a cooperating local store.
+        path = self.state_path
+        if os.path.realpath(path) != os.path.abspath(path):
+            raise ValueError("symlinked scheduler state")
+        before = os.lstat(path)
+        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > MAX_STATE_BYTES:
+            raise ValueError("invalid scheduler state file")
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) |
+                      getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
+        with os.fdopen(fd, "rb") as source:
+            opened = os.fstat(source.fileno())
+            if (not stat.S_ISREG(opened.st_mode) or opened.st_nlink != 1 or
+                    (opened.st_dev, opened.st_ino) != (before.st_dev, before.st_ino)):
+                raise ValueError("scheduler state identity changed")
+            raw = source.read(MAX_STATE_BYTES + 1)
+            after = os.fstat(source.fileno())
+            if (len(raw) > MAX_STATE_BYTES or len(raw) != opened.st_size or
+                    (after.st_size, after.st_mtime_ns) != (opened.st_size, opened.st_mtime_ns)):
+                raise ValueError("scheduler state changed during read")
+        return raw
+
+    def _quarantine(self, raw):
+        # Copy only the exact safely read bytes, never reopen a corrupt path,
+        # and never overwrite an earlier quarantine (even within one second).
+        if raw is None:
+            return None
+        path = None
         try:
-            copy_path = self.state_path + ".corrupt-%d" % int(time.time())
-            with open(self.state_path, "rb") as src, open(copy_path, "wb") as dst:
-                dst.write(src.read())
+            fd, path = tempfile.mkstemp(prefix="scheduler-state.json.corrupt-", dir=self.store.state_dir)
+            with os.fdopen(fd, "wb") as dst:
+                dst.write(raw)
+                dst.flush()
+                os.fsync(dst.fileno())
+            return path
         except OSError:
-            copy_path = self.state_path
-        return copy_path
+            if path is not None:
+                try:
+                    os.unlink(path)
+                except OSError:
+                    pass
+            return None
 
     def _read_state(self):
-        if not os.path.exists(self.state_path):
-            if os.path.exists(getattr(self, "marker_path", os.path.join(self.store.state_dir,
-                                                                         "scheduler-state.initialized"))):
+        if not os.path.lexists(self.state_path):
+            if os.path.lexists(getattr(self, "marker_path", os.path.join(self.store.state_dir,
+                                                                          "scheduler-state.initialized"))):
                 raise SchedulerError("initialised scheduler state is missing; refusing to reset budgets/"
                                      "emergency stop (restore scheduler-state.json from durable backup)",
                                      "state_missing")
             return self._default_state()
+        raw = None
         try:
-            with open(self.state_path, encoding="utf-8") as fh:
-                data = json.load(fh)
+            raw = self._read_state_bytes()
+            data = json.loads(raw.decode("utf-8"), object_pairs_hook=self._state_pairs,
+                              parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite scheduler state")))
+            # Also reject exponent overflow and invalid values anywhere in
+            # nested history, rather than accepting them outside typed fields.
+            _canon(data)
             if not isinstance(data, dict) or data.get("schema") != STATE_SCHEMA:
                 raise ValueError("schema mismatch")
             for key in ("attempts", "history"):
@@ -174,10 +225,11 @@ class EngineeringScheduler:
                         or not re.fullmatch(r"[a-z][a-z0-9_-]{0,79}", record["last_classification"])):
                     raise ValueError("invalid failure memory record")
             return data
-        except (OSError, ValueError) as exc:
-            quarantine = self._quarantine(str(exc))
-            raise SchedulerError("scheduler state cannot be trusted (%s); quarantined at %s"
-                                 % (type(exc).__name__, quarantine), "state_corrupt")
+        except (OSError, ValueError, TypeError, UnicodeError, OverflowError, RecursionError) as exc:
+            quarantine = self._quarantine(raw)
+            detail = "quarantined at %s" % quarantine if quarantine else "original retained; safe quarantine unavailable"
+            raise SchedulerError("scheduler state cannot be trusted (%s); %s"
+                                 % (type(exc).__name__, detail), "state_corrupt")
 
     @staticmethod
     def _finite_nonnegative(value):
