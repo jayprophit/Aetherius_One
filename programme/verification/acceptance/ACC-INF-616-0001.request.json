@@ -1,0 +1,19 @@
+{
+  "acceptance_id": "ACC-INF-616-0001",
+  "attestation_evidence_digest": "sha256:290dd875ce81d99011bbbe0858d095d987a822a9d55774d24ea327c7c9881fbb",
+  "attestation_verified": true,
+  "candidate_commit": "bb8b1a4e7507a9ac9bb98537fc8b16389cd8597db4beade12b354c8bbc758b1b",
+  "controller_id": "aetherius-one-controller:WP-AONE-VERIFY-001",
+  "criteria_digest": "sha256:bba166dcca44f52c47ac50874d5c4be45005901e69f36a3a1ac8c7955460dc21",
+  "eligible_for_independent_acceptance": true,
+  "policy_version": "aone-acceptance-policy-v1",
+  "request_id": "VR-INF-616-0001",
+  "requirement_ids": [
+    "INF-616"
+  ],
+  "reviewer_id": "kai",
+  "valid_until": 1802000000,
+  "verification_evidence_digest": "sha256:fb8dcfda85934a5dbfdf9384a42db6faef20b981e4fb078444588993af17400c",
+  "verification_verified": true,
+  "verifier_id": "github-actions:aone-independent-verify"
+}
