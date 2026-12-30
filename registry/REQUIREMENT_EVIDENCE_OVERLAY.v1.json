@@ -2325,9 +2325,9 @@
         "Qualify remote provenance and independently reproduce migrations of other source repositories and runtime/semantic equivalence before any retirement."
       ],
       "requirement_id": "INF-616",
-      "reviewed_source_revision": "24f2e24ccf1f06af97c6f3e94f9507b7ce7408153a18edbb686947dd04bf988a",
+      "reviewed_source_revision": "6e8c2482a143cb955e978a65f9894efda6bb7e0cf32ff600da1eece7e38eabe9",
       "source_files_sha256": {
-        "harness/tests/test_ide_migration_verification.py": "0e5f050c58b701bc0d608a12486e049d8aa79944c2a19bb55785af8ede233318",
+        "harness/tests/test_ide_migration_verification.py": "057046eb82fd35ebcc794db465d6d4099bd34a9c2c61ebf4d6855b8e9f4c6627",
         "harness/tests/test_migration_evolution.py": "7900bb5a1035c923515373646965385f4ad1a0c60b87e869bf94516cc70f5492",
         "harness/tests/test_migration_verification.py": "1333dc4162b02dcf3a5ca1491b727e45f4a6cc03be93c08333edace4ff60e1df",
         "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json": "c9aa1d19a2199c854acb30b621f130404586c7c66082487d270317d4b32a2494",
