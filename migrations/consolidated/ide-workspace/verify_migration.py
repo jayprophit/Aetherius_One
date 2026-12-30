@@ -1,46 +1,111 @@
 #!/usr/bin/env python3
-"""Verify IDE-Workspace archive chunks and integrated source parity (MIG-018/019 style)."""
-import hashlib,json,os,sys,tarfile,tempfile
+"""Verify the pinned IDE-Workspace chunk archive and retained IDE source parity.
+
+The production CLI cannot replace its source-manifest trust anchor. Chunks are
+read once, checked individually and together, and the exact member inventory
+is verified without filesystem extraction. Visual references are explicitly
+archive-only; successful verification is not source retirement, semantic
+migration equivalence, remote provenance authentication or independent review.
+"""
+import json
+from pathlib import Path
+import sys
+import tarfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from source_archive_verify import (sha, _path, _read_regular, _verify_archive,
+                                   _validated_manifest, HEX, MAX_JSON, MAX_FILE)
+
+SOURCE_MANIFEST_SHA256 = "c9aa1d19a2199c854acb30b621f130404586c7c66082487d270317d4b32a2494"
+ARCHIVE_ROOT = "jayprophit-IDE-Workspace-f6ae572"
+MAX_ARCHIVE = 64 * 1024 * 1024
+MAX_CHUNK = 8 * 1024 * 1024
+ARCHIVE_ONLY = "references/visuals/"
+
+
+def _read_chunks(base, manifest):
+    """Pin exact validated chunk bytes in declared order; no second read."""
+    chunks = manifest.get("archive_chunks")
+    if not isinstance(chunks, list) or not 1 <= len(chunks) <= 128:
+        raise ValueError("invalid archive chunk inventory")
+    seen = set()
+    parts = []
+    total = 0
+    for row in chunks:
+        if not isinstance(row, dict) or set(row) != {"path", "bytes", "sha256"}:
+            raise ValueError("invalid archive chunk metadata")
+        rel = row["path"]
+        path = _path(rel)
+        if (len(path) != 2 or path[0] != "archive" or rel in seen or
+                type(row["bytes"]) is not int or not 0 < row["bytes"] <= MAX_CHUNK or
+                not isinstance(row["sha256"], str) or not HEX.fullmatch(row["sha256"])):
+            raise ValueError("invalid or duplicate archive chunk")
+        seen.add(rel)
+        data = _read_regular(base.joinpath(*path), MAX_CHUNK)
+        if len(data) != row["bytes"] or sha(data) != row["sha256"]:
+            raise ValueError("archive chunk size or sha256 mismatch")
+        total += len(data)
+        if total > manifest["archive_bytes"] or total > MAX_ARCHIVE:
+            raise ValueError("archive chunk total exceeds manifest")
+        parts.append(data)
+    raw = b"".join(parts)
+    if len(raw) != manifest["archive_bytes"] or sha(raw) != manifest["archive_sha256"]:
+        raise ValueError("reconstructed archive size or sha256 mismatch")
+    return raw
+
+
+def verify_snapshot(root, *, expected_manifest_digest, archive_root):
+    """Internal explicit trust anchor; production CLI uses preserved baseline."""
+    errors = []
+    archive_digest_ok = False
+    verified_archive = 0
+    verified_integrated = 0
+    archive_only = 0
+    missing = []
+    mismatch = []
+    try:
+        root = Path(root).resolve()
+        base = root / "migrations" / "consolidated" / "ide-workspace"
+        manifest = _validated_manifest(_read_regular(base / "SOURCE_MANIFEST.json", MAX_JSON),
+                                       expected_manifest_digest, MAX_ARCHIVE)
+        raw = _read_chunks(base, manifest)
+        archive_digest_ok = True
+        verified_archive = _verify_archive(raw, manifest, archive_root)
+        for rel, meta in manifest["files"].items():
+            if rel.startswith(ARCHIVE_ONLY):
+                archive_only += 1
+                continue
+            path = root.joinpath("ide", *_path(rel))
+            try:
+                data = _read_regular(path, MAX_FILE)
+            except FileNotFoundError:
+                missing.append(rel)
+                continue
+            except (OSError, ValueError):
+                mismatch.append(rel)
+                continue
+            if len(data) != meta["bytes"] or sha(data) != meta["sha256"]:
+                mismatch.append(rel)
+            else:
+                verified_integrated += 1
+    except (OSError, ValueError, TypeError, KeyError, tarfile.TarError, EOFError, RuntimeError) as exc:
+        reason = str(exc) if type(exc) is ValueError else type(exc).__name__
+        errors.append("IDE migration verification failed: " + reason[:256])
+    errors += ["missing integrated " + rel for rel in missing[:20]]
+    errors += ["integrated hash or file identity mismatch " + rel for rel in mismatch[:20]]
+    return {"ok": not errors, "verified_archive_files": verified_archive,
+            "verified_integrated_files": verified_integrated, "archive_only_reference_files": archive_only,
+            "archive_digest_ok": archive_digest_ok, "missing_integrated": len(missing),
+            "mismatch_integrated": len(mismatch), "errors": errors[:20],
+            "source_manifest_sha256": expected_manifest_digest,
+            "scope": "pinned-chunked-source-inventory-and-ide-byte-parity-not-retirement-or-independent-acceptance"}
+
+
 def main(root):
- base=os.path.join(root,"migrations","consolidated","ide-workspace")
- m=json.load(open(os.path.join(base,"SOURCE_MANIFEST.json"),encoding="utf-8"))
- errors=[]; digest=hashlib.sha256(); total=0
- for ch in m["archive_chunks"]:
-  p=os.path.join(base,ch["path"])
-  if not os.path.isfile(p): errors.append("missing chunk "+ch["path"]); continue
-  data=open(p,"rb").read(); total+=len(data)
-  if len(data)!=ch["bytes"]: errors.append("chunk size mismatch "+ch["path"])
-  if hashlib.sha256(data).hexdigest()!=ch["sha256"]: errors.append("chunk hash mismatch "+ch["path"])
-  digest.update(data)
- if total!=m["archive_bytes"]: errors.append("archive byte count mismatch")
- if digest.hexdigest()!=m["archive_sha256"]: errors.append("reconstructed archive digest mismatch")
- if m.get("file_count")!=len(m.get("files",{})): errors.append("file_count mismatch")
- verified_archive=0; verified_integrated=0; missing=[]; mismatch=[]
- with tempfile.TemporaryDirectory() as td:
-  arc=os.path.join(td,"ide.tar.gz")
-  with open(arc,"wb") as out:
-   for ch in m["archive_chunks"]:
-    p=os.path.join(base,ch["path"])
-    if os.path.isfile(p): out.write(open(p,"rb").read())
-  try:
-   with tarfile.open(arc,"r:gz") as tf:
-    tf.extractall(td+"/src",filter="data")
-   top=os.path.join(td,"src"); roots=[os.path.join(top,x) for x in os.listdir(top)]
-   src=roots[0] if len(roots)==1 else top
-   for rel,meta in m["files"].items():
-    p=os.path.join(src,rel)
-    if not os.path.isfile(p): errors.append("archive missing "+rel); continue
-    if hashlib.sha256(open(p,"rb").read()).hexdigest()!=meta["sha256"]: errors.append("archive hash mismatch "+rel); continue
-    verified_archive+=1
-  except Exception as exc: errors.append("archive extract error: %s" % exc)
- # functional integrated tree parity for non-visual files
- for rel,meta in m["files"].items():
-  if rel.startswith("references/visuals/"): continue
-  p=os.path.join(root,"ide",rel)
-  if not os.path.isfile(p): missing.append(rel); continue
-  if hashlib.sha256(open(p,"rb").read()).hexdigest()!=meta["sha256"]: mismatch.append(rel); continue
-  verified_integrated+=1
- errors += ["missing integrated "+x for x in missing[:20]] + ["integrated mismatch "+x for x in mismatch[:20]]
- print(json.dumps({"ok":not errors,"verified_archive_files":verified_archive,"verified_integrated_files":verified_integrated,"archive_digest_ok":digest.hexdigest()==m["archive_sha256"],"errors":errors[:20]}))
- return 0 if not errors else 1
-if __name__=="__main__": sys.exit(main(sys.argv[1] if len(sys.argv)>1 else "."))
+    result = verify_snapshot(root, expected_manifest_digest=SOURCE_MANIFEST_SHA256, archive_root=ARCHIVE_ROOT)
+    print(json.dumps(result))
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "."))
