@@ -1984,7 +1984,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-090",
-      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
+      "reviewed_source_revision": "10c955b0f1c94a48aaf979d05d6b10b195c15a647a60b2216322359a65cc2f9a",
       "test_evidence": [
         {
           "path": "harness/tests/test_programme_authority_boundary.py",
@@ -3369,13 +3369,16 @@
         "harness/queue.py:DurableQueue.reserve",
         "harness/queue.py:DurableQueue.ack",
         "harness/federation_orchestration.py:FederationOrchestrator",
-        "harness/programme_control.py:ProgrammeControlStore"
+        "harness/programme_control.py:ProgrammeControlStore",
+        "harness/programme_control.py:ProgrammeControlStore._read",
+        "harness/programme_control.py:_FileLock"
       ],
       "independent_verification": false,
       "integration_status": "self-tested",
       "known_limitations": [
         "Cooperating local subprocess queue lease fencing and existing programme-control/federation task routes exercised with a local fake peer and verified evidence bindings.",
-        "No remote distributed broker, network partition tolerance, independent host execution or exactly-once external effects; local locking is not distributed consensus."
+        "No remote distributed broker, network partition tolerance, independent host execution or exactly-once external effects; local locking is not distributed consensus.",
+        "Local cooperating programme state rejects ambiguous or missing-after-journal input and native lock failure. No authenticated storage, both-file-loss detection, distributed filesystem guarantees or automatic verified restore."
       ],
       "name": "Distributed task management",
       "next_action": "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria.",
@@ -3385,7 +3388,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-145",
-      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
+      "reviewed_source_revision": "10c955b0f1c94a48aaf979d05d6b10b195c15a647a60b2216322359a65cc2f9a",
       "test_evidence": [
         {
           "path": "harness/tests/test_durable_queue_message_boundary.py",
@@ -3410,6 +3413,34 @@
         {
           "path": "harness/tests/test_federation_orchestration.py",
           "test": "FederationOrchestrationTests.test_restart_recovery_preserves_completed_state_and_evidence"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_missing_initialized_state_cannot_reregister_or_issue_fresh_lease"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_duplicate_lease_map_must_not_hide_active_lease"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_nested_duplicate_and_nonfinite_state_refused"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_oversized_or_linked_state_refused_without_touching_original"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_write_size_limit_preserves_initialized_state"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_native_lock_failure_denies_lease_and_allows_recovery"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_lock_open_failure_denies_mutation_without_leaking_thread_lock"
         }
       ]
     },
@@ -3514,7 +3545,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-148",
-      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
+      "reviewed_source_revision": "10c955b0f1c94a48aaf979d05d6b10b195c15a647a60b2216322359a65cc2f9a",
       "test_evidence": [
         {
           "path": "harness/tests/test_programme_control.py",
@@ -3601,7 +3632,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-150",
-      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
+      "reviewed_source_revision": "10c955b0f1c94a48aaf979d05d6b10b195c15a647a60b2216322359a65cc2f9a",
       "test_evidence": [
         {
           "path": "harness/tests/test_programme_control.py",
