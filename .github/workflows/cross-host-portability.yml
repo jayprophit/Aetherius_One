@@ -5,6 +5,9 @@ on:
       - .github/workflows/cross-host-portability.yml
       - tools/qualify_cross_host_portability.py
       - harness/portable_evidence.py
+      - harness/portable_export.py
+      - tools/export_portable_evidence.py
+      - harness/tests/test_portable_export.py
       - harness/recovery_rehearsal.py
       - harness/vault.py
       - harness/tests/test_cross_host_portability.py
@@ -13,6 +16,9 @@ on:
       - .github/workflows/cross-host-portability.yml
       - tools/qualify_cross_host_portability.py
       - harness/portable_evidence.py
+      - harness/portable_export.py
+      - tools/export_portable_evidence.py
+      - harness/tests/test_portable_export.py
       - harness/recovery_rehearsal.py
       - harness/vault.py
       - harness/tests/test_cross_host_portability.py

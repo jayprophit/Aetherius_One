@@ -16,7 +16,6 @@ import os
 from pathlib import Path
 import platform
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,8 +28,8 @@ from harness import vault
 from harness.implementation_executor import replay_completed_execution
 from harness.local_json_state import canonical
 
-MANIFEST_SCHEMA = "aetherius.synthetic-portability-transfer/v1"
-REPORT_SCHEMA = "aetherius.synthetic-cross-host-portability-report/v1"
+MANIFEST_SCHEMA = "aetherius.synthetic-portability-transfer/v2"
+REPORT_SCHEMA = "aetherius.synthetic-cross-host-portability-report/v2"
 IDENTITY_KEYS = {"commit", "archive_sha256", "run_id", "run_attempt"}
 ROLES = {"journal": "checkpoints", "raw_response": "raw", "record": "records"}
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
@@ -91,21 +90,27 @@ def produce(out, workflow):
         require(replay["output_digest"] == output and replay["read_only"] is True and
                 [x["receipt_digest"] for x in replay["process_receipts"]] == [receipt["receipt_digest"]],
                 "fixture replay mismatch")
-        with tempfile.TemporaryDirectory(prefix="a1-cross-host-fixture-") as tmp:
-            source = Path(tmp).resolve()
-            # Only synthetic task artifacts and deliberately unrelated fixture state.
-            for path in artifact_paths(fixture.task_id).values():
-                dest = source / "evidence" / path
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(fixture.store / path, dest)
-            (source / "state").mkdir()
-            (source / "state" / "unrelated.json").write_text('{"fixture_only":true}', encoding="utf-8")
-            info = vault.create_backup(source, out / "fixture.a1bk", fixture_phrase(workflow))
+        # Exercise the actual selective exporter, against a source with
+        # unrelated synthetic state. Never upload a whole-programme snapshot.
+        (fixture.store / "state").mkdir(exist_ok=True)
+        (fixture.store / "state" / "unrelated.json").write_text('{"fixture_only":true}', encoding="utf-8")
+        phrase = fixture_phrase(workflow)
+        exported = subprocess.run([sys.executable, str(ROOT / "tools/export_portable_evidence.py"),
+                                   str(fixture.store), str(out / "fixture.a1bk"), fixture.task_id, output],
+                                  input=phrase + "\n", text=True, capture_output=True, timeout=45)
+        require(phrase not in exported.stdout + exported.stderr, "synthetic passphrase unexpectedly emitted")
+        require(exported.returncode == 0, "selective exporter failed")
+        export = json.loads(exported.stdout)["export"]
+        require(export["roundtrip_verified"] is True and export["other_state_exported"] is False and
+                export["artifact_count"] == 3 and export["artifact_sha256"] == hashes(fixture.store, fixture.task_id)
+                and export["process_receipt_digests"] == [receipt["receipt_digest"]],
+                "selective export differs from observed fixture")
         manifest = {"schema": MANIFEST_SCHEMA, "workflow": workflow,
                     "producer_platform": platform.system(), "fixture_only": True,
-                    "task_id": fixture.task_id, "archive_digest": "sha256:" + info["sha256_of_archive"],
-                    "output_digest": output, "artifact_sha256": hashes(fixture.store, fixture.task_id),
-                    "process_receipt_digests": [receipt["receipt_digest"]]}
+                    "task_id": fixture.task_id, "archive_digest": export["archive_digest"],
+                    "output_digest": output, "artifact_sha256": export["artifact_sha256"],
+                    "process_receipt_digests": [receipt["receipt_digest"]],
+                    "export_digest": export["export_digest"], "archive_member_count": 3}
         (out / "manifest.json").write_bytes(canonical(manifest))
         return sha(canonical(manifest))
     finally:
@@ -118,14 +123,16 @@ def checked_manifest(transfer, expected_digest, workflow):
     require(len(data) <= 16384 and sha(data) == expected_digest, "transfer manifest receipt mismatch")
     m = json.loads(data)
     require(canonical(m) == data and set(m) == {"schema", "workflow", "producer_platform", "fixture_only",
-            "task_id", "archive_digest", "output_digest", "artifact_sha256", "process_receipt_digests"},
+            "task_id", "archive_digest", "output_digest", "artifact_sha256", "process_receipt_digests",
+            "export_digest", "archive_member_count"},
             "manifest schema differs")
     require(m["schema"] == MANIFEST_SCHEMA and m["workflow"] == workflow and
             m["fixture_only"] is True and m["producer_platform"] == "Linux", "manifest identity differs")
     artifact_paths(m["task_id"])
-    require(set(m["artifact_sha256"]) == set(ROLES) and len(m["process_receipt_digests"]) == 1 and
+    require(type(m["archive_member_count"]) is int and m["archive_member_count"] == 3 and
+            set(m["artifact_sha256"]) == set(ROLES) and len(m["process_receipt_digests"]) == 1 and
             all(isinstance(d, str) and DIGEST.fullmatch(d) for d in
-                [m["archive_digest"], m["output_digest"], *m["artifact_sha256"].values(), *m["process_receipt_digests"]]),
+                [m["archive_digest"], m["output_digest"], m["export_digest"], *m["artifact_sha256"].values(), *m["process_receipt_digests"]]),
             "manifest digest fields invalid")
     require(set(p.name for p in transfer.iterdir()) == {"fixture.a1bk", "manifest.json"},
             "unexpected transfer artifact member")
@@ -143,6 +150,8 @@ def consume(transfer, expected_digest, workflow, *, same_host_rehearsal=False):
     phrase = fixture_phrase(workflow)
     task = m["task_id"]
     archive = transfer / "fixture.a1bk"
+    require(vault.verify_archive(archive, phrase)["verified_files"] == m["archive_member_count"],
+            "archive contains unexpected additional members")
 
     def cli(destination, output=m["output_digest"], source=archive, digest=m["archive_digest"]):
         proc = subprocess.run([sys.executable, str(ROOT / "tools/portable_evidence.py"),
@@ -195,7 +204,8 @@ def consume(transfer, expected_digest, workflow, *, same_host_rehearsal=False):
                 "manifest_digest": expected_digest, "archive_digest": m["archive_digest"],
                 "output_digest": m["output_digest"], "artifact_sha256": m["artifact_sha256"],
                 "process_receipt_digests": m["process_receipt_digests"],
-                "checks": {"trusted_manifest": True, "exact_archive": True, "selective_import": True,
+                "export_digest": m["export_digest"], "archive_member_count": m["archive_member_count"],
+                "checks": {"trusted_manifest": True, "exact_archive": True, "selective_export": True, "selective_import": True,
                            "exact_evidence_bytes": True, "operator_replay": True,
                            "process_receipt_preserved": True, "wrong_output_refused": True,
                            "existing_destination_unchanged": True, "tampered_archive_refused": True},

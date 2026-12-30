@@ -30,6 +30,9 @@ class CrossHostPortabilityProtocolTests(unittest.TestCase):
         self.assertEqual(report["consumer_platform"], "Linux")
         self.assertFalse(report["independent_acceptance"])
         self.assertTrue(all(report["checks"].values()))
+        self.assertTrue(report["checks"]["selective_export"])
+        self.assertEqual(report["archive_member_count"], 3)
+        self.assertEqual(len(report["checks"]), 10)
         self.assertEqual(report["report_digest"], sha(canonical({
             k: v for k, v in report.items() if k != "report_digest"})))
 
