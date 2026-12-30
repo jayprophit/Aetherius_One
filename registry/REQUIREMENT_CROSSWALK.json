@@ -1790,7 +1790,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-082",
-      "reviewed_source_revision": "9bae8225654298f71adff2f1478a00802ad294d8e661fb888a95e69fa9784058",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
       "test_evidence": [
         {
           "path": "harness/tests/test_federation_orchestration.py",
@@ -1984,7 +1984,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-090",
-      "reviewed_source_revision": "b834c5f27e9276f4b3912c2685674e15940761ff9f7e3f7af8d506d73d666bed",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
       "test_evidence": [
         {
           "path": "harness/tests/test_programme_authority_boundary.py",
@@ -3375,7 +3375,9 @@
         "harness/programme_control.py:ProgrammeControlStore._read_journal",
         "harness/programme_control.py:ProgrammeControlStore.journal_health",
         "harness/programme_sync.py:apply_sync",
-        "harness/programme_sync.py:_load_json"
+        "harness/programme_sync.py:_load_json",
+        "harness/programme_control.py:ProgrammeControlStore.acquire_lease",
+        "harness/federation_orchestration.py:FederationOrchestrator._unleased_failure"
       ],
       "independent_verification": false,
       "integration_status": "self-tested",
@@ -3383,7 +3385,8 @@
         "Cooperating local subprocess queue lease fencing and existing programme-control/federation task routes exercised with a local fake peer and verified evidence bindings.",
         "No remote distributed broker, network partition tolerance, independent host execution or exactly-once external effects; local locking is not distributed consensus.",
         "Local cooperating programme state rejects ambiguous or missing-after-journal input and native lock failure. No authenticated storage, both-file-loss detection, distributed filesystem guarantees or automatic verified restore.",
-        "Local sync rejects ambiguous source JSON, invalid journal row digest and revision discontinuity/missing history before registration; post-state faults mark partial application unsuccessful without rolling back prior durable creates. Journal is not authenticated, no complete recovery-group membership proof for legacy rows, and no guarantee against hostile or concurrent out-of-band modification, distributed state, or independent acceptance."
+        "Local sync rejects ambiguous source JSON, invalid journal row digest and revision discontinuity/missing history before registration; post-state faults mark partial application unsuccessful without rolling back prior durable creates. Journal is not authenticated, no complete recovery-group membership proof for legacy rows, and no guarantee against hostile or concurrent out-of-band modification, distributed state, or independent acceptance.",
+        "Local same-session active lease reacquisition denied; losing direct federation callers cannot mutate durable request or dispatch. Explicit scheduler-held lease path retained. No new proof of unique session identity, expired legacy unfenced caller safety, concurrent managed dispatch with same exact token or cross-host request-store locking."
       ],
       "name": "Distributed task management",
       "next_action": "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria.",
@@ -3393,7 +3396,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-145",
-      "reviewed_source_revision": "b834c5f27e9276f4b3912c2685674e15940761ff9f7e3f7af8d506d73d666bed",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
       "test_evidence": [
         {
           "path": "harness/tests/test_durable_queue_message_boundary.py",
@@ -3482,6 +3485,14 @@
         {
           "path": "harness/tests/test_programme_journal_authority.py",
           "test": "ProgrammeJournalAuthorityTests.test_linked_journal_refused_without_touching_target"
+        },
+        {
+          "path": "harness/tests/test_programme_lease_exclusivity.py",
+          "test": "ProgrammeLeaseExclusivityTests.test_concurrent_same_session_acquisition_has_one_winner"
+        },
+        {
+          "path": "harness/tests/test_programme_lease_exclusivity.py",
+          "test": "ProgrammeLeaseExclusivityTests.test_same_session_direct_dispatch_cannot_replace_live_request_or_lease"
         }
       ]
     },
@@ -3586,7 +3597,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-148",
-      "reviewed_source_revision": "b834c5f27e9276f4b3912c2685674e15940761ff9f7e3f7af8d506d73d666bed",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
       "test_evidence": [
         {
           "path": "harness/tests/test_programme_control.py",
@@ -3673,7 +3684,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-150",
-      "reviewed_source_revision": "b834c5f27e9276f4b3912c2685674e15940761ff9f7e3f7af8d506d73d666bed",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
       "test_evidence": [
         {
           "path": "harness/tests/test_programme_control.py",
