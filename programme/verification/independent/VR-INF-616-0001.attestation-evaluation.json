@@ -1,0 +1,56 @@
+{
+  "attestation_request_path": "programme/verification/requests/VR-INF-616-0001.attestation.json",
+  "attestation_result": {
+    "attested_artifact_id": 18267056165,
+    "attested_artifact_zip_sha256": "sha256:2351fc8678b0eb81f4b63c1421d63c2d68d3034b6e5a741b78972bbffa4cd78c",
+    "checks": {
+      "artifact_zip_digest_matches": true,
+      "official_verifier_entries_present": true,
+      "predicate_invocation_matches": true,
+      "predicate_type_matches": true,
+      "resolved_commit_matches": true,
+      "run_invocation_matches": true,
+      "runner_environment_matches": true,
+      "signer_workflow_identity_matches": true,
+      "subject_digest_matches": true,
+      "subject_file_digest_matches": true,
+      "trusted_issuer_matches": true,
+      "workflow_path_and_ref_match": true,
+      "workflow_revision_matches": true
+    },
+    "evidence_digest": "sha256:290dd875ce81d99011bbbe0858d095d987a822a9d55774d24ea327c7c9881fbb",
+    "expected_commit": "74b5cd4e93c0547882f83426b020ac6cb23507964a3be66e8184e113d470adb1",
+    "expected_ref": "refs/heads/main",
+    "expected_run_id": 52794201906,
+    "expected_workflow": ".github/workflows/aone-independent-verify.yml",
+    "outcome": "verified",
+    "subject_sha256": "sha256:0d4e962f0e3c837ae78d52d36afa8e15ad6fc4b5f2ccd41cb819155eaeae96f6",
+    "trusted_issuer": "https://token.actions.githubusercontent.com",
+    "verified": true
+  },
+  "evaluation": {
+    "acceptance_granted": false,
+    "controller_acceptance_required": true,
+    "cryptographic_attestation_verified": true,
+    "eligible_for_independent_acceptance": true,
+    "note": "Cryptographic attestation verification passed for INF-616 subject evidence. Formal independent acceptance remains pending separate authorised acceptance mechanism; independently accepted count remains 0/620."
+  },
+  "hosted_verification": {
+    "artifact_id": 18280466579,
+    "artifact_name": "aone-attestation-verification",
+    "artifact_zip_sha256": "sha256:d294a0a9b55f3bff541944389117ebb2251417703d8efc52dd4eabdc15a6e89d",
+    "job_id": 163590104183,
+    "official_tool": "gh attestation verify --format json (official GitHub CLI on hosted runner)",
+    "policy_binding_checks_all_true": true,
+    "sigstore_and_certificate_chain_verified_by_official_tool": true,
+    "workflow_run_id": 52845630537
+  },
+  "recorded_at": "2026-12-30T19:25:00Z",
+  "request_id": "VR-INF-616-0001",
+  "requirement_ids": [
+    "INF-616"
+  ],
+  "result_path": "programme/verification/independent/VR-INF-616-0001.attestation-result.json",
+  "result_sha256": "sha256:2c8a235eb3b5199b4d2a8accf51bf4791e34c46bafed3e9a69d1e8a0c9d2aa98",
+  "schema": "aetherius.attestation-verification-evaluation/v1"
+}

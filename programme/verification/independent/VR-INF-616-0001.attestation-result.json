@@ -1,0 +1,38 @@
+{
+  "attested_artifact_id": 18267056165,
+  "attested_artifact_zip_sha256": "sha256:2351fc8678b0eb81f4b63c1421d63c2d68d3034b6e5a741b78972bbffa4cd78c",
+  "checks": {
+    "artifact_zip_digest_matches": true,
+    "official_verifier_entries_present": true,
+    "predicate_invocation_matches": true,
+    "predicate_type_matches": true,
+    "resolved_commit_matches": true,
+    "run_invocation_matches": true,
+    "runner_environment_matches": true,
+    "signer_workflow_identity_matches": true,
+    "subject_digest_matches": true,
+    "subject_file_digest_matches": true,
+    "trusted_issuer_matches": true,
+    "workflow_path_and_ref_match": true,
+    "workflow_revision_matches": true
+  },
+  "evidence_digest": "sha256:290dd875ce81d99011bbbe0858d095d987a822a9d55774d24ea327c7c9881fbb",
+  "expected_commit": "74b5cd4e93c0547882f83426b020ac6cb23507964a3be66e8184e113d470adb1",
+  "expected_predicate_type": "https://slsa.dev/provenance/v1",
+  "expected_ref": "refs/heads/main",
+  "expected_run_id": 52794201906,
+  "expected_runner_environment": "github-hosted",
+  "expected_workflow": ".github/workflows/aone-independent-verify.yml",
+  "generated_at": "2026-12-30T21:41:11Z",
+  "outcome": "verified",
+  "repository": "jayprophit/Aetherius_One",
+  "request_id": "VR-INF-616-0001",
+  "requirement_ids": [
+    "INF-616"
+  ],
+  "schema": "aetherius.attestation-verification-result/v1",
+  "subject_name": "aone-independent-verification.json",
+  "subject_sha256": "sha256:0d4e962f0e3c837ae78d52d36afa8e15ad6fc4b5f2ccd41cb819155eaeae96f6",
+  "trusted_issuer": "https://token.actions.githubusercontent.com",
+  "verified": true
+}
