@@ -246,9 +246,9 @@
       "source_sha256": "47aa18c6ae91b22c639de73d228ae30d5cf3d722d0a0ad6c7b34141ec9d156b7"
     },
     "registry/REQUIREMENT_CROSSWALK.json": {
-      "destination_sha256": "7d40c647104263dec856c157c69b9d80e7ae19a5d122b79e7b77ea7c3d66e9c4",
-      "destination_snapshot": "50720f7ecbb99edb2a76ca672efe5bb51d558ed9af972ba7fd28a1c18b9c54bc",
-      "disposition": "Rebind existing partial programme/federation authority evidence and add same-session lease exclusivity tests; all 620 original IDs preserved.",
+      "destination_sha256": "900724c8dfd2cf614f74eb264d59db983840b416824ae219b3a5db29f4183e17",
+      "destination_snapshot": "8ffb5b1ec8f5bfa5fa3a1b3fd12bd31182256faedb3526f0221c21f41d2cdec9",
+      "disposition": "Bind exact Hive Mind consensus voter-weight and INF-072 digest evolution; preserve immutable 620 IDs, 91 partial mappings and all preceding source lineage.",
       "previous_destination": {
         "destination_sha256": "da69a5c2572a18de2dbf3310677632449263cd7fbd4ca525ae63b809b83cc34f",
         "destination_snapshot": "3a0578e2420c91a6892e4397a29e41904c0c9dae761d4584dee23ee976641962",

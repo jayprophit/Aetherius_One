@@ -1,6 +1,6 @@
 # Hive Mind REA original source lineage
 
-The mandatory historical engineering baseline for both Genesis native Hive Mind and Aetherius ONE universal Hive Mind is the owner-original repository `jayprophit/hive-mind-rea-template` at main revision `151e7ef36bcfd7e68533ca43019669e829b4805e` (AGPL-3.0-or-later).
+The mandatory historical engineering baseline for both Genesis native Hive Mind and Aetherius ONE universal Hive Mind is the owner-original repository [`jayprophit/hive-mind`](https://github.com/jayprophit/hive-mind) (formerly `hive-mind-rea-template`) at main revision `151e7ef36bcfd7e68533ca43019669e829b4805e` (AGPL-3.0-or-later).
 
 ## Original foundation recovered
 - Hermes supervisor/task routing; OpenCode coding/subagents; Ollama local model execution; Craft Anything investigation/reverse engineering; OpenClaw desktop/browser control; Obsidian persistent knowledge vault; Grafana dashboards; SQLite FTS5 offline indexing; REA continuous improvement loop; MCP wiring; agent profiles/prompts; research, office and visualisation toolkits; bootstrap and doctor.
