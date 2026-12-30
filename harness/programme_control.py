@@ -18,6 +18,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import tempfile
 import threading
 import time
@@ -49,6 +50,7 @@ STATE_SCHEMA = "aetherius.programme-control/v1"
 JOURNAL_SCHEMA = "aetherius.programme-event/v1"
 STATUSES = ("queued", "leased", "in_progress", "blocked", "completed", "cancelled")
 PRIORITIES = ("P0", "P1", "P2", "P3", "P4")
+EVIDENCE_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 
 
 class ProgrammeControlError(ValueError):
@@ -240,8 +242,14 @@ class ProgrammeControlStore:
         body = copy.deepcopy(task)
         body.setdefault("status", "queued")
         body.setdefault("dependencies", [])
-        if body["status"] not in STATUSES:
-            raise ProgrammeControlError("invalid status")
+        # Registration is a request for work, never a completion authority.
+        # Historical completed records must remain in verified stored state;
+        # a caller cannot manufacture one via normal registration.
+        if body["status"] != "queued" or any(key in body for key in ("completion", "completion_evidence")):
+            raise ProgrammeControlError("new task registration requires queued status without completion evidence")
+        deps = body["dependencies"]
+        if body["task_id"] in deps or len(set(deps)) != len(deps):
+            raise ProgrammeControlError("self or duplicate task dependency")
         key = idempotency_key if idempotency_key is not None else body["task_id"]
         if not isinstance(key, str) or not key:
             raise ProgrammeControlError("idempotency key required")
@@ -307,6 +315,25 @@ class ProgrammeControlStore:
             return "leased" if record["body"]["status"] != "in_progress" else "in_progress"
         return record["body"]["status"]
 
+    @staticmethod
+    def _completed_dependency(state, dependency):
+        rec = state["tasks"].get(dependency)
+        if not isinstance(rec, dict):
+            return False
+        body = rec.get("body")
+        if not isinstance(body, dict) or body.get("status") != "completed":
+            return False
+        completion = body.get("completion")
+        return (isinstance(completion, dict)
+                and isinstance(completion.get("evidence_digest"), str)
+                and EVIDENCE_DIGEST.fullmatch(completion["evidence_digest"]) is not None)
+
+    @classmethod
+    def _require_dependencies(cls, state, body):
+        for dep in body.get("dependencies", []):
+            if not cls._completed_dependency(state, dep):
+                raise ProgrammeControlError("dependency not completed with evidence: " + dep)
+
     # ----- leases, heartbeats, progress -----
 
     def acquire_lease(self, task_id, *, session, lease_seconds=300.0, now=None, expected_revision=None):
@@ -324,6 +351,9 @@ class ProgrammeControlStore:
                 raise ProgrammeControlError("unknown task: " + str(task_id))
             if rec["body"]["status"] in ("completed", "cancelled"):
                 raise ProgrammeControlError("task is not leaseable: " + rec["body"]["status"])
+            # The authoritative lease boundary, not just ready-queue hints,
+            # must enforce dependencies before a caller can perform effects.
+            self._require_dependencies(state, rec["body"])
             existing = state["leases"].get(task_id)
             if existing is not None and existing["expires_at"] > at and existing["session"] != session:
                 raise LeaseConflict("task %s is leased by %s until %s" % (task_id, existing["session"], existing["expires_at"]))
@@ -386,8 +416,8 @@ class ProgrammeControlStore:
     def complete_task(self, task_id, *, session, evidence_digest, result_summary="", now=None,
                       lease_id=None, expected_revision=None):
         at = _now(now)
-        if not isinstance(evidence_digest, str) or not evidence_digest.startswith("sha256:"):
-            raise ProgrammeControlError("evidence_digest must be sha256:...")
+        if not isinstance(evidence_digest, str) or not EVIDENCE_DIGEST.fullmatch(evidence_digest):
+            raise ProgrammeControlError("evidence_digest must be sha256:<64 lowercase hex>")
         with self._lock, _FileLock(self.state_path):
             state = self._read()
             lease = state["leases"].get(task_id)
@@ -401,11 +431,9 @@ class ProgrammeControlStore:
             if rec is None:
                 raise ProgrammeControlError("unknown task")
             body = rec["body"]
-            deps = body.get("dependencies", [])
-            for dep in deps:
-                dep_rec = state["tasks"].get(dep)
-                if dep_rec is None or dep_rec["body"]["status"] != "completed":
-                    raise ProgrammeControlError("dependency not completed: " + dep)
+            # Recheck after execution too; an altered/missing dependency
+            # must not authorise the completion even if a lease was issued.
+            self._require_dependencies(state, body)
             candidate = copy.deepcopy(state)
             candidate["revision"] += 1
             candidate["updated_at"] = at
@@ -460,21 +488,30 @@ class ProgrammeControlStore:
 
     def eligible_tasks(self, *, session=None, now=None, environment=None):
         """Dependency-aware ready queue: queued tasks whose dependencies are all completed."""
-        data = self.list_tasks(now=now)
-        completed = {t["task_id"] for t in data["tasks"] if t["status"] == "completed"}
-        ready = []
-        for t in data["tasks"]:
-            if t["status"] != "queued":
-                continue
-            if any(dep not in completed for dep in t["dependencies"]):
-                continue
-            rec = self.get_task(t["task_id"], now=now)["body"]
-            if environment is not None and rec["execution_environment"] != environment:
-                continue
-            ready.append(t)
-        priority_order = {p: i for i, p in enumerate(PRIORITIES)}
-        ready.sort(key=lambda t: (priority_order[t["priority"]], t["task_id"]))
-        return ready
+        # Calculate from one coherent snapshot. Acquisition still rechecks
+        # under its write lock, so a read-only ready list is not authority.
+        with self._lock:
+            state = self._read()
+            at = _now(now)
+            ready = []
+            for task_id, rec in state["tasks"].items():
+                body = rec["body"]
+                lease = state["leases"].get(task_id)
+                if self._effective_status(rec, lease, at) != "queued":
+                    continue
+                if any(not self._completed_dependency(state, dep) for dep in body.get("dependencies", [])):
+                    continue
+                if environment is not None and body["execution_environment"] != environment:
+                    continue
+                ready.append({"task_id": task_id, "title": body["title"], "project": body["project"],
+                              "priority": body["priority"], "status": "queued",
+                              "dependencies": list(body["dependencies"]),
+                              "leased_by": lease["session"] if lease and lease["expires_at"] > at else None,
+                              "lease_expires_at": lease["expires_at"] if lease else None,
+                              "revision": rec["revision"]})
+            priority_order = {p: i for i, p in enumerate(PRIORITIES)}
+            ready.sort(key=lambda t: (priority_order[t["priority"]], t["task_id"]))
+            return ready
 
     # ----- dependency-aware scheduling (Stage 36) -----
 
@@ -531,6 +568,13 @@ class ProgrammeControlStore:
                 if status not in STATUSES:
                     raise ProgrammeControlError("invalid task status: " + str(status))
                 tasks[tid] = {"body": body, "revision": 0}
+                # Registry mode is read-only and advisory, with declared
+                # historical completion evidence, never an execution lease.
+                if status == "completed":
+                    evidence = body.get("completion_evidence")
+                    if (not isinstance(evidence, dict) or not isinstance(evidence.get("evidence_digest"), str)
+                            or not EVIDENCE_DIGEST.fullmatch(evidence["evidence_digest"])):
+                        status = "blocked"
                 effective[tid] = status
         else:
             with self._lock:
@@ -540,7 +584,10 @@ class ProgrammeControlStore:
             for tid in sorted(tasks):
                 rec = tasks[tid]
                 lease = state["leases"].get(tid)
-                effective[tid] = self._effective_status(rec, lease, at)
+                status = self._effective_status(rec, lease, at)
+                if status == "completed" and not self._completed_dependency(state, tid):
+                    status = "blocked"
+                effective[tid] = status
         completed = {tid for tid in tasks if effective[tid] == "completed"}
         cancelled = {tid for tid in tasks if effective[tid] == "cancelled"}
         dependents = {tid: [] for tid in tasks}

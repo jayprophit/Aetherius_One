@@ -138,7 +138,7 @@ def analyse_tasks(tasks_doc):
         if status == "completed":
             ce = task.get("completion_evidence")
             if not isinstance(ce, dict) or not isinstance(ce.get("evidence_digest"), str) or \
-                    not ce["evidence_digest"].startswith("sha256:") or not ce.get("completed_at"):
+                    not PC.EVIDENCE_DIGEST.fullmatch(ce["evidence_digest"]) or not ce.get("completed_at"):
                 errors.append("completed task %s lacks completion evidence" % task.get("task_id"))
         elif status == "queued":
             if task.get("completion_evidence") is not None:
@@ -289,7 +289,13 @@ def build_plan(store, tasks_doc, blockers_doc=None):
     for task in sorted(tasks, key=lambda x: x["task_id"]):
         tid = task["task_id"]
         if tid not in control_ids:
-            missing.append(task)
+            if task.get("status", "queued") != "queued":
+                # Registry declarations are not execution evidence. Preserve
+                # existing completed control records, never reconstruct or
+                # activate them from a static task registry.
+                conflicts.append({"task_id": tid, "differences": ["missing_historical_state_requires_verified_restore"]})
+            else:
+                missing.append(task)
             continue
         rec = store.get_task(tid)
         # ProgrammeControlStore.get_task returns the record fields plus derived status/lease.
