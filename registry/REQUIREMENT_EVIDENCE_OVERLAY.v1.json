@@ -303,9 +303,9 @@
         "Versioned cross-provider exchange, conformance and independent review pending."
       ],
       "requirement_id": "INF-072",
-      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "reviewed_source_revision": "26f3cf83ebef60d1df5c542e44f08b14e296f6c52dca01c10fde7f9f044187eb",
       "source_files_sha256": {
-        "harness/hive_mind_orchestrator.py": "89334ca006db4783dd3d186194c3899508f063160fcd6af82f0d9ebe5aa15339",
+        "harness/hive_mind_orchestrator.py": "f71ee3e382fb04e76755f780d544539030a2ae86216f7382c281519ea505b12f",
         "harness/tests/test_hive_mind_orchestrator.py": "d1f785a7cad99526f97c486489842102e40f5c43ccf9b46b14625091317cf38c"
       },
       "test_evidence": [
