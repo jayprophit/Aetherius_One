@@ -1,0 +1,20 @@
+{
+  "schema": "aetherius.acceptance-criteria/v1",
+  "date": "2026-12-30",
+  "approval_basis": "Owner engineering directive 2026-12-30: migration architecture correction and next engineering phase (WP-AONE-MIG-005).",
+  "scope": "INF-616 Automated migration verification: immutable source archive, immutable migration baseline and authorized evolving destination framework.",
+  "criteria": [
+    {
+      "requirement_id": "INF-616",
+      "name": "Automated migration verification",
+      "criteria_status": "APPROVED (owner-directed specification revision 2026-12-30, WP-AONE-MIG-005)",
+      "acceptance_criteria": [
+        "AC-1: The immutable source archive chunks and digest-pinned source manifest remain independently verifiable byte-for-byte, including every original archive member and licence/provenance record.",
+        "AC-2: Historical migration baseline parity remains verifiable independently of the evolving destination: untouched integrated files match the pinned baseline and every changed, added, removed, renamed or moved destination file is covered by an ordered, authorized, qualified evolution lineage rooted in the baseline.",
+        "AC-3: Unauthorized destination changes, missing evolution records, wrong previous or resulting digests, reordered or duplicate records, broken parent lineage, unregistered extra files and unauthorized or incomplete records are refused without rewriting historical evidence.",
+        "AC-4: Positive and negative regression tests cover the three-layer architecture, dependency/security/refactor/integration/generated/configuration categories, add/modify/remove/rename/move operations, restart/reproducibility and both Pi-Agent legacy and shared v2 ledgers; cited tests pass in the clean-runner report at the bound commit.",
+        "AC-5: Scope exclusion: local cooperating-repository verification only; remote snapshot authenticity, ledger completeness against a compromised repository/verifier, semantic equivalence, source retirement, third-party licensing acceptance and independent acceptance remain outside this revision."
+      ]
+    }
+  ]
+}

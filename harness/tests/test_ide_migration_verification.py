@@ -62,6 +62,42 @@ class IDEMigrationVerificationTests(unittest.TestCase):
             if rel.startswith(mv.ARCHIVE_ONLY):
                 self.assertFalse((self.root / "ide" / rel).exists())
 
+    def test_authorized_destination_evolution_accepts_modified_file(self):
+        rel = "workspace/app/package.json"
+        target = self.root / "ide" / rel
+        changed = b'{"name": "evolved"}\n'
+        target.write_bytes(changed)
+        ledger = {
+            "schema": "aetherius.migration-destination-evolution/v2",
+            "migration_id": "ide-workspace",
+            "baseline_manifest_sha256": mv.SOURCE_MANIFEST_SHA256,
+            "records": [{
+                "sequence": 1,
+                "evolution_id": "EVO-IDE-000001",
+                "operation": "modify",
+                "category": "dependency_update",
+                "source_paths": [rel],
+                "destination_path": rel,
+                "previous_sha256": self.manifest["files"][rel]["sha256"],
+                "resulting_sha256": hashlib.sha256(changed).hexdigest(),
+                "parent_evolution": None,
+                "candidate_commit": "a" * 64,
+                "justification": "Qualified dependency evolution regression fixture.",
+                "requirement_ids": ["INF-616"],
+                "authorization": "standing-owner-authority:WP-AONE-MIG-005",
+                "qualification_evidence": ["harness/tests/test_ide_migration_verification.py"],
+                "review_status": "owner_reviewed",
+            }],
+        }
+        (self.base / "DESTINATION_EVOLUTION.json").write_text(json.dumps(ledger), encoding="utf-8")
+        out = mv.verify_snapshot(self.root, expected_manifest_digest=mv.SOURCE_MANIFEST_SHA256,
+                                 archive_root=mv.ARCHIVE_ROOT)
+        self.assertTrue(out["ok"], out)
+        self.assertEqual(out["verified_integrated_files"], 271)
+        self.assertEqual(out["verified_evolved_files"], 1)
+        self.assertEqual(out["verified_unchanged_files"], 270)
+        self.assertEqual(out["verified_archive_files"], 289)
+
     def test_coherent_substituted_chunk_manifest_refused_by_cli(self):
         row = self.manifest["archive_chunks"][0]
         chunk = self.base / row["path"]

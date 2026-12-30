@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from source_archive_verify import (sha, _json, _path, _read_regular, _verify_archive,
                                    _validated_manifest as _validate_common_manifest,
                                    HEX, MAX_JSON, MAX_FILE)
+from migration_evolution import validate_legacy_pi_agent_entry
 
 SOURCE_MANIFEST_SHA256 = "0a6ab43d1d5b56a65cde402deda4e4072e7555407f5ec0b05eabb8929c5a7bb2"
 ARCHIVE_ROOT = "jayprophit-Pi-Agent-9e64c8e"
@@ -38,32 +39,7 @@ def _validated_manifest(raw, expected_manifest_digest):
 
 def _validate_evolution(entry, source_digest, actual_digest):
     """Validate current and nested prior ledger entries without rewriting."""
-    if not isinstance(entry, dict) or entry.get("source_sha256") != source_digest:
-        return False
-    row = entry
-    depth = 0
-    while isinstance(row, dict):
-        allowed = {"destination_sha256", "destination_snapshot", "disposition"}
-        if depth == 0:
-            allowed.add("source_sha256")
-        if "previous_destination" in row:
-            allowed.add("previous_destination")
-        if (set(row) != allowed or not isinstance(row.get("destination_sha256"), str)
-                or not HEX.fullmatch(row["destination_sha256"])
-                or not isinstance(row.get("destination_snapshot"), str)
-                or not COMMIT.fullmatch(row["destination_snapshot"])
-                or not isinstance(row.get("disposition"), str)
-                or not 1 <= len(row["disposition"].strip()) <= 4096):
-            return False
-        if depth == 0 and row["destination_sha256"] != actual_digest:
-            return False
-        depth += 1
-        if depth > 128:
-            return False
-        if "previous_destination" not in row:
-            return True
-        row = row["previous_destination"]
-    return False
+    return validate_legacy_pi_agent_entry(entry, source_digest, actual_digest)
 
 
 def verify_snapshot(root, *, expected_manifest_digest, archive_root):

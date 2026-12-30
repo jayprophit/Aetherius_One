@@ -2309,25 +2309,32 @@
         "migrations/consolidated/ide-workspace/verify_migration.py:main",
         "migrations/consolidated/ide-workspace/verify_migration.py:verify_snapshot",
         "migrations/consolidated/ide-workspace/verify_migration.py:_read_chunks",
-        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json"
+        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json",
+        "migrations/consolidated/migration_evolution.py:verify_evolution_ledger",
+        "migrations/consolidated/migration_evolution.py:verify_evolution_ledger_with_observed",
+        "migrations/consolidated/migration_evolution.py:validate_legacy_pi_agent_entry",
+        "migrations/consolidated/migration_evolution.py:load_ledger",
+        "migrations/consolidated/migration_evolution.py:parse_ledger_bytes"
       ],
       "known_limitations": [
-        "Automated verification of the pinned preserved Pi-Agent and chunked IDE-Workspace source manifests, exact archive inventory/bytes, integrated exact byte parity and (Pi-Agent only) structurally valid declared evolution; IDE visual references are explicitly preserved archive-only. Local cooperating repository only; does not establish remote snapshot authenticity, historical ledger completeness against compromised repository/verifier, semantic equivalence, canonical ownership migration, third-party licensing acceptance, source retirement or independent acceptance."
+        "Automated verification of the pinned preserved Pi-Agent and chunked IDE-Workspace source manifests, exact archive inventory/bytes, integrated shared three-layer verification: immutable archive/manifests, baseline parity and authorized destination evolution (legacy Pi-Agent v1 and shared v2); IDE visual references are explicitly preserved archive-only. Local cooperating repository only; does not establish remote snapshot authenticity, historical ledger completeness against compromised repository/verifier, semantic equivalence, canonical ownership migration, third-party licensing acceptance, source retirement or independent acceptance."
       ],
-      "next_action": "Independently reproduce both pinned source verification workflows and extend trusted inventory and semantic qualification to additional consolidation sources; preserve source repositories until retirement gates.",
+      "next_action": "Independently reproduce both pinned source verification workflows and the shared destination-evolution ledger; recover the qualified IDE dependency update and extend trusted inventory and semantic qualification to additional consolidation sources; preserve source repositories until retirement gates.",
       "outstanding_blockers": [
         "Approved full acceptance criteria and independent verification pending.",
         "Qualify remote provenance and independently reproduce migrations of other source repositories and runtime/semantic equivalence before any retirement."
       ],
       "requirement_id": "INF-616",
-      "reviewed_source_revision": "394a44b8936b998dfae42ae4398cfec511cd4a893c3ee9dd976252d125413595",
+      "reviewed_source_revision": "24f2e24ccf1f06af97c6f3e94f9507b7ce7408153a18edbb686947dd04bf988a",
       "source_files_sha256": {
-        "harness/tests/test_ide_migration_verification.py": "7502f69e7764e7d0b3a373150a9045ba0879ad8af505c67204739f8acccd3c5c",
+        "harness/tests/test_ide_migration_verification.py": "0e5f050c58b701bc0d608a12486e049d8aa79944c2a19bb55785af8ede233318",
+        "harness/tests/test_migration_evolution.py": "7900bb5a1035c923515373646965385f4ad1a0c60b87e869bf94516cc70f5492",
         "harness/tests/test_migration_verification.py": "1333dc4162b02dcf3a5ca1491b727e45f4a6cc03be93c08333edace4ff60e1df",
         "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json": "c9aa1d19a2199c854acb30b621f130404586c7c66082487d270317d4b32a2494",
-        "migrations/consolidated/ide-workspace/verify_migration.py": "fa8f870634c03d88966c7c68a9dec552f3e47bbc7bb8e9cec43b569e1d58ad3a",
+        "migrations/consolidated/ide-workspace/verify_migration.py": "4701436f3e43a112f9e82dd5168b1f1cf969396ff5e0560e5f194615cad99aed",
+        "migrations/consolidated/migration_evolution.py": "e8ebafa23b0b42aa3fa8e96091b892398ed1fdee9ac827ae2fbeef189e52e815",
         "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json": "0a6ab43d1d5b56a65cde402deda4e4072e7555407f5ec0b05eabb8929c5a7bb2",
-        "migrations/consolidated/pi-agent/verify_migration.py": "f474a0b4f640bb74eb804de76501f1c7320e009b32bf05bae399867f6c1edb0c",
+        "migrations/consolidated/pi-agent/verify_migration.py": "c71caf6a16f35299b4b094216c2a921023d347c74e166ea27dfd87a8ff3842b1",
         "migrations/consolidated/source_archive_verify.py": "6006eaa789692e1abc17372c3cd27e25b1c9e786a2ed8d71150a873157a42a63"
       },
       "test_evidence": [
@@ -2382,6 +2389,42 @@
         {
           "path": "harness/tests/test_ide_migration_verification.py",
           "test": "IDEChunkInventoryTests.test_exact_chunk_order_and_inventory_and_unlisted_member_refused"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "PositiveEvolutionTests.test_authorized_dependency_modifications_verify"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "PositiveEvolutionTests.test_add_modify_remove_rename_and_move"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_unauthorized_or_incomplete_record_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_missing_evolution_record_for_modified_file_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_reordered_or_duplicate_rows_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_broken_parent_lineage_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_unregistered_extra_file_rejected_when_observed"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_legacy_pi_agent_chain_validation_preserved"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_authorized_destination_evolution_accepts_modified_file"
         }
       ]
     },
