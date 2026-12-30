@@ -1,0 +1,209 @@
+{
+  "schema": "aetherius.ide-capability-ownership/v1",
+  "recorded_at": "2026-12-30T14:20:00Z",
+  "work_package": "WP-AONE-IDE-001",
+  "decision": "Aetherius ONE is the canonical active IDE and engineering development environment. IDE-Workspace is a preserved predecessor. Aetherius OS consumes versioned Aetherius ONE components/services rather than maintaining a divergent IDE.",
+  "preserved_sources": [
+    {
+      "source": "IDE-Workspace",
+      "status": "predecessor_archived",
+      "evidence": "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json (289 archive files, 271 integrated baseline, 18 archive-only visual references)",
+      "note": "Original repository untouched; historical manifest/archive preserved."
+    },
+    {
+      "source": "Pi-Agent",
+      "status": "superseded_harness_archive",
+      "evidence": "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json",
+      "note": "Historical harness/workspace capabilities absorbed in Aetherius ONE; archive preserved."
+    },
+    {
+      "source": "Aetherius ONE",
+      "status": "canonical_active",
+      "evidence": "ide/ (273 files: 271 integrated baseline + WORKSPACE_MIGRATION_PROVENANCE.md + workspace_state.ts)",
+      "note": "Active engineering workspace, migration evolution ledger and tests."
+    }
+  ],
+  "aetherius_one_inventory": {
+    "file_count": 273,
+    "core_workspace_ui": [
+      "ide/workspace/app/src/App.tsx",
+      "ide/workspace/app/src/components/CodeEditor.tsx",
+      "ide/workspace/app/src/components/FileExplorer.tsx",
+      "ide/workspace/app/src/components/Terminal.tsx",
+      "ide/workspace/app/src/components/GenesisTaskBar.tsx",
+      "ide/workspace/app/src/workspace/state.ts",
+      "ide/workspace/app/src/workspace/detach.ts"
+    ],
+    "engineering_management_ui": [
+      "ide/workspace/app/src/task-center/TaskCenter.tsx",
+      "ide/workspace/app/src/model-center/ModelCenter.tsx",
+      "ide/workspace/app/src/supervisor-ui",
+      "ide/workspace/app/src/genesis-ui"
+    ],
+    "ai_agent_interfaces": [
+      "ide/workspace/app/src/bridge.ts",
+      "ide/workspace/app/src/genesisBridge.ts",
+      "ide/workspace/app/src/inspection.ts",
+      "ide/workspace/app/src/genesis-ui/runtime",
+      "ide/workspace/app/src/genesis-ui/team"
+    ],
+    "testing_build": [
+      "ide/workspace/app/package.json",
+      "ide/workspace/app/vite.config.ts",
+      "ide/workspace/app/vitest.config.ts",
+      ".github/workflows/ide-dependency-qualification.yml"
+    ],
+    "integration": [
+      "ide/workspace/integration/bridge_client.py",
+      "ide/workspace/integration/bridge_service.py",
+      "ide/workspace/integration/proposal_adapter.py"
+    ],
+    "test_files": 115
+  },
+  "aetherius_os_inventory": {
+    "observed_components": [
+      "apps/aetherius-terminal",
+      "apps/aetherius-textEditor",
+      "apps/aetherius-source",
+      "apps/aetherius-remote",
+      "apps/aetherius-taskManager",
+      "apps/aetherius-preview",
+      "apps/aetherius-renderer",
+      "components/apps/Terminal.tsx",
+      "native/src-tauri shell"
+    ],
+    "canonical_decision": "No independent complete IDE core identified in inspected paths; OS app shells should become thin consumers of versioned Aetherius ONE IDE/workspace services/components. Terminal/text-editor/source apps are candidates for shared-component convergence.",
+    "required_contract": "Versioned component API + AUIE file/language contracts + UHEF qualification interface; preserve OS native runtime ownership."
+  },
+  "ownership_matrix": [
+    {
+      "component": "IDE core and workspace management",
+      "owner": "Aetherius ONE"
+    },
+    {
+      "component": "Code editor and language integration",
+      "owner": "Aetherius ONE"
+    },
+    {
+      "component": "AI-assisted development interface",
+      "owner": "Aetherius ONE"
+    },
+    {
+      "component": "Engineering project management",
+      "owner": "Aetherius ONE"
+    },
+    {
+      "component": "Universal language and file interfaces",
+      "owner": "Shared AUIE contracts"
+    },
+    {
+      "component": "Harness and qualification interfaces",
+      "owner": "Shared UHEF contracts"
+    },
+    {
+      "component": "Autonomous engineering lifecycle",
+      "owner": "Ergynth"
+    },
+    {
+      "component": "Governed execution",
+      "owner": "Agent-Bridge"
+    },
+    {
+      "component": "Agent communication",
+      "owner": "Agent-Bridge-Comm"
+    },
+    {
+      "component": "Collective intelligence",
+      "owner": "Hive Mind"
+    },
+    {
+      "component": "AI models and reasoning",
+      "owner": "Genesis"
+    },
+    {
+      "component": "Native runtime and OS integration",
+      "owner": "Aetherius OS"
+    },
+    {
+      "component": "Programme-level coordination",
+      "owner": "Projects Pi"
+    }
+  ],
+  "capability_gap_assessment": [
+    {
+      "capability": "File explorer / multi-tab editor / terminal UI",
+      "status": "present_partial",
+      "note": "CodeEditor, FileExplorer, Terminal, workspace state present; needs end-to-end runtime binding."
+    },
+    {
+      "capability": "Language servers, diagnostics, formatting, autocomplete",
+      "status": "missing_or_unqualified",
+      "note": "No LSP/DAP integration identified in Aetherius ONE ide tree."
+    },
+    {
+      "capability": "Debugging, breakpoints, profiling, execution traces",
+      "status": "missing_or_unqualified"
+    },
+    {
+      "capability": "Git/repository/PR management",
+      "status": "missing_or_unqualified",
+      "note": "Concepts may exist in harness/programme tools; no IDE Git panel identified."
+    },
+    {
+      "capability": "Terminal/runtime/package managers/compilers",
+      "status": "partial",
+      "note": "Terminal UI exists; actual runtime execution provided through harness/provider adapters and remote execution."
+    },
+    {
+      "capability": "AI agents, planning, research, code assistance",
+      "status": "partial",
+      "note": "Genesis bridge, supervisor UI, agent runtime hooks present; live provider integration pending."
+    },
+    {
+      "capability": "Testing/verification/evidence UI",
+      "status": "partial",
+      "note": "Task/model centers and bridge tests present; independent verification UI/backend not yet integrated into IDE."
+    },
+    {
+      "capability": "Extensions/plugins/MCP",
+      "status": "missing_or_unqualified"
+    },
+    {
+      "capability": "Scientific, visual, database, API, hardware studios",
+      "status": "missing_or_unqualified"
+    },
+    {
+      "capability": "Cross-platform native/browser/tablet/mobile layouts",
+      "status": "partial",
+      "note": "React web workspace responsive shells; cross-device qualification pending."
+    }
+  ],
+  "duplicate_or_superseded": [
+    {
+      "item": "IDE-Workspace workspace/app",
+      "disposition": "absorbed_into_Aetherius_ONE_canonical",
+      "evidence": "ide/workspace/app is integrated baseline with destination evolution for dependency updates."
+    },
+    {
+      "item": "Aetherius OS terminal/textEditor/source apps",
+      "disposition": "converge_to_shared_Aetherius_ONE_components",
+      "note": "Do not duplicate editor/workspace logic; keep OS-specific native integration wrappers."
+    },
+    {
+      "item": "Pi-Agent workspace/harness UI pieces",
+      "disposition": "historical_archive_preserved"
+    },
+    {
+      "item": "IDE-Workspace references/vibe-prototype",
+      "disposition": "archive_only_reference",
+      "evidence": "18 archive-only visual reference files explicitly excluded from active destination."
+    }
+  ],
+  "next_actions": [
+    "Define versioned Aetherius ONE IDE component API and compatibility policy.",
+    "Create AUIE file/language capability contracts for editor/LSP/DAP/interpreter/compiler interoperability.",
+    "Have Aetherius OS app shells consume canonical Aetherius ONE components; no OS deletion without governance.",
+    "Complete requirement mapping for IDE capabilities and add independent verification requests for bounded candidates."
+  ],
+  "preservation": "No historical source repositories, archives, manifests or evolution records were deleted or rewritten."
+}
