@@ -2493,7 +2493,7 @@
       ]
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "baseline_row_sha256": "e0218ab9635be2b52275b7abab3612b300f9a926ad8433b428dfe9d4075166b1",
       "capability_refs": [],
       "implementation_evidence": [
@@ -2532,7 +2532,7 @@
       ]
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "baseline_row_sha256": "dc06445c060095191c1fef326849aa29a6da58108bf59f02017e1fecbc7850fc",
       "capability_refs": [],
       "implementation_evidence": [
@@ -2565,7 +2565,7 @@
       ]
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "baseline_row_sha256": "0da418e1c85047efe19ca2065a350165ea67e1bd6f935e0e08b4977728392ec6",
       "capability_refs": [],
       "implementation_evidence": [
@@ -2603,7 +2603,7 @@
       ]
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "baseline_row_sha256": "7faafde42a80ce23b4f8d6891ce8b384622a8fcf6da7cd91378167751d477bdb",
       "capability_refs": [],
       "implementation_evidence": [
@@ -2643,7 +2643,7 @@
       ]
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "baseline_row_sha256": "984cbd4386f2170d7b1f08c91b7dc6aeb2c4907ff78cb92fdf3c2c3ba0631cf2",
       "capability_refs": [],
       "implementation_evidence": [
@@ -2679,7 +2679,7 @@
       ]
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "baseline_row_sha256": "9170a7bc7088a8b170775acebf7527b9701ad6189505675fa9474ec766035136",
       "capability_refs": [],
       "implementation_evidence": [
@@ -2707,7 +2707,7 @@
       ]
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "baseline_row_sha256": "212bfdb4b70bfeb45c3486889edd3aa26081b854868284f4399e1a7ef608e4db",
       "capability_refs": [],
       "implementation_evidence": [

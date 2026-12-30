@@ -2054,7 +2054,7 @@
       "test_evidence": []
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
       "evidence_status": "partial",
@@ -5641,7 +5641,7 @@
       "test_evidence": []
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
       "evidence_status": "partial",
@@ -6846,7 +6846,7 @@
       ]
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
       "evidence_status": "partial",
@@ -6962,7 +6962,7 @@
       ]
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
       "evidence_status": "partial",
@@ -7337,7 +7337,7 @@
       "test_evidence": []
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
       "evidence_status": "partial",
@@ -7404,7 +7404,7 @@
       "test_evidence": []
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
       "evidence_status": "partial",
@@ -7513,7 +7513,7 @@
       "test_evidence": []
     },
     {
-      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not autonomous execution and not independent acceptance.",
       "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
       "evidence_status": "partial",
