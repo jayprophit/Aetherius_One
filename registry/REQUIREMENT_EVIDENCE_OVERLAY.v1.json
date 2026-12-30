@@ -2192,24 +2192,34 @@
         "migrations/consolidated/pi-agent/verify_migration.py:main",
         "migrations/consolidated/pi-agent/verify_migration.py:verify_snapshot",
         "migrations/consolidated/pi-agent/verify_migration.py:_validated_manifest",
-        "migrations/consolidated/pi-agent/verify_migration.py:_verify_archive",
+        "migrations/consolidated/source_archive_verify.py:_verify_archive",
         "migrations/consolidated/pi-agent/verify_migration.py:_validate_evolution",
-        "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json"
+        "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json",
+        "migrations/consolidated/source_archive_verify.py:_validated_manifest",
+        "migrations/consolidated/source_archive_verify.py:_read_regular",
+        "migrations/consolidated/ide-workspace/verify_migration.py:main",
+        "migrations/consolidated/ide-workspace/verify_migration.py:verify_snapshot",
+        "migrations/consolidated/ide-workspace/verify_migration.py:_read_chunks",
+        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json"
       ],
       "known_limitations": [
-        "Automatic verification of the preserved Pi-Agent source manifest pinned from the existing immutable baseline, exact archive member bytes/inventory and integrated destination byte parity or structurally valid declared evolution lineage. Local cooperating repository only; does not establish remote commit snapshot authenticity, historical ledger completeness against a compromised repository/verifier, semantic migration correctness, third-party licensing acceptance, source retirement or independent acceptance."
+        "Automated verification of the pinned preserved Pi-Agent and chunked IDE-Workspace source manifests, exact archive inventory/bytes, integrated exact byte parity and (Pi-Agent only) structurally valid declared evolution; IDE visual references are explicitly preserved archive-only. Local cooperating repository only; does not establish remote snapshot authenticity, historical ledger completeness against compromised repository/verifier, semantic equivalence, canonical ownership migration, third-party licensing acceptance, source retirement or independent acceptance."
       ],
-      "next_action": "Independently reproduce pinned migration verification and extend trusted source inventory and semantic qualification to additional consolidation sources.",
+      "next_action": "Independently reproduce both pinned source verification workflows and extend trusted inventory and semantic qualification to additional consolidation sources; preserve source repositories until retirement gates.",
       "outstanding_blockers": [
         "Approved full acceptance criteria and independent verification pending.",
         "Qualify remote provenance and independently reproduce migrations of other source repositories and runtime/semantic equivalence before any retirement."
       ],
       "requirement_id": "INF-616",
-      "reviewed_source_revision": "936c128c2165ba1a7a1578d5692e0e1e6810c8afa852780e75042c65486eb1ca",
+      "reviewed_source_revision": "394a44b8936b998dfae42ae4398cfec511cd4a893c3ee9dd976252d125413595",
       "source_files_sha256": {
+        "harness/tests/test_ide_migration_verification.py": "7502f69e7764e7d0b3a373150a9045ba0879ad8af505c67204739f8acccd3c5c",
         "harness/tests/test_migration_verification.py": "1333dc4162b02dcf3a5ca1491b727e45f4a6cc03be93c08333edace4ff60e1df",
+        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json": "c9aa1d19a2199c854acb30b621f130404586c7c66082487d270317d4b32a2494",
+        "migrations/consolidated/ide-workspace/verify_migration.py": "fa8f870634c03d88966c7c68a9dec552f3e47bbc7bb8e9cec43b569e1d58ad3a",
         "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json": "0a6ab43d1d5b56a65cde402deda4e4072e7555407f5ec0b05eabb8929c5a7bb2",
-        "migrations/consolidated/pi-agent/verify_migration.py": "49e28523741e4d2d1377f4c641015a5321620b3404e1e2a53c844a91915bef81"
+        "migrations/consolidated/pi-agent/verify_migration.py": "f474a0b4f640bb74eb804de76501f1c7320e009b32bf05bae399867f6c1edb0c",
+        "migrations/consolidated/source_archive_verify.py": "6006eaa789692e1abc17372c3cd27e25b1c9e786a2ed8d71150a873157a42a63"
       },
       "test_evidence": [
         {
@@ -2239,6 +2249,30 @@
         {
           "path": "harness/tests/test_migration_verification.py",
           "test": "ArchiveInventoryTests.test_exact_archive_inventory_and_extra_duplicate_link_or_missing_refused"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_real_pinned_chunks_and_integrated_parity_archive_only_visuals"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_coherent_substituted_chunk_manifest_refused_by_cli"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_unchanged_manifest_tampered_or_missing_chunk_refused"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_missing_or_changed_integrated_file_refused"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_symlinked_chunk_and_integrated_bytes_refused_even_if_exact"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEChunkInventoryTests.test_exact_chunk_order_and_inventory_and_unlisted_member_refused"
         }
       ]
     }
