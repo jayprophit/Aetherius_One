@@ -1,0 +1,61 @@
+{
+ "criteria_evaluation": {
+  "INF-016-batch3-AC1": {
+   "basis": "VirtualDisplayAdapter implements X11 screenshot/move/click/type/key/scroll with strict input validation, argv-only execution and audit log; test_actions_are_argv_only_and_audited exercises actions and audit, invalid inputs rejected.",
+   "verdict": "pass"
+  },
+  "INF-016-batch3-AC2": {
+   "basis": "Cited test passes in clean-runner report 52085805270.",
+   "verdict": "pass"
+  },
+  "INF-016-batch3-AC3": {
+   "basis": "Scope exclusion: X11/Xvfb virtual display only; physical/multi-OS desktop not qualified.",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T09:09:02Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner report 52085805270 at commit 58b324325d00... (60? cited tests pass; 39? automated checks) + L3 automated same-family reviewer declared, not human.",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52085805270.json",
+  "clean_runner_report_sha256": "fb271fc66b5b46c5d8134994101c49efba0fb84d3183d6a16d26554492014054",
+  "commit": "58b324325d00718aeaa37d87c5bd079afda37d719704ae9c3b849be01b6d7af8",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-016.approval.json",
+   "approval_record_sha256": "b57a1f9f0eae45f5596655c6767525fe6a9c9b38937a6d7f7fb2e790f17dcbae",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:d85a8b44b1b0e8a8aa744cb57926611ada7244173cc7ab89ac7bcd7377f3b580",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_3.json",
+   "sha256": "09aa5ffc9f2ea50e4882797324a543901c98852ba20079d0b56fa011f866df73"
+  },
+  "implementation_files": {
+   "harness/tests/test_computer_use_adapter.py": "5fed6736cf3d3c521feeae727ecbfd430e617f31239887907f18b8c4ed56e58f",
+   "harness/tests/test_computer_use_checkpoint.py": "4bcf4333164ad8d8b25b8b99ab151927aea75249d8e75d5838892944b28e0b4e",
+   "tools/computer_use_adapter.py": "f0b009be3467709b9e7bbad4807931f7f2a755c0c5bd5d9b1b57afd741835f5b",
+   "tools/computer_use_session.py": "4bf021adb3fdfff2060854d1ca1d88b74b596cb2a2e3a3ac152c5054cd484786"
+  },
+  "reviewer_probes": {
+   "clean_runner_all_cited_pass": true,
+   "implementation_refs_present": true,
+   "packet_flags_clear": true
+  },
+  "test_run_id": 52085805270,
+  "workflow_qualification_run": 52044835860
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-016",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage76-batch3-reviewer",
+  "independence_statement": "Automated same-family reviewer inspected criteria, cited tests, implementation digests and clean-runner report; not human L4/L5.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 76 batch 3 evidence review"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

@@ -1,0 +1,70 @@
+{
+  "actions_taken": "Recorded recovery evidence and structural verification; no requirement IDs renumbered or replaced.",
+  "baseline_commit": "48b32b0c001404d5951defb14e7d8412a3611b1a0825203078de6aee6f69d208",
+  "generated_at_utc": "2026-12-26T10:30:00Z",
+  "reconciliation": {
+    "not_lost_evidence": "Pi-Agent repository returns HTTP 404 on GitHub, but its recovered crosswalk is present byte-identically in programme/recovered and registry; the native mirror bundle and manifest are retained in migrations/consolidated/pi-agent.",
+    "outcome": "Original 620 INF-001..INF-620 baseline located in the recovered Pi-Agent crosswalk and preserved under the Aetherius_One authoritative registry. No replacement requirement IDs were generated.",
+    "remaining_gaps": [
+      "585/620 requirements have no evidence_status record (title-only); 620/620 have no description or acceptance_criteria fields; elaboration required",
+      "0/620 independently verified",
+      "620 is a historical baseline, not maximum scope; INF/GMR/AOS/research universes remain to be reconciled"
+    ]
+  },
+  "repository": "jayprophit/Aetherius_One",
+  "schema": "aetherius.stage38.requirements-recovery/v1",
+  "sources": [
+    {
+      "path": "audit/2026-12-25/requirements_baseline.json",
+      "records": 620,
+      "sha256": "efd3b9c9f17a18896847b835a2318fec04dab80313416495b50af07e9d708431",
+      "source_revision": "f0538ab50b7d5d748d119e914a5e2928424fd464a8ef21d0aa98f380454f00d6"
+    },
+    {
+      "path": "programme/recovered/REQUIREMENT_CROSSWALK.recovered-fd11f78.json",
+      "records": 620,
+      "sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+      "source_revision": "round9-staging-manifest; starting Git revision d8da3f9d4fe69ff4663d59a3982ec7d962cfdf3b"
+    },
+    {
+      "path": "registry/REQUIREMENT_CROSSWALK.json",
+      "records": 620,
+      "sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+      "source_revision": "round9-staging-manifest; starting Git revision d8da3f9d4fe69ff4663d59a3982ec7d962cfdf3b"
+    },
+    {
+      "note": "recovered Pi-Agent mirror manifest retained; bundle archive sha256 recorded in manifest",
+      "path": "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json",
+      "present": true
+    }
+  ],
+  "status": "recovered_and_verified_structural",
+  "verification": {
+    "baseline_ids_equal_crosswalk_ids": true,
+    "capability_refs": 49,
+    "crosswalk_and_recovered_bytes_identical": true,
+    "description_or_acceptance_fields_absent": 620,
+    "evidence_status": {
+      "None": 585,
+      "experimental": 1,
+      "not_implemented": 1,
+      "partial": 33
+    },
+    "id_prefixes": {
+      "INF": 620
+    },
+    "id_range": [
+      "INF-001",
+      "INF-620"
+    ],
+    "implementation_evidence_refs": 89,
+    "independent_verified": 0,
+    "registry_status": {
+      "proposed": 620
+    },
+    "requirement_records": 620,
+    "title_only_no_evidence_status": 585,
+    "unique_capabilities": 14,
+    "unique_requirement_ids": 620
+  }
+}

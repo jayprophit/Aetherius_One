@@ -1,0 +1,155 @@
+{
+ "additional_spend_gbp": 0,
+ "base_commit": "4e0a5c53b79b936dd47fb8f9dfbb00fe663f4e9511dbe538fc4ad8bfd4bdb305",
+ "delegation_qualification": {
+  "child_results_published": true,
+  "children": [
+   "DEC-SUB-1",
+   "DEC-SUB-2"
+  ],
+  "delegation_status": "completed",
+  "guardrails": [
+   "lead_id A-D required",
+   "max 2 children",
+   "depth limit 1",
+   "disjoint authorised paths",
+   "budget sum <= parent",
+   "unique task/worker/scope",
+   "durable child digest binding and conflict detection",
+   "independent review required, auto_merge false"
+  ],
+  "lead": "LEAD-B",
+  "live_model_outputs": {
+   "DEC-SUB-1": "OpenCode Go glm-5.3-flash",
+   "DEC-SUB-2": "OpenCode Go glm-5.3-flash"
+  },
+  "parent_integration_published": true,
+  "parent_output_digest": "sha256:22a0acccd4df991d1ce5097e4cf211e50a99867c4c8f94cd5e36a47fd579082f",
+  "parent_task_id": "LEAD-B-STAGE65-DELEG-001",
+  "report": "reports/stage65-delegation-qualification.json"
+ },
+ "generated_at": "2026-12-26T23:36:38Z",
+ "live_ai_driven_closed_loop": {
+  "authorised_paths": [
+   "genesis_model/aetherius_bridge.py",
+   "tests"
+  ],
+  "auto_merge": false,
+  "changed_files": [
+   "genesis_model/aetherius_bridge.py",
+   "tests/test_aetherius_bridge_optional.py"
+  ],
+  "diff_report": "reports/stage65-genesis-bridge-optional.diff",
+  "diff_sha256": "0a0572d2a606b2764b9df721b8bdd436b1d843e69b86fa4c871140c1f4474a0e",
+  "independent_review_required": true,
+  "isolated_workspace_copy": true,
+  "journal": ".harness-state/worker-results-prod/checkpoints/stage65-genesis-optional-bridge-004.jsonl",
+  "journal_sha256": "98aca08bd54a3d8ab55720c19dfc0534a44dd1efcdf7b05bec1b5414bbbbaaf5",
+  "lead_id": "LEAD-B",
+  "limitations": [
+   "Long-running extension auto-loop was interrupted by tool/app runtime limits; live model JSON actions were applied through the same validated CLI state/executor steps with Pi orchestration.",
+   "No kernel/container/network sandbox on iOS; isolated worktree copy, symlink rejection, credential-stripped test subprocess and 20s test alarm are enforced. Network blocking is not kernel-enforced on device; test child has no provider/GitHub credential env."
+  ],
+  "model": "glm-5.3-flash",
+  "model_tool_actions": [
+   "read_file genesis_model/aetherius_bridge.py",
+   "apply_patch remove Windows C:/Users sys.path.insert and make Agent-Bridge/.agent imports optional",
+   "apply_patch raise clear RuntimeError in AgentBridgeToolExecutor when Agent-Bridge absent",
+   "write_file tests/test_aetherius_bridge_optional.py (initial attempt had wrong module name; model action applied then test failed)",
+   "run_tests tests/test_aetherius_bridge_optional.py -> FAILED errors=3 ModuleNotFoundError aetherius_bridge",
+   "model correction write_file tests/test_aetherius_bridge_optional.py with genesis_model.aetherius_bridge and source path checks",
+   "run_tests tests/test_aetherius_bridge_optional.py -> PASS 4/4",
+   "request_review recorded with independent_review_required=true",
+   "finish summary persisted via go_task_save"
+  ],
+  "persisted_record_output_digest": "sha256:49da37e32f52e1f9921e77b3528e236bfa1b11e4bedb495593190dd850082637",
+  "provider": "opencode-go",
+  "published": true,
+  "review_publication": {
+   "base": "50a35c3d4f295f79227221596fe8f7ad917e2e75",
+   "branch": "stage65/genesis-bridge-optional",
+   "commit": "67024e23dfd293a044f4923ee7a0878955cbee31",
+   "merged": false,
+   "note": "Review branch created through authorised GitHub API integration mechanism; main untouched pending independent review.",
+   "repository": "jayprophit/Genesis"
+  },
+  "target_base_commit": "50a35c3d4f295f79227221596fe8f7ad917e2e75",
+  "target_repository": "jayprophit/Genesis",
+  "task_id": "stage65-genesis-optional-bridge-004",
+  "test_runs": [
+   {
+    "passed": false,
+    "summary": {
+     "errors": 3,
+     "failed": 0,
+     "ok": false,
+     "skipped": 0,
+     "total": 4
+    },
+    "target": "tests/test_aetherius_bridge_optional.py"
+   },
+   {
+    "passed": true,
+    "summary": {
+     "errors": 0,
+     "failed": 0,
+     "ok": true,
+     "skipped": 0,
+     "total": 4
+    },
+    "target": "tests/test_aetherius_bridge_optional.py"
+   }
+  ],
+  "tool_calls": 9,
+  "validation_status": "validated",
+  "worker_id": "W-74"
+ },
+ "metrics_by_model": {
+  "deepseek-v4.1-flash": {
+   "records": 12,
+   "rejected_withheld": 7,
+   "total_tokens": 18239,
+   "valid_per_1k_tokens": 0.2741,
+   "valid_rate": 0.4167,
+   "validated_per_minute": 2.3622,
+   "validated_published": 5
+  },
+  "glm-5.3-flash": {
+   "records": 9,
+   "rejected_withheld": 0,
+   "total_tokens": 2778,
+   "valid_per_1k_tokens": 3.2397,
+   "valid_rate": 1.0,
+   "validated_per_minute": 0.0228,
+   "validated_published": 9
+  }
+ },
+ "not_completed_in_this_pass": [
+  "Batch A 16 acceptance decisions (accepted remains 10/620)",
+  "Genesis actual model loading/inference/Hive Mind runtime qualification beyond optional bridge import fix",
+  "Aetherius OS ISA v2 cross-repo integration wave",
+  "AUDF/Tri-Compute/AgentBridge/IDE/MAT/TASK-SYNC waves",
+  "INF-149 distributed multi-host leasing",
+  "resumable long-running cross-process controller",
+  "standalone/integrated Ergynth deployment qualification"
+ ],
+ "productivity_metrics": {
+  "records": 21,
+  "rejected_withheld": 7,
+  "total_seconds": 23851.41,
+  "total_tokens": 21017,
+  "valid_per_1k_tokens": 0.6661,
+  "valid_rate": 0.6667,
+  "validated_per_minute": 0.0352,
+  "validated_published": 14
+ },
+ "repository": "jayprophit/Aetherius_One",
+ "schema": "aetherius.stage65-qualification/v1",
+ "security_hardening": {
+  "isolated_copy": "shutil.copytree symlinks=False after scanning/rejecting symlinks; ignores .git/node_modules/__pycache__/.harness-state",
+  "provider_credentials": "never passed in tool payloads or stored; test child env explicitly lacks OPENCODE/OPENROUTER/GITHUB/TASK/KEY/TOKEN/SECRET/PASSWORD/AUTH variables",
+  "publication": "review branch only; no auto-merge authority",
+  "scope_validation": "relative authorised paths only; per-request identity/permission/argument allowlists; no shell tool",
+  "test_runner": "tools/live_implementation_cli.py run-test: validates target under isolated workroot, strips credential environment keys before importing tests, sets HOME/TMP to sandbox, chdir workroot, 20s SIGALRM limit, bounded output tail"
+ }
+}

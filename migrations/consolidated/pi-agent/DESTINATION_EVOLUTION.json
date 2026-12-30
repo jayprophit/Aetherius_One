@@ -1,0 +1,433 @@
+{
+  "entries": {
+    ".github/workflows/g19-qualification.yml": {
+      "destination_sha256": "be173fe3a3dab0d700f882e4b5e4a82eb2e779d232bc53979a2da8bf40c7001d",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Destination workflow adapted for native SHA-256 repository CI, not byte parity.",
+      "source_sha256": "8a9c530268f2385ff73bbe53b259a9bd058a29ba03c664dad99d1ae651a25568"
+    },
+    ".github/workflows/isolated-worker-qualification.yml": {
+      "destination_sha256": "4549400cd88c69aca892c164cf382cbc95476ead11fd3fbf362988549dcb6301",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Destination workflow adapted for native SHA-256 repository CI, not byte parity.",
+      "source_sha256": "2f90511248b1061946708c4c89965adc47ddedd98aa2662e6c26e9aaf07ec54d"
+    },
+    ".github/workflows/isolated-worker.yml": {
+      "destination_sha256": "3ff31a083d413a09974450eecfdbd33ce95511f8edc3de15164b5693075912e7",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Destination workflow adapted for native SHA-256 repository CI, not byte parity.",
+      "source_sha256": "990f40c56c9a4dae522fe4aa80b1f6f60cab9b5a1ca17b689f256b5b20b4c294"
+    },
+    ".github/workflows/validate.yml": {
+      "destination_sha256": "4fe62b116aa02a56f882d5f0ab99b90314ad4eb1734cbadb9ed79e85d2a1e200",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Destination workflow adapted for native SHA-256 repository CI, not byte parity.",
+      "source_sha256": "1020094487e721de175cb2ee00bd40212fdad68dfa71ae62b38804897bd423e5"
+    },
+    "extensions/subagents.ts": {
+      "destination_sha256": "e6b9b965b740b0e596c9768d8d25a730562616b8b6ddf18995a85b8a79ae39b6",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "369ef01448cf27d649bedd67216823ada8f33a08d341a1c90defa12c8190bc74"
+    },
+    "harness/agent_runtime.py": {
+      "destination_sha256": "f520f04ad705e51cff9611db95b0d15c8b407bc8a4e5c4e5a8ee475ea7c2c2c7",
+      "destination_snapshot": "605a66a35cb90006151660b2a133d1e7e042fb4f0bb022917d9eeef6fba6ef9f",
+      "disposition": "Local MessageBus added strict cooperating-writer state transactions, exact key binding and detached read snapshots; previous scoped runtime unchanged.",
+      "previous_destination": {
+        "destination_sha256": "9fa3449214ee34a397f6a43450c94f6910391a9e52baf8f8806cc59841b9f058",
+        "destination_snapshot": "8085f2be8a73bfbb61183571b30085d00fddef76301aa0c093a811ef4124972d",
+        "disposition": "Bound injected local model/tool loop, explicit tool allowance, typed finite context/usage, detached run snapshots and digest trace; no OS isolation or complete security claim."
+      },
+      "source_sha256": "fd6dfee275e3c82086b9539bed072a67a6ab316dd71983825417442cca85a871"
+    },
+    "harness/approvals.py": {
+      "destination_sha256": "050dec8988ff886bca254b44d979c5f4f15238224a3502488c64dc64a947d7f5",
+      "destination_snapshot": "237327f5405c4ee3965d09b5f8197855013938b6c5dba7fee230ab903a0d7b1f",
+      "disposition": "Local approval authority requires explicit boolean decisions, exact task scope, positive integer usage, boundary expiry and authoritative inbox reads; no external identity or independent acceptance claim.",
+      "source_sha256": "8ba1bf5d0961a8cc0ca51fe4f989bafff501c1a51a883d6f205f53b0239e0637"
+    },
+    "harness/audit_chain.py": {
+      "destination_sha256": "aa20db073765c78af9ead680749070a92bed848a4df95dd3685aca97c096878f",
+      "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+      "disposition": "Local audit integrity hardening: fail closed on corrupt or truncated state and reserved metadata; no external trust/retention qualification.",
+      "source_sha256": "96b2672d800aedc7bdfe66a8c8cc7a8b9147ade0e7f568d7762563844b387af6"
+    },
+    "harness/craft.py": {
+      "destination_sha256": "00e2fd02541f5787271f2842d62f1dce7d73c72a481b72dc0c2f9c8b56ff896b",
+      "destination_snapshot": "062f59c8c66178901c9da1e0603f250ef58e9dea45849a80cab986531d6bec2b",
+      "disposition": "Bind clean-room planning to exact canonical specification and agent; reject changed or legacy unbound task plans.",
+      "source_sha256": "e7a1be346f719bd337ad0d1d7082ee1a6ae03ab221d6c01b4e6b7d5697cf4a2c"
+    },
+    "harness/crosswalk.py": {
+      "destination_sha256": "87586ff07b71c59e8e2d77b49cbdc63954eccee7acbcf9030e35887705b027f2",
+      "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+      "disposition": "Explicit deterministic evidence-overlay evolution while preserving immutable recovered baseline; no acceptance inferred.",
+      "previous_destination": {
+        "destination_sha256": "7c614b2b69c0c9665d402843504e5320cee0637c434de52c9e6ed955905a0c5a",
+        "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+        "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+      },
+      "source_sha256": "0b539e5b8943fb3139531cb9538f87ca14d42dbebaa42bbbc65251fe452b37a4"
+    },
+    "harness/llm.py": {
+      "destination_sha256": "8d3115d4afa12fee5977c824495178443a679e72efe3b2a54ffb6e6d163977a0",
+      "destination_snapshot": "282190cffd73d5f79ae8060ea9467e5ec7da301c6811173029273217f5589fb1",
+      "disposition": "Injected direct transport only: preflight no live reservation, strict response/usage, conservative uncertain accounting, explicit quota-only free fallback; no raw errors or live calls.",
+      "source_sha256": "49a82eee65f608d38fc1baabdbf29aaa7ddf9289d0853aec0750e8312fb5d0d2"
+    },
+    "harness/openrouter.py": {
+      "destination_sha256": "e2bbdfaffd2763427a8a82e9fa52a68a2ed59440a5ae86d8bc42f721b1b2a3cc",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "c16e7de3fbde7b6cb91a1433f00719cea0e62b93bb002748c515cff698f043a7"
+    },
+    "harness/provider_gate.py": {
+      "destination_sha256": "3a336e19cf57b0dc20ecc77cad16aae8e598ce424059413de3ac8790cbd3e22e",
+      "destination_snapshot": "9ab98173ebf2ffe2f39d7f5901acbf2e56772280fb60cc9e664e066ca0418c1e",
+      "disposition": "Trusted local coordinator hook atomically couples irreversible gate decision and accounting; independent review needed, no live provider calls.",
+      "source_sha256": "0d38f32c13b5958bd5d8eaf73aea60be5e0402e9d8dcb69b7c18a3eb022c8438"
+    },
+    "harness/provider_policy_bridge.py": {
+      "destination_sha256": "6f01b22fe3dfa5020146804b4c8cbb53ee034c84970b66a5ccaca27e440cafe1",
+      "destination_snapshot": "9ab98173ebf2ffe2f39d7f5901acbf2e56772280fb60cc9e664e066ca0418c1e",
+      "disposition": "Scoped injected-transport dispatch, exact usage validation and atomic conservative accounting/recovery; no owner-authenticated approval or external transport.",
+      "source_sha256": "98e7a49ec89dbe26218c252229dc727ea1d78e8a6fd4a3ee5f0ad33ba818a1ff"
+    },
+    "harness/providers.py": {
+      "destination_sha256": "2d54b167cead22176cedc75d8440df995a58e59629e5519f16f3d6d3672f39c6",
+      "destination_snapshot": "282190cffd73d5f79ae8060ea9467e5ec7da301c6811173029273217f5589fb1",
+      "disposition": "Declared trusted route metadata, immutable economic identity, strict capability/model config and finite monotonic cooldown; no live price or external-provider qualification.",
+      "source_sha256": "08f2b9271993bcb9ce5158ae6cd4fc76f29e9b7d701b11cc89aec490d52fdafe"
+    },
+    "harness/queue.py": {
+      "destination_sha256": "257054ace125955d2230bba7dbe2aacc41590fd45fa5079acd5f49cc20786ad5",
+      "destination_snapshot": "605a66a35cb90006151660b2a133d1e7e042fb4f0bb022917d9eeef6fba6ef9f",
+      "disposition": "Local fenced leases with current token, bounded claims/expiry, strict queue index and transactional persistence; no distributed broker.",
+      "source_sha256": "762b204af75bd55be24b4991765870ecdb54aa5c0693e189d854714efa4b21ab"
+    },
+    "harness/rea.py": {
+      "destination_sha256": "fdd06dbdb0f3fa04822a625571d8807b30614607ff4cbd954c6b6ce687281810",
+      "destination_snapshot": "062f59c8c66178901c9da1e0603f250ef58e9dea45849a80cab986531d6bec2b",
+      "disposition": "Confined bounded static inspection, selected source digest, redaction and output symlink refusal; logical path checks only.",
+      "source_sha256": "a41ba6177de96eee17418b54f0c175fd21320bf8baf85d159dce7ea96f316518"
+    },
+    "harness/sandbox.py": {
+      "destination_sha256": "b804a565f6da6adb6d74501b8d323a372e49fee1230ef24dc4d2a0090d41d2d3",
+      "destination_snapshot": "1038e9671e6b19644ea63a3f193bdc7d36af4e4d54b14cc0574543d7545e68a0",
+      "disposition": "Logical trusted callable admission hardened for explicit permissions, dispatch revocation, detached schema and finite shape/output checks; no OS isolation claimed.",
+      "source_sha256": "b8cb4a4eaba779ec2cb716b60bfad14a79af6e4ea4bed7666f789e1f2ed126e5"
+    },
+    "harness/standing_policy.py": {
+      "destination_sha256": "8b038031ca407802d182a9a81d9faa2cb0bb6c443c9ce19dfef933aa190611ab",
+      "destination_snapshot": "9ab98173ebf2ffe2f39d7f5901acbf2e56772280fb60cc9e664e066ca0418c1e",
+      "disposition": "Share validated canonical usage state with atomic provider bridge and prevent direct settlement bypass.",
+      "previous_destination": {
+        "destination_sha256": "ddbbe137c489703cc1ee1d8214c2481445317a56838cef08c578bc67fe05189f",
+        "destination_snapshot": "3cfbe3d767d525a60e03edcef1662a9cc9301cd171b9b1db76e9338664230a48",
+        "disposition": "Bind configured policy snapshot and local accounting, session lifetime and reservation ownership; no owner activation or real provider execution claim."
+      },
+      "source_sha256": "3d7ffb5f40781f3383d91efac9ac407fbf8ef439f325c1033b21e12e069f9a7b"
+    },
+    "harness/test_evidence.py": {
+      "destination_sha256": "b093642ad459e125f5b6f6f9bce30e2a81bec0e45637be6a81e3604033689f13",
+      "destination_snapshot": "fc2ff4eef6b20b9a986aaac3f6fa2e12053c9f68b3d3b748c0d41db1d3ed8b7e",
+      "disposition": "Preserve direct-script collector package imports and reject contradictory/incomplete structured evidence; no new independent acceptance.",
+      "previous_destination": {
+        "destination_sha256": "758c5004e3784c5457e5f14368e600759eec5e48e7c3fbbc2b39b40d16a96294",
+        "destination_snapshot": "a9f8c0519b6bc9a42c046a44bce995146fe5a0c61ed7d29effe7062b02e951df",
+        "disposition": "Reject contradictory or incomplete local structured evidence; record explicit lifecycle flags in simulated package fixture; no new independent acceptance."
+      },
+      "source_sha256": "4a6c285c7df274a382137485c82e2d5980d66f07004142e7122acf438570e580"
+    },
+    "harness/test_evidence_validate.py": {
+      "destination_sha256": "fdeb876896050244e59a5e529ee93d4b53949f966f338de72ecd2e6a49ce0227",
+      "destination_snapshot": "a9f8c0519b6bc9a42c046a44bce995146fe5a0c61ed7d29effe7062b02e951df",
+      "disposition": "Reject contradictory or incomplete local structured evidence; record explicit lifecycle flags in simulated package fixture; no new independent acceptance.",
+      "source_sha256": "609299066c2eeb85f5ba4a9b64563b8be7069109d86367f91ca5e5c26b1d7ddc"
+    },
+    "harness/tests/test_cross_repo_programme.py": {
+      "destination_sha256": "05fd63a779b24e5737dd45a7aacf9925de377e0c9daa78d1d21dd152c4224c80",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Prior documented destination-authoritative cross-repository architecture adaptation.",
+      "source_sha256": "cc8539541c7d6a5aed38538017dc1b33e374f995d66d1465993c55daf9dc42fe"
+    },
+    "harness/tests/test_dashboard.py": {
+      "destination_sha256": "8de3f97f4659cc8bfc3394528e1ff4599c0fe2b8270b18c57864e54d51a344b9",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "35d2453febd5fa5c577f39e8e856e9a675ffb2cfef8e84d9a914085e73d03265"
+    },
+    "harness/tests/test_independent_ternary_oracle.py": {
+      "destination_sha256": "fc3e5e6530f5925ef6424afc0ea91a42b61bcf29e0a10538e0377f5fb275ce03",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "b69b74abc0d2a4557f744f401d132b7a01c95a014995c9072152730b2287d28b"
+    },
+    "harness/tests/test_requirement_package_validator.py": {
+      "destination_sha256": "17286447f691800118ff0008131c2baacc7143251374ae26c314fca7d043158c",
+      "destination_snapshot": "a9f8c0519b6bc9a42c046a44bce995146fe5a0c61ed7d29effe7062b02e951df",
+      "disposition": "Reject contradictory or incomplete local structured evidence; record explicit lifecycle flags in simulated package fixture; no new independent acceptance.",
+      "source_sha256": "debc7f0d3f7eca95a18e38fc39dff725e93ae238a764345d418247cb52ac3e5d"
+    },
+    "harness/tests/test_requirements_cli_commands.py": {
+      "destination_sha256": "9ba3207c8297039721a93d94f844e79a37caa03e9faae68ccdadd050eb0372fc",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "714654acfe61940c194f26800512bb733d0a0ad9c92e78607c48cb20dbfb16bc"
+    },
+    "harness/tests/test_requirements_engine.py": {
+      "destination_sha256": "bdef6b3c1a6e4732562744a8700d4bcefa07906791719485b69a3d2e4cd57e51",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "797061ab9a01b6a6c31b1fd91db737c2183a6f2726b2b342dc418205c271640b"
+    },
+    "harness/tests/test_roadmap_modules.py": {
+      "destination_sha256": "124a40665df0bdc8ab7de1a942a11efaf3f2e767ba755e20c953b9f9226a25a9",
+      "destination_snapshot": "b9558a82aa1d37607297e1ad91cd18b7ad8c896ba6f2e6f5e5d6c3582c440489",
+      "disposition": "Exact queue lease regression now uses a stable bounded lease; expiry has separate deterministic tests. Prior archive and acceptance decisions preserved.",
+      "previous_destination": {
+        "destination_sha256": "0c08c00d4b4933ea62a9475d13813c79e26b7fc6e3255a5e211687a175649952",
+        "destination_snapshot": "605a66a35cb90006151660b2a133d1e7e042fb4f0bb022917d9eeef6fba6ef9f",
+        "disposition": "Reissued local queue claim now passes exact lease token; existing test outcomes and prior source archive preserved."
+      },
+      "source_sha256": "ea135fc504d9fa34b45f3f6765239858a2927bc8164d3e4b961629f9c15e3d11"
+    },
+    "harness/tests/test_round10.py": {
+      "destination_sha256": "19c3e4a02924d0cf56166e34c9cfa244334b3a978a140292af9961a319234a40",
+      "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+      "disposition": "Historical attribution remains exact; live forward mapping validates source-attribution without claiming Pi authored new Dot work.",
+      "previous_destination": {
+        "destination_sha256": "86c024fe576a03153f1bae1cee71224293426d4d245cc1c807456a020ebf51e4",
+        "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+        "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+      },
+      "source_sha256": "b30b307ad273cb44f82cb3434654d6cf9488072a074907f29dcee0eeb638b46c"
+    },
+    "harness/tests/test_round23.py": {
+      "destination_sha256": "291ec3ed73cd25459eab35ae57625f76c34ad0ebeb4986a9775ee671e59431a9",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "1cd217e6e96824f1bdff21398d27f76e5f334e2795b87081b77cfa1fca6c8bf3"
+    },
+    "harness/tests/test_round23_contracts.py": {
+      "destination_sha256": "406fb01ce8c499bc9865c85df96c0f9daf644620dc1868ed65107d3235a5cd5a",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "c1681a586163066939fbade8d04867d79fd266b90d6386cefd9bbb35e0695554"
+    },
+    "harness/tests/test_targeted_requirement_slice.py": {
+      "destination_sha256": "94116df4cea0fbfb88520ea9504c1cb43b2bbe47f793f989915032b5e79135a2",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "0a96f8c5c85123a7f660dab51d7359af22ba077ed75184bd7d5cf3cfeb498796"
+    },
+    "harness/vault.py": {
+      "destination_sha256": "e4986cbaa429589d5f6991e2a0173074a84b5710f0604de1fa9e6ffa597514ff",
+      "destination_snapshot": "8330eda86085893f8296fc216808463657138fee96948b2b9c9c2488244337b1",
+      "disposition": "Enforce symmetric selected root/path and textual-content policy on authenticated backup read/restore.",
+      "previous_destination": {
+        "destination_sha256": "f99ec3e091de0d2fb6c1e554a761980ded065e05b72ecadb16af8bfedf199269",
+        "destination_snapshot": "6240246da2c5139945c4d269198e26b76f7e666fd2742b83755da22447c57d6f",
+        "disposition": "Local encrypted backup hardening: bounded selection, link and common secret-name exclusions, strict preflight and fresh destination; experimental crypto remains unaudited."
+      },
+      "source_sha256": "584a5ea5802fa8c1eb9fadde24f012725f4a1927b059e3a4242cec2f401c307f"
+    },
+    "harness/workers.py": {
+      "destination_sha256": "ec73ea00e2b0c61f09d9658a4c8b1c860180cdbcf31acb797591de340e122214",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "2c8be784a190f9d52136fedea6cb3d3c65a89ea1cbb8683deb3a7070126f1bb7"
+    },
+    "registry/CROSS_REPO_PROGRAMME.json": {
+      "destination_sha256": "b4bb0775f43ee43aa27d702a4743a7029df8fd82785f23ff4ba8b31960d1ab71",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Prior documented destination-authoritative cross-repository architecture adaptation.",
+      "source_sha256": "47aa18c6ae91b22c639de73d228ae30d5cf3d722d0a0ad6c7b34141ec9d156b7"
+    },
+    "registry/REQUIREMENT_CROSSWALK.json": {
+      "destination_sha256": "a12f2783f50b75567e65dfe65ffc567e0ee6ca03093f5d75b48c49b04665aae5",
+      "destination_snapshot": "c3966cee4d2745c28eda6ad4ced6169b490ce2cdff6c0e678c6fdfbe2ec047b7",
+      "disposition": "Rebind same-session lease exclusivity, winning federation evidence and the INF-072 consensus-weight source digest; preserve immutable 620 IDs, 91 partial mappings and all preceding source lineage.",
+      "previous_destination": {
+        "destination_sha256": "900724c8dfd2cf614f74eb264d59db983840b416824ae219b3a5db29f4183e17",
+        "destination_snapshot": "8ffb5b1ec8f5bfa5fa3a1b3fd12bd31182256faedb3526f0221c21f41d2cdec9",
+        "disposition": "Bind exact Hive Mind consensus voter-weight and INF-072 digest evolution; preserve immutable 620 IDs, 91 partial mappings and all preceding source lineage.",
+        "previous_destination": {
+          "destination_sha256": "da69a5c2572a18de2dbf3310677632449263cd7fbd4ca525ae63b809b83cc34f",
+          "destination_snapshot": "3a0578e2420c91a6892e4397a29e41904c0c9dae761d4584dee23ee976641962",
+          "disposition": "Rebind existing partial programme authority evidence and add local journal integrity and sync tests; all 620 original IDs and prior decisions retained.",
+          "previous_destination": {
+            "destination_sha256": "eae595e73d8840b938c1192dbcdf132cf4a74c40be1063e20584b917cfed0c4c",
+            "destination_snapshot": "76ace84ec5951b9e1287c7afc0ebeac6b1c445ae00b1bd5bd7b50f1c256030d7",
+            "disposition": "Rebind existing partial programme authority evidence and add local native lock/state tests; all 620 original IDs and prior decisions retained.",
+            "previous_destination": {
+              "destination_sha256": "19051301d0b72034bc93e7f865227719ee12f6119e910443cfc85c835c547c50",
+              "destination_snapshot": "5b88973c768f39483144f6a65231600b5cb639db3f37e6d80237e4ff1271ab99",
+              "disposition": "Bind exact INF-090 authoritative dependency management scope and INF145/148/150 source rebind; preserve all original IDs and preceding source lineage.",
+              "previous_destination": {
+                "destination_sha256": "c9e98a88efe2b9849beb00348f957ab37dd02d67bfce813e167b0b0f782b9939",
+                "destination_snapshot": "e435af4359eb74ee837c38e520e46569fe5ebb2e164cd1a745d5818d80ac1650",
+                "disposition": "Bind exact INF-143 scheduler-state safety regressions and INF-236 source rebind; preserve prior original evidence lineage.",
+                "previous_destination": {
+                  "destination_sha256": "19e2716573e5202fb4f8c2ccadb477be1e1aeaa8409a389d96cf033c57a60c5f",
+                  "destination_snapshot": "812e291bd5e6c3bfec4a4987015a59515f53f56147e5fb6b2d3aca9d948c3f76",
+                  "disposition": "Bind exact shared and chunked IDE-Workspace verification extension of INF-616; preserve all prior lineage and original IDs.",
+                  "previous_destination": {
+                    "destination_sha256": "40afbc6ddb8b0564dd86c4d4fcb7526450d445c7c3bfaea6758bacf88e4c68b3",
+                    "destination_snapshot": "5097b8db61284af98a8047e524697e9d462203348d0363ef8c29aec73cbf85d6",
+                    "disposition": "Bind exact INF-616 pinned-source automated migration verification evidence; preserve all previous source lineage and immutable original IDs.",
+                    "previous_destination": {
+                      "destination_sha256": "a972362c1888a51b0b949b5c3e016349781d9bd3324f2aa58f0b9a9f43996cf2",
+                      "destination_snapshot": "a3240b7ac2cc11735fb824e7bef7725b128145896f7f50f8c56c4b1520ea7f87",
+                      "disposition": "Bind exact INF-050 selective data minimisation and enhanced INF-184 evidence portability; preserve prior source history and immutable original IDs.",
+                      "previous_destination": {
+                        "destination_sha256": "a692cfa922c5d9fd1d6db63ff150e02de3d76a3ccb2a3839a089014495631dc8",
+                        "destination_snapshot": "f10967db353a6a0d6aa65e06fefad353c750e9eb7ecc9403df0b323a0c50729d",
+                        "disposition": "Bind native Windows CRLF passphrase regression evidence for INF-184 and INF-185 and preserve all preceding source history.",
+                        "previous_destination": {
+                          "destination_sha256": "3159ac036f33cdfbdaa0033879860d1572f0cad87ce0c3a105a24f020d9d05f6",
+                          "destination_snapshot": "17fba44f39f570029fd42bb90db3e86069ce4364a18e52328e6d8568e129dcab",
+                          "disposition": "Bind exact INF-184 synthetic hosted portability qualification protocol evidence; preserve immutable original IDs and all preceding history.",
+                          "previous_destination": {
+                            "destination_sha256": "aed27f1916b490402c20d045784f391c025c23b6219e68fd69e7295caa967c7a",
+                            "destination_snapshot": "bfa43c19e507cc7954ad490c92307ba05512e446f647ddb9435d891232d46569",
+                            "disposition": "Bind exact INF-184 selective local evidence portability and rebound INF-185 shared recovery verification evidence; preserve all preceding source lineage and immutable 620 original IDs.",
+                            "previous_destination": {
+                              "destination_sha256": "87e96f9556ca5a5c82dbb5082cc48767bf69a135eea5d2719a241d4a3ab44900",
+                              "destination_snapshot": "ea1591cedd63ee7b39931b49a98e620a3ea98893703323746df58fedffb64344",
+                              "disposition": "Rebind exact INF-185 strengthened local recovery evidence and preserve preceding source lineage.",
+                              "previous_destination": {
+                                "destination_sha256": "7db0a1695be622e29e258cb6b1040e01ed3e2938e37a5aa40f92d6297da69dfa",
+                                "destination_snapshot": "2ce51091bce1cce5aa8cba7daf4225e70dcf80c168b94246add65af39209e3ae",
+                                "disposition": "Rebind exact INF-185 crosswalk after explicit non-autonomous attribution correction; preserve all intermediate and preceding source history.",
+                                "previous_destination": {
+                                  "destination_sha256": "53baf0e504959818c82be87dcd773437765567376260c4ce7cacca08d8e5f832",
+                                  "destination_snapshot": "82a1a730992f64789267d953d92b547acb0342b90dcee4f8fbd90081a13d502c",
+                                  "disposition": "Bind exact deterministic INF-185 local recovery-rehearsal overlay; preserve all 620 original IDs and preceding source evolution history.",
+                                  "previous_destination": {
+                                    "destination_sha256": "e49eb0cec6a907bdfb0a9d223f8292a89b022d07a1c5b018b07f2a3306f4bbe9",
+                                    "destination_snapshot": "f809f39dd58545afda79f54124062d48ddd297580611282888d77e9d3df38195",
+                                    "disposition": "Rebind exact final INF-239 and scoped INF-353 implementation; add renamed receipt identity poison regression while preserving all original 620 IDs, earlier mappings, original decisions, and full source lineage.",
+                                    "previous_destination": {
+                                      "destination_sha256": "380ae989b9fe07801ef853838f8360c55a5a54f09f31aedf07f72c7466ccf8e7",
+                                      "destination_snapshot": "0dfd8928b01d18ea3af82d34bacbefb0c97f3e717020c6ac19d6428320e44554",
+                                      "disposition": "Deterministic original INF-239 and bounded INF-353 local evidence-memory partial mappings; preserve immutable 620 IDs, previous 84 mappings, original decisions and full source lineage; no independent acceptance.",
+                                      "previous_destination": {
+                                        "destination_sha256": "378f1c918168d8a5b13fd98a5e309dcb786c14713b6eb5d3e6a2f3aa6b75955a",
+                                        "destination_snapshot": "f7b4b98192090e1c235c6bafa96d52f81755b3ec1f7425dffaecc55aadccb983",
+                                        "disposition": "Retain original INF-170 local receipt evidence and bind added stale-bytecode source freshness regression, exact INF-295 source reference; preserve original 620 IDs and all prior lineage, no independent acceptance.",
+                                        "previous_destination": {
+                                          "destination_sha256": "6d18feed7347b84e89d010daf91a661ffa301ea30585534ee92b002ae89f4b82",
+                                          "destination_snapshot": "03fb8cacbe01f54716318b7d20d522f5cec6c15e5a797287e50d2b0ffc6ef19b",
+                                          "disposition": "Deterministic original INF-170 local parent-observed process partial evidence and exact INF-151/295 rebind; preserve immutable 620 IDs, earlier mappings, decisions and full source lineage; no independent acceptance.",
+                                          "previous_destination": {
+                                            "destination_sha256": "ec72e7f0eb2b28e8ed39c6312a2e69ac6d693ea1729e2a5deff042f968e3c2b5",
+                                            "destination_snapshot": "60dba8541110caa940d323df945f1cb06d5e94000687d67440498431a662c911",
+                                            "disposition": "Deterministic original INF-295 local receipt-bound replay CLI partial evidence addition; preserve immutable 620 IDs and earlier 82 mappings, original decisions and full source lineage.",
+                                            "previous_destination": {
+                                              "destination_sha256": "1d0dab43a8280091421ef52e50529741c66294ac7dfc2fcf343799364b22517d",
+                                              "destination_snapshot": "9d00da55cb6113724b6c7e38ab87dff5b44949838317522464cf83b2a144d18a",
+                                              "disposition": "Deterministic original INF-151 local execution replay partial evidence addition; preserve immutable 620 IDs, earlier 81 mappings and complete source lineage; no independent acceptance.",
+                                              "previous_destination": {
+                                                "destination_sha256": "c641a0f16addcf3d5969e0a1c95e5a79314c69d648e135bc79c0120d586b6009",
+                                                "destination_snapshot": "5a408e7decb49338168245666fd8e081d480feb4e7ec70d50721f3de8fa4a510",
+                                                "disposition": "Deterministically rebind existing INF-082 and INF-145 to exact local federation review-handoff source; preserve immutable 620 IDs, 81 partial mappings and historical decisions.",
+                                                "previous_destination": {
+                                                  "destination_sha256": "17bd5fe7ee3337e04ddf5fc29bb5960e48145c2b3eaf97c543f0b969058e81e0",
+                                                  "destination_snapshot": "1239532868ad139bcde2cb4662009320d441314a906ebaec07101d81293ff3e7",
+                                                  "disposition": "Deterministic INF-236 local failure memory partial evidence addition and INF-143 scheduler source rebinding; preserve immutable 620 original IDs and earlier lineage; no independent acceptance inferred.",
+                                                  "previous_destination": {
+                                                    "destination_sha256": "f891246f44e144f1dc43a5adbb13792f473527abe171072a60d771e1d63a1f1c",
+                                                    "destination_snapshot": "56f9d6a056a6042b0f8634683f959cdae5bebf9e76361f54c0ebb9b498cba248",
+                                                    "disposition": "Deterministically rebind existing INF-074 partial evidence to exact reviewed fixture source; same 620 IDs/80 partial and unchanged original decisions.",
+                                                    "previous_destination": {
+                                                      "destination_sha256": "e6c29ed8758adcf4fa95a6850ca0b796c734d81a25436299da265e579271c662",
+                                                      "destination_snapshot": "64785a711d1fd0fe38195e4166c1a16eafbdf0ed03fe5a62a13aba1e2535e152",
+                                                      "disposition": "Regenerate deterministic live crosswalk after two exact source-revision rebinds; 80 partial mappings and immutable original retained.",
+                                                      "previous_destination": {
+                                                        "destination_sha256": "d10a06119c82ca8ebeaa16d9ae2643ddb580ea5cfea042e757470be71b42c46f",
+                                                        "destination_snapshot": "605a66a35cb90006151660b2a133d1e7e042fb4f0bb022917d9eeef6fba6ef9f",
+                                                        "disposition": "Add three original scoped durability/authority mappings and rebind affected earlier source citations. Immutable original registry remains.",
+                                                        "previous_destination": {
+                                                          "destination_sha256": "5455cbd3eb7192c3b5af4bc3cc6d4b4a026caa4b83ff97ff4b657c2721dfadeb",
+                                                          "destination_snapshot": "8085f2be8a73bfbb61183571b30085d00fddef76301aa0c093a811ef4124972d",
+                                                          "disposition": "Add three original partial local runtime and logical context mappings; immutable baseline and historical source/evidence preserved.",
+                                                          "previous_destination": {
+                                                            "destination_sha256": "1de6a58bc98fc3a0542a3f5e3ebec017f7c2bc191a7d717bc7f31ca0362204cf",
+                                                            "destination_snapshot": "282190cffd73d5f79ae8060ea9467e5ec7da301c6811173029273217f5589fb1",
+                                                            "disposition": "Add two original partial model routing and declared capability mappings; immutable baseline and historical decisions preserved.",
+                                                            "previous_destination": {
+                                                              "destination_sha256": "10968fb09017369e79512df7ab0e59b2fa7551756fa431f61549804f4a128b19",
+                                                              "destination_snapshot": "9ab98173ebf2ffe2f39d7f5901acbf2e56772280fb60cc9e664e066ca0418c1e",
+                                                              "disposition": "Extend prior INF121 scoped evidence and add original INF141 partial persistent session evidence, immutable baseline preserved.",
+                                                              "previous_destination": {
+                                                                "destination_sha256": "c27ff88837998d415f55926fdd44754f634d7a9f13ab41ebcbbed9e32a128261",
+                                                                "destination_snapshot": "3cfbe3d767d525a60e03edcef1662a9cc9301cd171b9b1db76e9338664230a48",
+                                                                "disposition": "Add three original partial evidence mappings while preserving immutable baseline and previous rows.",
+                                                                "previous_destination": {
+                                                                  "destination_sha256": "50064c9d955c31c600de33a77ca14803db2a3ffeb74a3a40a6498af2ca10ff1a",
+                                                                  "destination_snapshot": "6240246da2c5139945c4d269198e26b76f7e666fd2742b83755da22447c57d6f",
+                                                                  "disposition": "Seven incremental original evidence mappings; immutable recovered baseline and all previous rows preserved; no independent acceptance.",
+                                                                  "previous_destination": {
+                                                                    "destination_sha256": "c8bfc52dd8b6e903d1adaf9c1a806d128495a67da7af8b38bbc32b55edf6f554",
+                                                                    "destination_snapshot": "1038e9671e6b19644ea63a3f193bdc7d36af4e4d54b14cc0574543d7545e68a0",
+                                                                    "disposition": "Explicit overlay preserves immutable original 620 baseline and prior mappings while adding eight partial tested slices.",
+                                                                    "previous_destination": {
+                                                                      "destination_sha256": "ad8e02f2dad6f351fa137ea6eaf5845b54580e26cb8b08e22379bd836fb5cbde",
+                                                                      "destination_snapshot": "062f59c8c66178901c9da1e0603f250ef58e9dea45849a80cab986531d6bec2b",
+                                                                      "disposition": "Explicit overlay preserves immutable original 620 baseline and prior mappings while adding five local partial tested slices.",
+                                                                      "previous_destination": {
+                                                                        "destination_sha256": "dd3de77d1bf594e05eb70ac439cb4d8b30a5675e3fe55da09817a343cad41a69",
+                                                                        "destination_snapshot": "1b4b9aed906b4f508b808b14fcc026e511b31876a444d20cb56a5c61f926fccc",
+                                                                        "disposition": "Preserved original 620 IDs and all 47 prior evidence rows; explicit overlay adds partial INF-375 local chain evidence only.",
+                                                                        "previous_destination": {
+                                                                          "destination_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
+                                                                          "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+                                                                          "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted."
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "source_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1"
+    },
+    "registry/WORK_PACKAGES.json": {
+      "destination_sha256": "717ebca0b41ef6aadd5de1bcb03583b112b78f90c818e7003c55d1809f612aff",
+      "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
+      "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
+      "source_sha256": "f3188fc39883b696d469f5eb2ac3b87cc92dc5bec315b76133bf9d7557c6e7f1"
+    }
+  },
+  "note": "Exact digest-bound destination evolution. This is provenance reconciliation, not functional acceptance. All original archived bytes remain independently verified. Changes to current destination require explicit new record and functional evidence.",
+  "schema": "aetherius.pi-agent-destination-evolution/v1"
+}

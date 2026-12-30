@@ -1,0 +1,116 @@
+{
+ "api_evidence": [
+  {
+   "body": {
+    "project": {
+     "completed_tasks": 0,
+     "created_at": "2026-12-27T11:39:51Z",
+     "description": "Authenticated project",
+     "id": 1,
+     "name": "Stage81 Research",
+     "notes": [],
+     "progress_percent": 0.0,
+     "task_count": 0,
+     "tasks": []
+    }
+   },
+   "path": "/api/projects",
+   "status": 201
+  },
+  {
+   "body": {
+    "project": {
+     "completed_tasks": 0,
+     "created_at": "2026-12-27T11:39:51Z",
+     "description": "Authenticated project",
+     "id": 1,
+     "name": "Stage81 Research",
+     "notes": [],
+     "progress_percent": 0.0,
+     "task_count": 1,
+     "tasks": [
+      {
+       "created_at": "2026-12-27T11:39:51Z",
+       "id": 1,
+       "project_id": 1,
+       "status": "todo",
+       "title": "Literature review",
+       "updated_at": "2026-12-27T11:39:51Z"
+      }
+     ]
+    },
+    "task": {
+     "created_at": "2026-12-27T11:39:51Z",
+     "id": 1,
+     "project_id": 1,
+     "status": "todo",
+     "title": "Literature review",
+     "updated_at": "2026-12-27T11:39:51Z"
+    }
+   },
+   "path": "/api/projects/1/tasks",
+   "status": 201
+  }
+ ],
+ "app_dir": "/home/runner/work/Aetherius_One/Aetherius_One/dist/project-research-manager",
+ "auth_included": true,
+ "checks": {
+  "admin_can_access_project": true,
+  "admin_login": true,
+  "admin_users_allowed": true,
+  "after_logout_refused": true,
+  "auth_me": true,
+  "browser_ui_interaction": true,
+  "create_note": true,
+  "create_project": true,
+  "create_task_1": true,
+  "create_task_2": true,
+  "cross_user_project_forbidden": true,
+  "cross_user_task_forbidden": true,
+  "cross_user_task_update_forbidden": true,
+  "csrf_required": true,
+  "duplicate_registration_rejected": true,
+  "expired_session_refused": true,
+  "expiry_login": true,
+  "frontend_has_login": true,
+  "health": true,
+  "initial_projects_empty": true,
+  "invalid_login_rejected": true,
+  "invalid_note_rejected": true,
+  "invalid_project_rejected": true,
+  "invalid_registration_rejected": true,
+  "invalid_status_rejected": true,
+  "invalid_task_title_rejected": true,
+  "list_notes": true,
+  "list_projects": true,
+  "login_user2": true,
+  "logout_success": true,
+  "no_admin_credentials_in_frontend": true,
+  "path_traversal_refused": true,
+  "progress_after_restart_update": true,
+  "project_detail": true,
+  "register_user": true,
+  "register_user2": true,
+  "regular_user_admin_forbidden": true,
+  "relogin_after_restart": true,
+  "restart_persistence": true,
+  "unauthenticated_api_refused": true,
+  "unknown_api_404": true,
+  "update_status_and_progress": true,
+  "user2_sees_no_user1_projects": true,
+  "valid_login": true
+ },
+ "classification": "LOCAL_REAL_PROCESS_HTTP_BROWSER_AUTH_RBAC_CSRF_OWNERSHIP",
+ "limitations": [
+  "controlled local qualification, not production security certification",
+  "public deployment still refused"
+ ],
+ "ok": true,
+ "public_deployment_allowed": false,
+ "schema": "aetherius.secure-project-qualification/v1",
+ "screenshots": [
+  "dist/screenshots/01-secure-project-dashboard.png",
+  "dist/screenshots/02-secure-project-detail.png"
+ ],
+ "timestamp": "2026-12-27T11:39:55Z"
+}

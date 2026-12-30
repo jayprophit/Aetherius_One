@@ -1,0 +1,81 @@
+{
+ "components": [
+  {
+   "component": "Generated app auth integration: PBKDF2, session cookie, CSRF, RBAC, ownership, rate limit, audit, admin provisioning",
+   "evidence": "46/46 checks run 52100800065; harness/generated_auth_source.py",
+   "id": "UCR-010.24",
+   "parent": "UCR-010",
+   "status": "qualified_bounded_inventory"
+  },
+  {
+   "component": "Auth integration in Project & Research Manager",
+   "evidence": "only inventory app integrated this stage",
+   "id": "UCR-010.25",
+   "parent": "UCR-010",
+   "status": "not_implemented"
+  },
+  {
+   "component": "Connected creation runtime: idea/generator/change/rollback/deployment gate/state",
+   "evidence": "harness/creation_runtime.py 3/3 tests",
+   "id": "UCR-010.26",
+   "parent": "UCR-010",
+   "status": "implemented_tested_core"
+  },
+  {
+   "component": "Deployment refusal wired to runtime path",
+   "evidence": "creation_runtime.request_public_deployment refuses; deployment gate tests",
+   "id": "UCR-010.27",
+   "parent": "UCR-010",
+   "status": "implemented_tested"
+  },
+  {
+   "component": "Multi-project registry/import/export/isolation",
+   "evidence": "no authoritative universal projects registry yet",
+   "id": "UCR-010.28",
+   "parent": "UCR-010",
+   "status": "not_implemented"
+  },
+  {
+   "component": "Visual property editor connected to spec/source",
+   "id": "UCR-010.29",
+   "parent": "UCR-010",
+   "status": "not_implemented"
+  },
+  {
+   "component": "IDE workspace editor/terminal/preview connected",
+   "id": "UCR-010.30",
+   "parent": "UCR-010",
+   "status": "not_implemented"
+  },
+  {
+   "component": "AI feature-level functional modification (location field/filter)",
+   "evidence": "Stage79 subtitle replace_text only",
+   "id": "UCR-010.31",
+   "parent": "UCR-010",
+   "status": "not_implemented_bounded_text_only"
+  },
+  {
+   "component": "Protocol runtime execution control integrated with app generation/change recovery",
+   "evidence": "creation_runtime integrates change-manager checkpoints/rollback; autonomy scheduler separate",
+   "id": "UCR-031.05",
+   "parent": "UCR-031",
+   "status": "partial"
+  },
+  {
+   "component": "Poietek and Universal-Bridge canonical parent Aetherius OS; qualification workflows pass",
+   "evidence": "Aetherius-OS 600b069; workflows 52093895126,52093895228",
+   "id": "UCR-032.03",
+   "parent": "UCR-032",
+   "status": "qualified_bounded"
+  },
+  {
+   "component": "Remaining Poietek 890 unique and Universal-Bridge 130 unique functional integration",
+   "evidence": "sources retained; retirement gates unmet",
+   "id": "UCR-032.04",
+   "parent": "UCR-032",
+   "status": "not_implemented"
+  }
+ ],
+ "generated_at": "2026-12-27T11:22:47Z",
+ "schema": "aetherius.ucr-nested-components/v1"
+}

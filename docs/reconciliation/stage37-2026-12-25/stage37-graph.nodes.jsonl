@@ -1,0 +1,109 @@
+{"id": "mechanism:virtual-low-bit-accelerator", "layer": "compute", "lifecycle_level": 1, "name": "Virtual Low-Bit Accelerator", "type": "mechanism"}
+{"id": "requirement:REQ-p18-model-fabric", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "requirement:REQ-p17-service-primitives", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Aetherius_One:harness/lowbit.py", "path": "harness/lowbit.py", "repo": "Aetherius_One", "type": "source_file"}
+{"id": "file:Genesis:genesis_model/lowbit_codec.py", "path": "genesis_model/lowbit_codec.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:genesis_model/lowbit_layers.py", "path": "genesis_model/lowbit_layers.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:tests/test_lowbit_codec.py", "path": "tests/test_lowbit_codec.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Aetherius-OS:kernel/compute/aetherius_kernel/binary.py", "path": "kernel/compute/aetherius_kernel/binary.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:kernel/compute/aetherius_kernel/ternary.py", "path": "kernel/compute/aetherius_kernel/ternary.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "mechanism:adaptive-precision", "layer": "compute", "lifecycle_level": 1, "name": "Adaptive precision routing", "type": "mechanism"}
+{"id": "requirement:REQ-p20-worker-profiles", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Genesis:tests/test_lowbit_layers.py", "path": "tests/test_lowbit_layers.py", "repo": "Genesis", "type": "source_file"}
+{"id": "mechanism:native-hive-mind", "layer": "cognition", "lifecycle_level": 1, "name": "Native Hive Mind (Genesis)", "type": "mechanism"}
+{"id": "file:Genesis:genesis_model/native_hive.py", "path": "genesis_model/native_hive.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:tests/test_native_hive.py", "path": "tests/test_native_hive.py", "repo": "Genesis", "type": "source_file"}
+{"id": "mechanism:provider-neutral-hive-mind", "layer": "orchestration", "lifecycle_level": 1, "name": "Provider-neutral Hive Mind (Aetherius ONE)", "type": "mechanism"}
+{"id": "requirement:REQ-p21-sandbox-runners", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Aetherius_One:harness/hive_mind_orchestrator.py", "path": "harness/hive_mind_orchestrator.py", "repo": "Aetherius_One", "type": "source_file"}
+{"id": "file:Aetherius_One:harness/hive_mind_rea.py", "path": "harness/hive_mind_rea.py", "repo": "Aetherius_One", "type": "source_file"}
+{"id": "file:Aetherius-OS:orchestration/hive/server.mjs", "path": "orchestration/hive/server.mjs", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:orchestration/hive/client.mjs", "path": "orchestration/hive/client.mjs", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:orchestration/hive/mcp-server.mjs", "path": "orchestration/hive/mcp-server.mjs", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "mechanism:native-kernel-scheduling", "layer": "kernel", "lifecycle_level": 1, "name": "Native kernel scheduler", "type": "mechanism"}
+{"id": "requirement:REQ-p24-service-orchestrator", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "requirement:REQ-p17-owned-state", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Aetherius-OS:native/kernel/include/aether/sched.h", "path": "native/kernel/include/aether/sched.h", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:native/kernel/kernel/sched.c", "path": "native/kernel/kernel/sched.c", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:kernel/compute/aetherius_kernel/dispatch.py", "path": "kernel/compute/aetherius_kernel/dispatch.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:src/scheduler/scheduler.ts", "path": "src/scheduler/scheduler.ts", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "mechanism:kernel-security", "layer": "security", "lifecycle_level": 1, "name": "Kernel capability and syscall security", "type": "mechanism"}
+{"id": "requirement:REQ-owner-full-control", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "requirement:REQ-p17-verification-continuity", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Aetherius-OS:native/kernel/include/aether/syscall.h", "path": "native/kernel/include/aether/syscall.h", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:native/kernel/kernel/syscall.c", "path": "native/kernel/kernel/syscall.c", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:kernel/compute/aetherius_kernel/capabilities.py", "path": "kernel/compute/aetherius_kernel/capabilities.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:tools/audf_protocols.py", "path": "tools/audf_protocols.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:tools/audf_fabric.py", "path": "tools/audf_fabric.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "mechanism:virtual-hal", "layer": "platform", "lifecycle_level": 1, "name": "Virtual HAL", "type": "mechanism"}
+{"id": "requirement:REQ-desktop-capability-fabric", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Aetherius-OS:kernel/compute/aetherius_kernel/hal.py", "path": "kernel/compute/aetherius_kernel/hal.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:research/build86/hal/hal.py", "path": "research/build86/hal/hal.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:kernel/compute/tests/test_hal.py", "path": "kernel/compute/tests/test_hal.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "mechanism:distributed-computing", "layer": "execution", "lifecycle_level": 1, "name": "Distributed computing and node transport", "type": "mechanism"}
+{"id": "requirement:REQ-cloud-persistent-exec", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Agent-Bridge:nodes/node_transport.py", "path": "nodes/node_transport.py", "repo": "Agent-Bridge", "type": "source_file"}
+{"id": "file:Agent-Bridge:nodes/node_server.py", "path": "nodes/node_server.py", "repo": "Agent-Bridge", "type": "source_file"}
+{"id": "file:Agent-Bridge:nodes/task_delegator.py", "path": "nodes/task_delegator.py", "repo": "Agent-Bridge", "type": "source_file"}
+{"id": "file:Agent-Bridge:nodes/trust_registry.py", "path": "nodes/trust_registry.py", "repo": "Agent-Bridge", "type": "source_file"}
+{"id": "file:Agent-Bridge:replay.py", "path": "replay.py", "repo": "Agent-Bridge", "type": "source_file"}
+{"id": "file:Agent-Bridge:compute/team_execution_fabric.py", "path": "compute/team_execution_fabric.py", "repo": "Agent-Bridge", "type": "source_file"}
+{"id": "mechanism:virtual-cloud", "layer": "execution", "lifecycle_level": 1, "name": "Virtual cloud and execution cells", "type": "mechanism"}
+{"id": "file:Aetherius-OS:tools/mesh_network.py", "path": "tools/mesh_network.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:tools/resource_fabric.py", "path": "tools/resource_fabric.py", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius_One:harness/storage.py", "path": "harness/storage.py", "repo": "Aetherius_One", "type": "source_file"}
+{"id": "file:Aetherius_One:harness/programme_control.py", "path": "harness/programme_control.py", "repo": "Aetherius_One", "type": "source_file"}
+{"id": "mechanism:second-brain", "layer": "knowledge", "lifecycle_level": 1, "name": "Second Brain, Obsidian and Graphify", "type": "mechanism"}
+{"id": "requirement:REQ-context-layers", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "requirement:REQ-p19-skill-discovery", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "requirement:REQ-p19-skill-packages", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Aetherius-OS:.opencode/plugins/graphify.js", "path": ".opencode/plugins/graphify.js", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:hive-mind-rea-template:.opencode/plugins/graphify.js", "path": ".opencode/plugins/graphify.js", "repo": "hive-mind-rea-template", "type": "source_file"}
+{"id": "file:hive-mind-rea-template:scripts/sync_second_brain.py", "path": "scripts/sync_second_brain.py", "repo": "hive-mind-rea-template", "type": "source_file"}
+{"id": "file:hive-mind-rea-template:scripts/build_index.py", "path": "scripts/build_index.py", "repo": "hive-mind-rea-template", "type": "source_file"}
+{"id": "file:hive-mind-rea-template:scripts/query.py", "path": "scripts/query.py", "repo": "hive-mind-rea-template", "type": "source_file"}
+{"id": "file:hive-mind-rea-template:scripts/research.py", "path": "scripts/research.py", "repo": "hive-mind-rea-template", "type": "source_file"}
+{"id": "mechanism:digital-organism", "layer": "genesis", "lifecycle_level": 1, "name": "Digital organism runtime", "type": "mechanism"}
+{"id": "requirement:REQ-p17-artifact-library", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Genesis:genesis_model/organism_sim.py", "path": "genesis_model/organism_sim.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:genesis_model/world_sim.py", "path": "genesis_model/world_sim.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:genesis_model/advanced_sim.py", "path": "genesis_model/advanced_sim.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:tests/test_organism_sim.py", "path": "tests/test_organism_sim.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:tests/test_world_sim.py", "path": "tests/test_world_sim.py", "repo": "Genesis", "type": "source_file"}
+{"id": "mechanism:evolutionary-intelligence", "layer": "genesis", "lifecycle_level": 1, "name": "Evolutionary and learning mechanisms", "type": "mechanism"}
+{"id": "file:Genesis:genesis_model/metacognition.py", "path": "genesis_model/metacognition.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:genesis_model/train.py", "path": "genesis_model/train.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:tests/test_metacognition.py", "path": "tests/test_metacognition.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:tests/test_training.py", "path": "tests/test_training.py", "repo": "Genesis", "type": "source_file"}
+{"id": "mechanism:communication-protocols", "layer": "protocol", "lifecycle_level": 1, "name": "Messaging and agent protocols", "type": "mechanism"}
+{"id": "requirement:REQ-p27-multichannel-messaging", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "requirement:REQ-mcp-adapter-boundary", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Genesis:genesis_model/communication_bridge.py", "path": "genesis_model/communication_bridge.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:tests/test_communication_bridge.py", "path": "tests/test_communication_bridge.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Agent-Bridge:agents/protocol.py", "path": "agents/protocol.py", "repo": "Agent-Bridge", "type": "source_file"}
+{"id": "mechanism:platform-applications", "layer": "apps", "lifecycle_level": 1, "name": "Platform applications and services", "type": "mechanism"}
+{"id": "requirement:REQ-p23-chat-work-depths", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:Genesis:genesis_model/platform_services.py", "path": "genesis_model/platform_services.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Genesis:tests/test_platform_services.py", "path": "tests/test_platform_services.py", "repo": "Genesis", "type": "source_file"}
+{"id": "file:Aetherius-OS:apps/Athena/src/athena.ts", "path": "apps/Athena/src/athena.ts", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:apps/LedgerLands/apps/api/src/server.ts", "path": "apps/LedgerLands/apps/api/src/server.ts", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "file:Aetherius-OS:components/KnowledgeBase.tsx", "path": "components/KnowledgeBase.tsx", "repo": "Aetherius-OS", "type": "source_file"}
+{"id": "mechanism:ide", "layer": "tooling", "lifecycle_level": 1, "name": "IDE, workspace and engineering harness", "type": "mechanism"}
+{"id": "requirement:REQ-ide-genesis-task-loop", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "requirement:REQ-p21-test-impact", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "requirement:REQ-p16-registry", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:IDE-Workspace:references/vibe-prototype/aetherius-ide/src/components/CodeEditor.tsx", "path": "references/vibe-prototype/aetherius-ide/src/components/CodeEditor.tsx", "repo": "IDE-Workspace", "type": "source_file"}
+{"id": "file:IDE-Workspace:references/vibe-prototype/aetherius-ide/src/components/AgentSidePanel.tsx", "path": "references/vibe-prototype/aetherius-ide/src/components/AgentSidePanel.tsx", "repo": "IDE-Workspace", "type": "source_file"}
+{"id": "file:IDE-Workspace:references/vibe-prototype/aetherius-ide/src/components/TerminalPanel.tsx", "path": "references/vibe-prototype/aetherius-ide/src/components/TerminalPanel.tsx", "repo": "IDE-Workspace", "type": "source_file"}
+{"id": "file:IDE-Workspace:references/vibe-prototype/aetherius-ide/src/components/VersionControlPanel.tsx", "path": "references/vibe-prototype/aetherius-ide/src/components/VersionControlPanel.tsx", "repo": "IDE-Workspace", "type": "source_file"}
+{"id": "file:Aetherius_One:harness/tasks.py", "path": "harness/tasks.py", "repo": "Aetherius_One", "type": "source_file"}
+{"id": "file:Aetherius_One:harness/workflow.py", "path": "harness/workflow.py", "repo": "Aetherius_One", "type": "source_file"}
+{"id": "mechanism:scientific-computing", "layer": "science", "lifecycle_level": 1, "name": "Scientific and materials computing", "type": "mechanism"}
+{"id": "requirement:REQ-mat-claim-registry", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "requirement:REQ-refmap-followup", "id_status": "existing_accessible_registry_id", "type": "requirement"}
+{"id": "file:MAT:scripts/ame2020.mjs", "path": "scripts/ame2020.mjs", "repo": "MAT", "type": "source_file"}
+{"id": "file:MAT:scripts/baseline-record.mjs", "path": "scripts/baseline-record.mjs", "repo": "MAT", "type": "source_file"}
+{"id": "file:MAT:book/modules/atlas.mjs", "path": "book/modules/atlas.mjs", "repo": "MAT", "type": "source_file"}
+{"id": "file:MAT:book/modules/charts.mjs", "path": "book/modules/charts.mjs", "repo": "MAT", "type": "source_file"}
+{"id": "mechanism:rea-knowledge-template", "layer": "knowledge", "lifecycle_level": 1, "name": "Hive Mind REA knowledge template", "type": "mechanism"}
+{"id": "file:hive-mind-rea-template:scripts/build_requirement_audit.py", "path": "scripts/build_requirement_audit.py", "repo": "hive-mind-rea-template", "type": "source_file"}

@@ -1,0 +1,14 @@
+{
+ "commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+ "destination": "Aetherius_One/creative/sound_recipes.ts",
+ "functional_group": "Creative workspace original sound-design briefing catalogue and summary function",
+ "generated_at": "2026-12-27T09:32:43Z",
+ "integration": "TypeScript module + tests-ts/sound_recipes.test.ts; clean-runner typescript-evidence run 52088519111 success; provenance retained",
+ "original_components_integrated": 1,
+ "poietek_total_inventoried": 955,
+ "poietek_unique": 891,
+ "schema": "aetherius.stage77-poietek-migration/v1",
+ "scope": "First functional Poietek group; no audio DSP/DAW engine migrated yet",
+ "source_file": "src/poietek/library/soundRecipes.ts",
+ "source_repository": "jayprophit/Poietek"
+}

@@ -1,0 +1,115 @@
+{
+ "additional_spend_gbp": 0,
+ "batch_a": {
+  "accepted_count": 15,
+  "accepted_requirements": [
+   "INF-001",
+   "INF-002",
+   "INF-003",
+   "INF-005",
+   "INF-008",
+   "INF-025",
+   "INF-026",
+   "INF-028",
+   "INF-081",
+   "INF-133",
+   "INF-138",
+   "INF-140",
+   "INF-161",
+   "INF-202",
+   "INF-357"
+  ],
+  "accepted_total_after_batch": 25,
+  "approvals_path": "programme/verification/criteria/approvals/",
+  "decisions_path": "programme/verification/decisions/",
+  "evidence_basis": [
+   "clean-runner report ACCEPTANCE_CHECKS_51956486753.json (run 51956486753, commit f31b25d9)",
+   "fresh in-process re-execution of every cited test for all 15 approved requirements: all passed",
+   "implementation refs present and digest-bound at review time",
+   "owner-delegated criteria approvals generated with snapshot digest and policy checks"
+  ],
+  "excluded": [
+   {
+    "reason": "Distributed multi-host coordination requirements remain unqualified; kept unaccepted per owner directive.",
+    "requirement_id": "INF-149"
+   }
+  ],
+  "register": "programme/verification/ACCEPTANCE_DECISIONS.v1.json",
+  "reviewer": "pi-stage67-batch-a-reviewer (automated, non-human; same AI family declared)",
+  "summary": {
+   "accepted": 25,
+   "accepted_with_conditions": 0,
+   "active_accepted": 25,
+   "awaiting_reviewer": 9,
+   "decision_states": {
+    "current": 25,
+    "returned_for_remediation": 1
+   },
+   "decisions_recorded": 26,
+   "historical_accepted_decisions": 25,
+   "invalid_decisions": 0,
+   "rejected": 0,
+   "requirements_total_population": 620,
+   "requirements_with_criteria": 35,
+   "returned_for_remediation": 1,
+   "stale_decisions": 0,
+   "superseded_decisions": 0
+  }
+ },
+ "generated_at": "2026-12-27T00:08:01Z",
+ "research_integration": {
+  "owner_assignments": {
+   "Aetherius ONE": [
+    "MYCO-WP-06",
+    "MYCO-WP-08",
+    "MYCO-WP-15"
+   ],
+   "Aetherius OS": [
+    "MYCO-WP-09"
+   ],
+   "Agent Bridge": [
+    "MYCO-WP-01",
+    "MYCO-WP-04",
+    "MYCO-WP-12"
+   ],
+   "Ergynth": [
+    "MYCO-WP-18"
+   ],
+   "Genesis": [
+    "MYCO-WP-02",
+    "MYCO-WP-03",
+    "MYCO-WP-11",
+    "MYCO-WP-16"
+   ],
+   "IDE Workspace": [
+    "MYCO-WP-10",
+    "MYCO-WP-14"
+   ],
+   "MAT": [],
+   "Shared": [
+    "MYCO-WP-05",
+    "MYCO-WP-07",
+    "MYCO-WP-13",
+    "MYCO-WP-17"
+   ]
+  },
+  "provenance": "Stage 67 owner directive summary only; full MyCo attachment not present in session workspace; no proprietary source copied; IDs not assigned pending dedupe against 620 INF + 2422 atomic candidates",
+  "registry": "registry/MYCO_AND_COMPETITOR_CAPABILITY_INTEGRATION.json",
+  "work_packages_registered": 18
+ },
+ "schema": "aetherius.stage67-batch-a/hardening/v1",
+ "stage66_security_hardening": {
+  "capability_registry": "authority-gated dynamic registration; privileged wildcard/admin permission refusal; untrusted tool cannot request repository/provider authority permissions; registration audit",
+  "filesystem": "protected paths refused; soft delete quarantines to .harness-trash with recovery_path; permanent opt-in; archive member-count/single-file/total-size limits; nested archive refusal unless explicit; symlink + zip-slip still refused",
+  "pagination": "validate_url rejects non-http(s), credentials-in-URL, localhost/private/link-local/reserved/multicast; safe redirect handler validates redirect targets; max_seconds time budget; max_pages/max_records budgets",
+  "tests": "harness/tests/test_stage67_hardening.py (6 tests) + updated stage66 test for registration authority"
+ },
+ "still_pending": [
+  "remote browser/computer-use backend qualification",
+  "full MyCo attachment ingestion and dedupe",
+  "remaining 9 awaiting criteria packets and returned INF-023/defects",
+  "INF-149 distributed multi-host",
+  "ALL four lead teams productive waves beyond LEAD-B delegation and batch A review",
+  "Aetherius OS ISA v2 integration; Genesis actual model inference/Hive Mind; AUDF/Tri-Compute; Ergynth end-to-end business journey"
+ ]
+}

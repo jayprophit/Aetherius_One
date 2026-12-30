@@ -1,0 +1,289 @@
+{
+ "schema": "aetherius.stage96.repository-recovery-manifest/v1",
+ "stage": 96,
+ "generated_at": "2026-12-27T17:21:57Z",
+ "owner": "jayprophit",
+ "verification_method": "GitHub REST API reads for repo metadata, default branch ref and latest workflow run; no token or secret recorded",
+ "canonical_repositories": {
+  "Aetherius OS": {
+   "full_name": "jayprophit/Aetherius-OS",
+   "repository_id": 1097191957,
+   "default_branch": "master",
+   "head_sha": "ee242dd88b3eaf16c4d50db6932522f1426ef194",
+   "head_source": "GitHub git/ref API at Stage 96 recovery",
+   "license": "AGPL-3.0",
+   "open_issues_including_prs": 9,
+   "pushed_at": "2026-12-27T16:48:22Z",
+   "latest_workflow_at_recovery": {
+    "id": 52140287812,
+    "name": "npm_and_yarn in /., /apps/LedgerLands, /apps/LedgerLands/apps/api, /apps/LedgerLands/apps/web, /legacy-imports/Niche_platform, /legacy-imports/Veyra, /legacy-imports/aetherial-platform, /legacy-imports/aetherial-platform/docs, /legacy-imports/aetherium, /migrations/consolidated/ledgerlands, /migrations/consolidated/ledgerlands/apps/api, /migrations/consolidated/ledgerlands/apps/web for @vitest/mocker, @vitest/mocker, @vitest/mocker, @vitest/mocker, axios, axios, axios, axios, axios, brace-expansion, brac...",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "ee242dd88b3eaf16c4d50db6932522f1426ef194",
+    "created_at": "2026-12-27T16:49:24Z",
+    "html_url": "https://github.com/jayprophit/Aetherius-OS/actions/runs/52140287812"
+   }
+  },
+  "Aetherius ONE": {
+   "full_name": "jayprophit/Aetherius_One",
+   "repository_id": 1503436834,
+   "default_branch": "main",
+   "head_sha": "bbb23fc2e7d0c658fba174e24456718f4994aaebd8dd7cc7fdbdd317f71aa2ea",
+   "head_source": "GitHub git/ref API at Stage 96 recovery",
+   "license": "AGPL-3.0",
+   "open_issues_including_prs": 1,
+   "pushed_at": "2026-12-27T15:57:35Z",
+   "latest_workflow_at_recovery": {
+    "id": 52133840369,
+    "name": "validate",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "bbb23fc2e7d0c658fba174e24456718f4994aaebd8dd7cc7fdbdd317f71aa2ea",
+    "created_at": "2026-12-27T15:57:37Z",
+    "html_url": "https://github.com/jayprophit/Aetherius_One/actions/runs/52133840369"
+   }
+  },
+  "Genesis": {
+   "full_name": "jayprophit/Genesis",
+   "repository_id": 1353874301,
+   "default_branch": "main",
+   "head_sha": "6349bfa54c311d4b7f91e8db1a8cff8ed7b2b7b6",
+   "head_source": "GitHub git/ref API at Stage 96 recovery",
+   "license": "AGPL-3.0",
+   "open_issues_including_prs": 4,
+   "pushed_at": "2026-12-27T17:06:14Z",
+   "latest_workflow_at_recovery": {
+    "id": 52142370775,
+    "name": "Historical handoff integrity",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "6349bfa54c311d4b7f91e8db1a8cff8ed7b2b7b6",
+    "created_at": "2026-12-27T17:06:16Z",
+    "html_url": "https://github.com/jayprophit/Genesis/actions/runs/52142370775"
+   }
+  },
+  "Ergynth": {
+   "full_name": "jayprophit/Ergynth",
+   "repository_id": 1512322770,
+   "default_branch": "main",
+   "head_sha": "8bb5e2040f3b72462a7e1982838b788f0fb20f6e1a38be9490e24f4392328993",
+   "head_source": "GitHub git/ref API at Stage 96 recovery",
+   "license": "MIT",
+   "open_issues_including_prs": 0,
+   "pushed_at": "2026-12-27T17:18:11Z",
+   "latest_workflow_at_recovery": {
+    "id": 52144171566,
+    "name": "stage95 apply",
+    "status": "queued",
+    "conclusion": null,
+    "head_sha": "cf5d4f957273aec53113b13be1a020f5721c11bbcbcf86ecb79a3893e75decd9",
+    "created_at": "2026-12-27T17:20:35Z",
+    "html_url": "https://github.com/jayprophit/Ergynth/actions/runs/52144171566"
+   }
+  },
+  "Agent-Bridge": {
+   "full_name": "jayprophit/Agent-Bridge",
+   "repository_id": 1366437060,
+   "default_branch": "main",
+   "head_sha": "25f855080f2ce994141b328119f144fbe3a2b0fe",
+   "head_source": "GitHub git/ref API at Stage 96 recovery",
+   "license": "AGPL-3.0",
+   "open_issues_including_prs": 3,
+   "pushed_at": "2026-12-27T09:09:49Z",
+   "latest_workflow_at_recovery": {
+    "id": 52086047481,
+    "name": "universal-bridge-native",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "25f855080f2ce994141b328119f144fbe3a2b0fe",
+    "created_at": "2026-12-27T09:09:56Z",
+    "html_url": "https://github.com/jayprophit/Agent-Bridge/actions/runs/52086047481"
+   }
+  },
+  "MAT": {
+   "full_name": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+   "repository_id": 1359598022,
+   "default_branch": "main",
+   "head_sha": "3b68842f993a31f8385579b47ad3f1d800c8e669",
+   "head_source": "GitHub git/ref API at Stage 96 recovery",
+   "license": "AGPL-3.0",
+   "open_issues_including_prs": 1,
+   "pushed_at": "2026-12-27T09:31:23Z",
+   "latest_workflow_at_recovery": {
+    "id": 52088519190,
+    "name": "material-query-qualification",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "3b68842f993a31f8385579b47ad3f1d800c8e669",
+    "created_at": "2026-12-27T09:31:30Z",
+    "html_url": "https://github.com/jayprophit/Materials-Atlas-Table-Codex---MAT/actions/runs/52088519190"
+   }
+  },
+  "Hive Mind": {
+   "full_name": "jayprophit/hive-mind-rea-template",
+   "repository_id": 1454420236,
+   "default_branch": "main",
+   "head_sha": "9164084c245eddb5091fba97df93ee5b231f0904",
+   "head_source": "GitHub git/ref API at Stage 96 recovery",
+   "license": "AGPL-3.0",
+   "open_issues_including_prs": 0,
+   "pushed_at": "2026-12-27T09:09:49Z",
+   "latest_workflow_at_recovery": {
+    "id": 52086047631,
+    "name": "hive-federation-qualification",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "9164084c245eddb5091fba97df93ee5b231f0904",
+    "created_at": "2026-12-27T09:09:56Z",
+    "html_url": "https://github.com/jayprophit/hive-mind-rea-template/actions/runs/52086047631"
+   }
+  }
+ },
+ "outstanding_source_repositories": {
+  "IDE-Workspace": {
+   "full_name": "jayprophit/IDE-Workspace",
+   "repository_id": 1375171211,
+   "default_branch": "master",
+   "head_sha": "f6ae5725defb0c50590ad6078839296505b7183f",
+   "license": "AGPL-3.0",
+   "open_issues_including_prs": 1,
+   "pushed_at": "2026-12-25T02:10:11Z",
+   "retirement_status": "NOT_RETIRED_ACTIVE"
+  },
+  "Poietek": {
+   "full_name": "jayprophit/Poietek",
+   "repository_id": 1330894680,
+   "default_branch": "main",
+   "head_sha": "6917206379a47740cc9559a349006b0d12a52b35",
+   "license": "AGPL-3.0",
+   "open_issues_including_prs": 16,
+   "pushed_at": "2026-12-25T12:32:57Z",
+   "retirement_status": "NOT_RETIRED_ACTIVE"
+  },
+  "Universal-Bridge": {
+   "full_name": "jayprophit/Universal-Bridge",
+   "repository_id": 1348733671,
+   "default_branch": "main",
+   "head_sha": "c7be53bfbd03206daaac39194fe0c44e24032519",
+   "license": "NOASSERTION",
+   "open_issues_including_prs": 4,
+   "pushed_at": "2026-12-25T02:10:30Z",
+   "retirement_status": "NOT_RETIRED_ACTIVE"
+  }
+ },
+ "reconciliation_notes": [
+  "Reported Ergynth main 55283e92276ae10134463141590fe93ef7ea87b3b9f23a89156c69ee65d05cc does not equal recovered current head; verified current head recorded above.",
+  "Latest Ergynth listed workflow at recovery is stage95 apply queued on head cf5d4f957273; not treated as successful CI evidence.",
+  "Genesis/One/OS/Agent-Bridge/Hive/MAT heads verified via git refs; Genesis JEPA qualification run 52142370691 remains latest relevant JEPA clean-runner success.",
+  "Genesis-Model not recreated; prior Stage 74 deletion evidence remains historical and was not re-verified in this read."
+ ],
+ "consolidation_gates": {
+  "IDE-Workspace": {
+   "canonical_destination": "Aetherius OS",
+   "outstanding": [
+    "full capability migration",
+    "functional/integration tests",
+    "retirement review",
+    "source deletion"
+   ],
+   "ownership_record_corrected": "absorbed/ide_workspace/PROVENANCE.md already says Aetherius-OS; broader legacy records still require content audit"
+  },
+  "Poietek": {
+   "canonical_destination": "Aetherius OS",
+   "outstanding": [
+    "full unique component migration",
+    "functional tests",
+    "retirement gates",
+    "source deletion"
+   ]
+  },
+  "Universal-Bridge": {
+   "canonical_destination": "Aetherius OS",
+   "outstanding": [
+    "Stage96 destination wording correction applied to licence decision",
+    "functional migration",
+    "security/licensing review",
+    "retirement gates",
+    "source deletion"
+   ]
+  }
+ },
+ "requirements": {
+  "original_total": 620,
+  "accepted": 46,
+  "remaining": 574,
+  "criteria_mapped": 47,
+  "unmapped": 573,
+  "awaiting_review": [
+   "INF-027"
+  ]
+ },
+ "additional_expenditure_gbp": 0,
+ "post_recovery_updates": [
+  {
+   "stage": 97,
+   "updated_at": "2026-12-27T17:31:07Z",
+   "repository": "jayprophit/Ergynth",
+   "verified_head": "8bb5e2040f3b72462a7e1982838b788f0fb20f6e1a38be9490e24f4392328993",
+   "verified_push_workflows": [
+    {
+     "name": "CI",
+     "run_id": 52142335006,
+     "conclusion": "success"
+    },
+    {
+     "name": "Quality checks",
+     "run_id": 52142334971,
+     "conclusion": "success"
+    },
+    {
+     "name": "Backend E2E",
+     "run_id": 52142335127,
+     "conclusion": "success"
+    },
+    {
+     "name": "GitHub Pages deployment",
+     "run_id": 52142335069,
+     "conclusion": "success"
+    }
+   ],
+   "note": "Owner independently verified four push-triggered workflows for head 8bb5e204. Separate stage95 apply workflow remains unverified and is not counted. Subsequent Genesis Stage96 commit cbfde94372a13bd1475289b45de0bcf8278dc310 recorded separately."
+  },
+  {
+   "stage": 101,
+   "updated_at": "2026-12-27T18:37:11Z",
+   "repository": "jayprophit/Ergynth",
+   "recovered_verified_main": "4a2b7eee5730858ccdd6177fbf7b842237703542492f9e5334ede7fede8acc5f",
+   "stage101_tenant_qualification_head": "3f2eef439bae00a0f56fbd64f18860535baebd5dcc419f92851b20c6ea0002ed",
+   "resolved_historical_workflow": {
+    "name": "stage95 apply",
+    "run_id": 52144171566,
+    "head": "cf5d4f957273",
+    "status": "completed",
+    "conclusion": "success",
+    "note": "historical queued blocker closed; workflow ran on different commit than recovered main"
+   },
+   "verified_merge_commits": {
+    "pr29": "19c989fdec1b25e56bd9147fa5b067fc58823f88ea63e53aab80495364669485",
+    "pr30": "7b2f266724ae8c05fd5121b19c32abbeab4cb03971a780557f6a2ae187548368",
+    "pr31": "6e02d752451c4ca7888739ba9bf65b9e73c844c81f0caaab48c288221e68a91c"
+   },
+   "database_lifecycle_evidence": "docs/evidence/stage100-db-lifecycle.json",
+   "stage101_tenant_qualification": {
+    "workflow_run_id": 52153490896,
+    "conclusion": "success",
+    "test_file": "server/tests/test_stage101_tenant_isolation.py",
+    "validated": [
+     "session-tenant binding",
+     "cross-tenant token/identity denial",
+     "deterministic tenant-scoped export",
+     "isolated erasure and hash-only privacy receipt",
+     "backup/restore tenant preservation",
+     "concurrent tenant writes isolated",
+     "integrity audit"
+    ]
+   },
+   "note": "Stage96 stale Ergynth head/workflow status superseded; preserve history above."
+  }
+ ]
+}

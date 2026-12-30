@@ -1,0 +1,58 @@
+{
+ "schema": "aetherius.acceptance-decision/v1",
+ "requirement_id": "INF-393",
+ "decision": "accepted",
+ "decided_at": "2026-12-27T12:27:34Z",
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "criteria_evaluation": {
+  "INF-393-batch4-AC1": {
+   "verdict": "pass",
+   "basis": "Security regression test exercises revoked/expired sessions, rate-limit lockout, redaction and forged-token refusal in clean runner 52108282767."
+  },
+  "INF-393-batch4-AC2": {
+   "verdict": "pass",
+   "basis": "Security regression test exercises revoked/expired sessions, rate-limit lockout, redaction and forged-token refusal in clean runner 52108282767."
+  },
+  "INF-393-batch4-AC3": {
+   "verdict": "pass",
+   "basis": "AC-3: Scope exclusion accepted: automated regression coverage for implemented auth/session/secret controls only; full enterprise security test programme and penetration testing are not claimed."
+  }
+ },
+ "reviewer": {
+  "identity": "pi-stage82-batch4-reviewer",
+  "kind": "automated-agent-reviewer",
+  "human": false,
+  "session": "Stage 82 batch 4 evidence review",
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "independence_statement": "Automated same-family L3 reviewer inspected criteria, cited tests, implementation digests and clean-runner report; not human L4/L5."
+ },
+ "evidence": {
+  "assurance_level": "L3",
+  "assurance_basis": "L2 fresh clean-runner report 52108282767 at commit e42a8e02... (65 cited tests pass) + L3 automated same-family reviewer declared, not human.",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+  "clean_runner_report_sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+  "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+  "test_run_id": 52108282767,
+  "criteria_binding": {
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_4.json",
+   "sha256": "911ff9f33cf5904b05a352cab78b3f98dcaf38399dbbe376430c8d32441498ba",
+   "criteria_digest": "sha256:c1ef78cf46293125bd4622a7e0f2c2c6f30adb0daeccb1eae46df33af697daae",
+   "approval_type": "OWNER-DELEGATED",
+   "approval_record": "programme/verification/criteria/approvals/INF-393.approval.json",
+   "approval_record_sha256": "a69f5de47647db5c1d224e026f898bb9b8158b157b428c6a1b44c0eb54f80a1d"
+  },
+  "implementation_files": {
+   "harness/app_security.py": "2f31da43782c1cbc4fbfe76e078e5fbe5846878e317feb361199ac63922f993f",
+   "harness/tests/test_stage82_acceptance.py": "94c3ac47c1be5a60402e117a06b7ff48dfe3240fa25c27770c57bfa38d37b823"
+  },
+  "reviewer_probes": {
+   "clean_runner_all_cited_pass": true,
+   "implementation_refs_present": true,
+   "packet_flags_clear": true
+  }
+ }
+}

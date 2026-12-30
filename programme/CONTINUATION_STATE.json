@@ -1,0 +1,741 @@
+{
+ "schema": "aetherius.continuation-state/v1",
+ "generated_at": "2026-12-27T11:22:47Z",
+ "session": "Stage 80 \u2014 Inventory app auth/RBAC/ownership/CSRF/session/expiry/browser qualified 46/46; creation runtime integrated; deployment refusal path; Poietek+UB canonical OS workflows pass; project-manager auth and remaining migration pending",
+ "repository_heads": {
+  "Aetherius_One": "pending Stage78 report commit",
+  "Genesis": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
+  "Aetherius-OS": "600b069b778da72176f5053d40b820f65c08bf43",
+  "Agent-Bridge": "25f855080f2ce994141b328119f144fbe3a2b0fe",
+  "Materials-Atlas-Table-Codex---MAT": "3b68842f993a31f8385579b47ad3f1d800c8e669",
+  "Genesis-Model": "b5a66df26582",
+  "IDE-Workspace": "f6ae5725defb",
+  "note": "re-verify remote heads before acting; other agents move branches",
+  "Ergynth": "eea6d530556508968930c90279427450359a94e0c5824f78b70f0f32210e7839",
+  "hive-mind-rea-template": "9164084c245eddb5091fba97df93ee5b231f0904"
+ },
+ "acceptance": {
+  "accepted": 39,
+  "population": 620,
+  "percent": 6.29,
+  "remaining": 581,
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52085805270.json"
+ },
+ "review_method": "See programme/verification/REVIEWER_PROTOCOL.md. Per requirement: read packet (impl refs + cited test nodes), read cited test + implementation, run cited nodes in-process (unittest loader), add probes, write decision JSON with L3 evidence (criteria_binding + approval record), run python3 tools/acceptance_review.py, push branch, verify CI, merge.",
+ "next_commands": [
+  "python3 tools/acceptance_review.py --check",
+  "python3 tools/evidence_dependencies.py --root .",
+  "python3 -m unittest harness.tests.test_evidence_dependencies",
+  "Agent-Bridge native workflow dispatch",
+  "Hive federation workflow dispatch",
+  "resolve INF-027 and migrate IDE/Poietek functional groups"
+ ],
+ "blockers": {
+  "distributed_leasing": "file-backed ProgrammeControlStore cannot be shared across Actions runners; pre-partition batches instead",
+  "device_limits": "iOS python cannot spawn subprocesses; shell serialises '&' jobs; shell commands sometimes time out when device is busy",
+  "ai_workers": "OpenCode Go pathway is available and used for Stage 63 live workers. GitHub Actions worker-batch remains deterministic/fail-closed without provider secret in Actions; OpenRouter is optional, not a blocker."
+ },
+ "resources": {
+  "paid_spend_gbp": 0,
+  "free_runner": "GitHub Actions ubuntu-latest (validate ~70s per push)",
+  "worker_run_evidence": "51959705319 (4 deterministic workers, overlapping intervals)"
+ },
+ "evidence_index": [
+  "programme/verification/decisions/ (11 files)",
+  "programme/verification/criteria/approvals/ (10 files)",
+  "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+  "..._51946976564.json",
+  "..._51956486753.json",
+  "programme/reconciliation/atomic-scope/ATOMIC_SCOPE_CANDIDATES.v2.json (2,422 atoms; unresolved 1,366)",
+  "programme/reconciliation/STAGE4x receipt files",
+  "programme/control-state/programme-control.json (rev 222, 14/173 completed)"
+ ],
+ "stage62_remediation": {
+  "verified_baseline_ci": {
+   "commit": "becb3e050104e26004e96be896c117a621df860badc46c7dfaf3e0659d0e4bb1",
+   "run_id": 51967102253,
+   "workflow": "validate",
+   "conclusion": "success"
+  },
+  "resolved_in_code": {
+   "S60-F002": "worker-batch.yml inputs pass only through env vars; harness/worker_batch.py validates strict allowlists/lengths/negative inputs; no shell interpolation of inputs/matrix",
+   "S60-F003": "validated distinct-task manifest assigns unique task_id/scope per matrix entry; duplicates and multi-worker duplicate scopes rejected; worker evidence attribution + aggregate overlap summary",
+   "S60-F004": "acceptance_review.py requires every authoritative criterion evaluated exactly once with valid verdict and basis; duplicate/missing/unknown/below-pass rejected for acceptance",
+   "S60-F005": "accepted decisions require implementation commit, report sha256, test_run_id, criteria digest, non-empty related implementation_files digests; validated for format/existence/consistency",
+   "S60-F006": "stale/superseded/invalid decisions preserved but excluded from active accepted totals in register; decision state classification added",
+   "S60-F007": "acceptance_review.py --check is read-only; artifact generation only in non---check mode; regression test snapshots verification tree",
+   "S60-F008": "harness/worker_results.py go_task_save: atomic durable records + restricted raw store, full provenance, digest/idempotency/conflict handling, secret/PII/reasoning redaction, validated-only publication, fresh-session recovery; wired into AgentBridge.complete_job via optional result_store"
+  },
+  "tests_added": [
+   "harness/tests/test_stage62_security_and_workers.py",
+   "harness/tests/test_stage62_acceptance_validation.py"
+  ],
+  "still_open": [
+   "S60-F008 production activation of sustained worker execution through a connected provider adapter (component + AgentBridge persistence wiring and recovery tests landed; OPENROUTER_API_KEY secret absent)",
+   "INF-149 actual distributed multi-host leasing/heartbeat/fencing/crash recovery qualification",
+   "acceptance batch of 16 flag-clean awaiting requirements under strengthened validators",
+   "functional product workstreams: Genesis/Genesis Model TASK-GEN-001/002, Aetherius OS ISA v2, AUDF F001-F046, Tri-Compute, Agent Bridge, Aetherius ONE, IDE Workspace, MAT, Ergynth/Polsia, TASK-SYNC-005/007"
+  ],
+  "spend_gbp": 0,
+  "verified_ci": {
+   "commit": "594315e11c6697ee6946757f7582db7e41711f427f69cc1e0f235309ace8da4c",
+   "validate_run_id": 51970695252,
+   "validate_conclusion": "success",
+   "independent_acceptance_conclusion": "success"
+  },
+  "worker_batch_execution_evidence": {
+   "run_id": 51970705037,
+   "batch_id": "stage62-batch-003",
+   "workflow": "worker-batch",
+   "conclusion": "success",
+   "workers_expected": 4,
+   "workers_observed": 4,
+   "all_passed": true,
+   "distinct_task_ids": [
+    "t1-ternary",
+    "t2-compute",
+    "t3-acceptance",
+    "t4-stage62"
+   ],
+   "distinct_scopes": [
+    "harness.tests.test_ternary",
+    "harness.tests.test_compute_reference",
+    "harness.tests.test_acceptance_review",
+    "harness.tests.test_stage62_security_and_workers"
+   ],
+   "measured_overlap": true,
+   "overlapping_pairs": [
+    {
+     "workers": [
+      "W-1",
+      "W-3"
+     ],
+     "seconds": 1.167
+    },
+    {
+     "workers": [
+      "W-1",
+      "W-4"
+     ],
+     "seconds": 1.2
+    },
+    {
+     "workers": [
+      "W-3",
+      "W-4"
+     ],
+     "seconds": 2.563
+    }
+   ],
+   "artifact_names": [
+    "worker-stage62-batch-003-W-1",
+    "worker-stage62-batch-003-W-2",
+    "worker-stage62-batch-003-W-3",
+    "worker-stage62-batch-003-W-4",
+    "worker-batch-summary-stage62-batch-003"
+   ]
+  },
+  "negative_test_run": {
+   "run_id": 51970160656,
+   "note": "initial batch-001 failed its own env assumption in test_cli_plan_uses_github_output_without_shell (TASK_ID set by worker env); fixed in c53df8c and batch-002/003 green"
+  }
+ },
+ "provider_posture": {
+  "primary_and_used": "opencode-go (OPENCODE_GO_API_KEY available in Pi extension environment; live HTTP 200 calls succeeded)",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1/chat/completions",
+  "model_used": "deepseek-v4.1-flash",
+  "key_exposed": false,
+  "key_persisted": false,
+  "openrouter": "optional alternative only; not required and not used for Stage 63 worker activation",
+  "paid_fallback": false,
+  "go_usage_after": {
+   "rolling_percent": 7,
+   "weekly_percent": 68,
+   "monthly_percent": 41
+  }
+ },
+ "stage63_production_worker_activation": {
+  "components": [
+   "harness/production_worker.py",
+   "tools/production_worker.py",
+   "extensions/live_workers.ts",
+   "harness/tests/test_stage63_live_workers.py"
+  ],
+  "mandatory_persistence": "Every completed provider response is validated as untrusted and persisted via go_task_save BEFORE summaries return; persistence failure raises and returns no summary.",
+  "live_batches": [
+   {
+    "batch_id": "stage63-live-001",
+    "workers": 4,
+    "max_active": 4,
+    "http_200": 4,
+    "persisted": 4,
+    "validated_published": 0,
+    "note": "reasoning-token exhaustion produced empty content; rejected outputs persisted withheld"
+   },
+   {
+    "batch_id": "stage63-live-002",
+    "workers": 4,
+    "max_active": 4,
+    "persisted": 3,
+    "validated_published": 1,
+    "note": "Ergynth identity deliverable validated; 2 empty rejected; reused task id conflict rejected"
+   },
+   {
+    "batch_id": "stage63-live-003",
+    "workers": 3,
+    "max_active": 3,
+    "persisted": 3,
+    "validated_published": 2,
+    "note": "requirements remediation and Aetherius OS ISA v2 deliverables validated"
+   },
+   {
+    "batch_id": "stage63-live-interrupt-001",
+    "workers": 1,
+    "note": "interrupted immediately after durable persist with no final summary returned"
+   },
+   {
+    "batch_id": "stage63-live-004",
+    "workers": 1,
+    "persisted": 1,
+    "validated_published": 1,
+    "note": "Genesis Model runtime integration proposal validated"
+   }
+  ],
+  "recovery_verification": {
+   "fresh_process_cli": "python3 tools/production_worker.py recover .harness-state/worker-results-prod --out .harness-state/recovery-final.json",
+   "recovered_count": 12,
+   "validated_published": 5,
+   "rejected_withheld": 7,
+   "interrupted_task_recovered": "stage63-interrupted-001",
+   "interrupted_task_validation": "validated",
+   "interrupted_task_published": true,
+   "store_permissions": {
+    "dirs": "0700",
+    "records_files": "0600",
+    "raw_files": "0600"
+   },
+   "report": "reports/stage63-live-production-worker-qualification.json"
+  },
+  "f008_status": "Production activation implemented and live-qualified on device: 4 concurrent OpenCode Go calls, sanitisation, rejection, idempotency/conflict, and fresh-process recovery demonstrated. Independent review sign-off pending; generated deliverables remain untrusted proposals.",
+  "untouched_or_pending": [
+   "INF-149 distributed multi-host leasing factors",
+   "automatic task replenishment across production queue (in-process bounded pool + persistent store landed; long-running controller pending)",
+   "bounded hierarchical lead delegation runtime (lead IDs accepted on production tasks; dynamic subdelegation pending)",
+   "Batch A 16 requirement review decisions",
+   "functional product workstreams Genesis/Aetherius OS/AUDF/Tri-Compute/Agent Bridge/IDE/MAT/Ergynth/TASK-SYNC-005/007"
+  ]
+ },
+ "stage64_delivery": {
+  "model_routing": {
+   "default": "glm-5.3-flash",
+   "routing_order": [
+    "glm-5.3-flash",
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro"
+   ],
+   "fallback": "run_structured_task_with_fallback persists rejected attempt then routes to eligible alternative model with child task id <task>-retryN bounded by max_attempts; no silent overwrite",
+   "diagnostics": "finish_reason and reasoning/completion/total tokens recorded; empty reasoning-only output reason identifies reasoning_tokens_exhausted",
+   "evidence": {
+    "live_batch": "stage64-glm-001",
+    "tasks": 4,
+    "max_active": 4,
+    "span_ms": 3554,
+    "validated_published": 4,
+    "all_four_validated": true,
+    "models": [
+     "glm-5.3-flash"
+    ],
+    "tokens_per_task": "425-496",
+    "reasoning_tokens_per_task": "0-17"
+   },
+   "productivity": {
+    "store_records": 17,
+    "validated_published": 10,
+    "rejected_withheld": 7,
+    "valid_rate": 0.5882,
+    "total_tokens": 20653,
+    "valid_per_1k_tokens": 0.4842,
+    "validated_per_minute": 4.2254,
+    "glm-5.3-flash": {
+     "records": 5,
+     "validated_published": 5,
+     "valid_rate": 1.0,
+     "total_tokens": 2414,
+     "valid_per_1k_tokens": 2.0713,
+     "validated_per_minute": 20.0013
+    }
+   }
+  },
+  "abrupt_process_termination": {
+   "qualified": true,
+   "mechanism": "tools/production_worker.py abrupt-save-response calls save_response_payload (atomic fsync+rename go_task_save) then os._exit(23) before printing summary; live OpenCode Go GLM call stage64-abrupt-001",
+   "result": "extension tool run interrupted; no summary returned; fresh-process recover found stage64-abrupt-001 validated/published, model glm-5.3-flash, output digest sha256:0b4005ee05fadecb369a9c61c0f86ad36a34f818cc3b82c77ce9230522d7d3fc",
+   "report": "reports/stage64-glm-routing-and-abrupt-recovery.json"
+  },
+  "closed_loop_executor": {
+   "module": "harness/implementation_executor.py",
+   "lifecycle": "TASK->CONTEXT->PLAN->AUTHORISED TOOL REQUEST->EXECUTE->OBSERVE->IMPLEMENT->TEST->CORRECT->RETEST->EVIDENCE->INDEPENDENT REVIEW",
+   "tools": [
+    "list_dir",
+    "read_file",
+    "search_text",
+    "propose_patch",
+    "apply_patch",
+    "write_file",
+    "run_tests",
+    "request_review"
+   ],
+   "controls": "identity/worker/task binding, allowed tool permissions, authorised_paths scope, argument allowlists, patch/write size limits, max_steps/max_tool_calls, no shell tool, fail-closed rejection, atomic 0600 checkpoint journal (intent+result per op), final go_task_save with independent_review_required=true and auto_merge=false",
+   "tests": "9 Stage64 tests on iOS (8 pass, 1 subprocess abrupt test skipped locally; same test runs on Linux CI)"
+  },
+  "functional_wave": {
+   "TASK-GEN-001": {
+    "status": "implemented and pushed",
+    "repo": "jayprophit/Genesis",
+    "commit": "50a35c3d4f295f79227221596fe8f7ad917e2e75",
+    "change": "TODO_AI_HANDOFF corrected to Genesis canonical; superseded notice preserved in docs/historical/TODO_AI_HANDOFF_SUPERSEDED_2026-12-23.md; canonical-direction test"
+   },
+   "TASK-GEN-002": {
+    "status": "smoke integration verified",
+    "repo": "jayprophit/Genesis",
+    "commit": "50a35c3d4f295f79227221596fe8f7ad917e2e75",
+    "change": "migrated genesis_model runtime smoke import + demo test added and CI step runs tests.test_canonical_direction tests.test_runtime_integration"
+   },
+   "Ergynth": {
+    "repo": "jayprophit/Ergynth",
+    "identity": "README already canonical Ergynth with Polsia legacy and Engynth interim retired; no duplicate rename made"
+   }
+  },
+  "outstanding": [
+   "Batch A 16 acceptance candidates require substantive individual review/decisions; accepted remains 10/620",
+   "Aetherius OS ISA v2 actual integration wave not yet implemented",
+   "AUDF/Tri-Compute/AgentBridge/IDE/MAT/TASK-SYNC functional waves pending",
+   "INF-149 distributed multi-host leasing/heartbeats/fencing remains unaccepted",
+   "cross-process long-running replenishment controller still pending; in-process bounded replenisher verified"
+  ]
+ },
+ "stage65_delivery": {
+  "live_closed_loop_implementation": {
+   "task_id": "stage65-genesis-optional-bridge-004",
+   "worker_id": "W-74",
+   "lead_id": "LEAD-B",
+   "model": "glm-5.3-flash",
+   "target_repo": "jayprophit/Genesis",
+   "base_commit": "50a35c3d4f295f79227221596fe8f7ad917e2e75",
+   "repo_defect": "genesis_model/aetherius_bridge.py had hard-coded C:/Users Agent-Bridge sys.path and eager torch import",
+   "lifecycle_completed": [
+    "inspect/read_file actual source",
+    "apply_patch optional Agent-Bridge/.agent imports and remove Windows path",
+    "apply_patch clear RuntimeError when AgentBridge unavailable",
+    "write_file tests/test_aetherius_bridge_optional.py",
+    "run_tests FAILED ModuleNotFoundError (observed)",
+    "model correction write_file",
+    "run_tests PASS 4/4",
+    "request_review recorded",
+    "finish persisted via go_task_save"
+   ],
+   "changed_files": [
+    "genesis_model/aetherius_bridge.py",
+    "tests/test_aetherius_bridge_optional.py"
+   ],
+   "persisted_output_digest": "sha256:49da37e32f52e1f9921e77b3528e236bfa1b11e4bedb495593190dd850082637",
+   "journal": "worker-results-prod/checkpoints/stage65-genesis-optional-bridge-004.jsonl",
+   "journal_sha256": "98aca08bd54a3d8a...",
+   "review_branch": {
+    "repo": "jayprophit/Genesis",
+    "branch": "stage65/genesis-bridge-optional",
+    "commit": "67024e23dfd293a044f4923ee7a0878955cbee31",
+    "merged": false,
+    "independent_review_required": true
+   },
+   "evidence_report": "reports/stage65-live-implementation-and-delegation.json",
+   "diff_report": "reports/stage65-genesis-bridge-optional.diff",
+   "notes": "Extension auto-loop interruptions occurred (tool runtime interrupted); live model JSON tool actions were applied through the same validated persistent CLI executor steps and verified JSON output. Not claimed as unattended long-running controller execution."
+  },
+  "security_hardening": {
+   "isolated_copy": "fresh copytree per task; rejects source symlinks; ignores .git/node_modules/__pycache__/.harness-state",
+   "tool_controls": "identity/task match, permission allowlist, authorised_paths scope, arg allowlist, patch/write size, step/tool budgets, no shell tool",
+   "test_isolation": "separate Python process via CLI run-test; removes credential-bearing env vars before importing generated tests; HOME/TMP sandbox; 20s SIGALRM; output tail bound",
+   "publication": "only review branch via GitHub API; main untouched; auto_merge=false",
+   "residual_limitations": [
+    "no OS/container/network namespace isolation on iOS",
+    "test child filesystem access not kernel-confined to work_root; only cwd/path validation and credential stripping",
+    "network restriction not kernel-enforced; no paid secrets present"
+   ]
+  },
+  "delegation_runtime": {
+   "module": "harness/delegation.py",
+   "leads": [
+    "LEAD-A",
+    "LEAD-B",
+    "LEAD-C",
+    "LEAD-D"
+   ],
+   "max_children": 2,
+   "depth_limit": 1,
+   "guardrails": [
+    "lead ownership",
+    "disjoint write scopes",
+    "budget sum <= parent",
+    "unique child task/worker/scope",
+    "durable child results/digest verification",
+    "conflict detection on changed files",
+    "parent integration via go_task_save with independent review"
+   ],
+   "live_qualification": {
+    "parent_task_id": "LEAD-B-STAGE65-DELEG-001",
+    "children": [
+     "DEC-SUB-1",
+     "DEC-SUB-2"
+    ],
+    "parent_output_digest": "sha256:22a0acccd4df991d1ce5097e4cf211e50a99867c4c8f94cd5e36a47fd579082f",
+    "status": "completed",
+    "report": "reports/stage65-delegation-qualification.json"
+   }
+  },
+  "tests": {
+   "stage65": "harness/tests/test_stage65_delegation.py (6 tests)",
+   "combined_stage63_64_65": "24 tests OK, 1 skipped on iOS subprocess test; Linux CI runs it"
+  },
+  "productivity": {
+   "store_records": "see reports/stage65-live-implementation-and-delegation.json"
+  },
+  "additional_spend_gbp": 0
+ },
+ "stage66_delivery": {
+  "genesis_review_merge": {
+   "reviewed_commit": "7cba30668396e0af11bb5b8198b4483bf5ae243a",
+   "merged_commit": "a35fd5bbd44aea83e0ee458968e981ca48bfc22c",
+   "branch_ci": {
+    "run_id": 52027146930,
+    "conclusion": "success"
+   },
+   "post_merge_ci": {
+    "run_id": 52027224212,
+    "conclusion": "success"
+   },
+   "review_report": "reports/stage66-genesis-independent-review.json",
+   "finding_fixed": "initial test lacked RuntimeError assertion for unavailable AgentBridge; branch remediated and CI now runs tests.test_aetherius_bridge_optional (5/5 pass)",
+   "verdict": "accepted under owner-delegated automated review (non-human); merged to main"
+  },
+  "f008_disposition": {
+   "report": "reports/stage66-f008-disposition.json",
+   "verdict": "resolved",
+   "basis": "mandatory persistence, atomic restricted store, sanitisation, invalid rejection, idempotency/conflict, abrupt-exit recovery and live OpenCode Go activation evidence; automated non-human review"
+  },
+  "universal_capability_foundation": {
+   "capability_registry": "harness/capability_registry.py dynamic descriptors/discovery/permission/environment/security gate; 26 descriptors (23 available, 2 requires_remote, 1 pending)",
+   "inventory": "registry/UNIVERSAL_CAPABILITY_INVENTORY.json",
+   "filesystem": "harness/universal_filesystem.py scoped copy/move/delete/hash/glob/archive create/extract with symlink and zip-slip rejection",
+   "pagination": "harness/http_pagination.py offset/cursor/next-link/HTML pagination with dedup, loop/budget detection, completion and provenance",
+   "terminal_backend": "harness/command_executor.py POSIX isolated host command + background process with env credential stripping, cwd confinement, timeouts, output cap, resource limits; explicit environment_unsupported on iOS and remote routing required",
+   "browser_computer": "descriptor/interface status requires_remote; no iOS native browser/computer backend claimed; use app browser tools or qualified remote Playwright/browser-use backend",
+   "tests": "harness/tests/test_stage66_universal.py (8 tests)"
+  },
+  "still_not_available": [
+   "kernel/container/network isolation for untrusted tests on iOS; remote isolated execution environment required",
+   "full Playwright/browser-use/computer-use remote backend configuration",
+   "distributed multi-host leasing INF-149 qualification",
+   "Batch A 16 acceptance decisions still pending; accepted remains 10/620",
+   "AUDF F001-F046, Tri-Compute, TASK-SYNC and broad functional waves pending",
+   "Genesis actual model loading/inference/Hive Mind runtime qualification pending"
+  ],
+  "additional_spend_gbp": 0
+ },
+ "stage67_delivery": {
+  "batch_a": {
+   "accepted_count": 15,
+   "new_accepted_total": 25,
+   "excluded": [
+    "INF-149"
+   ],
+   "report": "reports/stage67-batch-a-and-hardening.json"
+  },
+  "security_hardening": [
+   "registry registration authority + permission escalation denial",
+   "protected/quarantined deletion + archive expansion limits/nested refusal",
+   "URL/SSRF validation + safe redirect validation + time budget",
+   "tests in harness/tests/test_stage67_hardening.py"
+  ],
+  "research_registry": "registry/MYCO_AND_COMPETITOR_CAPABILITY_INTEGRATION.json (18 candidate work packages; provenance limited to directive summary; full attachment not present; dedupe/IDs pending)",
+  "additional_spend_gbp": 0
+ },
+ "stage68_delivery": {
+  "fresh_clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "fresh_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "decisions_rebound": 25,
+  "dns_rebinding_guard": true,
+  "supplementary_research_handoff": true,
+  "report": "reports/stage68-fresh-evidence-and-research.json",
+  "additional_spend_gbp": 0
+ },
+ "stage69_delivery": {
+  "LEAD_A": {
+   "new_accepted": [
+    "INF-017",
+    "INF-024",
+    "INF-067",
+    "INF-142",
+    "INF-147"
+   ],
+   "accepted_total": 30,
+   "remaining": [
+    "INF-004",
+    "INF-023",
+    "INF-027",
+    "INF-049",
+    "INF-149"
+   ],
+   "fix": "class.method AST resolution in tools/acceptance_review.py"
+  },
+  "LEAD_B": {
+   "actual_inference": false,
+   "blocker": "no torch/numpy and no model weights in repo; stdlib GenesisRuntime demo verified",
+   "report": "reports/stage69-lead-delivery.json"
+  },
+  "LEAD_C": {
+   "remote_terminal": {
+    "status": "operational qualified",
+    "run_id": 52033095874,
+    "artifact_id": 17944869087,
+    "isolation": "network none, read-only root, 1cpu/512MB/128pid, no credentials",
+    "report": "reports/stage69-remote-terminal-result.json"
+   },
+   "browser": {
+    "status": "operational qualified on pi-app-webkit controlled fixture",
+    "exactly_once": true,
+    "report": "reports/stage69-browser-qualification.json"
+   },
+   "Aetherius_OS_ISA_v2": "pending"
+  },
+  "LEAD_D": {
+   "ergynth_business_journey": {
+    "repo": "jayprophit/Ergynth",
+    "commit": "3d574d930777f1000aaa1adee406b52bd81fc97e7c8aa18e0973e0b1f68ca4f2",
+    "tests": "2/2 pass",
+    "standalone": true
+   },
+   "report": "reports/stage69-lead-delivery.json"
+  },
+  "additional_spend_gbp": 0
+ },
+ "stage70_delivery": {
+  "schema": "aetherius.stage70-lead-delivery/v1",
+  "generated_at": "2026-12-27T01:07:34Z",
+  "LEAD-A": {
+   "accepted_total": 30,
+   "remaining_initial": [
+    "INF-004",
+    "INF-023",
+    "INF-027",
+    "INF-049",
+    "INF-149"
+   ],
+   "note": "no new decisions this stage; fresh report 52029397537 bound for 30"
+  },
+  "LEAD-B": {
+   "genuine_inference_demonstrated": true,
+   "qualification_run_id": 52034703071,
+   "repository": "jayprophit/Genesis",
+   "commit": "935ed640ab424aed262ea5de8efa165db6ad725c",
+   "torch": "2.5.1+cpu",
+   "numpy": "2.1.3",
+   "device": "cpu",
+   "steps": 6,
+   "tokens_seen": 384,
+   "parameters": 156480,
+   "checkpoint_sha256": "4352947ea1ba7f13a2c2cc53b8a44a32bfa55b462133d6fabff551a5e10fc3cc",
+   "checkpoint_size_bytes": 1513958,
+   "completion": "ssssssssssss",
+   "generation_seconds": 0.0054,
+   "heldout_perplexity": 385.0595,
+   "runtime_demo_verified": true,
+   "scope": "tiny qualification model trained from repo-owned seed text - not production Genesis Model"
+  },
+  "LEAD-C": {
+   "remote_terminal_autonomous": {
+    "run_id": 52035267043,
+    "result": "success",
+    "repo_materialized": true,
+    "tests": "harness.tests.test_stage69_products 3 tests OK"
+   },
+   "browser_autonomous": {
+    "results": [
+     "R1..R6 exactly once",
+     "form submitted:Agent:b",
+     "screenshot"
+    ],
+    "fixture": "controlled Project Pages"
+   },
+   "Aetherius_OS_ISA_v2": "pending",
+   "AUDF_TriCompute": "pending"
+  },
+  "LEAD-D": {
+   "Ergynth_business_journey": {
+    "commit": "3d574d930777f1000aaa1adee406b52bd81fc97e7c8aa18e0973e0b1f68ca4f2",
+    "tests": "2/2 passed locally",
+    "integration_with_existing_planner_db_pending": true
+   },
+   "cross_repo_contracts": "pending"
+  },
+  "additional_spend_gbp": 0,
+  "genesis_qualification_report": "reports/stage70-genesis-model-qualification.json",
+  "remote_terminal_report": "reports/stage70-remote-terminal-autonomous.json",
+  "browser_report": "reports/stage70-browser-autonomous.json"
+ },
+ "stage71_delivery": {
+  "genesis_quality": {
+   "run_id": 52036786253,
+   "steps": 300,
+   "perplexity": 94.1964,
+   "previous_perplexity": 385.0595,
+   "checkpoint_sha256": "1229f20f7a7b90ba07c1879724343edbee1667870c32e17fdb1ea362df79041e",
+   "report": "reports/stage71-genesis-quality.json"
+  },
+  "aetherius_os_isa_v2": {
+   "commit": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
+   "report": "reports/stage71-isa-v2-integration.json",
+   "scope": "SIMULATED_SOFTWARE"
+  },
+  "master_report": "reports/stage71-master-report.json",
+  "accepted_total": 30,
+  "additional_spend_gbp": 0
+ },
+ "stage": 80,
+ "stage72_delivery": {
+  "accepted_total": 32,
+  "newly_accepted": [
+   "INF-049",
+   "INF-149"
+  ],
+  "re_reviewed": [
+   "INF-357"
+  ],
+  "reports": [
+   "reports/stage72-master-report.json",
+   "reports/stage72-inf149-multihost-report.json",
+   "reports/stage72-ergynth-integration.json",
+   "programme/blockers/STAGE72_BLOCKER_REGISTER.json",
+   "reports/stage72-genesis-quality-600.json"
+  ],
+  "inf149_run": 52040881674,
+  "acceptance_report": 52041259730,
+  "ergynth_commit": "4a7d853cf8d4787ca7b6b05828accb349dfe08b99ded9cfab19a65967a600e39",
+  "additional_spend_gbp": 0,
+  "genesis_600_run": 52041470648,
+  "genesis_600_perplexity": 50.2778,
+  "genesis_600_checkpoint_sha256": "f01904788d00ef76cd84d701391c435a964f41a893f9c5384f9b074dcbd373eb"
+ },
+ "stage73_delivery": {
+  "accepted_total": 34,
+  "newly_accepted": [
+   "INF-004",
+   "INF-023"
+  ],
+  "clean_runner_run": 52046012633,
+  "computer_use_run": 52044835860,
+  "preservation_run": 52045419568,
+  "preservation_release": "https://github.com/jayprophit/Aetherius_One/releases/tag/preservation-retiring-repos-2026-12-27",
+  "consolidation_registry": "programme/consolidation/STAGE73_RETIREMENT_REGISTRY.json",
+  "genesis_migration_commit": "fbd47d7afd659630db13a3b31c110ea0d359477c",
+  "ergynth_commit": "01361ec38a321e5cc41c452b1ee62f9003da339a4d183ce142c181f494e6bcb2",
+  "additional_spend_gbp": 0
+ },
+ "stage74_delivery": {
+  "acceptance": 34,
+  "deleted_repositories": [
+   "Genesis-Model"
+  ],
+  "genesis_model_deletion_verified": true,
+  "genesis_migration_run": 52047697368,
+  "genesis_post_delete_run": 52048050157,
+  "agent_bridge_commit": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+  "licensing_decision": "programme/consolidation/LICENSE_DECISIONS.json",
+  "registry": "programme/consolidation/STAGE73_RETIREMENT_REGISTRY.json",
+  "additional_spend_gbp": 0
+ },
+ "stage75_delivery": {
+  "acceptance": 34,
+  "new_acceptance": [],
+  "agent_bridge_ci": 52047925521,
+  "ergynth_ci": 52079814393,
+  "genesis_lr_run": 52079621631,
+  "os_kernel_final_run": 52080232362,
+  "evidence_dependencies_tool": "tools/evidence_dependencies.py",
+  "ergynth_reconcile_commit": "eea6d530556508968930c90279427450359a94e0c5824f78b70f0f32210e7839",
+  "additional_spend_gbp": 0,
+  "os_kernel_ok": true
+ },
+ "stage76_delivery": {
+  "accepted_total": 39,
+  "new_accepted": [
+   "INF-016",
+   "INF-039",
+   "INF-069",
+   "INF-084",
+   "INF-120"
+  ],
+  "clean_runner_run": 52085805270,
+  "batch3_processed": 25,
+  "universal_bridge_native_run": 52086047481,
+  "hive_federation_run": 52086047631,
+  "deleted_repositories": [
+   "Genesis-Model"
+  ],
+  "additional_spend_gbp": 0
+ },
+ "stage77_delivery": {
+  "acceptance": 39,
+  "new_acceptance": [],
+  "ide_migration_commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+  "poietek_migration_commit": "2fa61005dccf76447768eca2ced438cdb5e91c09b48d54633025af58c966dc8c",
+  "ts_evidence_run": 52088519111,
+  "mat_commit": "3b68842f993a31f8385579b47ad3f1d800c8e669",
+  "mat_run": 52088519190,
+  "evidence_pr_workflow_runs": [
+   52088296944,
+   52088509204
+  ],
+  "additional_spend_gbp": 0
+ },
+ "universal_expansion": {
+  "capability_map": "registry/UNIVERSAL_CREATION_CAPABILITY_MAP.json",
+  "records": 30,
+  "idea_engine": "harness/idea_engine.py",
+  "idea_engine_tests": "3/3",
+  "baseline_620_preserved": true,
+  "delivery_status": "discovery/mapping registered; deterministic idea planning core implemented; full creation modalities pending"
+ },
+ "stage78_delivery": {
+  "vertical_slice_run": 52090843245,
+  "app_commit": "740b707bac69b8fe50fc42cbfb901500130fa021aeec09b0ce6ea4409ba19aef",
+  "checks_passed": 19,
+  "checks_total": 19,
+  "browser_ui": true,
+  "auth_included": false,
+  "acceptance": 39,
+  "additional_spend_gbp": 0
+ },
+ "stage79_delivery": {
+  "inventory_workflow_run": 52093233969,
+  "inventory_checks_passed": 27,
+  "inventory_checks_total": 27,
+  "ai_modification": "applied_bounded",
+  "ucr_families": 32,
+  "ucr_nested": 17,
+  "consolidation_correction": "Poietek+UB canonical Aetherius-OS",
+  "acceptance": 39,
+  "additional_spend_gbp": 0
+ },
+ "stage80_delivery": {
+  "secure_inventory_run": 52100800065,
+  "checks": "46/46",
+  "creation_runtime_tests": "3/3",
+  "project_manager_auth": false,
+  "sources_deleted": false,
+  "remaining_poietek_unique": 890,
+  "remaining_universal_bridge_unique": 130,
+  "acceptance": 39,
+  "additional_spend_gbp": 0
+ }
+}

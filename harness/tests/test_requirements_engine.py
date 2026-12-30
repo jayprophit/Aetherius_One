@@ -115,5 +115,24 @@ class TestRequirementsEngine(unittest.TestCase):
         st, ct, body = app.route("GET", "/api/requirements", self.st)
         self.assertEqual(st, 200); self.assertIn("INF-003", body)
 
+    def test_crosswalk_verify_rejects_tampered_registry(self):
+        import shutil
+        from harness import crosswalk
+        with tempfile.TemporaryDirectory() as td:
+            shutil.copytree(os.path.join(REPO, "registry"), os.path.join(td, "registry"))
+            cw = os.path.join(td, "registry", "REQUIREMENT_CROSSWALK.json")
+            d = json.load(open(cw, encoding="utf-8"))
+            d["requirements"] = d["requirements"][:-1]
+            json.dump(d, open(cw, "w", encoding="utf-8"))
+            res = crosswalk.verify(td)
+            self.assertFalse(res["ok"])
+            self.assertTrue(any("620" in r for r in res["reasons"]))
+
+    def test_implementation_reference_rejects_missing_path_or_symbol(self):
+        from harness import crosswalk
+        self.assertFalse(crosswalk.implementation_reference_valid(REPO, "harness/does_not_exist.py:missing"))
+        self.assertFalse(crosswalk.implementation_reference_valid(REPO, "harness/ternary.py:no_such_symbol"))
+        self.assertTrue(crosswalk.implementation_reference_valid(REPO, "harness/ternary.py:add"))
+
 if __name__ == "__main__":
     unittest.main()

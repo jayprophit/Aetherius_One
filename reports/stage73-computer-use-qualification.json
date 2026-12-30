@@ -1,0 +1,65 @@
+{
+ "actions": [
+  {
+   "action": "click",
+   "button": 1,
+   "ok": true,
+   "x": 205,
+   "y": 252
+  },
+  {
+   "action": "click",
+   "button": 1,
+   "ok": true,
+   "x": 205,
+   "y": 252
+  },
+  {
+   "action": "click",
+   "button": 1,
+   "ok": true,
+   "x": 280,
+   "y": 185
+  },
+  {
+   "action": "type",
+   "ok": true,
+   "typed_chars": 7
+  },
+  {
+   "action": "click",
+   "button": 1,
+   "ok": true,
+   "x": 385,
+   "y": 252
+  },
+  {
+   "action": "screenshot",
+   "bytes": 14341,
+   "ok": true,
+   "path": "computer-use-out/final.png"
+  }
+ ],
+ "browser_automation": false,
+ "checks": {
+  "count_matches": true,
+  "screenshot_captured": true,
+  "state_submitted": true,
+  "text_matches": true,
+  "x11_session_ran": true
+ },
+ "classification": "VIRTUAL_DISPLAY_XVFB",
+ "display": ":99",
+ "finished_at": "2026-12-27T02:32:18Z",
+ "native_desktop_control": true,
+ "ok": true,
+ "physical_hardware": false,
+ "schema": "aetherius.computer-use-session/v1",
+ "started_at": "2026-12-27T02:32:13Z",
+ "state": {
+  "count": 2,
+  "submitted": true,
+  "submitted_at": "2026-12-27T02:32:17Z",
+  "text": "Stage73"
+ }
+}

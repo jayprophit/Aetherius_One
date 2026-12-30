@@ -1,0 +1,44 @@
+{
+ "additional_spend_gbp": 0,
+ "dns_rebinding_hardening": {
+  "changes": [
+   "per-request/per-redirect DNS resolution and validation",
+   "connection pinned to validated IP with hostname SNI/Host header",
+   "redirect hops re-resolved and limited",
+   "injectable resolver for deterministic tests"
+  ],
+  "module": "harness/http_pagination.py",
+  "tests": [
+   "harness/tests/test_stage68_delivery.py DnsRebindingTests"
+  ]
+ },
+ "fresh_clean_runner_evidence": {
+  "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+  "decisions_rebound": 25,
+  "report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "run_id": 52029397537,
+  "sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "summary": {
+   "distinct_tests_failed": 0,
+   "distinct_tests_passed": 58,
+   "distinct_tests_run": 58,
+   "requirements_accepted": 0,
+   "requirements_automated_checks_failed": 0,
+   "requirements_automated_checks_passed": 33
+  }
+ },
+ "generated_at": "2026-12-27T00:28:01Z",
+ "remaining": [
+  "initial backlog remaining 10 IDs incl INF-004/017/023/024/027/049/067/142/147/149",
+  "remote terminal/browser/computer-use real backend qualification",
+  "subsequent requirement batches TASK-REQ-BATCH-001..024",
+  "Genesis real model inference/Hive Mind; Aetherius OS ISA v2; AUDF/Tri-Compute; Ergynth business journey; INF-149 distributed"
+ ],
+ "research_handoff": {
+  "note": "Stage 68 detailed handoff registered; original attachment still not accessed.",
+  "original_attachment_ingested": false,
+  "registry": "registry/MYCO_AND_COMPETITOR_CAPABILITY_INTEGRATION.json",
+  "supplementary_handoff_registered": true
+ },
+ "schema": "aetherius.stage68-fresh-evidence/v1"
+}

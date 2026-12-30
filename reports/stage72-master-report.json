@@ -1,0 +1,305 @@
+{
+ "acceptance": {
+  "after": 32,
+  "awaiting_reviewer": [
+   "INF-004",
+   "INF-027"
+  ],
+  "before": 30,
+  "criteria_total_batch1": 35,
+  "criteria_with_acceptance": 33,
+  "formal_acceptance_pct": 5.16,
+  "fresh_clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52041259730.json",
+  "fresh_report_summary": {
+   "distinct_tests_passed": 58,
+   "distinct_tests_run": 58,
+   "requirements_automated_checks_failed": 0,
+   "requirements_automated_checks_passed": 33
+  },
+  "newly_accepted": [
+   "INF-049",
+   "INF-149"
+  ],
+  "re_reviewed_existing": [
+   "INF-357"
+  ],
+  "returned_for_remediation": [
+   "INF-023"
+  ],
+  "total_population": 620
+ },
+ "baseline_verification": {
+  "Aetherius_OS_stage71": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
+  "Aetherius_One_stage71": "cdaa85ab3814d7c614f91733299ac99ebfe1c0022ac5334ded24b4fc3dcaf8a8",
+  "Ergynth_stage71": "3d574d930777f1000aaa1adee406b52bd81fc97e7c8aa18e0973e0b1f68ca4f2",
+  "Genesis_stage71": "43153c0e424cae42beac56b89dfc476051f5dffd",
+  "native_kernel_boot_workflow": {
+   "conclusion": "success",
+   "run_id": 52036985295,
+   "status": "completed",
+   "verified_at_stage72": true
+  },
+  "stage71_reports_present": [
+   "reports/stage71-master-report.json",
+   "reports/stage71-genesis-quality.json",
+   "reports/stage71-isa-v2-integration.json"
+  ]
+ },
+ "blockers": {
+  "partially_mitigated": [
+   "BLK-008 Genesis production model",
+   "BLK-009 Tri-Compute native"
+  ],
+  "register": "programme/blockers/STAGE72_BLOCKER_REGISTER.json",
+  "resolved": [
+   "BLK-001 INF-149",
+   "BLK-002 Ergynth integration CI",
+   "BLK-003 INF-049"
+  ],
+  "unresolved": [
+   "BLK-004 INF-004 TS evidence",
+   "BLK-005 INF-023 citation mismatch",
+   "BLK-006 INF-027 cross-device",
+   "BLK-007 native computer use",
+   "BLK-010 MyCo attachment"
+  ]
+ },
+ "ergynth": {
+  "bridge_integration_commit": "4a7d853cf8d4787ca7b6b05828accb349dfe08b99ded9cfab19a65967a600e39",
+  "current_main_observed": "ea202a169492fa1468a3f365e29e167238832cccbb2a47b374b300a96d9dbf8f",
+  "evidence_paths": [
+   "app/bridge/business_api.py",
+   "app/bridge/server.py",
+   "app/bridge/test_business_integration.py"
+  ],
+  "generated_at": "2026-12-27T02:01:00Z",
+  "implemented": [
+   "app/bridge/business_api.py allowlisted action boundary",
+   "POST /api/business/action and /api/business/report",
+   "explicit confirm gates for approve_quote, deliver_quote, invoice_job, record_payment",
+   "process write lock + authoritative persistent BusinessJourney store",
+   "reuse of existing bridge token/origin/idempotency/audit controls",
+   "capability forwarding business and business_report"
+  ],
+  "limitations": [
+   "Bridge is local-optional HTTP server; UI already uses bridge client but no dedicated business dashboard wiring was added in this bounded package",
+   "Sandbox/controlled records only; no external financial transaction performed"
+  ],
+  "repository": "jayprophit/Ergynth",
+  "schema": "aetherius.stage72-ergynth-integration/v1",
+  "tests": {
+   "local": "17 tests passed including 4 new integration tests",
+   "remote_workflows_success": [
+    "ci 52040703271",
+    "e2e 52040773584",
+    "e2e-backend 52040703520",
+    "pages 52040703268",
+    "quality 52040703257"
+   ]
+  }
+ },
+ "generated_at": "2026-12-27T02:04:56Z",
+ "genesis_experiment": {
+  "artifact_id": 17948955232,
+  "commit": "43153c0e424cae42beac56b89dfc476051f5dffd",
+  "comparison": {
+   "observation": "Held-out perplexity and training loss improved further with 600 steps; generated text remains token-garbage/overfit/degraded because of tiny corpus/capacity and cannot be called language quality. This is a genuine controlled experiment, not production weights.",
+   "stage70_6steps_perplexity": 385.0595,
+   "stage71_300steps_perplexity": 94.1964,
+   "stage71_loss_last": 4.7606,
+   "stage72_600steps_perplexity": 50.2778,
+   "stage72_loss_last": 3.4378
+  },
+  "experiment": "controlled training-duration extension: 300 -> 600 steps, same corpus/architecture/lr, same held-out evaluation",
+  "generated_at": "2026-12-27T02:04:56Z",
+  "inference": {
+   "agent_request_response": {
+    "answer": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+    "seconds": 0.0044,
+    "steps": 1
+   },
+   "checkpoint_sha256_expected_from_train": null,
+   "completion": "\ufffd\ufffd\ufffd\ufffd<|assistant|>\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u001d<|/think|>\ufffd\u001d\ufffd\ufffd\ufffd\ufffd\ufffd\u03de\u03dd^^\ufffd<|assistant|>^\ufffd\u001d\ufffd",
+   "completion_greedy": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+   "device": "cpu",
+   "format_version": 1,
+   "generation_greedy_seconds": 0.0116,
+   "generation_seconds": 0.0197,
+   "heldout_perplexity": {
+    "bits_per_byte": 2.60229,
+    "blocks": 2,
+    "bytes": 139,
+    "loss": 3.917563,
+    "perplexity": 50.2778,
+    "scored_tokens": 64,
+    "tokens": 372
+   },
+   "max_new_tokens": 32,
+   "max_rss_kb": 308760,
+   "meta_steps": 600,
+   "meta_tokens_seen": 38400,
+   "parameters": 156480,
+   "prompt": "Genesis learns",
+   "runtime_demo_verified": true,
+   "schema": "genesis.model-qualification-inference/v1",
+   "scope": "fresh-process reloaded tiny qualification checkpoint; genuine neural inference, not production model",
+   "torch": "2.5.1+cpu"
+  },
+  "loss_history_extremes": {
+   "first": 6.2453,
+   "last": 3.4378
+  },
+  "repository": "jayprophit/Genesis",
+  "schema": "aetherius.stage72-genesis-quality/v1",
+  "scope": "tiny 156,480-parameter qualification model; not production Genesis Model",
+  "training": {
+   "checkpoint": "qualification-artifacts/tiny-genesis/genesis.pt",
+   "checkpoint_sha256": "f01904788d00ef76cd84d701391c435a964f41a893f9c5384f9b074dcbd373eb",
+   "checkpoint_size_bytes": 1519782,
+   "elapsed_seconds": 3.216,
+   "max_rss_kb": 364148,
+   "steps": 600,
+   "tokens_seen": 38400
+  },
+  "workflow_run_id": 52041470648
+ },
+ "inf149": {
+  "checks": {
+   "duplicate_prevention": true,
+   "fence_incremented": true,
+   "heartbeat_renewal": true,
+   "recovery_after_expiry": true,
+   "stale_complete_rejected": true,
+   "stale_renew_rejected": true,
+   "task_completed": true
+  },
+  "commit": "f20545e722389cd272d09eedec664da1cb09de489c3b97a3519f4b6b2fe4fc31",
+  "distinct_machine_ids": [
+   "5ccdd1910c0641b2af53aac32049f007",
+   "be9edcddf9c84e0ab10a0a8cdad2edf7"
+  ],
+  "evidence": "reports/stage72-inf149-multihost-report.json",
+  "hosts": 2,
+  "limitations": "GitHub Contents CAS branch as authoritative store, controlled probe tasks; not a general production broker",
+  "problems": [],
+  "qualification_status": "pass",
+  "runner_images": [
+   "ubuntu26",
+   "ubuntu24"
+  ],
+  "workflow_run_id": 52040881674
+ },
+ "lead_progress": {
+  "LEAD-A": {
+   "new_acceptance": [
+    "INF-049",
+    "INF-149"
+   ],
+   "new_implementation": [
+    "harness/distributed_leases.py",
+    "two-host qualification workflow",
+    "budget/storage integration test"
+   ],
+   "preserved": [
+    "30 prior accepted decisions"
+   ],
+   "remaining_targeted": [
+    "INF-004",
+    "INF-023",
+    "INF-027"
+   ]
+  },
+  "LEAD-B": {
+   "limitations": [
+    "generated completion still degraded token-level output; tiny qualification model only, no production weights or GPU"
+   ],
+   "new_implementation": [
+    "controlled 600-step Genesis qualification experiment completed; same corpus/architecture; 38,400 tokens, checkpoint f0190478..., held-out perplexity 50.28 (from 94.20 at 300 steps, 385.06 at 6 steps)",
+    "report reports/stage72-genesis-quality-600.json"
+   ],
+   "preserved": [
+    "Stage 71 156,480-param baseline checkpoint and evidence"
+   ]
+  },
+  "LEAD-C": {
+   "blocked": "no native desktop backend; persistent authenticated browser sessions absent",
+   "new_implementation": [],
+   "preserved": [
+    "remote terminal and browser qualifications"
+   ]
+  },
+  "LEAD-D": {
+   "new_implementation": [
+    "business_api.py bridge integration",
+    "4 integration tests"
+   ],
+   "preserved": [
+    "standalone business journey"
+   ],
+   "remote_ci": "verified on current main ea202a16"
+  },
+  "LEAD-E": {
+   "blocked": "native kernel compute integration/physical ternary/quantum hardware absent",
+   "new_implementation": [],
+   "verified": [
+    "native kernel boot workflow 52036985295 success",
+    "ISA v2 worker commit f3d4954 tests 5/5 and HAL pass"
+   ]
+  },
+  "LEAD-F": {
+   "blocked": "MyCo original attachment unavailable",
+   "new_implementation": [
+    "blocker register"
+   ],
+   "preserved": [
+    "missing attachment provenance"
+   ]
+  }
+ },
+ "next_priorities": [
+  "Resolve INF-004/023/027 via governed criteria/crosswalk updates and executable tests",
+  "Implement next criteria batch with real tests, avoiding silent digest invalidation",
+  "Connect ISA v2 worker to kernel compute path and hybrid scheduler",
+  "MyCo dedupe/ingestion; native computer-use adapter",
+  "Genesis experiment comparison and larger CPU datasets"
+ ],
+ "percentages": {
+  "batch1_acceptance": "32/35 = 91.43%",
+  "blocker_register": "10 recorded; 3 resolved, 2 partially mitigated, 5 unresolved",
+  "criteria_defined": "35/620 = 5.65%",
+  "discovery": "620/620 = 100% baseline registered",
+  "formal_acceptance": "32/620 = 5.16%",
+  "note": "No inflation from new files or partial implementations"
+ },
+ "provider": {
+  "additional_spend_gbp": 0,
+  "open_co_go_usage_at_stage71": {
+   "monthly": 43,
+   "rolling": 5,
+   "weekly": 72
+  }
+ },
+ "remote_ci": {
+  "aetherius_os_kernel_boot": 52036985295,
+  "ergynth_main_ci": 52040703271,
+  "final_validate": "pending final Stage 72 report push",
+  "independent_acceptance_run": 52041259730,
+  "inf149_run": 52040881674
+ },
+ "schema": "aetherius.stage72-master-report/v1",
+ "security": {
+  "financial": "sandbox controlled records only",
+  "licensing": "no new third-party code added",
+  "new_credentials": "none",
+  "secret_scan": "clean",
+  "token_exposure": "none; GitHub Actions token used only inside workflow env"
+ },
+ "stage": 72,
+ "tests": {
+  "aetherius_full_validate": "see final commit validation; prior run 52040875193 success before test addition",
+  "aetherius_os_worker": "5/5 local; HAL ALL PASSED",
+  "distributed_leases_unit": "5/5 passed local and CI",
+  "ergynth_bridge": "17/17 local; remote CI success on ea202a16",
+  "independent_acceptance": "58/58 distinct cited tests pass on clean runner 52041259730"
+ }
+}

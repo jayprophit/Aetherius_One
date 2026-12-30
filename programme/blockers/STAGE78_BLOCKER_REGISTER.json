@@ -1,0 +1,109 @@
+{
+ "blockers": [
+  {
+   "id": "BLK-006",
+   "requirement": "INF-027",
+   "status": "unresolved"
+  },
+  {
+   "component": "computer use",
+   "id": "BLK-007",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "Genesis model quality",
+   "id": "BLK-008",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "kernel ISA v2",
+   "id": "BLK-009",
+   "note": "booted/AUDF pending",
+   "status": "resolved_qualified_host_bridge"
+  },
+  {
+   "component": "MyCo",
+   "id": "BLK-010",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "Universal-Bridge",
+   "id": "BLK-011",
+   "note": "10/157",
+   "status": "partially_resolved"
+  },
+  {
+   "component": "Genesis-Model",
+   "id": "BLK-012",
+   "status": "resolved_deleted"
+  },
+  {
+   "component": "IDE-Workspace",
+   "id": "BLK-013",
+   "status": "partially_in_progress"
+  },
+  {
+   "component": "Poietek",
+   "id": "BLK-014",
+   "status": "partially_in_progress"
+  },
+  {
+   "component": "Universal-Bridge native",
+   "id": "BLK-015",
+   "status": "partially_resolved"
+  },
+  {
+   "component": "batch 3",
+   "id": "BLK-016",
+   "note": "5/25 accepted; 20 pending",
+   "status": "in_progress"
+  },
+  {
+   "component": "evidence dependency",
+   "id": "BLK-017",
+   "status": "resolved_implemented_pr_workflow"
+  },
+  {
+   "component": "federated Hive Mind",
+   "id": "BLK-018",
+   "note": "four project adapters pending",
+   "status": "partially_implemented"
+  },
+  {
+   "component": "AUDF F001-F046",
+   "id": "BLK-019",
+   "status": "open"
+  },
+  {
+   "component": "MAT",
+   "id": "BLK-020",
+   "status": "partially_in_progress"
+  },
+  {
+   "component": "INF-027",
+   "id": "BLK-021",
+   "status": "open"
+  },
+  {
+   "component": "first idea-to-application vertical slice",
+   "id": "BLK-022",
+   "note": "qualified local project research manager with frontend/backend/SQLite/restart/browser checks; auth excluded",
+   "status": "resolved_bounded"
+  },
+  {
+   "component": "generated application auth and public deployment boundary",
+   "id": "BLK-023",
+   "note": "explicitly excluded; must not expose publicly",
+   "status": "open"
+  },
+  {
+   "component": "generalised AI-assisted app builder/visual editor",
+   "id": "BLK-024",
+   "note": "first slice deterministic template only",
+   "status": "open"
+  }
+ ],
+ "generated_at": "2026-12-27T09:54:05Z",
+ "schema": "aetherius.blocker-register/v1",
+ "stage": 78
+}

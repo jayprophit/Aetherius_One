@@ -1,0 +1,48 @@
+{
+ "default_branch": "main",
+ "deletion": {
+  "api_method": "DELETE /repos/jayprophit/Genesis-Model",
+  "authorised_by": "owner Stage 74 directive",
+  "post_delete_get_status": 404,
+  "result": "success",
+  "verified_at": "2026-12-27T03:03:37Z"
+ },
+ "destination": "jayprophit/Genesis",
+ "destination_commits": {
+  "functional_test_commit": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
+  "migration_commit": "fbd47d7afd659630db13a3b31c110ea0d359477c"
+ },
+ "gates": {
+  "bundle_restore_verified": true,
+  "bundle_sha256": "aaa99211df1644576c7fbdc840590568805c0d3181b4624479df28738f5d54e1",
+  "functional_tests": {
+   "canonical_model_tests_passed": 16,
+   "clean_runner_run": 52047697368,
+   "commit": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
+   "migrated_tests_passed": 77,
+   "workflow": "genesis-migration-qualification"
+  },
+  "identity_verified": true,
+  "independent_review": {
+   "decision": "retirement gates satisfied under owner standing authorisation",
+   "kind": "automated-agent-reviewer L3 same family declared; not human"
+  },
+  "license": "AGPL-3.0",
+  "license_compatible": true,
+  "post_delete_destination_test": {
+   "conclusion": "success",
+   "note": "migration-qualification rerun after deletion passed, demonstrating no source runtime dependency",
+   "run_id": 52048050157,
+   "status": "completed"
+  },
+  "preservation_release": "preservation-retiring-repos-2026-12-27",
+  "runtime_dependency_on_source": "none identified; source deleted and qualification re-dispatched",
+  "source_inventory_complete": 139,
+  "unique_components_reconciled": 21,
+  "unique_disposition": "14 tests integrated/tested; 6 docs knowledge-preserved; 1 historical workflow preserved; 0 unique source code (7 conflicting source/config files superseded by newer canonical Genesis implementations)"
+ },
+ "generated_at": "2026-12-27T03:04:12Z",
+ "repository": "jayprophit/Genesis-Model",
+ "repository_id": 1433180520,
+ "schema": "aetherius.repository-retirement/v1"
+}

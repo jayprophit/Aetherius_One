@@ -1,0 +1,140 @@
+{
+ "api_evidence": [
+  {
+   "body": {
+    "category": {
+     "created_at": "2026-12-27T10:13:47Z",
+     "id": 1,
+     "name": "Sensors"
+    }
+   },
+   "method": "POST",
+   "path": "/api/categories",
+   "status": 201
+  },
+  {
+   "body": {
+    "item": {
+     "category_id": 1,
+     "category_name": "Sensors",
+     "created_at": "2026-12-27T10:13:47Z",
+     "id": 1,
+     "low_stock": false,
+     "low_stock_threshold": 2,
+     "movements": [],
+     "name": "Temperature sensor",
+     "quantity": 5,
+     "sku": "SN-001",
+     "unit": "units",
+     "updated_at": "2026-12-27T10:13:47Z"
+    }
+   },
+   "method": "POST",
+   "path": "/api/items",
+   "status": 201
+  },
+  {
+   "body": {
+    "item": {
+     "category_id": 1,
+     "category_name": "Sensors",
+     "created_at": "2026-12-27T10:13:47Z",
+     "id": 1,
+     "low_stock": false,
+     "low_stock_threshold": 2,
+     "movements": [
+      {
+       "created_at": "2026-12-27T10:13:47Z",
+       "delta": 3,
+       "id": 1,
+       "item_id": 1,
+       "reason": "Purchase"
+      }
+     ],
+     "name": "Temperature sensor",
+     "quantity": 8,
+     "sku": "SN-001",
+     "unit": "units",
+     "updated_at": "2026-12-27T10:13:47Z"
+    },
+    "movement": {
+     "created_at": "2026-12-27T10:13:47Z",
+     "delta": 3,
+     "id": 1,
+     "item_id": 1,
+     "reason": "Purchase"
+    }
+   },
+   "method": "POST",
+   "path": "/api/items/1/movements",
+   "status": 201
+  },
+  {
+   "body": {
+    "low_stock_items": [
+     {
+      "category_id": 1,
+      "category_name": "Sensors",
+      "created_at": "2026-12-27T10:13:47Z",
+      "id": 1,
+      "low_stock": true,
+      "low_stock_threshold": 2,
+      "name": "Temperature sensor",
+      "quantity": 1,
+      "sku": "SN-001",
+      "unit": "units",
+      "updated_at": "2026-12-27T10:13:47Z"
+     }
+    ],
+    "summary": {
+     "category_count": 2,
+     "item_count": 2,
+     "low_stock_count": 1,
+     "total_units": 21
+    }
+   },
+   "method": "GET",
+   "path": "/api/dashboard",
+   "status": 200
+  }
+ ],
+ "app_dir": "/home/runner/work/Aetherius_One/Aetherius_One/dist/inventory-equipment-manager",
+ "auth_included": false,
+ "checks": {
+  "browser_ui_interaction": true,
+  "category_filter": true,
+  "create_category_1": true,
+  "create_category_2": true,
+  "create_item": true,
+  "create_second_item": true,
+  "dashboard_summary": true,
+  "duplicate_category_rejected": true,
+  "duplicate_sku_rejected": true,
+  "frontend_served": true,
+  "health": true,
+  "initial_items_empty": true,
+  "invalid_category_rejected": true,
+  "low_stock_filter": true,
+  "movement_not_applied_on_rejection": true,
+  "negative_quantity_rejected": true,
+  "negative_stock_rejected": true,
+  "not_low_stock_initially": true,
+  "path_traversal_refused": true,
+  "restart_dashboard": true,
+  "restart_persistence": true,
+  "search_filter": true,
+  "stock_add": true,
+  "stock_remove": true,
+  "unknown_item_404": true,
+  "zero_movement_rejected": true
+ },
+ "classification": "LOCAL_REAL_PROCESS_HTTP_SQLITE_AND_BROWSER_UI",
+ "ok": true,
+ "public_deployment_allowed": false,
+ "schema": "aetherius.inventory-creation-qualification/v1",
+ "screenshots": [
+  "dist/inventory-screenshots/01-inventory-dashboard.png",
+  "dist/inventory-screenshots/02-inventory-movement.png"
+ ],
+ "timestamp": "2026-12-27T10:13:49Z"
+}

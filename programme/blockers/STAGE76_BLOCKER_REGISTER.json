@@ -1,0 +1,96 @@
+{
+ "blockers": [
+  {
+   "id": "BLK-006",
+   "note": "no cross-device implementation/qualification; not attempted sufficiently this stage",
+   "requirement": "INF-027",
+   "status": "unresolved"
+  },
+  {
+   "component": "computer use",
+   "id": "BLK-007",
+   "note": "Xvfb checkpoint/resume preserved; physical/multi-OS unqualified",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "Genesis model quality",
+   "id": "BLK-008",
+   "note": "qualification only; production generation unqualified",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "kernel ISA v2",
+   "id": "BLK-009",
+   "note": "host harness 15/15; booted-kernel and AUDF still open",
+   "status": "resolved_qualified_host_bridge"
+  },
+  {
+   "component": "MyCo knowledge",
+   "id": "BLK-010",
+   "note": "18 candidates unallocated; original missing",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "Universal-Bridge absorption",
+   "id": "BLK-011",
+   "note": "licensing resolved; 10/157 original components integrated incl native C++ protocol capabilities; 130 unique remain",
+   "status": "partially_resolved"
+  },
+  {
+   "component": "Genesis-Model",
+   "id": "BLK-012",
+   "status": "resolved_deleted"
+  },
+  {
+   "component": "IDE-Workspace functional absorption",
+   "id": "BLK-013",
+   "note": "0 new; 240 unique remain; target missed",
+   "status": "open"
+  },
+  {
+   "component": "Poietek functional absorption",
+   "id": "BLK-014",
+   "note": "0 new; 891 unique remain; target missed",
+   "status": "open"
+  },
+  {
+   "component": "Universal-Bridge native migration",
+   "id": "BLK-015",
+   "note": "2 native source components integrated and compiled; remaining pending",
+   "status": "partially_resolved"
+  },
+  {
+   "component": "25 requirement batch",
+   "id": "BLK-016",
+   "note": "25 processed; 5 accepted; 20 work packages pending",
+   "status": "in_progress"
+  },
+  {
+   "component": "evidence dependency management",
+   "id": "BLK-017",
+   "note": "CLI+tests+validate workflow step; no auto-accept",
+   "status": "resolved_implemented_ci_step"
+  },
+  {
+   "component": "federated Hive Mind",
+   "id": "BLK-018",
+   "note": "shared protocol and 2 independent node processes qualified; per-project integration pending",
+   "status": "partially_implemented"
+  },
+  {
+   "component": "AUDF F001-F046",
+   "id": "BLK-019",
+   "note": "not advanced",
+   "status": "open"
+  },
+  {
+   "component": "MAT development",
+   "id": "BLK-020",
+   "note": "no new Stage76 MAT functionality",
+   "status": "open"
+  }
+ ],
+ "generated_at": "2026-12-27T09:11:49Z",
+ "schema": "aetherius.blocker-register/v1",
+ "stage": 76
+}

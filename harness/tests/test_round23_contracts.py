@@ -383,9 +383,12 @@ class TestLifecycleAndSecurity(ContractBase):
         self.assertIn(orphan, bridge2.recover_orphans())
         self.assertEqual(bridge2.registry.get(active["id"])["status"], "queued")
         # Lease expiry -> uncertain + conservative accounting.
-        leased2 = bridge2.lease_job(active["id"], "worker-2", lease_seconds=0.01)
+        # A usable lease is taken first so that job start cannot race a 10ms expiry on a slow
+        # runner; expiry is then created deterministically by shortening the lease.
+        leased2 = bridge2.lease_job(active["id"], "worker-2", lease_seconds=5)
         bridge2.start_job(active["id"], leased2["lease"]["id"])
-        time.sleep(0.05)
+        bridge2.heartbeat(active["id"], leased2["lease"]["id"], extend_seconds=0.05)
+        time.sleep(0.25)
         self.assertIn(active["id"], bridge2.recover_expired_leases())
         self.assertEqual(bridge2.status(active["id"])["job"]["status"], "uncertain")
         self.assertTrue(bridge2.status(active["id"])["recovery_required"])

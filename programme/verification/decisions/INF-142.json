@@ -1,0 +1,67 @@
+{
+ "criteria_evaluation": {
+  "INF-142-batch1-AC1": {
+   "basis": "Cited tests re-executed in-process on current tree: all passed; symbol resolution corrected to resolve class.method implementation references: harness/requirements_engine.py:RequirementsEngine.export_checkpoint, harness/continuous_controller.py:ContinuousController._record_batch, harness/tasks.py",
+   "verdict": "pass"
+  },
+  "INF-142-batch1-AC2": {
+   "basis": "Fresh clean-runner report 52029397537 at commit 0fe9c0912c88 reports all cited tests passed.",
+   "verdict": "pass"
+  },
+  "INF-142-batch1-AC3": {
+   "basis": "Recorded known limitations accepted as scope exclusions under owner-delegated batch approval: batch-boundary checkpoint and local task recovery tests only; no atomic multi-package commit or remote crash recovery",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T00:38:57Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner report 52029397537 + L3 automated review with corrected class-method resolution and in-process cited tests",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "clean_runner_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-142.approval.json",
+   "approval_record_sha256": "448d5531a3e76c74ebff0bcabeaad46ad89aa93b74c8460ea0b5db58fdec3b8f",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:8046e605c4f19a883c118c69ed3c4e5619d2616ad2d9f5dcbdc0431060b4ffe5",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/continuous_controller.py": "1a747b4714e9adf1b6d3061ed989b90db53c79ab2ba93e57a4dadcaefffb98e9",
+   "harness/requirements_engine.py": "39df2e41de1db118a4bdf267cbdc5e7c5ba34f912a7d7b71ecb1d61b200756e4",
+   "harness/tasks.py": "644b7ae0af1ed109fb2a2986453138d61f0e4d36460cb45d757f5804b3eb19ce",
+   "harness/tests/test_continuous_controller_controls.py": "4e3fe5be9d14b9999b641f975b50ddb938ecb6862b328c0f7bced30291bdd619",
+   "harness/tests/test_harness.py": "be25bca4af2251a96724d9e953af647a3545c96d5d42da7df47cf142c1123018"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_clean_runner": true,
+   "class_qualified_symbol_resolution_verified": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "test_run_id": 52029397537
+ },
+ "findings": [
+  {
+   "id": "EV-SYMBOL-DOTTED",
+   "note": "acceptance_review.symbol_present previously failed class.method symbols; corrected to resolve class body definitions; flags cleared."
+  }
+ ],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-142",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage69-batch-b-reviewer",
+  "independence_statement": "Automated reviewer inspected packets, implementation class methods and clean-runner evidence; corrected class-qualified symbol resolution; same AI family as implementer, not human.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 69 Batch B review (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

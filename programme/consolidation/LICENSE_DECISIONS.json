@@ -1,0 +1,45 @@
+{
+ "decisions": [
+  {
+   "consumer_adapter": "Agent-Bridge keeps universal_bridge/* and native/universal_bridge as compatibility consumer; canonical parent is Aetherius-OS",
+   "decision": "Owner-controlled profiles/protocol data relicensed for internal consolidation under destination AGPL-3.0; original notice and attribution preserved; third-party components excluded and remain under their own licences",
+   "destination": "Aetherius-OS",
+   "destination_commit": "600b069b778da72176f5053d40b820f65c08bf43",
+   "integrated_files": [
+    "absorbed/universal_bridge/profiles/*.json (8 files)",
+    "absorbed/universal_bridge/profile_registry.py",
+    "absorbed/universal_bridge/native/include/ubridge/core/protocol_capabilities.hpp",
+    "absorbed/universal_bridge/native/src/core/protocol_capabilities.cpp",
+    "absorbed/universal_bridge/native tests/probe",
+    "absorbed/universal_bridge/LICENSE-UNIVERSAL-BRIDGE.txt",
+    "absorbed/universal_bridge/LICENSE_DECISION.md",
+    "tests/test_universal_bridge_absorbed.py"
+   ],
+   "obligations": [
+    "retain original Universal-Bridge notice",
+    "retain legacy CC0 notice for legacy baseline",
+    "do not relicense third-party code",
+    "no commercial distribution without approved EULA"
+   ],
+   "owner": "jayprophit",
+   "previous_destination": "Agent-Bridge",
+   "remaining": [
+    "per-file provenance/licence audit before copying native C++/third-party references"
+   ],
+   "repository": "Universal-Bridge",
+   "repository_id": 1348733671,
+   "rights_evidence": {
+    "contributors_api": "jayprophit (47 contributions) and automation bot only",
+    "eula": "no production EULA approved; no commercial distribution made",
+    "legacy": "v0.4.0-legacy-cc0 remains CC0; preserved in bundle",
+    "license_original": "proprietary/all rights reserved",
+    "readme_ai_disclosure": "AI tools are not authors or copyright holders; human author/owner Jonathan Powell",
+    "upstream_provenance": "PROVENANCE_INGESTED_NOT_VENDORED; third-party dependencies remain external and separate"
+   },
+   "standing_authority": "Stage 74 owner authorisation for licensing remediation of owner-controlled IP"
+  }
+ ],
+ "generated_at": "2026-12-27T10:19:49Z",
+ "licensing_blocker_status": "resolved_for_owner_controlled_profiles; native/third-party components require per-file audit",
+ "schema": "aetherius.consolidation-license-decisions/v1"
+}

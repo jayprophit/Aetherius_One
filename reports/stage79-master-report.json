@@ -1,0 +1,87 @@
+{
+ "acceptance": {
+  "batch3_pending": 20,
+  "inf027": "unresolved",
+  "population": 620,
+  "total": 39
+ },
+ "ai_assisted_modification": {
+  "plan": "reports/stage79-ai-change-plan.json",
+  "provider_model": "glm-5.3-flash",
+  "request_id": "stage79-inventory-ai-001",
+  "result": "reports/stage79-ai-modification-result.json",
+  "status": "applied_validated_bounded_replace_text"
+ },
+ "consolidation_correction": {
+  "aetherius_os_commit": "600b069b778da72176f5053d40b820f65c08bf43",
+  "canonical_parent": "Aetherius-OS",
+  "integrated_in_os": {
+   "Poietek": 1,
+   "Universal-Bridge": 10
+  },
+  "remaining_unique": {
+   "Poietek": 890,
+   "Universal-Bridge": 130
+  },
+  "sources": [
+   "Universal-Bridge",
+   "Poietek"
+  ],
+  "sources_deleted": false
+ },
+ "deployment_gate": "harness/deployment_gate.py 3/3 passed; public deployment refused",
+ "generated_at": "2026-12-27T10:21:36Z",
+ "protocol_v3": "harness/autonomy_protocol.py 4/4 passed; default policy enforced",
+ "provider": {
+  "additional_spend_gbp": 0,
+  "glm_plan_tokens": 249
+ },
+ "regeneration_conflict": "harness/app_change_manager.py 7/7 passed",
+ "schema": "aetherius.stage79-master-report/v1",
+ "second_application": {
+  "all_checks_pass": true,
+  "app_type": "inventory-equipment-manager",
+  "checks": {
+   "browser_ui_interaction": true,
+   "category_filter": true,
+   "create_category_1": true,
+   "create_category_2": true,
+   "create_item": true,
+   "create_second_item": true,
+   "dashboard_summary": true,
+   "duplicate_category_rejected": true,
+   "duplicate_sku_rejected": true,
+   "frontend_served": true,
+   "health": true,
+   "initial_items_empty": true,
+   "invalid_category_rejected": true,
+   "low_stock_filter": true,
+   "movement_not_applied_on_rejection": true,
+   "negative_quantity_rejected": true,
+   "negative_stock_rejected": true,
+   "not_low_stock_initially": true,
+   "path_traversal_refused": true,
+   "restart_dashboard": true,
+   "restart_persistence": true,
+   "search_filter": true,
+   "stock_add": true,
+   "stock_remove": true,
+   "unknown_item_404": true,
+   "zero_movement_rejected": true
+  },
+  "commit": "17d6325722aab7afcd5faca0a0da87452188d2f89406a47925b60342d1963ce2",
+  "report": "reports/stage79-inventory-creation-qualification.json",
+  "workflow_run": 52093233969
+ },
+ "security_auth": "harness/app_security.py 4/4 passed; not integrated into generated apps",
+ "stage": 79,
+ "tests": {
+  "final_validate": "pending commit",
+  "inventory_workflow": "52093233969 success 27/27 checks",
+  "local_new": "21/21 passed"
+ },
+ "ucr": {
+  "families": 32,
+  "nested_components": 17
+ }
+}

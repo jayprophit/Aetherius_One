@@ -1,0 +1,76 @@
+{
+ "approval_type": "OWNER-DELEGATED",
+ "approved_at": "2026-12-27T00:38:57Z",
+ "approved_by": {
+  "identity": "pi-stage69-batch-b-approver",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "authority": "Owner standing authorisation (reaffirmed through Stage 69 directive): delegated criteria approval.",
+ "criteria_digest": "sha256:d002f63995bea5217333639de4809d56400cdd4326f2b4bcd070967e10d9bca9",
+ "criteria_document": {
+  "document_status": "batch-1 criteria; owner-delegated approval recorded 2026-12-23",
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+  "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-017-batch1-AC1",
+   "text": "AC-1: The behaviour named by this requirement ('Browser automation and pagination') is exercised by the cited test(s): TestPaginationRound6.test_stale_second_paginator_instance_cannot_reprocess, TestPaginationRound6.test_concurrent_worker_lock_blocks_second."
+  },
+  {
+   "id": "INF-017-batch1-AC2",
+   "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+  },
+  {
+   "id": "INF-017-batch1-AC3",
+   "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+  }
+ ],
+ "criterion_count": 3,
+ "not_owner_personal_review": true,
+ "policy_checks": {
+  "10_no_unauthorised_spend_or_objective_change": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  },
+  "1_preserves_owner_intent": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  },
+  "2_preserves_or_strengthens_function": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  },
+  "3_no_silent_scope_removal": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  },
+  "4_measurable_reproducible": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  },
+  "5_positive_negative_boundary_tests": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  },
+  "6_security_safety_privacy_integrity": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  },
+  "7_integration_dependency_requirements": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  },
+  "8_provenance_version_history": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  },
+  "9_assurance_scrutiny": {
+   "basis": "delegated policy check under standing authorisation; criteria text unchanged for INF-017",
+   "ok": true
+  }
+ },
+ "requirement_id": "INF-017",
+ "schema": "aetherius.criteria-approval/v1"
+}

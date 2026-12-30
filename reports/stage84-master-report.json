@@ -1,0 +1,78 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 84,
+ "date": "2026-12-27T13:27:00Z",
+ "baseline_commit": "95e4bcb39476b0c8996e263317929daf2d4e9de840605607fc88fb8875a2127d",
+ "implementation_commit": "c0486819846957b91b13c9be9311df26b8e9169bb0158043908f457d6f99ce70",
+ "status": "three independently reproduced cross-device findings addressed in code and clean-runner tests; acceptance unchanged at 43/620",
+ "independent_review_remediation": {
+  "S84-F001": {
+   "finding": "Device token persisted inside offline queue JSON",
+   "priority": "P0",
+   "status": "FIXED_AND_QUALIFIED",
+   "changes": [
+    "Offline queue envelopes no longer carry token; CompanionClient signs without embedding credential",
+    "Credential boundary classes added: CredentialStore, InMemoryCredentialStore, PlatformCredentialStore keyring adapter",
+    "save_offline_queue refuses forbidden credential keys; 0600 atomic write retained",
+    "load_offline_queue rejects legacy embedded credentials; migrate_legacy_queue strips them and rewrites v2 safely",
+    "Tests assert token absent from persisted file and credential recovery uses separate store"
+   ]
+  },
+  "S84-F002": {
+   "finding": "Offline queued actions rejected as stale after 301 seconds",
+   "priority": "P1",
+   "status": "FIXED_AND_QUALIFIED",
+   "changes": [
+    "Separated durable signed offline intention (issued_at, 7-day default expiry) from fresh delivery proof (fresh timestamp + unique nonce)",
+    "Delivery proof freshness max 300 seconds preserves replay and timestamp protection",
+    "Sensitive approval.decide requires fresh online reauthorisation (intention age <= 300s)",
+    "Tested delayed delivery after 301s, 3600s and 86400s; restart recovery with fresh delivery; >7-day expiry rejected; sensitive offline approval rejected for reauthorisation"
+   ]
+  },
+  "S84-F003": {
+   "finding": "Incremental sync since revision 2 omitted new record B at revision 1",
+   "priority": "P0",
+   "status": "FIXED_AND_QUALIFIED",
+   "changes": [
+    "Added durable global monotonic change_journal sequence with key, revision, value, deleted tombstone, changed_at",
+    "Per-record revisions remain conflict detection basis; sync.pull uses global cursor since_seq with pagination, has_more, next_cursor and latest_seq",
+    "Deletion tracking via record.delete tombstones",
+    "Backfill of existing records and schema migration for Stage 82/83 databases (pairings capabilities column, change journal)"
+   ],
+   "regression_test": "A rev1 seq1, A rev2 seq2, B rev1 seq3; pull since_seq=2 returns B; paging and deletion/conflict paths tested"
+  }
+ },
+ "other_cross_device_qualification": [
+  "Legacy queue credential migration",
+  "Stage83 database upgrade and backfill",
+  "Project ACL listing and capability escalation refusal",
+  "Approval authoritative pending validation and single application",
+  "Revocation and stale delivery proof refusal"
+ ],
+ "qualification": {
+  "workflow_run_id": 52115290726,
+  "conclusion": "success",
+  "tests": "7/7 cross-device tests in clean runner",
+  "report_paths": ["harness/cross_device.py", "harness/tests/test_cross_device.py"]
+ },
+ "acceptance": {
+  "accepted": 43,
+  "total": 620,
+  "percent": 6.94,
+  "delta_this_stage": 0,
+  "note": "No original requirement accepted in Stage 84. Stage 82 acceptance decisions remain unchanged. INF-027 still unaccepted: native iPadOS/Android clients, hardware-backed Keychain/Keystore integration, production transport and physical-device qualification remain outstanding."
+ },
+ "not_completed": [
+  "Native SwiftUI iPadOS and Kotlin/Compose Android companions and hardware-backed credential integration",
+  "Ergynth Wave 8 Batch 2 reuse investigation and genuine AI feature-level engineering change engine not implemented in this stage",
+  "Batch-3/Batch-5 acceptance recovery not advanced; acceptance remains 43/620",
+  "Four independent Hive Mind runtime adapters, IDE/Poietek/Universal-Bridge functional migration, repository retirement, kernel/AUDF, Genesis, MAT, Agent-Bridge work not advanced in this stage",
+  "PlatformCredentialStore keyring backend is an adapter boundary, not verified iOS Keychain or Android StrongBox implementation",
+  "No repositories deleted"
+ ],
+ "additional_expenditure_gbp": 0,
+ "assurance": {
+  "level": "L2 clean-runner automated behaviour tests; L3 automated acceptance review unchanged",
+  "not_claimed": ["human review", "physical-device qualification", "production security certification", "native platform credential storage qualification"]
+ }
+}

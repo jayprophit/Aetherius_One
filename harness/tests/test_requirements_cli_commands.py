@@ -15,4 +15,12 @@ class TestRequirementCommands(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 rc=cli.main(["--root", td, "req-evidence", "INF-064", "--req-state", st])
             self.assertEqual(rc, 0); self.assertIn("INF-064", buf.getvalue())
+    def test_req_evidence_unknown_requirement_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            st=os.path.join(td,"state"); RequirementsEngine(REPO, st).ingest()
+            err=io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc=cli.main(["--root", td, "req-evidence", "INF-999999", "--req-state", st])
+            self.assertEqual(rc, 2)
+            self.assertIn("unknown requirement", err.getvalue())
 if __name__ == "__main__": unittest.main()

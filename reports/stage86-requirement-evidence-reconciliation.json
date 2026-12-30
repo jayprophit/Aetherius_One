@@ -1,0 +1,55 @@
+{
+ "schema": "aetherius.requirement-evidence-reconciliation/v1",
+ "stage": 86,
+ "generated_at": "2026-12-27T13:53:57Z",
+ "audit_date": "2026-12-27",
+ "population": 620,
+ "mapped": 44,
+ "unmapped": 576,
+ "criteria_mapped": 44,
+ "clean_runner_tests_cited": 44,
+ "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+ "clean_runner_run_id": 52118501238,
+ "clean_runner_summary": {
+  "distinct_tests_run": 75,
+  "distinct_tests_passed": 75,
+  "requirements_automated_checks_passed": 44,
+  "requirements_automated_checks_failed": 0
+ },
+ "accepted": 43,
+ "awaiting_review": 1,
+ "awaiting_review_ids": [
+  "INF-027"
+ ],
+ "inf027_reconciliation": {
+  "previous_classification": {
+   "evidence_status": "not_implemented",
+   "integration_status": "design_only",
+   "tests": 0
+  },
+  "current_classification": {
+   "evidence_status": "partial",
+   "integration_status": "self-tested",
+   "implementation_refs": 5,
+   "test_citations": 10,
+   "automated_checks": "pass",
+   "acceptance_status": "unaccepted awaiting applicable native/hardware/transport qualification"
+  },
+  "evidence": [
+   "cross-device clean-runner run 52118501151",
+   "acceptance report 52118501238",
+   "10 tests in harness/tests/test_cross_device.py"
+  ]
+ },
+ "crosswalk_static_validation": {
+  "ok": true,
+  "reasons": []
+ },
+ "other_mapped_issues": [],
+ "programme_wide_findings": {
+  "mapped_requirements_with_invalid_refs_or_outdated_status": 0,
+  "unmapped_requirements_without_evidence": 576,
+  "note": "All 620 records checked for mapped implementation/test path validity and design-only status with cited tests. Unmapped 576 records are not claimed implemented; further evidence discovery remains required."
+ },
+ "integrity_note": "Reconciliation updates implementation evidence only; it does not grant acceptance."
+}

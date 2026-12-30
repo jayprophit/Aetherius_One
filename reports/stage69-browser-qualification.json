@@ -1,0 +1,189 @@
+{
+ "backend": "pi-app-webkit (real browser tools on this device)",
+ "evidence": {
+  "action_count": 9,
+  "actions": [
+   {
+    "action": "navigate",
+    "at": "2026-12-27T00:45:11Z",
+    "detail": {
+     "heading": "Controlled Fixture Page 1 of 3",
+     "records": [
+      "R1",
+      "R2"
+     ],
+     "title": "Stage69 Controlled Browser Fixture"
+    },
+    "result_digest": null,
+    "seq": 1,
+    "target": null,
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=1"
+   },
+   {
+    "action": "click",
+    "at": "2026-12-27T00:45:11Z",
+    "detail": {
+     "records": [
+      "R3",
+      "R4"
+     ],
+     "result_heading": "Controlled Fixture Page 2 of 3"
+    },
+    "result_digest": null,
+    "seq": 2,
+    "target": "link Next",
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=1"
+   },
+   {
+    "action": "click",
+    "at": "2026-12-27T00:45:11Z",
+    "detail": {
+     "records": [
+      "R5",
+      "R6"
+     ],
+     "result_heading": "Controlled Fixture Page 3 of 3"
+    },
+    "result_digest": null,
+    "seq": 3,
+    "target": "link Next",
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=2"
+   },
+   {
+    "action": "type",
+    "at": "2026-12-27T00:45:11Z",
+    "detail": {
+     "value": "Jonathan"
+    },
+    "result_digest": null,
+    "seq": 4,
+    "target": "textbox Name",
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=3"
+   },
+   {
+    "action": "select",
+    "at": "2026-12-27T00:45:11Z",
+    "detail": {
+     "value": "B"
+    },
+    "result_digest": null,
+    "seq": 5,
+    "target": "combobox Choice",
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=3"
+   },
+   {
+    "action": "click",
+    "at": "2026-12-27T00:45:11Z",
+    "detail": {
+     "result_text": "submitted:Jonathan:b"
+    },
+    "result_digest": null,
+    "seq": 6,
+    "target": "button Submit",
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=3"
+   },
+   {
+    "action": "screenshot",
+    "at": "2026-12-27T00:45:11Z",
+    "detail": {
+     "attached_image": true,
+     "shows": [
+      "Page 3 of 3",
+      "R5: Epsilon",
+      "R6: Zeta",
+      "Name Jonathan",
+      "Choice B",
+      "submitted:Jonathan:b"
+     ]
+    },
+    "result_digest": null,
+    "seq": 7,
+    "target": null,
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=3"
+   },
+   {
+    "action": "recovery_navigate",
+    "at": "2026-12-27T00:45:11Z",
+    "detail": {
+     "after_interruption": "navigated away to page 1"
+    },
+    "result_digest": null,
+    "seq": 8,
+    "target": null,
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=1"
+   },
+   {
+    "action": "recovery_verify",
+    "at": "2026-12-27T00:45:11Z",
+    "detail": {
+     "heading": "Controlled Fixture Page 3 of 3",
+     "records_restored": [
+      "R5",
+      "R6"
+     ]
+    },
+    "result_digest": null,
+    "seq": 9,
+    "target": null,
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=3"
+   }
+  ],
+  "backend": "pi-app-webkit",
+  "evidence_digest": "sha256:2fafe27d73ace57bccc52141e4a98c644026454c74be8a01872006bd5d2f0ebb",
+  "schema": "aetherius.browser-evidence/v1",
+  "screenshots": [
+   {
+    "label": "page3-submitted",
+    "recorded_at": "2026-12-27T00:45:11Z",
+    "sha256": null,
+    "url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html?page=3"
+   }
+  ],
+  "session_id": "stage69-browser-fixture-001"
+ },
+ "exactly_once": {
+  "complete": true,
+  "duplicates": [],
+  "expected": 6,
+  "missing": [],
+  "observed_unique": 6,
+  "order": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6"
+  ],
+  "pages_visited": 3,
+  "schema": "aetherius.browser-exactly-once/v1",
+  "unexpected": []
+ },
+ "expected_records": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6"
+ ],
+ "fixture_commit": "9ad79019d1b642542f1466e0d7aa79a031ae3ce80b33e4b7a46d75ce50db305a",
+ "fixture_url": "https://jayprophit.github.io/Aetherius_One/stage69-browser-fixture.html",
+ "generated_at": "2026-12-27T00:45:11Z",
+ "limitations": [
+  "fixture is controlled Project Pages HTML/JS, not third-party authenticated site",
+  "screenshot stored as chat attachment; durable binary hash not computed by tool"
+ ],
+ "schema": "aetherius.browser-qualification/v1",
+ "verified_capabilities": [
+  "browser navigate/http(s)",
+  "JavaScript dynamic content rendering",
+  "DOM/accessibility snapshot",
+  "multi-page navigation via click Next",
+  "form text input",
+  "select dropdown",
+  "button click and result observation",
+  "screenshot capture",
+  "interrupted navigation recovery re-entry"
+ ]
+}

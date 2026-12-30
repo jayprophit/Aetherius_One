@@ -1,0 +1,61 @@
+{
+ "LEAD-A": {
+  "accepted_total": 30,
+  "note": "no new decisions this stage; fresh report 52029397537 bound for 30",
+  "remaining_initial": [
+   "INF-004",
+   "INF-023",
+   "INF-027",
+   "INF-049",
+   "INF-149"
+  ]
+ },
+ "LEAD-B": {
+  "checkpoint_sha256": "4352947ea1ba7f13a2c2cc53b8a44a32bfa55b462133d6fabff551a5e10fc3cc",
+  "checkpoint_size_bytes": 1513958,
+  "commit": "935ed640ab424aed262ea5de8efa165db6ad725c",
+  "completion": "ssssssssssss",
+  "device": "cpu",
+  "generation_seconds": 0.0054,
+  "genuine_inference_demonstrated": true,
+  "heldout_perplexity": 385.0595,
+  "numpy": "2.1.3",
+  "parameters": 156480,
+  "qualification_run_id": 52034703071,
+  "repository": "jayprophit/Genesis",
+  "runtime_demo_verified": true,
+  "scope": "tiny qualification model trained from repo-owned seed text - not production Genesis Model",
+  "steps": 6,
+  "tokens_seen": 384,
+  "torch": "2.5.1+cpu"
+ },
+ "LEAD-C": {
+  "AUDF_TriCompute": "pending",
+  "Aetherius_OS_ISA_v2": "pending",
+  "browser_autonomous": {
+   "fixture": "controlled Project Pages",
+   "results": [
+    "R1..R6 exactly once",
+    "form submitted:Agent:b",
+    "screenshot"
+   ]
+  },
+  "remote_terminal_autonomous": {
+   "repo_materialized": true,
+   "result": "success",
+   "run_id": 52035267043,
+   "tests": "harness.tests.test_stage69_products 3 tests OK"
+  }
+ },
+ "LEAD-D": {
+  "Ergynth_business_journey": {
+   "commit": "3d574d930777f1000aaa1adee406b52bd81fc97e7c8aa18e0973e0b1f68ca4f2",
+   "integration_with_existing_planner_db_pending": true,
+   "tests": "2/2 passed locally"
+  },
+  "cross_repo_contracts": "pending"
+ },
+ "additional_spend_gbp": 0,
+ "generated_at": "2026-12-27T01:07:34Z",
+ "schema": "aetherius.stage70-lead-delivery/v1"
+}

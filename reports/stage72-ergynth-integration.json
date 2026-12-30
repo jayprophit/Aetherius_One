@@ -1,0 +1,34 @@
+{
+ "bridge_integration_commit": "4a7d853cf8d4787ca7b6b05828accb349dfe08b99ded9cfab19a65967a600e39",
+ "current_main_observed": "ea202a169492fa1468a3f365e29e167238832cccbb2a47b374b300a96d9dbf8f",
+ "evidence_paths": [
+  "app/bridge/business_api.py",
+  "app/bridge/server.py",
+  "app/bridge/test_business_integration.py"
+ ],
+ "generated_at": "2026-12-27T02:01:00Z",
+ "implemented": [
+  "app/bridge/business_api.py allowlisted action boundary",
+  "POST /api/business/action and /api/business/report",
+  "explicit confirm gates for approve_quote, deliver_quote, invoice_job, record_payment",
+  "process write lock + authoritative persistent BusinessJourney store",
+  "reuse of existing bridge token/origin/idempotency/audit controls",
+  "capability forwarding business and business_report"
+ ],
+ "limitations": [
+  "Bridge is local-optional HTTP server; UI already uses bridge client but no dedicated business dashboard wiring was added in this bounded package",
+  "Sandbox/controlled records only; no external financial transaction performed"
+ ],
+ "repository": "jayprophit/Ergynth",
+ "schema": "aetherius.stage72-ergynth-integration/v1",
+ "tests": {
+  "local": "17 tests passed including 4 new integration tests",
+  "remote_workflows_success": [
+   "ci 52040703271",
+   "e2e 52040773584",
+   "e2e-backend 52040703520",
+   "pages 52040703268",
+   "quality 52040703257"
+  ]
+ }
+}

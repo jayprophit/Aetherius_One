@@ -1,0 +1,192 @@
+{
+ "abrupt_process_termination_qualification": {
+  "fresh_process_recovery_command": "python3 tools/production_worker.py recover .harness-state/worker-results-prod --out .harness-state/recovery-stage64-final.json",
+  "mode": "child process persisted via go_task_save then called os._exit(23) before summary; extension tool call was interrupted; no summary returned",
+  "model": "glm-5.3-flash",
+  "record": {
+   "completed_at": "2026-12-26T16:24:31Z",
+   "http_status": 200,
+   "model": "glm-5.3-flash",
+   "output_digest": "sha256:0b4005ee05fadecb369a9c61c0f86ad36a34f818cc3b82c77ce9230522d7d3fc",
+   "published": true,
+   "raw_response_sha256": "sha256:78c0a4fb8d7997c89c58e6e5951d8adcfd27c2c18310a7b373fa241292f634bd",
+   "saved_at": "2026-12-26T16:24:31Z",
+   "validation_status": "validated"
+  },
+  "recovered": true,
+  "task_id": "stage64-abrupt-001"
+ },
+ "additional_spend_gbp": 0,
+ "base_commit": "f64ebb2ab824a7b25d3b51411365f56e8f8dc8cbde0651680025af6beded263f",
+ "closed_loop_executor": {
+  "auto_merge": false,
+  "independent_review_required": true,
+  "module": "harness/implementation_executor.py",
+  "no_shell_tool": true,
+  "qualification": "tests assert scoped read/search/patch, failing test, correction, retest pass, request_review, bounded finish, journal persistence and permission/scope/budget rejection (7/9 Stage64 tests; abrupt subprocess test skipped on iOS)"
+ },
+ "default_model": "glm-5.3-flash",
+ "generated_at": "2026-12-26T16:26:30Z",
+ "genesis_functional_change": {
+  "change": "Corrected TODO_AI_HANDOFF canonical direction while preserving superseded notice verbatim; added migrated genesis_model runtime smoke test and CI step",
+  "commit": "50a35c3d4f295f79227221596fe8f7ad917e2e75",
+  "repository": "jayprophit/Genesis",
+  "tasks": [
+   "TASK-GEN-001",
+   "TASK-GEN-002"
+  ]
+ },
+ "live_glm_batch": {
+  "all_four_validated": true,
+  "batch_id": "stage64-glm-001",
+  "max_active": 4,
+  "models": [
+   "glm-5.3-flash"
+  ],
+  "span_ms": 3554,
+  "tasks": 4,
+  "validated_published": [
+   {
+    "deliverable": "**W-54 \u2014 stage64-glm-ergynth (scope: ergynth/product-identity)**\n\nCanonical repository: `jayprophit/Ergynth`. Under `registry/PRODUCT_IDENTITY.json`, \"Ergynth\" is the registered canonical spelling; \"Polsia\" is a legacy alias (redirect, not canonical); \"Engynth\" is an external, non-canonical spelling and must not be promoted. Trademark clearance is pending \u2014 no canonicality changes until resolved.\n\nVerification check: `jq '.canonical, .aliases' registry/PRODUCT_IDENTITY.json` \u2014 expect canonical `Ergynth`, alias `Polsia`, `Engynth` absent from canonical fields.\n\nUncertainty: file contents not directly inspected at f64ebb2; verify against HEAD.\n\n\u2014 Task ID: W-54 / LEAD-D-SYSTEMS",
+    "elapsed_ms": 2520,
+    "finish_reason": "stop",
+    "output_digest": "sha256:92e1572e57c87bd609977137a124a2c67b7eccc6011214bef271d6d72bf840a7",
+    "parent_task_id": "LEAD-D-SYSTEMS",
+    "raw_response_sha256": "sha256:21b3252a1761a110065ba89a7837c96cbe70720cfd0bcad992bbb2034f28c977",
+    "reasoning_tokens": 17,
+    "task_id": "stage64-glm-ergynth",
+    "total_tokens": 437,
+    "worker_id": "W-54"
+   },
+   {
+    "deliverable": "**Proposal \u2014 W-52 / TASK-GEN-001 (proposal only, not implemented)**\n\n**Change:** Add `save_genesis_task(agent_bridge, task_id, payload)` in `genesis/model_runtime/genesis_task_bridge.py` (new file). It validates `task_id`/`payload`, then calls `AgentBridge.go_task_save(task_id, payload)` (harness/workers.py; persisted via harness/worker_results.py `go_task_save`). Arguments: `agent_bridge: AgentBridge`, `task_id: str`, `payload: dict`.\n\n**Test:** `tests/genesis/test_genesis_task_bridge.py::test_save_genesis_task_calls_go_task_save` \u2014 mock AgentBridge, assert `go_task_save` called once with matching args.\n\n**Uncertainty:** Exact AgentBridge signature unverified at this commit; confirm before implementation. No tests run.",
+    "elapsed_ms": 2299,
+    "finish_reason": "stop",
+    "output_digest": "sha256:35d8f10b2701e0fdf52f71d35594fa2d2931a9a42695a3a3c980571284755ac0",
+    "parent_task_id": "LEAD-B-GENESIS",
+    "raw_response_sha256": "sha256:45ba2a5b84a93033ca8c07ed3c495a405cba849cac4bbf7e3533e517d8fb17bf",
+    "reasoning_tokens": 0,
+    "task_id": "stage64-glm-genesis",
+    "total_tokens": 425,
+    "worker_id": "W-52"
+   },
+   {
+    "deliverable": "**W-51 \u2014 stage64-glm-requirements (INF-004/017/023/024/027/049/067/142/147)**\n\nFour checks for acceptance reviewers, run via `tools/acceptance_review.py` (read-only mode):\n\n1. **Criteria completeness** \u2014 confirm all nine INF items have pass/fail decisions recorded under `programme/verification/decisions/`; evidence fields: `criterion_id`, `decision`, `rationale`.\n2. **Binding immutability** \u2014 verify each decision's `binding_hash` matches the commit `f64ebb2\u2026`; evidence fields: `binding_hash`, `bound_at`.\n3. **Staleness exclusion** \u2014 confirm no decision references superseded evidence; evidence fields: `evidence_ref`, `superseded_by`.\n4. **Read-only attestation** \u2014 confirm run log shows no writes; evidence fields: `run_mode`, `write_attempts`.\n\n**Uncertainty:** field names inferred from stated tool scope; not verified against source at this commit. No tests run.",
+    "elapsed_ms": 2944,
+    "finish_reason": "stop",
+    "output_digest": "sha256:eb34906ae397449186012b0f9ceeba27fe1ba9f5814260c836c5c5d9534b4d6f",
+    "parent_task_id": "LEAD-A-REQUIREMENTS",
+    "raw_response_sha256": "sha256:efd0115831eea9884ce371eaec83a335abf55d468dfdbc43ed56703c6601ebad",
+    "reasoning_tokens": 6,
+    "task_id": "stage64-glm-requirements",
+    "total_tokens": 496,
+    "worker_id": "W-51"
+   },
+   {
+    "deliverable": "**Task identity:** W-53 / stage64-glm-isa / parent LEAD-C-AETHERIUS-OS / repo jayprophit/Aetherius_One @ f64ebb2\u2026 / scope aetherius-os/isa-v2\n\n**Proposal (uncertainty: unverified against current tree):**\n\n- **Adapter boundary:** `isa-v2` kernel adapter exposing only `load`, `step`, `halt` to the host; no direct kernel memory access (iOS kernel access not assumed).\n- **Fail-closed invariant:** on any ternary decode fault or adapter error, ISA v2 halts and returns a typed error \u2014 never a default/zero result.\n- **Negative test:** feed a malformed ternary stream to `load`; assert halt + typed error, no partial state.\n- **Ternary compatibility check:** cross-validate `harness/ternary.py` encode/decode against the independent oracle on balanced/unbalanced trits.\n\n**Output digest:** `sha256` of this deliverable body \u2014 computed by harness at submission; not asserted here.",
+    "elapsed_ms": 3421,
+    "finish_reason": "stop",
+    "output_digest": "sha256:3e3b830a9ae2a0218a66a3bfdda8e3b673694d2ff8f11f13e390c2890a034cb2",
+    "parent_task_id": "LEAD-C-AETHERIUS-OS",
+    "raw_response_sha256": "sha256:3ff29e6ddabd37f251c6ef7d40aa11bdcf8ae4dc8965f132fb2dc71b306988c4",
+    "reasoning_tokens": 11,
+    "task_id": "stage64-glm-isa",
+    "total_tokens": 476,
+    "worker_id": "W-53"
+   }
+  ]
+ },
+ "metrics_by_model": {
+  "deepseek-v4.1-flash": {
+   "records": 12,
+   "rejected_withheld": 7,
+   "total_seconds": 127.0,
+   "total_tokens": 18239,
+   "valid_per_1k_tokens": 0.2741,
+   "valid_rate": 0.4167,
+   "validated_per_minute": 2.3622,
+   "validated_published": 5
+  },
+  "glm-5.3-flash": {
+   "records": 5,
+   "rejected_withheld": 0,
+   "total_seconds": 14.999,
+   "total_tokens": 2414,
+   "valid_per_1k_tokens": 2.0713,
+   "valid_rate": 1.0,
+   "validated_per_minute": 20.0013,
+   "validated_published": 5
+  }
+ },
+ "productivity_metrics": {
+  "records": 17,
+  "rejected_withheld": 7,
+  "total_seconds": 141.999,
+  "total_tokens": 20653,
+  "valid_per_1k_tokens": 0.4842,
+  "valid_rate": 0.5882,
+  "validated_per_minute": 4.2254,
+  "validated_published": 10
+ },
+ "provider": "opencode-go",
+ "repository": "jayprophit/Aetherius_One",
+ "routing_order": [
+  "glm-5.3-flash",
+  "deepseek-v4.1-flash",
+  "deepseek-v4-pro"
+ ],
+ "schema": "aetherius.stage64-qualification/v1",
+ "stage64_records": [
+  {
+   "batch_id": "stage64-glm-001",
+   "model": "glm-5.3-flash",
+   "output_digest": "sha256:92e1572e57c87bd609977137a124a2c67b7eccc6011214bef271d6d72bf840a7",
+   "published": true,
+   "task_id": "stage64-glm-ergynth",
+   "validation_status": "validated",
+   "worker_id": "W-54"
+  },
+  {
+   "batch_id": "stage64-glm-001",
+   "model": "glm-5.3-flash",
+   "output_digest": "sha256:35d8f10b2701e0fdf52f71d35594fa2d2931a9a42695a3a3c980571284755ac0",
+   "published": true,
+   "task_id": "stage64-glm-genesis",
+   "validation_status": "validated",
+   "worker_id": "W-52"
+  },
+  {
+   "batch_id": "stage64-glm-001",
+   "model": "glm-5.3-flash",
+   "output_digest": "sha256:eb34906ae397449186012b0f9ceeba27fe1ba9f5814260c836c5c5d9534b4d6f",
+   "published": true,
+   "task_id": "stage64-glm-requirements",
+   "validation_status": "validated",
+   "worker_id": "W-51"
+  },
+  {
+   "batch_id": "stage64-glm-001",
+   "model": "glm-5.3-flash",
+   "output_digest": "sha256:3e3b830a9ae2a0218a66a3bfdda8e3b673694d2ff8f11f13e390c2890a034cb2",
+   "published": true,
+   "task_id": "stage64-glm-isa",
+   "validation_status": "validated",
+   "worker_id": "W-53"
+  },
+  {
+   "batch_id": "stage64-abrupt-qual",
+   "model": "glm-5.3-flash",
+   "output_digest": "sha256:0b4005ee05fadecb369a9c61c0f86ad36a34f818cc3b82c77ce9230522d7d3fc",
+   "published": true,
+   "task_id": "stage64-abrupt-001",
+   "validation_status": "validated",
+   "worker_id": "W-61"
+  }
+ ],
+ "untouched": [
+  "Batch A acceptance decisions (still 10/620 accepted)",
+  "INF-149 distributed multi-host leasing",
+  "functional Aetherius OS ISA v2 integration",
+  "ERG/POLSIA repo already carries identity docs at canonical jayprophit/Ergynth"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 91,
+ "date": "2026-12-27T16:02:00Z",
+ "baseline_commit": "803a991b58bb2f1d90b30d9a6094238eeb244263a57d11c4f8862df1c22874ff",
+ "implementation_commit": "89d6abad3cdc49506798b5a518a68c2e8226dad55de11bb0c52187bc6791742c",
+ "status": "S91-F001/F002/F003 adapter concurrency, recovery and attribution findings remediated and validated; acceptance unchanged 46/620; JEPA and live inference not implemented",
+ "remediation": {
+  "S91_F001_overlapping_workers": {
+   "status": "FIXED_AND_TESTED",
+   "changes": [
+    "Removed temporary process-global replacement/restoration of server.ai_runtime.chat during each operation",
+    "Installed one persistent context-aware dispatcher per runtime module using contextvars.ContextVar; each thread/task operation has isolated _ProviderContext and OperationMeter",
+    "Provider calls route strictly to active context's meter for that exact ai_runtime module; no nested/double counting across overlapping operations",
+    "Tests run 2 and 10 concurrent workers with barrier-synchronized provider calls: total recorded equals actual (200 and 1000 tokens respectively), reserved 0",
+    "Mixed concurrent success/failure test confirms successful usage 100 recorded, failed provider call 0, no budget overrun; cancellation/failure paths release or settle correctly"
+   ]
+  },
+  "S91_F002_uncertain_recovery": {
+   "status": "FIXED_AND_TESTED",
+   "changes": [
+    "Child call lifecycle states: RESERVED, DISPATCHING, DISPATCHED, RESPONSE_RECEIVED, SETTLED, FAILED_BEFORE_DISPATCH, FAILED_AFTER_DISPATCH, UNKNOWN_USAGE, OVERRUN, RECOVERED",
+    "Dispatch state persisted before external provider invocation; response state persisted before settlement",
+    "Parent operations now carry worker_id, lease_expires_at and heartbeat_at; heartbeat operation extends active lease; recovery selects only expired/abandoned parents, not active lease holders",
+    "Never-dispatched child reservations are released with disposition never_dispatched_released",
+    "Dispatched/response-received/uncertain children are conservatively charged their full reserved limit with disposition conservative_charge_uncertain_dispatch",
+    "Recovery idempotently settles parent and child records; repeated recovery returns no operations and does not double charge",
+    "Test reproduces parent 1000 with dispatched child 800: recovered consumption 800, remaining accounts for 800 plus separate live reservation; active worker with valid lease is not prematurely recovered; never-dispatched child releases to zero"
+   ]
+  },
+  "S91_F003_stage_attribution": {
+   "status": "FIXED_AND_TESTED",
+   "changes": [
+    "Authoritative accounting stage comes from explicit pipeline stage_plan sequence passed per operation (default architecture/backend/tests/frontend for fullstack pipeline)",
+    "Each child record stores stage and stage_source (explicit_stage_plan or labeled prompt_heuristic_compatibility_fallback)",
+    "Backend prompt containing architecture wording is attributed to backend by explicit plan, not prompt keyword",
+    "Heuristic remains only as clearly labelled compatibility fallback after stage plan is exhausted"
+   ]
+  }
+ },
+ "testing": {
+  "local_adapter_tests": "14/14 passed (4 new Stage 91 concurrency/recovery/attribution tests plus updated Stage 90/89 tests)",
+  "validate_run_id": 52133583587,
+  "validate_conclusion": "success",
+  "fixture_limitation": "Stage 91 tests use controlled local provider fixtures/stub modules and SQLite; no genuine provider inference or actual Ergynth DB v20 qualification claimed"
+ },
+ "acceptance": {"accepted": 46, "total": 620, "percent": 7.42, "delta_this_stage": 0, "awaiting_review": 1, "awaiting_review_ids": ["INF-027"]},
+ "not_completed": [
+  "Live Ergynth Batch 6 database/tenant/provider integration and genuine inference not executed",
+  "Remaining adapter operations, AI teams, development graph not implemented",
+  "Genuine AI feature modifications not implemented",
+  "Batch-6 acceptance not advanced; 16 more legitimate acceptances needed for 62/620",
+  "Repository absorption/retirement, Hive Mind adapters, native clients, kernel/AUDF, Genesis, MAT, Agent-Bridge not advanced",
+  "JEPA/world-model research proposal in owner message not implemented; requires separate Genesis R&D workstream with code/tests/qualification evidence"
+ ],
+ "additional_expenditure_gbp": 0
+}

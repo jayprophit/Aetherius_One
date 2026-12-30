@@ -1,0 +1,28 @@
+{
+  "schema": "aetherius.requirement-criteria-proposals/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "requirements": [
+    {
+      "requirement_id": "INF-121",
+      "criteria": [
+        "Configured local policy snapshot and digest binding, typed nonnegative counters, shared session and aggregate limits, wall-time expiry, pending estimates, scoped reservation/settlement and actual overrun accounting.",
+        "Bind policy activation/revocation to an authenticated owner approval, qualify full limits at actual dispatch and independently reproduce evidence; retain proposed policy status."
+      ]
+    },
+    {
+      "requirement_id": "INF-146",
+      "criteria": [
+        "Local delegated worker job lifecycle and restart/orphan/accounting fixtures; not independent multi-provider lifecycle, real remote workers or platform-wide management.",
+        "Qualify identity-bound lifecycle from registration through retirement on actual independent worker hosts, including recovery and revocation."
+      ]
+    },
+    {
+      "requirement_id": "INF-150",
+      "criteria": [
+        "Local lease heartbeat extension and stale worker exclusion fixtures; not fleet liveness monitoring or remote heartbeat transport.",
+        "Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices."
+      ]
+    }
+  ],
+  "note": "Scoped fixture evidence only; owner policy activation, independent review and operational qualification not established."
+}

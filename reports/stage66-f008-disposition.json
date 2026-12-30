@@ -1,0 +1,99 @@
+{
+ "confidence": "qualified_by_deterministic_tests_and_live_provider_evidence",
+ "evidence_digests": {
+  "harness/production_worker.py": "sha256:5ca72dedec05d4d6c0615f60ebc6fd8a2961f74f98025ca5c0c2b40e9dc1321b",
+  "harness/worker_results.py": "sha256:5ef9e205dc00c85d744536974721327857517103cb5aa52a3e6d3f16b360eac8",
+  "reports/stage63-live-production-worker-qualification.json": "sha256:94ecae22bdfcd0bfc1c7b714226059226a117f2d927370655a6a9887d371a5c6",
+  "reports/stage64-glm-routing-and-abrupt-recovery.json": "sha256:657d13725d968d8d69b4f53757fa7347edff021a7faa5bbfc8565e5df3ee3b33",
+  "reports/stage65-live-implementation-and-delegation.json": "sha256:c29d06f5bc7bef3038357466404fac00ee98e95406ea135fbb9f40249e5069fa"
+ },
+ "finding": "S60-F008",
+ "generated_at": "2026-12-26T23:51:55Z",
+ "requirements_checked": [
+  {
+   "criterion": "mandatory immediate persistence via go_task_save before summaries",
+   "evidence": [
+    "harness/production_worker.py execute_worker_task calls wr.go_task_save before return",
+    "harness/tests/test_stage63_live_workers.py test_persistence_is_mandatory_before_summary",
+    "harness/tests/test_stage63_live_workers.py test_interrupted_session_recovery_from_fresh_store_instance"
+   ],
+   "status": "pass"
+  },
+  {
+   "criterion": "atomic durable writes and restricted raw storage",
+   "evidence": [
+    "harness/worker_results.py _atomic_write fsync+rename; raw/records 0700 dirs/0600 files",
+    "reports/stage63-live-production-worker-qualification.json store_permission_check"
+   ],
+   "status": "pass"
+  },
+  {
+   "criterion": "response sanitisation: credentials/authorization/private reasoning removed",
+   "evidence": [
+    "harness/worker_results.py sanitise DROP_KEYS/secret patterns",
+    "test_stage63_live_workers.py test_secrets_and_private_reasoning_are_never_persisted",
+    "test_stage63_live_workers.py test_live_transport_result_is_validated_persisted_and_sanitised"
+   ],
+   "status": "pass"
+  },
+  {
+   "criterion": "invalid outputs rejected/withheld",
+   "evidence": [
+    "harness/production_worker.py validate_response",
+    "test_stage63_live_workers.py test_invalid_provider_outputs_are_persisted_but_not_published",
+    "live batches stage63-live-001/002/003 rejected 7/12 outputs withheld"
+   ],
+   "status": "pass"
+  },
+  {
+   "criterion": "idempotent retries, duplicate detection, digest verification",
+   "evidence": [
+    "worker_results.go_task_save duplicate/conflict checks; raw sha256 verification",
+    "test_stage63_live_workers.py test_idempotent_retry_and_conflict_detection; test_output_digest_verification_and_tamper_detection"
+   ],
+   "status": "pass"
+  },
+  {
+   "criterion": "fresh-process recovery incl abrupt process termination",
+   "evidence": [
+    "test_stage63_live_workers.py test_interrupted_production_worker_recovered_fresh_store",
+    "tools/production_worker.py abrupt-save-response os._exit(23)",
+    "reports/stage64-glm-routing-and-abrupt-recovery.json stage64-abrupt-001 recovered validated/published"
+   ],
+   "status": "pass"
+  },
+  {
+   "criterion": "controlled publication only; untrusted model output marked",
+   "evidence": [
+    "worker_results.public_view withheld_reason validated-only deliverable",
+    "production_worker deliverable untrusted_model_output=True",
+    "independent_review_required/auto_merge false"
+   ],
+   "status": "pass"
+  },
+  {
+   "criterion": "live provider activation via OpenCode Go with qualifying output",
+   "evidence": [
+    "stage64-glm-001 4/4 validated GLM 5.3 Flash",
+    "stage64 abrupt exit recovery",
+    "stage65 live closed-loop implementation + review branch",
+    "reports/stage64-glm-routing-and-abrupt-recovery.json",
+    "reports/stage65-live-implementation-and-delegation.json"
+   ],
+   "status": "pass"
+  }
+ ],
+ "residual_limitations": [
+  "No OS/container/network namespace isolation on iOS for untrusted test code; remote isolated execution recommended for untrusted generated tests.",
+  "This is owner-delegated automated review, not independent human review."
+ ],
+ "reviewer": {
+  "human": false,
+  "identity": "pi-stage66-f008-review",
+  "independence_statement": "Evidence-based separate disposition pass over Stage 62-65 artifacts and tests; same AI family, not human.",
+  "kind": "automated-agent-reviewer"
+ },
+ "schema": "aetherius.finding-disposition/v1",
+ "title": "Unsanitised/durable worker response handling",
+ "verdict": "resolved"
+}

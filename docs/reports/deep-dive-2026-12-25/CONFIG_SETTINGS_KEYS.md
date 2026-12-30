@@ -1,0 +1,505 @@
+# CONFIG / SETTINGS / POLICY / SCHEMA KEY INDEX
+
+Static extraction of top-level and selected second-level keys from config-like JSON/YAML files present in retained local snapshots. Path-only canonical files are in EVERYTHING_CATALOG.md and FULL_FILE_INDEX.md.
+
+
+## Aetherius-OS — 261 config-like files with parsable keys
+
+- `.acceptance-state/acceptance-gates.json`: `id`, `kind`, `schemaVersion`, `recordVersion`, `createdAt`, `updatedAt`, `owner`, `provenance`, `sensitivity`, `integrity`, `payload`, `causedBy`
+- `.github/workflows/map-and-test-estate.yml`: `name`, `on`, `permissions`, `jobs`
+- `acceptance/G01-registry.json`: `gateId`, `commit`, `evaluatedAt`, `artifacts`, `criteria`, `note`
+- `apps/Athena/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/Decentralized Messaging App/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/LedgerLands/apps/api/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`, `dependencies`, `devDependencies`
+- `apps/LedgerLands/apps/api/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/apps/web/package.json`: `name`, `version`, `private`, `type`, `scripts`, `dependencies`, `devDependencies`
+- `apps/LedgerLands/apps/web/tsconfig.app.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/apps/web/tsconfig.json`: `files`, `references`
+- `apps/LedgerLands/apps/web/tsconfig.node.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/docker-compose.yml`: `services`, `volumes`
+- `apps/LedgerLands/integrations/aetherius/app.manifest.json`: `id`, `name`, `version`, `description`, `publisher`, `entrypoint`, `healthEndpoint`, `capabilities`, `requiredPermissions`, `optionalPermissions`, `supportedPlatforms`, `integrationEndpoints`, `category`, `realValueFeaturesEnabled`
+- `apps/LedgerLands/package.json`: `name`, `version`, `private`, `description`, `license`, `type`, `workspaces`, `scripts`, `devDependencies`
+- `apps/LedgerLands/packages/aetherius-sdk/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`
+- `apps/LedgerLands/packages/aetherius-sdk/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/auth/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`
+- `apps/LedgerLands/packages/auth/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/blockchain/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`
+- `apps/LedgerLands/packages/blockchain/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/game-ai/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `apps/LedgerLands/packages/game-ai/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/game-engine/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `apps/LedgerLands/packages/game-engine/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/ledger/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `apps/LedgerLands/packages/ledger/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/marketplace/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `apps/LedgerLands/packages/marketplace/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/match-store/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `apps/LedgerLands/packages/match-store/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/matchmaking/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`
+- `apps/LedgerLands/packages/matchmaking/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/ranked/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`, `dependencies`
+- `apps/LedgerLands/packages/ranked/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/shared-types/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`
+- `apps/LedgerLands/packages/shared-types/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/packages/tournaments/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `apps/LedgerLands/packages/tournaments/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/LedgerLands/tsconfig.base.json`: `[parse error JSONDecodeError]`
+- `apps/accessibility/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-access/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-accessible/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-accounts/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-analytics/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-api-lab/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-app-suite/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-archive/package.json`: `name`, `private`, `version`, `type`, `description`, `main`, `scripts`
+- `apps/aetherius-athena-athletics/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-athena-health/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-backup/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-bio-lab/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-broadcast/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-browser/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-business/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-calculator/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-calendar/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-camera/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-campaigns/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-canvas/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-clipboard/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-clock/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-cloud/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-commerce/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-community/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-companion/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-compute-notebook/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-compute/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-contacts/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-course-author/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-crm/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-crossplatform/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-data-flows/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-database/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-design/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-desktop/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-devices/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-diagnostics/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-diskUtility/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-documents/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-drive/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-earth-lab/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-editor/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-energy/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-engine/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-engineering-studio/package.json`: `name`, `version`, `private`, `type`, `dependencies`, `devDependencies`, `scripts`
+- `apps/aetherius-engineering-studio/tsconfig.app.json`: `compilerOptions`, `include`, `exclude`
+- `apps/aetherius-engineering-studio/tsconfig.json`: `compilerOptions`, `include`, `exclude`
+- `apps/aetherius-engineering-studio/tsconfig.node.json`: `compilerOptions`, `include`, `exclude`
+- `apps/aetherius-engineering/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-events/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-family/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-files/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-finance/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-focus/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-food-wiki/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-football-card-game/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-forms/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-games/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-guide/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-health-library/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-health/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-ide/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-industrial/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-innovation/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-input/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-jobs/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-knowledge/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-language/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-layout/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-learning/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-ledgerlands/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-legal/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-mail/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-maps/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-mediaPlayer/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-medical-research/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-meet/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-messages/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-ml-ops/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-model-lab/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-monitor/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-music/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-nearby/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-network/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-news/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-node-graph/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-notes/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-operations/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-pdf/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-people/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-photos/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-pipelines/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-preview/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-print/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-property/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-reader/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-recorder/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-reminders/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-remote/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-renderer/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-research/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-safety/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-scan/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-scientific-visuals/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-screenshot/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-search/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-security/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-service/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-settings/build.yaml`: `schema_version`, `project`, `toolchain`, `commands`, `dependencies`, `status`, `known_issues`
+- `apps/aetherius-settings/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-sheets/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-slides/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-source/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-spatial/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-store/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-sync/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-taskManager/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-tasks/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-terminal/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-textEditor/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-travel/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/aetherius-updates/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-vault/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-video/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-virtual-stage/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-vpn/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-wallet/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-wear/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-weather/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/aetherius-writer/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`
+- `apps/app-kit/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/app-launcher/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/backup-restore/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/font-viewer/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/football-card-game/.vscode/settings.json`: `deepscan.enable`
+- `apps/football-card-game/other main files/tsconfig.json`: `compilerOptions`, `include`
+- `apps/football-card-game/package.json`: `name`, `version`, `license`, `description`, `main`, `scripts`, `dependencies`, `devDependencies`, `browserslist`
+- `apps/football-card-game/public/manifest.json`: `short_name`, `name`, `icons`, `start_url`, `display`, `theme_color`, `background_color`, `orientation`, `description`
+- `apps/football-card-game/src/.vscode/settings.json`: `deepscan.enable`, `dev.containers`, `docker.commands`, `dotenv.enableAutocloak`, `dotenv.files`, `files.associations`, `terminal.integrated.profiles.linux`, `terminal.integrated.profiles.windows`, `terminal.integrated.profiles.osx`
+- `apps/football-card-game/tsconfig.json`: `compilerOptions`, `include`, `exclude`
+- `apps/help-support/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/on-screen-keyboard/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/openclaw-models/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/print-manager/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/quantum-ai-assistant/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/screen-recorder/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/security-center/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/sovereign-financial-os/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/tsconfig.json`: `extends`, `compilerOptions`, `include`, `exclude`
+- `apps/update-manager/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `apps/voice-assistant/package.json`: `name`, `private`, `version`, `type`, `description`, `scripts`
+- `deploy/selfhost/docker-compose.yml`: `name`, `services`, `volumes`
+- `kernel/compute/manifest.json`: `schema_version`, `name`, `version`, `status`, `status_reason`, `backends`, `provenance`, `claims`
+- `kernel/compute/pyproject.toml`: 
+- `lab/model-dev/schema.json`: `schema_version`, `created`, `experiments`, `datasets`, `adapters`, `merges`, `notebooks`
+- `migrations/consolidated/football-card-game/.vscode/settings.json`: `deepscan.enable`
+- `migrations/consolidated/football-card-game/other main files/tsconfig.json`: `compilerOptions`, `include`
+- `migrations/consolidated/football-card-game/package.json`: `name`, `version`, `license`, `description`, `main`, `scripts`, `dependencies`, `devDependencies`, `browserslist`
+- `migrations/consolidated/football-card-game/public/manifest.json`: `short_name`, `name`, `icons`, `start_url`, `display`, `theme_color`, `background_color`, `orientation`, `description`
+- `migrations/consolidated/football-card-game/src/.vscode/settings.json`: `deepscan.enable`, `dev.containers`, `docker.commands`, `dotenv.enableAutocloak`, `dotenv.files`, `files.associations`, `terminal.integrated.profiles.linux`, `terminal.integrated.profiles.windows`, `terminal.integrated.profiles.osx`
+- `migrations/consolidated/football-card-game/tsconfig.json`: `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/apps/api/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`, `dependencies`, `devDependencies`
+- `migrations/consolidated/ledgerlands/apps/api/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/apps/web/package.json`: `name`, `version`, `private`, `type`, `scripts`, `dependencies`, `devDependencies`
+- `migrations/consolidated/ledgerlands/apps/web/tsconfig.app.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/apps/web/tsconfig.json`: `files`, `references`
+- `migrations/consolidated/ledgerlands/apps/web/tsconfig.node.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/docker-compose.yml`: `services`, `volumes`
+- `migrations/consolidated/ledgerlands/integrations/aetherius/app.manifest.json`: `id`, `name`, `version`, `description`, `publisher`, `entrypoint`, `healthEndpoint`, `capabilities`, `requiredPermissions`, `optionalPermissions`, `supportedPlatforms`, `integrationEndpoints`, `category`, `realValueFeaturesEnabled`
+- `migrations/consolidated/ledgerlands/package.json`: `name`, `version`, `private`, `description`, `license`, `type`, `workspaces`, `scripts`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/aetherius-sdk/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`
+- `migrations/consolidated/ledgerlands/packages/aetherius-sdk/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/auth/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/auth/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/blockchain/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/blockchain/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/game-ai/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/game-ai/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/game-engine/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/game-engine/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/ledger/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/ledger/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/marketplace/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/marketplace/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/match-store/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/match-store/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/matchmaking/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/matchmaking/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/ranked/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`, `dependencies`
+- `migrations/consolidated/ledgerlands/packages/ranked/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/shared-types/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`
+- `migrations/consolidated/ledgerlands/packages/shared-types/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/packages/tournaments/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `migrations/consolidated/ledgerlands/packages/tournaments/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `migrations/consolidated/ledgerlands/tsconfig.base.json`: `[parse error JSONDecodeError]`
+- `migrations/consolidation-2026-12-25/MANIFEST.json`: `schema`, `consolidated_at`, `destination_repository`, `destination_base_revision`, `migrations`
+- `migrations/retirement/backups/large/MANIFEST.json`: `chunk_bytes`, `generated_at`, `items`, `schema`
+- `models/content-addressed/registry.json`: `schema_version`, `models`, `checked_at`, `source`
+- `native/Cargo.toml`: 
+- `native/aether-boot-logic/Cargo.toml`: 
+- `native/aether-boot/Cargo.toml`: 
+- `native/kernel/Makefile`: `INCLUDE`, `CFLAGS`, `HOST_CFLAGS`, `FREESTANDING_WARN`, `all`, `HOST_SRC`, `HOST_OBJ`, `HOST_BIN`, `test`, `UEFI_CFLAGS`, `UEFI_LDFLAGS`, `UEFI_SRC`, `UEFI_OBJ`, `UEFI_ASM`, `UEFI_BIN`, `uefi`, `check`, `clean`
+- `orchestration/agents.manifest.json`: `schema_version`, `generated`, `policy`, `transport`, `agents`, `gui_only`, `free_model_pool`
+- `orchestration/app-automation/registry.json`: `schema_version`, `generated_at`, `policy`, `start_menu_roots`, `count`, `apps`
+- `orchestration/free-compute/registry.json`: `schema_version`, `catalog`, `generated_at`, `notes`, `providers`
+- `orchestration/hardware/schema.json`: `schema_version`, `created`, `host`, `benchmark_targets`, `verified`
+- `orchestration/supervisor/registry.json`: `schema_version`, `updated`, `policy`, `supervisor_candidates`, `worker_switch`, `handoff_checklist`
+- `package.json`: `name`, `private`, `version`, `license`, `type`, `engines`, `scripts`, `dependencies`, `devDependencies`
+- `packaging/vm/docker-compose.yml`: `services`
+- `registry/cloud/models.json`: `schema_version`, `created`, `models`, `providers`, `content_addressed`, `sbom`, `license_tracking`
+- `registry/depgraph.json`: `schema_version`, `generated_by`, `date`, `provenance`, `nodes`, `edges`
+- `registry/estate-services.json`: `schema_version`, `generated`, `policy`, `services`, `plugins`, `protocols`
+- `registry/programme.json`: `schema_version`, `generated_by`, `date`, `provenance`, `projects`, `phases`, `placements`, `blockers`, `debt`
+- `registry/reference-capabilities.json`: `schema_version`, `generated_by`, `audit_date`, `provenance`, `capabilities`
+- `registry/reference-systems.json`: `schema_version`, `generated_by`, `audit_date`, `provenance`, `systems`
+- `registry/research.json`: `description`, `experiments`, `version`
+- `research/build81/slicer/cura_settings.json`: `Number of Extruders That Are Enabled`, `Enable Nozzle Temperature Control`, `Firmware Retraction`, `Gantry Height`, `Reset flow duration`, `Outer Wall Line Width`, `Inner Wall(s) Line Width`, `Top/Bottom Line Width`, `Infill Line Width`, `Skirt/Brim Line Width`, `Support Line Width`, `Support Roof Line Width`, `Support Floor Line Width`, `Prime Tower Line Width`, `Outer Wall Extruder`, `Inner Wall Extruder`, `Wall Line Count`, `Wall Transition Length`, `Wall Transitioning Filter Distance`, `Wall Transitioning Filter Margin`, `Outer Wall Wipe Distance`, `Outer Wall Inset`, `Initial Layer Wall Ordering`, `Minimum Even Wall Line Width`, `Minimum Odd Wall Line Width`, `Minimum Feature Size`, `Minimum Thin Wall Line Width`, `Initial Layer Horizontal Expansion`, `Z Seam X`, `Z Seam Y`, `Top Surface Skin Extruder`, `Top Surface Skin Line Width`, `Top Surface Skin Pattern`, `Monotonic Top Surface Order`, `Top Surface Skin Line Directions`, `Top Surface Expansion`, `Bottom Surface Skin Extruder`, `Bottom Surface Skin Line Width`, `Bottom Surface Skin Pattern`, `Monotonic Bottom Surface Order`, `Bottom Surface Skin Line Directions`, `Top Layers`, `Bottom Layers`, `Initial Bottom Layers`, `Bottom Pattern Initial Layer`, `Small Top/Bottom Width`, `Small Top/Bottom On Surface`, `Extra Skin Wall Count`, `Ironing Inset`, `Ironing Speed`, `Ironing Acceleration`, `Ironing Jerk`, `Skin Overlap`, `Top Skin Removal Width`, `Bottom Skin Removal Width`, `Top Skin Expand Distance`, `Bottom Skin Expand Distance`, `Minimum Skin Width for Expansion`, `Infill Line Distance`, `Infill Pattern`, `Connect Infill Lines`, `Connect Infill Polygons`, `Infill Line Directions`, `Cubic Subdivision Shell`, `Infill Overlap`, `Infill Wipe Distance`, `Infill Layer Thickness`, `Infill Skin Support`, `Skin Support Speed`, `Skin Support Flow`, `Skin Support Density`, `Skin Support Fan Speed`, `Interlace Skin Support Lines`, `Lightning Infill Overhang Angle`, `Lightning Infill Prune Angle`, `Lightning Infill Straightening Angle`, `Infill Start Move Inwards Length`, `Infill End Move Inwards Length`, `Printing Temperature`, `Printing Temperature Initial Layer`
+- `research/rea/test-app/package.json`: `name`, `productName`, `version`, `manifestVersion`, `main`, `scripts`, `keywords`, `repository`, `license`, `dependencies`, `devDependencies`
+- `src-tauri/Cargo.toml`: 
+- `src/programme/requirements.json`: `schema_version`, `generated_by`, `date`, `provenance`, `requirements`
+- `tsconfig.json`: `compilerOptions`, `include`, `exclude`
+
+## Aetherius_One — 60 config-like files with parsable keys
+
+- `ide/references/vibe-prototype/aetherius-ide/package.json`: `name`, `private`, `version`, `type`, `scripts`, `dependencies`, `devDependencies`
+- `ide/references/vibe-prototype/aetherius-ide/tsconfig.json`: `compilerOptions`
+- `ide/workspace/app/package.json`: `name`, `private`, `version`, `license`, `type`, `scripts`, `dependencies`, `devDependencies`, `engines`
+- `ide/workspace/app/tsconfig.json`: `compilerOptions`, `include`
+- `migrations/consolidated/hive-mind-rea-template/SOURCE_MANIFEST.json`: `schema`, `source_repository`, `source_revision`, `source_default_branch`, `original_archive_sha256`, `sanitized_archive_sha256`, `sanitized_archive_bytes`, `file_count`, `files`, `sanitization`, `integrates_into`, `license`, `original_repository_preserved`
+- `migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json`: `schema`, `source_repository`, `source_revision`, `source_default_branch`, `archive_sha256`, `archive_bytes`, `archive_chunks`, `file_count`, `files`, `metadata`, `integration_status`, `license`, `retirement_status`, `note`
+- `migrations/consolidated/pi-agent/SOURCE_MANIFEST.json`: `schema`, `source_repository`, `source_revision`, `archive_file`, `archive_sha256`, `archive_bytes`, `file_count`, `files`, `integration_status`, `history_backup_status`, `retirement_status`, `license`
+- `programme/GATE_MEASUREMENT_SPEC.json`: `gates`, `generated_at`, `note`, `schema`
+- `programme/TASKS.json`: `counts`, `generated_at`, `note`, `schema`, `source_revision`, `tasks`
+- `programme/TASK_EXECUTION_CHECKPOINT.json`: `completed`, `completed_count`, `generated_at`, `journal_all_digests_verified`, `journal_events`, `lifecycle`, `mechanism`, `note`, `schema`, `state_revision`, `worker`
+- `programme/control-state/evidence/TASK-AB-001.json`: `executed_at`, `executed_by`, `independent_verification`, `proof`, `schema`, `task_id`
+- `programme/control-state/evidence/TASK-ENV-MACOS.json`: `executed_at`, `executed_by`, `independent_verification`, `proof`, `schema`, `task_id`
+- `programme/control-state/evidence/TASK-ENV-QEMU.json`: `executed_at`, `executed_by`, `independent_verification`, `proof`, `schema`, `task_id`
+- `programme/control-state/evidence/TASK-ENV-WINDOWS.json`: `executed_at`, `executed_by`, `independent_verification`, `proof`, `schema`, `task_id`
+- `programme/control-state/evidence/TASK-OS-BRIDGE-001.json`: `executed_at`, `executed_by`, `independent_verification`, `proof`, `schema`, `task_id`
+- `programme/control-state/evidence/TASK-OS-BRIDGE-002.json`: `executed_at`, `executed_by`, `proof`, `schema`, `task_id`
+- `programme/control-state/evidence/TASK-OS-BRIDGE-003.json`: `executed_at`, `executed_by`, `proof`, `schema`, `task_id`
+- `programme/control-state/evidence/TASK-SYNC-001.json`: `executed_at`, `executed_by`, `independent_verification`, `proof`, `schema`, `task_id`
+- `programme/control-state/evidence/TASK-SYNC-003.json`: `executed_at`, `executed_by`, `independent_verification`, `proof`, `schema`, `task_id`
+- `programme/control-state/evidence/TASK-SYNC-004.json`: `executed_at`, `executed_by`, `independent_verification`, `proof`, `schema`, `task_id`
+- `programme/control-state/programme-control.json`: `blockers`, `leases`, `revision`, `schema`, `tasks`, `updated_at`
+- `programme/policies/POL-RESOURCE-0001.json`: `additional_expenditure_limit_gbp`, `approval_required_fields`, `authorised_by`, `authorised_resources`, `date`, `monitoring`, `not_authorised`, `policy_id`, `principles`, `qualification_before_expenditure`, `review`, `schema`, `status`, `title`
+- `programme/policies/POL-SCOPE-0001.json`: `dispositions`, `policy_id`, `schema`, `scope_items_ref`, `source`, `status`, `title`, `owner_authorisation`
+- `programme/reconciliation/OWNER_AUTHORIZATIONS.json`: `authorisations`, `canonical_merge_authorization`, `categories`, `generated_at`, `note`, `owner_actions_pending`, `resource_policy`, `schema`, `scope_policy`
+- `programme/reconciliation/PROGRAMME_STATE.json`: `audf_round3`, `blockers`, `canonical_projects`, `contradictions_resolved`, `generated_at`, `knowledge_reconciliation`, `metrics`, `next_executable_packages`, `programme_control`, `requirement_recovery`, `requirement_universes`, `schema`, `stage`, `stage25`, `stage27`, `stage28`, `stage29`, `stage30`, `stage32`, `stage33`, `stage34`, `stage35`, `sync_findings`
+- `programme/reconciliation/SCOPE-REC-001-STATUS.json`: `attachment_found_in_this_session`, `blocker_id`, `closure_criteria`, `generated_at`, `item`, `known_sha256`, `known_size`, `note`, `schema`, `search_performed`, `sections`, `status`
+- `programme/reconciliation/SESSION_KNOWLEDGE_MANIFEST.json`: `artifacts`, `generated_at`, `note`, `schema`
+- `programme/recovered/ABSORBED_CHATS_REGISTRY.27053.json`: `registry`, `version`, `updated`, `canonical_repo`, `canonical_dir`, `conventions`, `entries`, `mapping_matrix`, `repos`
+- `programme/registries/AOS_CAPABILITIES.38848.json`: `schema`, `count`, `source`, `source_doc_id`, `method`, `blocks`
+- `programme/registries/COMPLETION_GATES.29745.json`: `schema`, `date`, `source`, `note`, `gates`
+- `programme/registries/GAP_REGISTER.29745.json`: `schema`, `updated`, `gaps`
+- `programme/registries/NAME_CROSSWALK_CAP_GMR_INF.json`: `schema`, `date`, `method`, `counts`, `links`
+- `programme/review-packages/INDEX.json`: `counts`, `decisions_recorded`, `generated_at`, `note`, `packages_file`, `packages_sha256`, `schema`, `verifier`
+- `programme/tracking/architecture-tree.json`: `schema`, `generated_at`, `gmr`, `aos_capabilities`
+- `programme/tracking/blockers-register.json`: `schema`, `generated_at`, `blockers`
+- `programme/tracking/completion-report.json`: `schema`, `generated_at`, `scope`, `primary_status_counts`, `primary_status_pct`, `completion_pct`, `dimension_measurements`, `evidence`, `gates`, `building_block_reported_status`, `changes_since_2026-12-25T0458Z`, `checkpoint`
+- `programme/tracking/coverage-report.json`: `schema`, `generated_at`, `discovery_coverage`, `requirements_coverage`, `architecture_coverage`, `test_coverage`, `integration_coverage`, `verification_coverage`, `extended_repo_inventory_2026_12_25`, `named_projects_inventoried`, `limitations`
+- `programme/tracking/evidence-index.json`: `schema`, `generated_at`, `items`
+- `programme/tracking/execution-queue.json`: `schema`, `generated_at`, `queue`
+- `programme/tracking/gap-register.json`: `schema`, `generated_at`, `count`, `gaps`
+- `programme/tracking/master-registry.yaml`: `schema`, `evidence_cutoff`, `scope`, `status_summary`, `gates`, `blockers`, `execution_queue`, `derived_reports`
+- `programme/tracking/repository-delta.json`: `schema`, `generated_at`, `repos`
+- `pyproject.toml`: 
+- `registry/CAPABILITIES.yaml`: `schema`, `owner`, `id_rules`, `capabilities`
+- `registry/COMPONENT_MAP.yaml`: `schema`, `updated`, `status`, `rules`, `owners`, `duplication_watch`
+- `registry/EXECUTION_ENVIRONMENTS.json`: `counts`, `environments`, `generated_at`, `lifecycle`, `schema`, `scope_note`, `stage`
+- `registry/INFRASTRUCTURE.yaml`: `schema`, `status`, `total_proposed_ids`, `verified_ids`, `owner_approval_required`, `requirements`
+- `registry/PATENTS.yaml`: `schema`, `status`, `filed`, `prior_art_searched`, `assessment`, `candidates`
+- `registry/PI_AGENT_BACKLOG.json`: `attribution`, `baseline_revision`, `generated_at`, `schema`, `tasks`
+- `registry/RECONCILIATION_JOURNAL.json`: `batch_results`, `cursor`, `mapped_count`, `note`, `schema`, `total_requirements`, `unmapped_count`, `updated_at`
+- `registry/REPOSITORY_RETIREMENTS.json`: `generated_at`, `independent_acceptance`, `live_repository_state`, `native_git_mirrors`, `repositories`, `schema`, `stage`, `stage30_note`, `status_definitions`, `summary`, `target_structure`
+- `registry/REQUIREMENT_CRITERIA.json`: `schema`, `status`, `source`, `note`, `requirements`
+- `registry/RESEARCH_CANDIDATES.json`: `schema`, `updated_at`, `subsystem`, `deduplication_note`, `candidates`, `subsystems`
+- `registry/RESOURCES.yaml`: `schema`, `status`, `automatic_installation`, `owner_policy_required`, `record_schema`, `assessment_rubric`, `acquisition_lifecycle`, `candidate_catalogue`, `initial_stack_for_ipad_android`, `platform_fullstack_catalogue`, `web_research_monetisation`
+- `registry/WORK_PACKAGES.json`: `schema`, `updated_at`, `source`, `deduplication_note`, `work_packages`
+- `reports/remote-isolation-requalification-package.json`: `allowed_operations`, `approval_id`, `cleanup`, `container_flags`, `expected_evidence`, `expected_workflow_blob`, `filesystem`, `max_cost_usd`, `max_runtime_seconds`, `network`, `note`, `owner_approval_required`, `package_digest`, `paid_fallback`, `proof_valid_until`, `purpose`, `qualification_proof`, `repository`, `schema`, `source_baseline`, `status`, `worker_identity`, `workflow`
+- `reports/requirement-elaborations.json`: `elaborations`, `schema`, `status`
+- `reports/standing-programme-policy.json`: `defaults`, `governance`, `limits`, `note`, `policy_digest`, `policy_id`, `providers`, `schema`, `scope`, `status`, `tools`, `verification`
+- `reports/standing-publication-policy-v2.json`: `owner_authority`, `policy_digest`, `policy_id`, `prohibited`, `protected_branches`, `repos`, `required_gates`, `routine_operations`, `schema`, `status`, `valid_from`, `valid_until`, `version`
+- `reports/standing-publication-policy.json`: `approval_gate`, `ci`, `owner_authority`, `policy_digest`, `policy_id`, `prohibited`, `protected_branches`, `repos`, `required_gates`, `routine_operations`, `schema`, `status`
+
+## Genesis — 16 config-like files with parsable keys
+
+- `configs/seed_120m.json`: `name`, `description`, `vocab_size`, `d_model`, `n_layers`, `n_heads`, `n_kv_heads`, `d_ff`, `max_seq_len`, `rope_theta`, `dropout`, `tie_embeddings`, `norm_eps`, `vision`
+- `configs/seed_30m.json`: `name`, `description`, `vocab_size`, `d_model`, `n_layers`, `n_heads`, `n_kv_heads`, `d_ff`, `max_seq_len`, `rope_theta`, `dropout`, `tie_embeddings`, `norm_eps`, `vision`
+- `configs/tiny.json`: `name`, `description`, `vocab_size`, `d_model`, `n_layers`, `n_heads`, `n_kv_heads`, `d_ff`, `max_seq_len`, `rope_theta`, `dropout`, `tie_embeddings`, `norm_eps`, `vision`
+- `migrations/consolidated/genesis-model/configs/seed_120m.json`: `name`, `description`, `vocab_size`, `d_model`, `n_layers`, `n_heads`, `n_kv_heads`, `d_ff`, `max_seq_len`, `rope_theta`, `dropout`, `tie_embeddings`, `norm_eps`, `vision`
+- `migrations/consolidated/genesis-model/configs/seed_30m.json`: `name`, `description`, `vocab_size`, `d_model`, `n_layers`, `n_heads`, `n_kv_heads`, `d_ff`, `max_seq_len`, `rope_theta`, `dropout`, `tie_embeddings`, `norm_eps`, `vision`
+- `migrations/consolidated/genesis-model/configs/tiny.json`: `name`, `description`, `vocab_size`, `d_model`, `n_layers`, `n_heads`, `n_kv_heads`, `d_ff`, `max_seq_len`, `rope_theta`, `dropout`, `tie_embeddings`, `norm_eps`, `vision`
+- `migrations/consolidated/genesis-model/pyproject.toml`: 
+- `migrations/consolidated/genesis-model/registry/models.json`: `schema_version`, `updated_at`, `policy`, `models`
+- `migrations/consolidated/hive-mind-rea-template/SOURCE_MANIFEST.json`: `schema`, `source_repository`, `source_revision`, `source_default_branch`, `original_archive_sha256`, `sanitized_archive_sha256`, `sanitized_archive_bytes`, `file_count`, `files`, `sanitization`, `integrates_into`, `license`, `original_repository_preserved`
+- `migrations/consolidation-2026-12-25/MANIFEST.json`: `schema`, `consolidated_at`, `destination_repository`, `destination_base_revision`, `migrations`, `restoration_test`
+- `pyproject.toml`: 
+- `registry/CROSS_REPO_POLICY_REFERENCE.json`: `schema`, `policy_id`, `authoritative_repository`, `authoritative_policy_path`, `authoritative_policy_revision`, `repository`, `responsibility`, `applicable_requirements`, `applicable_research_subsystems`, `dependencies`, `integration_status`, `implementation_status`, `propagation_status`
+- `registry/OWNER_SOURCE_POLICY_REFERENCE.json`: `schema`, `extension_id`, `repository`, `classification`, `development_priority`, `primary_development_target`, `github_metadata`, `authoritative_repository`, `authoritative_revision`, `status`
+- `registry/POL-SCOPE-0001.json`: `current_known_scope_gaps`, `dispositions`, `enforcement`, `policy_id`, `rule`, `schema`, `source`, `status`, `title`
+- `registry/SCOPE_REGISTER.json`: `generated_at`, `policy_id`, `recovery_blockers`, `schema`, `scope_items`
+- `registry/models.json`: `schema_version`, `updated_at`, `policy`, `models`
+
+## Agent-Bridge — 15 config-like files with parsable keys
+
+- `AETHERIUS_REPOSITORY_REGISTRY.json`: `[list len=245]`
+- `CORPUS_MANIFEST.json`: `schema`, `source_filename`, `note`, `CORPUS_STATISTICS`, `PLATFORM_BREAKDOWN`, `DOCUMENT_ANALYSIS_RECORD_SCHEMA`, `TERMINAL_STATUSES`, `DUPLICATE_DETECTION_SUMMARY`, `OWNER_STATEMENT_CLASSIFICATION`, `SUPERSESSION_ANALYSIS`, `CROSS_MODEL_COMPARISON`, `PROJECT_ROUTING`, `OUTPUT_FILES`, `HISTORICAL_RECOVERY_STATUS`, `PROVENANCE`
+- `REQUIREMENT_REGISTRY_v3.json`: `schema`, `source_filename`, `note`, `REQUIREMENT_REGISTRY_SCHEMA_V3`, `REQUIREMENT_STATISTICS`, `CAPABILITY_REGISTRY`, `RECONCILIATION_INTEGRATION`, `OUTPUT_FILE`
+- `SHARED_COMPONENT_REGISTRY.json`: `schema`, `source_filename`, `note`, `SHARED_COMPONENTS`, `TOTAL_SHARED_COMPONENTS`, `VERIFIED_SHARED_COUNT`, `ADDITIONAL_FOUNDATION_COUNT`, `CLASSIFICATION_SUMMARY`, `P1_FOUNDATION_REPOS`, `SHARED_COMPONENT_STATES`
+- `UNKNOWN_REQUIREMENT_RECONCILIATION.json`: `schema`, `source_filename`, `note`, `CLASSIFICATION_CATEGORIES`, `ROUTING_TARGETS`, `SHARED_COMPONENTS`, `UNKNOWN_REQUIREMENT_RECONCILIATION_SCHEMA`, `RECONCILIATION_STAGES`, `CONFIDENCE_THRESHOLDS`, `AUTO_CLASSIFICATION_KEYWORDS`, `RECONCILIATION_STATS`, `OUTPUT_FILES`, `NEXT_STEPS`, `INTEGRATION_POINTS`, `CURRENT_PHASE`
+- `bridge_config.json`: `_comment`, `config_schema`, `ollama_url`, `model`, `roles`, `preset`, `fallback`, `workspace`, `mode`, `approval`, `profile`, `owner_authorized`, `network_policy`, `review_authority`, `collision`, `prompt_profile`, `max_steps`, `max_revision_cycles`, `request_timeout_s`, `shell_timeout_s`, `shell_profile`, `non_interactive`, `dry_run`, `repeat_threshold`, `large_write_bytes`, `enable_reviewer`, `git`, `cache`, `logging`, `test_profile`, `context`, `runtime`
+- `config/bridge_config_v05.json`: `_comment`, `config_schema`, `ollama_url`, `model`, `roles`, `preset`, `fallback`, `workspace`, `mode`, `approval`, `collision`, `prompt_profile`, `max_steps`, `max_revision_cycles`, `request_timeout_s`, `shell_timeout_s`, `shell_profile`, `non_interactive`, `dry_run`, `repeat_threshold`, `large_write_bytes`, `enable_reviewer`, `git`, `cache`, `logging`, `test_profile`, `context`, `runtime`
+- `config/bridge_config_v06.json`: `_comment`, `config_schema`, `ollama_url`, `model`, `roles`, `preset`, `fallback`, `workspace`, `mode`, `approval`, `profile`, `owner_authorized`, `network_policy`, `review_authority`, `collision`, `prompt_profile`, `max_steps`, `max_revision_cycles`, `request_timeout_s`, `shell_timeout_s`, `shell_profile`, `non_interactive`, `dry_run`, `repeat_threshold`, `large_write_bytes`, `enable_reviewer`, `git`, `cache`, `logging`, `test_profile`, `context`, `runtime`
+- `migration/evidence/live_estate_raw.json`: `[list len=396]`
+- `migration/evidence/migration_manifest.json`: `manifest_type`, `generated_at`, `provenance_rule`, `counts`, `safe_to_delete`, `retained`
+- `migration/evidence/provenance_registry.json`: `schema_version`, `generated_at`, `record_count`, `records`
+- `pyproject.toml`: 
+- `reports/v0.8/DEPENDENCY_MANIFEST.json`: `manifest`, `interpreter`, `dependencies`, `os_prerequisites`, `service_prerequisites`, `sbom_status`
+- `reports/v0.8/V07_RELEASE_MANIFEST.json`: `release_version`, `freeze_timestamp`, `canonical_path`, `tests`, `tool_counts`, `total_registered_tools`, `registry_counts`, `versions`, `windows_acceptance`, `transports`, `security`, `protected_project_integrity`, `known_limitations`, `source_manifest`, `source_manifest_sha256`, `source_file_count`, `FREEZE_READY`
+- `reports/v0.8/V08_STATE_INTEGRITY_REPORT.json`: `atomic_write`, `checkpoints`, `crash_recovery`, `partial_writes`, `concurrent_writes`, `conflicts`, `rollback`, `limitations`, `status`
+
+## MAT — 10 config-like files with parsable keys
+
+- `book/manifest.json`: `title`, `chapters`
+- `book/scenes/be-shells-schematic.json`: `id`, `title`, `caption`, `units`, `atoms`, `bonds`, `cell`
+- `book/scenes/be8-cluster-schematic.json`: `id`, `title`, `caption`, `units`, `atoms`, `bonds`, `cell`
+- `book/scenes/gamma-b28-schematic.json`: `id`, `title`, `caption`, `units`, `atoms`, `bonds`, `cell`
+- `book/scenes/he4-nucleus-schematic.json`: `id`, `title`, `caption`, `units`, `atoms`, `bonds`, `cell`
+- `book/scenes/li-shells-schematic.json`: `id`, `title`, `caption`, `units`, `atoms`, `bonds`, `cell`
+- `book/scenes/li11-halo-schematic.json`: `id`, `title`, `caption`, `units`, `atoms`, `bonds`, `cell`
+- `package.json`: `name`, `version`, `private`, `license`, `description`, `type`, `scripts`, `devDependencies`
+- `studio/package.json`: `name`, `version`, `private`, `description`, `type`, `scripts`, `dependencies`, `devDependencies`
+- `studio/tsconfig.json`: `compilerOptions`, `include`
+
+## CryptoMonopoly — 0 config-like files with parsable keys
+
+
+## Genesis-Model — 5 config-like files with parsable keys
+
+- `configs/seed_120m.json`: `name`, `description`, `vocab_size`, `d_model`, `n_layers`, `n_heads`, `n_kv_heads`, `d_ff`, `max_seq_len`, `rope_theta`, `dropout`, `tie_embeddings`, `norm_eps`, `vision`
+- `configs/seed_30m.json`: `name`, `description`, `vocab_size`, `d_model`, `n_layers`, `n_heads`, `n_kv_heads`, `d_ff`, `max_seq_len`, `rope_theta`, `dropout`, `tie_embeddings`, `norm_eps`, `vision`
+- `configs/tiny.json`: `name`, `description`, `vocab_size`, `d_model`, `n_layers`, `n_heads`, `n_kv_heads`, `d_ff`, `max_seq_len`, `rope_theta`, `dropout`, `tie_embeddings`, `norm_eps`, `vision`
+- `pyproject.toml`: 
+- `registry/models.json`: `schema_version`, `updated_at`, `policy`, `models`
+
+## IDE-Workspace — 4 config-like files with parsable keys
+
+- `references/vibe-prototype/aetherius-ide/package.json`: `name`, `private`, `version`, `type`, `scripts`, `dependencies`, `devDependencies`
+- `references/vibe-prototype/aetherius-ide/tsconfig.json`: `compilerOptions`
+- `workspace/app/package.json`: `name`, `private`, `version`, `license`, `type`, `scripts`, `dependencies`, `devDependencies`, `engines`
+- `workspace/app/tsconfig.json`: `compilerOptions`, `include`
+
+## Pi-Agent — 21 config-like files with parsable keys
+
+- `pyproject.toml`: 
+- `registry/CAPABILITIES.yaml`: `schema`, `owner`, `id_rules`, `capabilities`
+- `registry/COMPONENT_MAP.yaml`: `schema`, `updated`, `status`, `rules`, `owners`, `duplication_watch`
+- `registry/INFRASTRUCTURE.yaml`: `schema`, `status`, `total_proposed_ids`, `verified_ids`, `owner_approval_required`, `requirements`
+- `registry/PATENTS.yaml`: `schema`, `status`, `filed`, `prior_art_searched`, `assessment`, `candidates`
+- `registry/PI_AGENT_BACKLOG.json`: `attribution`, `baseline_revision`, `generated_at`, `schema`, `tasks`
+- `registry/RECONCILIATION_JOURNAL.json`: `batch_results`, `cursor`, `mapped_count`, `note`, `schema`, `total_requirements`, `unmapped_count`, `updated_at`
+- `registry/REQUIREMENT_CRITERIA.json`: `schema`, `status`, `source`, `note`, `requirements`
+- `registry/RESEARCH_CANDIDATES.json`: `schema`, `updated_at`, `subsystem`, `deduplication_note`, `candidates`, `subsystems`
+- `registry/RESOURCES.yaml`: `schema`, `status`, `automatic_installation`, `owner_policy_required`, `record_schema`, `assessment_rubric`, `acquisition_lifecycle`, `candidate_catalogue`, `initial_stack_for_ipad_android`, `platform_fullstack_catalogue`, `web_research_monetisation`
+- `registry/WORK_PACKAGES.json`: `schema`, `updated_at`, `source`, `deduplication_note`, `work_packages`
+- `reports/remote-isolation-requalification-package.json`: `allowed_operations`, `approval_id`, `cleanup`, `container_flags`, `expected_evidence`, `expected_workflow_blob`, `filesystem`, `max_cost_usd`, `max_runtime_seconds`, `network`, `note`, `owner_approval_required`, `package_digest`, `paid_fallback`, `proof_valid_until`, `purpose`, `qualification_proof`, `repository`, `schema`, `source_baseline`, `status`, `worker_identity`, `workflow`
+- `reports/requirement-elaborations.json`: `elaborations`, `schema`, `status`
+- `reports/standing-programme-policy.json`: `defaults`, `governance`, `limits`, `note`, `policy_digest`, `policy_id`, `providers`, `schema`, `scope`, `status`, `tools`, `verification`
+- `reports/standing-publication-policy-v2.json`: `owner_authority`, `policy_digest`, `policy_id`, `prohibited`, `protected_branches`, `repos`, `required_gates`, `routine_operations`, `schema`, `status`, `valid_from`, `valid_until`, `version`
+- `reports/standing-publication-policy.json`: `approval_gate`, `ci`, `owner_authority`, `policy_digest`, `policy_id`, `prohibited`, `protected_branches`, `repos`, `required_gates`, `routine_operations`, `schema`, `status`
+- `verification/g19-logs/owner-source-policy-propagation/readback.json`: `generated_at`, `results`
+- `verification/g19-logs/wpkb-corrective/schema.json`: `errors`, `ok`
+- `verification/g19-logs/wpkb/schema.json`: `errors`, `ok`
+- `verification/migrations/2026-12-25/manifests/Aetherius-OS-MANIFEST.json`: `schema`, `consolidated_at`, `destination_repository`, `destination_base_revision`, `migrations`
+- `verification/migrations/2026-12-25/manifests/Genesis-MANIFEST.json`: `schema`, `consolidated_at`, `destination_repository`, `destination_base_revision`, `migrations`, `restoration_test`
+
+## LedgerLands — 34 config-like files with parsable keys
+
+- `apps/api/package.json`: `name`, `version`, `private`, `type`, `main`, `scripts`, `dependencies`, `devDependencies`
+- `apps/api/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `apps/web/package.json`: `name`, `version`, `private`, `type`, `scripts`, `dependencies`, `devDependencies`
+- `apps/web/tsconfig.app.json`: `extends`, `compilerOptions`, `include`
+- `apps/web/tsconfig.json`: `files`, `references`
+- `apps/web/tsconfig.node.json`: `extends`, `compilerOptions`, `include`
+- `docker-compose.yml`: `services`, `volumes`
+- `integrations/aetherius/app.manifest.json`: `id`, `name`, `version`, `description`, `publisher`, `entrypoint`, `healthEndpoint`, `capabilities`, `requiredPermissions`, `optionalPermissions`, `supportedPlatforms`, `integrationEndpoints`, `category`, `realValueFeaturesEnabled`
+- `package.json`: `name`, `version`, `private`, `description`, `license`, `type`, `workspaces`, `scripts`, `devDependencies`
+- `packages/aetherius-sdk/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`
+- `packages/aetherius-sdk/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/auth/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`
+- `packages/auth/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/blockchain/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`
+- `packages/blockchain/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/game-ai/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `packages/game-ai/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/game-engine/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `packages/game-engine/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/ledger/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `packages/ledger/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/marketplace/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `packages/marketplace/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/match-store/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `packages/match-store/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/matchmaking/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`
+- `packages/matchmaking/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/ranked/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `devDependencies`, `dependencies`
+- `packages/ranked/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/shared-types/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`
+- `packages/shared-types/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `packages/tournaments/package.json`: `name`, `version`, `private`, `type`, `main`, `types`, `scripts`, `dependencies`, `devDependencies`
+- `packages/tournaments/tsconfig.json`: `extends`, `compilerOptions`, `include`
+- `tsconfig.base.json`: `[parse error JSONDecodeError]`
+
+## football-card-game — 6 config-like files with parsable keys
+
+- `.vscode/settings.json`: `deepscan.enable`
+- `other main files/tsconfig.json`: `compilerOptions`, `include`
+- `package.json`: `name`, `version`, `license`, `description`, `main`, `scripts`, `dependencies`, `devDependencies`, `browserslist`
+- `public/manifest.json`: `short_name`, `name`, `icons`, `start_url`, `display`, `theme_color`, `background_color`, `orientation`, `description`
+- `src/.vscode/settings.json`: `deepscan.enable`, `dev.containers`, `docker.commands`, `dotenv.enableAutocloak`, `dotenv.files`, `files.associations`, `terminal.integrated.profiles.linux`, `terminal.integrated.profiles.windows`, `terminal.integrated.profiles.osx`
+- `tsconfig.json`: `compilerOptions`, `include`
+
+## Poietek — 0 config-like files with parsable keys
+
+
+## Universal-Bridge — 0 config-like files with parsable keys
+
+
+## hive-mind-rea-template — 27 config-like files with parsable keys
+
+- `docker/docker-compose.services.yml`: `services`, `volumes`
+- `graphify-out/.graphify_build_state.json`: `ambiguous_scale`, `code_only`, `epoch`, `excludes`, `follow_symlinks`, `full_clean`, `gitignore`, `graph_mtime_ns`, `graph_size`, `html_present`, `no_cluster`, `rcfile`, `scan_digest`, `scan_root`, `viz_node_limit`
+- `graphify-out/manifest.json`: `core/stack.yaml`, `data/build-facts.json`, `data/index.json`, `docker/docker-compose.services.yml`, `grafana/provisioning/dashboards/dashboards.yaml`, `grafana/provisioning/dashboards/work-matrix.json`, `grafana/provisioning/datasources/datasources.yaml`, `hermes/profiles/beam/config.yaml`, `hermes/profiles/coder/config.yaml`, `hermes/profiles/crouton-alpha/config.yaml`, `hermes/profiles/decider/config.yaml`, `hermes/profiles/deepseek-v41-flash/config.yaml`, `hermes/profiles/designer/config.yaml`, `hermes/profiles/finance/config.yaml`, `hermes/profiles/flint-40b/config.yaml`, `hermes/profiles/glm-53-flash/config.yaml`, `hermes/profiles/hr/config.yaml`, `hermes/profiles/iceman/config.yaml`, `hermes/profiles/inkling-2-small/config.yaml`, `hermes/profiles/longcat-2-5/config.yaml`, `hermes/profiles/marketer/config.yaml`, `hermes/profiles/mimo-v26-flash/config.yaml`, `hermes/profiles/nemotron-35-lightning/config.yaml`, `hermes/profiles/nemotron-35-super-vl/config.yaml`, `hermes/profiles/qa/config.yaml`, `hermes/profiles/researcher/config.yaml`, `hermes/profiles/reviewer/config.yaml`, `hermes/profiles/supervisor/config.yaml`, `hermes/profiles/windows/config.yaml`, `hermes/profiles/writer/config.yaml`, `mcp/opencode-mcp.example.json`, `samples/dashboard-evidence/surfaces.json`, `samples/ram-options.json`, `scripts/bootstrap.py`, `scripts/build_index.py`, `scripts/doctor.py`, `scripts/office.py`, `scripts/query.py`, `scripts/research.py`, `scripts/viz.py`, `tools/agent-preflight.ps1`, `tools/install_windows.ps1`, `tools/repair-windows-admin.ps1`, `tools/trim-services.ps1`, `tools/wire-craft-anything.ps1`, `scripts/sync_second_brain.py`, `AGENTS.md`, `README.md`, `data/README.md`, `docs/AGENT-ACTIONS.md`, `docs/CLAUDE-CODE-DEEP-DIVE.md`, `docs/GAP-ANALYSIS.md`, `docs/INSTALL_WINDOWS.md`, `docs/INTEGRATIONS.md`, `docs/MCP-WIRING.md`, `docs/PIPELINE.md`, `docs/PROJECT-DATABASE.md`, `docs/RECOMMENDATIONS.md`, `docs/TEAM-BRIEF.md`, `docs/TROUBLESHOOTING.md`, `hermes/profiles/beam/SOUL.md`, `hermes/profiles/coder/SOUL.md`, `hermes/profiles/crouton-alpha/SOUL.md`, `hermes/profiles/decider/SOUL.md`, `hermes/profiles/deepseek-v41-flash/SOUL.md`, `hermes/profiles/designer/SOUL.md`, `hermes/profiles/finance/SOUL.md`, `hermes/profiles/flint-40b/SOUL.md`, `hermes/profiles/glm-53-flash/SOUL.md`, `hermes/profiles/hr/SOUL.md`, `hermes/profiles/iceman/SOUL.md`, `hermes/profiles/inkling-2-small/SOUL.md`, `hermes/profiles/longcat-2-5/SOUL.md`, `hermes/profiles/marketer/SOUL.md`, `hermes/profiles/mimo-v26-flash/SOUL.md`, `hermes/profiles/nemotron-35-lightning/SOUL.md`, `hermes/profiles/nemotron-35-super-vl/SOUL.md`, `hermes/profiles/qa/SOUL.md`, `hermes/profiles/researcher/SOUL.md`, `hermes/profiles/reviewer/SOUL.md`
+- `hermes/profiles/beam/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/coder/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/crouton-alpha/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/decider/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/deepseek-v41-flash/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/designer/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/finance/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/flint-40b/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/glm-53-flash/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/hr/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/iceman/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/inkling-2-small/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/longcat-2-5/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/marketer/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/mimo-v26-flash/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/nemotron-35-lightning/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/nemotron-35-super-vl/config.yaml`: `model`, `memory`, `auxiliary`
+- `hermes/profiles/qa/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/researcher/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/reviewer/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/supervisor/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/windows/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `hermes/profiles/writer/config.yaml`: `model`, `terminal`, `memory`, `auxiliary`
+- `samples/ram-options.json`: `[list len=6]`

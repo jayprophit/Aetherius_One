@@ -1,0 +1,58 @@
+{
+ "schema": "aetherius.acceptance-decision/v1",
+ "requirement_id": "INF-167",
+ "decision": "accepted",
+ "decided_at": "2026-12-27T14:34:10Z",
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "criteria_evaluation": {
+  "INF-167-batch5-AC1": {
+   "verdict": "pass",
+   "basis": "Cross-device protocol tests exercise signed offline queue persistence/credential absence, delayed delivery after 301/3600/86400s, restart recovery, global journal cursor/pagination/tombstones and Stage83 queue migration in clean-runner report 52123399791."
+  },
+  "INF-167-batch5-AC2": {
+   "verdict": "pass",
+   "basis": "Cross-device protocol tests exercise signed offline queue persistence/credential absence, delayed delivery after 301/3600/86400s, restart recovery, global journal cursor/pagination/tombstones and Stage83 queue migration in clean-runner report 52123399791."
+  },
+  "INF-167-batch5-AC3": {
+   "verdict": "pass",
+   "basis": "AC-3: Scope exclusion accepted: portable protocol-level offline queue/sync journal only; native companion applications, hardware-backed key storage, production transport and physical-device qualification are excluded."
+  }
+ },
+ "reviewer": {
+  "identity": "pi-stage88-batch5-reviewer",
+  "kind": "automated-agent-reviewer",
+  "human": false,
+  "session": "Stage 88 batch 5 evidence review",
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "independence_statement": "Automated same-family L3 reviewer inspected criteria, cited tests, implementation digests and clean-runner report; not human L4/L5."
+ },
+ "evidence": {
+  "assurance_level": "L3",
+  "assurance_basis": "L2 fresh clean-runner report 52123399791 at commit 2300ad3b... (all cited tests pass) + L3 automated same-family reviewer declared, not human.",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52123399791.json",
+  "clean_runner_report_sha256": "2b234bfe8aba987ed2a57571aeaa3f63341fe0bc5ff0586d6d4ca39e59811e75",
+  "commit": "2300ad3b8f2c726f8ae728fd48576f14097d05218936430073b2c70f26c1510e",
+  "test_run_id": 52123399791,
+  "criteria_binding": {
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_5.json",
+   "sha256": "f5f20546a44262ce6017492717392ebe3af31589caf1ba0c1c1f6ff7385b8806",
+   "criteria_digest": "sha256:9a15c47ed93935f094cd11c531ff9dd7c8d9f8c8c97364ef6d54b11b842d059a",
+   "approval_type": "OWNER-DELEGATED",
+   "approval_record": "programme/verification/criteria/approvals/INF-167.approval.json",
+   "approval_record_sha256": "08fc26d6820b30cb15c9ae37a38b95c7696518a4928576189085fc2e481449be"
+  },
+  "implementation_files": {
+   "harness/cross_device.py": "4111d6260f1d3125bdc8856ce27893485457a3bf9f190a05d652089f29e948b6",
+   "harness/tests/test_cross_device.py": "c7a44a14e54a4cb0f7f690705a4e8674a645218c0b17840962baa1050611694f"
+  },
+  "reviewer_probes": {
+   "clean_runner_all_cited_pass": true,
+   "implementation_refs_present": true,
+   "packet_flags_clear": true
+  }
+ }
+}

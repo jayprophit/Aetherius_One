@@ -293,10 +293,10 @@ class TestCancellationRecoveryAndControl(Round23Base):
     def test_interrupted_worker_recovery_and_explicit_requeue(self):
         rid = self.budget.reserve("worker", self.task["id"], PID, 35)
         job = self.submit(client_key="recover", reservation_id=rid)
-        leased = self.bridge.lease_job(job["id"], "worker-1", lease_seconds=0.01)
+        leased = self.bridge.lease_job(job["id"], "worker-1", lease_seconds=0.6)
         lease_id = leased["lease"]["id"]
         self.bridge.start_job(job["id"], lease_id)
-        time.sleep(0.05)
+        time.sleep(0.7)
         recovered = self.bridge.recover_expired_leases()
         self.assertIn(job["id"], recovered)
         st = self.bridge.status(job["id"])

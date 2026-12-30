@@ -1,0 +1,68 @@
+{
+ "criteria_evaluation": {
+  "INF-032-batch1-AC1": {
+   "basis": "cited test test_tracer_metrics_alerts_and_export exercises Tracer start/end span, incr metric, check_alert and write export",
+   "verdict": "pass"
+  },
+  "INF-032-batch1-AC2": {
+   "basis": "cited node(s) pass in clean runner report 51956486753 and reviewer in-process re-execution",
+   "verdict": "pass"
+  },
+  "INF-032-batch1-AC3": {
+   "basis": "local tracer/metrics/alerts/export only; no operational deployment monitoring or external telemetry backend \u2014 accepted as recorded scope exclusion",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-26T14:28:33Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner validation report 52029397537 at commit 0fe9c0912c88 (all cited tests pass) + L3 automated separate review pass with in-process cited test re-execution",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "clean_runner_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-032.approval.json",
+   "approval_record_sha256": "72d38d4dc6d9d0ee0127a09d3deeacf330a29b5fc531cbced5117f1f7911721d",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:9de5d1a3c57a6645853cd32c36797e7d4b473ca097bfbbdb96749f5ea36e8833",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/observability.py": "9cc5895487b9eaf0a41b78ae12457fad5a6768c096cbbd6c2556c97f47200f82",
+   "harness/tests/test_roadmap_modules.py": "ea135fc504d9fa34b45f3f6765239858a2927bc8164d3e4b961629f9c15e3d11"
+  },
+  "reviewer_probes": {
+   "alert_rule": true,
+   "duration_present": true,
+   "export_service": true,
+   "span_status_ok": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "run": 1,
+    "test": "harness.tests.test_roadmap_modules.TestMemoryObservabilityQueueSDK.test_tracer_metrics_alerts_and_export"
+   }
+  ],
+  "test_run_id": 52029397537
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-032",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-review-38848-stage53",
+  "independence_statement": "Separate session; reviewer inspected the cited implementation and test modules, re-executed the cited nodes in-process and recorded probes. Same AI system as implementer (not human). Evidence bound to commit and file digests.",
+  "kind": "automated-agent-reviewer",
+  "session": "38848 Stage 53 (separate from implementing sessions)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

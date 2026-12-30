@@ -1,0 +1,27 @@
+{
+ "changes": [
+  {
+   "file": "static/index.html",
+   "new": "<p>Inventory dashboard, equipment register, audit-ready movement history and low-stock alerts.</p>",
+   "old": "<p>Inventory dashboard, equipment register, stock movements and low-stock alerts.</p>",
+   "operation": "replace_text"
+  }
+ ],
+ "constraints": [
+  "workspace-contained relative paths only",
+  "exact single-match replace_text",
+  "checkpoint/rollback",
+  "python syntax verification",
+  "idempotent request id"
+ ],
+ "plan_request_id": "stage79-inventory-ai-001",
+ "plan_summary": "Update the page subtitle to highlight audit-ready movement history while keeping all existing behavior intact.",
+ "provider_model": "glm-5.3-flash",
+ "result": {
+  "change_id": "20261227T101621Z-1e915176",
+  "request_digest": "ca7445ed7e54ca2f485c90250578249dfe04b6112ef6d28c410312b555a3d70f",
+  "status": "applied"
+ },
+ "schema": "aetherius.ai-change-application/v1",
+ "validated": true
+}

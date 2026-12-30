@@ -1,0 +1,47 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 85,
+ "date": "2026-12-27T13:47:00Z",
+ "baseline_commit": "e664b96d83b6c65e64fdc0737297b4b685965ebea204c0ba5c1e2d07704dc56e",
+ "implementation_commit": "417b0fb46309a2b2d56e68c0673012e1be798789a12c3d4e9e5c2aa69840966d",
+ "status": "S85-F001 legacy queue migration remediated and clean-runner qualified; acceptance unchanged at 43/620; Ergynth reuse and AI feature engineering not yet implemented",
+ "independent_review_remediation": {
+  "S85-F001": {
+   "finding": "Stage 83 queued action migrated to Stage 84 lost legacy timestamp compatibility and failed delivery with invalid issued_at",
+   "priority": "P1",
+   "status": "FIXED_AND_QUALIFIED",
+   "implementation": [
+    "Version-aware migrate_legacy_queue recognises v1/legacy envelopes with timestamp and converts recoverable non-sensitive intentions to requires_reauth envelopes with issued_at and preserved provenance",
+    "Credentials stripped from migrated queue and quarantine output; original device/operation/payload/legacy timestamp/nonce preserved as provenance",
+    "Legacy sensitive approval.decide actions are explicitly quarantined with reason sensitive_approval_requires_fresh_request and are never auto-replayed",
+    "Unsupported or unverifiable legacy actions are quarantined with reason unsupported_or_unverifiable; no silent loss",
+    "CompanionClient.deliver refuses requires_reauth envelopes with explicit reauth_required; CompanionClient.reauthorize requires current credential, re-signs intention with fresh nonce/timestamp and includes reauthorization provenance",
+    "Quarantine JSON is persisted atomically with 0600 permissions and excludes credentials",
+    "Migration is idempotent for already migrated envelopes",
+    "Genuine Stage 83-format queue fixture regression test verifies credential removal, provenance preservation, quarantine outcomes, explicit reauthorisation, delayed delivery after 301s and idempotent migration"
+   ],
+   "qualification_run_id": 52117626242,
+   "qualification_conclusion": "success",
+   "tests": "8/8 cross-device tests in clean runner"
+  }
+ },
+ "acceptance": {
+  "accepted": 43,
+  "total": 620,
+  "percent": 6.94,
+  "delta_this_stage": 0,
+  "note": "No original requirement accepted in Stage 85. Stage 82/84 decisions unchanged; INF-027 still unaccepted."
+ },
+ "not_completed": [
+  "Ergynth Wave 8 Batch 2 AI runtime reuse interface not implemented or independently inspected in this execution",
+  "Genuine AI feature-level change engine (equipment location / second project feature) not implemented",
+  "Batch-3/Batch-5 acceptance recovery not advanced; acceptance remains 43/620",
+  "Native SwiftUI iPadOS / Kotlin Compose Android companions, real Keychain/StrongBox, production transport not implemented",
+  "Four Hive Mind runtime adapters, IDE/Poietek/Universal-Bridge functional migration, source deletion, kernel/AUDF, Genesis, MAT, Agent-Bridge work not advanced"
+ ],
+ "additional_expenditure_gbp": 0,
+ "assurance": {
+  "level": "L2 clean-runner automated behaviour tests; L3 acceptance decisions unchanged",
+  "not_claimed": ["human review", "native physical-device qualification", "Ergynth integration", "acceptance milestone 62 reached"]
+ }
+}

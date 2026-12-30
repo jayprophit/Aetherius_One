@@ -1,0 +1,84 @@
+{
+ "criteria_evaluation": {
+  "INF-357-batch1-AC1": {
+   "basis": "Authoritative cited tests re-executed in-process on current tree: all passed; reviewer inspected implementation references: harness/sandbox.py:ToolSandbox, harness/engineering_tools.py:WorkspaceTools",
+   "verdict": "pass"
+  },
+  "INF-357-batch1-AC2": {
+   "basis": "Clean-runner report ACCEPTANCE_CHECKS_52041259730.json (run 52041259730, commit ad2630b2) reports all cited tests passed; Stage 72 re-review after additive budget/storage test in the same cited test file; implementation unchanged.",
+   "verdict": "pass"
+  },
+  "INF-357-batch1-AC3": {
+   "basis": "Recorded known limitations accepted as scope exclusions under owner-delegated batch approval: logical permission/output sandbox only; not OS/container isolation for untrusted tools",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T02:00:27Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner validation report 52029397537 at commit 0fe9c0912c88 (all cited tests pass) + L3 automated separate review pass with in-process cited test re-execution",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52041259730.json",
+  "clean_runner_report_sha256": "d7969df850488fde2fa99206f90e6dd92e573486c09f0e12fc6a1cfa8fca50f7",
+  "commit": "ad2630b26be64a90e611a74868f0dbe86d6345a8ce96f4b60c3e13798e100927",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-357.approval.json",
+   "approval_record_sha256": "b4f7950cc5d70fff02ac91bdda6ce992603cfff51588ebb263090d70e40fedf1",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:5333ea9357f6761885b7dd9fe36128e0cc107509dd8333434a97e171d3c63b74",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/engineering_tools.py": "213c3df2af3aff53ea6aafb81769138ce318975dd15eacd3a3de0fd2e6eda311",
+   "harness/sandbox.py": "b8cb4a4eaba779ec2cb716b60bfad14a79af6e4ea4bed7666f789e1f2ed126e5",
+   "harness/tests/test_roadmap_modules.py": "ea135fc504d9fa34b45f3f6765239858a2927bc8164d3e4b961629f9c15e3d11",
+   "harness/tests/test_targeted_requirement_slice.py": "94116df4cea0fbfb88520ea9504c1cb43b2bbe47f793f989915032b5e79135a2",
+   "harness/tests/test_tools_authority.py": "d36d74c25b2cd0fa12262fd1e6949374f264c5f78c0d0aa35e1172b813c7196d"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_inprocess": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_tools_authority.TestEngineeringTools.test_path_confinement_and_operations",
+    "tests_run": 1
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_roadmap_modules.TestSandboxStreaming.test_sandbox_permissions_and_output_limit",
+    "tests_run": 1
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "test": "harness.tests.test_targeted_requirement_slice.TestActualToolTestExecution.test_tool_bridge_runs_real_unittest_inprocess",
+    "tests_run": 1
+   }
+  ],
+  "test_run_id": 52041259730
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-357",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage67-batch-a-reviewer",
+  "independence_statement": "Automated reviewer pass over review packet, implementation references, clean-runner evidence and fresh in-process re-execution of every cited test; same AI system family as implementer (declared), not human.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 67 Batch A consolidated review pass (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

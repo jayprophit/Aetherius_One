@@ -1,0 +1,25 @@
+{
+  "executed_at": "2026-12-25T14:13:03Z",
+  "executed_by": "session-32772-local-worker",
+  "proof": {
+    "ci_runs": {
+      "Aetherius Apps run 51797643315": "success",
+      "Aetherius OS run 51797643281": "success",
+      "GitHub Pages run 51797643387": "success",
+      "native kernel boot qualification run 51797643334": "success"
+    },
+    "feature_commit": "c75483cd1bcdb65fa0a0b23e44e425d0e0d0d162",
+    "files": [
+      "kernel/compute/aetherius_kernel/bridge.py",
+      "kernel/compute/tests/test_bridge.py",
+      "docs/security/tcb-findings.v1.json",
+      "docs/security/STAGE34-TRI-COMPUTE-HARDENING.md"
+    ],
+    "independent_verification": false,
+    "master_merge_commit": "ae74a999157a951b5854d06f9a5f53818fb44c29",
+    "repository": "jayprophit/Aetherius-OS",
+    "verification": "Tri-Compute Middle Bridge v2 implemented per TCB-F001..F025 with 11 tests (10 pure-Python pass locally; numpy integration runs on CI). Hardened policy validation, atomic budget/failure charging, auth registration, hardware evidence, constraints, strict oracles, immutability, canonical provenance binding, idempotency, timeouts/cancel, sanitised errors, monotonic timing, budget-aware advisory, explicit quantum program, health probes, durable state, ledger hook, bounded sizes, no automatic hardware preference."
+  },
+  "schema": "aetherius.task-evidence/v1",
+  "task_id": "TASK-OS-BRIDGE-002"
+}

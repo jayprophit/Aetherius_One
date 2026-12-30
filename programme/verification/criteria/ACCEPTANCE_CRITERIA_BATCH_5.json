@@ -1,0 +1,38 @@
+{
+ "schema": "aetherius.acceptance-criteria/v1",
+ "date": "2026-12-27",
+ "approval_basis": "Owner standing authorisation; delegated technical approval",
+ "scope": "Stage 88 Batch 5: protocol-level offline synchronisation, conflict handling and device permission revocation; scope exclusions explicit",
+ "criteria": [
+  {
+   "requirement_id": "INF-167",
+   "name": "Offline synchronisation",
+   "criteria_status": "APPROVED (Stage 88 delegated technical approval under standing owner authorisation)",
+   "acceptance_criteria": [
+    "AC-1: Durable signed offline intentions persist and recover without credentials, deliver after 301s/3600s/86400s with fresh delivery proof, and incremental sync uses a global monotonic change journal with pagination and tombstones so no later-created record is omitted.",
+    "AC-2: Cited cross-device tests pass in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: portable protocol-level offline queue/sync journal only; native companion applications, hardware-backed key storage, production transport and physical-device qualification are excluded."
+   ]
+  },
+  {
+   "requirement_id": "INF-168",
+   "name": "Cross-device conflict resolution",
+   "criteria_status": "APPROVED (Stage 88 delegated technical approval under standing owner authorisation)",
+   "acceptance_criteria": [
+    "AC-1: Stale concurrent changes are refused with conflict code, latest durable revision is retrievable by incremental sync, and an explicitly reconciled update based on the current revision succeeds; two independently paired device identities are exercised.",
+    "AC-2: Cited cross-device tests pass in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: explicit protocol-level conflict detection and reconciled submission only; automatic merge, owner-facing resolution UI and physical-device qualification are excluded."
+   ]
+  },
+  {
+   "requirement_id": "INF-122",
+   "name": "Permission revocation",
+   "criteria_status": "APPROVED (Stage 88 delegated technical approval under standing owner authorisation)",
+   "acceptance_criteria": [
+    "AC-1: Device revocation invalidates new signed calls and previously queued signed actions at delivery, capability escalation is refused and approval decisions require explicit approval.decide capability with authoritative pending request.",
+    "AC-2: Cited cross-device tests pass in the authoritative clean-runner report at the bound commit.",
+    "AC-3: Scope exclusion accepted: cross-device protocol device permission revocation only; user/agent/plugin/session/hardware-key revocation across other runtimes is not claimed."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "criteria_evaluation": {
+  "INF-064-batch1-AC1": {
+   "basis": "cited test test_req_status_and_evidence exercises cli.main req-status (620) and req-evidence INF-064; remediation added test_req_evidence_unknown_requirement_rejected (rc=2, 'unknown requirement' on stderr) which closes the Stage 48 no-negative-assertion defect",
+   "verdict": "pass"
+  },
+  "INF-064-batch1-AC2": {
+   "basis": "cited node(s) pass in clean runner (report 51956486753, commit f31b25d9) and in reviewer in-process re-execution",
+   "verdict": "pass"
+  },
+  "INF-064-batch1-AC3": {
+   "basis": "bounded local CLI slice only (req-status/req-evidence) \u2014 recorded limitation accepted as scope exclusion",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-26T13:49:23Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner validation report 52029397537 at commit 0fe9c0912c88 (all cited tests pass) + L3 automated separate review pass with in-process cited test re-execution",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "clean_runner_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-064.approval.json",
+   "approval_record_sha256": "9342c257f4ed1da29be56add4157c8088118de8ee3770de382887cd8fea24a3f",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:8e8d4e72aa36b5840f6d853cabe741b8996b1a2d3f5fd3d2c6d860acbf6d0ae6",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/cli.py": "a69d49fd8094ac2aac1d11159c1bcf0d7c84b970a7cfb80c07a724fc5657e570",
+   "harness/tests/test_requirements_cli_commands.py": "9ba3207c8297039721a93d94f844e79a37caa03e9faae68ccdadd050eb0372fc"
+  },
+  "remediation_note": "Stage 48 audit defect 'no_negative_assertions_in_cited_tests' remediated in commit f31b25d9",
+  "reviewer_probes": {
+   "known_req_rc0": true,
+   "unknown_req_rc2": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "run": 1,
+    "test": "harness.tests.test_requirements_cli_commands.TestRequirementCommands.test_req_status_and_evidence"
+   }
+  ],
+  "test_run_id": 52029397537
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-064",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-review-38848-stage49",
+  "independence_statement": "Separate session; reviewer inspected the cited modules, added the missing negative tests, re-executed the cited nodes in-process and recorded probes. Same AI system as implementer (not human). Evidence bound to commit and file digests.",
+  "kind": "automated-agent-reviewer",
+  "session": "38848 Stage 49 (separate from implementing sessions)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

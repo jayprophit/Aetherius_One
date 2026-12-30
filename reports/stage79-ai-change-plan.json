@@ -1,0 +1,15 @@
+{
+ "schema": "aetherius.ai-change-plan/v1",
+ "request_id": "stage79-inventory-ai-001",
+ "provider_model": "glm-5.3-flash",
+ "provider_usage": {"prompt_tokens": 157, "completion_tokens": 92, "total_tokens": 249, "cost_gbp": 0},
+ "summary": "Update the page subtitle to highlight audit-ready movement history while keeping all existing behavior intact.",
+ "changes": [
+  {
+   "file": "static/index.html",
+   "operation": "replace_text",
+   "old": "<p>Inventory dashboard, equipment register, stock movements and low-stock alerts.</p>",
+   "new": "<p>Inventory dashboard, equipment register, audit-ready movement history and low-stock alerts.</p>"
+  }
+ ]
+}

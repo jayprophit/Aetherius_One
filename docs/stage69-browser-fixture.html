@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Stage69 Controlled Browser Fixture</title></head>
+<body>
+<h1 id="heading">Controlled Fixture Page 1</h1>
+<nav><a id="prev" href="?page=1">Previous</a> | <a id="next" href="?page=2">Next</a></nav>
+<div id="records"></div>
+<form id="form" onsubmit="return false">
+  <label for="name">Name</label><input id="name" name="name" autocomplete="off">
+  <label for="choice">Choice</label><select id="choice"><option value="a">A</option><option value="b">B</option></select>
+  <button id="submit" type="button" onclick="document.getElementById('result').textContent='submitted:'+document.getElementById('name').value+':'+document.getElementById('choice').value">Submit</button>
+</form>
+<div id="result">not-submitted</div>
+<script>
+const params = new URLSearchParams(location.search);
+const page = Math.min(3, Math.max(1, Number(params.get('page') || '1')));
+const records = [{id:'R1',name:'Alpha'},{id:'R2',name:'Beta'},{id:'R3',name:'Gamma'},{id:'R4',name:'Delta'},{id:'R5',name:'Epsilon'},{id:'R6',name:'Zeta'}];
+const per = 2, start = (page - 1) * per;
+const slice = records.slice(start, start + per);
+document.getElementById('heading').textContent = 'Controlled Fixture Page ' + page + ' of 3';
+document.getElementById('records').innerHTML = slice.map(r => `<div class="record" data-id="${r.id}">${r.id}: ${r.name}</div>`).join('');
+const prev = document.getElementById('prev'), next = document.getElementById('next');
+if (page <= 1) { prev.removeAttribute('href'); prev.textContent = 'Previous (none)'; } else { prev.href = '?page=' + (page - 1); }
+if (page >= 3) { next.removeAttribute('href'); next.textContent = 'Next (none)'; } else { next.href = '?page=' + (page + 1); }
+</script>
+</body></html>

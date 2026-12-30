@@ -1,0 +1,88 @@
+{
+ "schema": "aetherius.stage109-master-report/v1",
+ "stage": 109,
+ "generated_at": "2026-12-28T02:35:43Z",
+ "headline": "Aetherius Finance foundations implemented in Ergynth; concurrent work reconciled",
+ "reconciled_heads": {
+  "Aetherius_One": "1a8d294f7cc7764f6a1d72366fb5fe7113fa3927d48fa4117857ba0c0570b4b1",
+  "Ergynth": "ab3eaeda6be37455f2ebac0e0d947c90aa9f1e312e8b6e4d5a8a3c4d108c2db6",
+  "Ergynth_schema_version": 32,
+  "note": "Remote Ergynth had advanced concurrently (PR #41 and a concurrent capital-management migration 031). Both preserved; finance ledger renumbered to 032."
+ },
+ "implemented": {
+  "module": "server/finance_ledger.py",
+  "migration": "server/migrations/032_finance_ledger.sql",
+  "tests": "server/tests/test_stage109_finance_ledger.py (15 tests)",
+  "capabilities": [
+   "double-entry ledger in integer minor units",
+   "owner separation business/personal/customer/merchant",
+   "explicit owner_distribution only route business->personal",
+   "compensating reversals",
+   "cash available vs protected/reserve/tax/payroll split",
+   "versioned allocation policies (sum bps <= 10000)",
+   "conservative available-surplus plan example 40/20/10/15/15 verified on GBP 5,000 surplus",
+   "live accounts and live allocation refused (simulation only)",
+   "simulated buy/sell with fees, slippage, average-cost realised P&L",
+   "deterministic risk limits: kill switch, max order, max position, max exposure, daily loss",
+   "realised-profit reinvestment at most once per trade",
+   "trial balance and financial statement",
+   "tenant isolation and backup/restore tested"
+  ],
+  "not_claimed": [
+   "live trading or transfers",
+   "regulatory approval or FCA authorisation",
+   "market-data provider integration",
+   "profitability"
+  ]
+ },
+ "ci": {
+  "Ergynth": {
+   "commit": "ab3eaeda6be37455f2ebac0e0d947c90aa9f1e312e8b6e4d5a8a3c4d108c2db6",
+   "runs": {
+    "ci": 52210147808,
+    "quality": 52210147643,
+    "e2e-backend": 52210147662,
+    "e2e": 52210226711,
+    "stage95-qualification": 52210147742,
+    "stage96-qualification": 52210147739,
+    "stage97-profiles": 52210147652,
+    "pages": 52210147753
+   },
+   "all_success": true
+  },
+  "Aetherius_One_stage108_qualification": {
+   "run": 52206836177,
+   "checks": "43/43",
+   "status": "success"
+  }
+ },
+ "additional_scope_ingestion": {
+  "status": "partial",
+  "ingested": "financial/treasury/investment scope registered as FIN-0001..FIN-0028 in registry/ADDITIONAL_SCOPE_FINANCIAL.v1.json",
+  "not_yet_ingested": [
+   "Aetherius Cloud",
+   "Aetherius Network",
+   "Aetherius Payments/Exchange/DEX/FX detail",
+   "Market Intelligence providers",
+   "Rewards",
+   "Web OS",
+   "Cross-device access",
+   "Materials/commodities detail"
+  ],
+  "note": "Separate denominator from the original 620; no change to 46/620 acceptance"
+ },
+ "acceptance": {
+  "original_accepted": 46,
+  "original_total": 620,
+  "unchanged": true
+ },
+ "outstanding": [
+  "Stage 109 cross-project engineering-team capability through Hive/Agent-Bridge",
+  "Ergynth finance HTTP API, Mission Control dashboards and market-data adapters",
+  "formal ingestion of cloud/network/payments/web-os scope",
+  "four independent Hive Mind runtime adapters",
+  "INF-027 native-device criteria",
+  "repository absorption (IDE-Workspace, Poietek, remaining Universal-Bridge)"
+ ],
+ "expenditure_gbp": 0
+}

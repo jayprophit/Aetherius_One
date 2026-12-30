@@ -1,0 +1,13 @@
+{
+  "schema": "aetherius.requirement-criteria-proposal/v1",
+  "requirement_id": "INF-375",
+  "status": "PROPOSED_NOT_APPROVED",
+  "scope": "Evidence chain of custody; local hash-chain slice and unqualified external trust boundary",
+  "criteria": [
+    {"id": "INF-375-P01", "criterion": "Canonical local events bind sequence, previous digest, immutable event identity and a matching head record; reserved metadata is refused.", "scope_status": "LOCAL_IMPLEMENTED_TESTED"},
+    {"id": "INF-375-P02", "criterion": "Tampered, truncated, malformed, duplicate-key, symlinked or interrupted local chain state causes fail-closed verification and prevents silent re-anchoring.", "scope_status": "LOCAL_IMPLEMENTED_TESTED"},
+    {"id": "INF-375-P03", "criterion": "Authenticated actor and independent external anchor bind each evidence item, detect unauthorized rewriting of both local chain and head, and verify trust/revocation.", "scope_status": "NOT_QUALIFIED"},
+    {"id": "INF-375-P04", "criterion": "Retention and crash recovery preserve all relevant evidence with documented explicit recovery and independently reproduced tests, including legacy unchained events.", "scope_status": "NOT_QUALIFIED"}
+  ],
+  "limitations": "Local evidence is partial; no independent acceptance, production immutability, authenticated signer or external retention is claimed. This proposal is not counted as approved criteria."
+}

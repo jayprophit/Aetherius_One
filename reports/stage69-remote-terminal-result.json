@@ -1,0 +1,33 @@
+{
+ "artifact_id": 17944869087,
+ "credentials_present_in_container": false,
+ "generated_at": "2026-12-27T00:45:11Z",
+ "note": "Dispatched GitHub Actions workflow ran decoded command in python:3.12-slim container with --network none, --read-only root, 1 CPU, 512MB memory, 128 PID limit, only /work writable; no provider/repo credential env passed.",
+ "result": {
+  "exit_code": 0,
+  "generated_at": "2026-12-27T00:42:36Z",
+  "isolation": {
+   "container": true,
+   "cpus": 1,
+   "credentials_passed": false,
+   "memory_mb": 512,
+   "network": "none",
+   "pids_limit": 128,
+   "read_only_root": true,
+   "work_mount_writable": true
+  },
+  "schema": "aetherius.remote-terminal-result/v1",
+  "stderr_sha256": "sha256:ae584157f4dcc73acf449d561cc4e8a7c96faa082af0899b0d9f9e67a4a8b983",
+  "stderr_tail": "Unable to find image 'python:3.12-slim' locally\n3.12-slim: Pulling from library/python\n95e67d9a68c4: Pulling fs layer\n7e491ac8ab84: Pulling fs layer\na60f705b6f2b: Pulling fs layer\n00bfd61f23e6: Pulling fs layer\n7e491ac8ab84: Download complete\na60f705b6f2b: Download complete\nc5129b17a259: Download complete\n00bfd61f23e6: Download complete\n1e126481ce9f: Download complete\n95e67d9a68c4: Download complete\n95e67d9a68c4: Pull complete\na60f705b6f2b: Pull complete\n7e491ac8ab84: Pull complete\n00bfd61f23e6: Pull complete\nDigest: sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nStatus: Downloaded newer image for python:3.12-slim\n",
+  "stdout_sha256": "sha256:1592f6282b00d326e909e0c5c718b6562e16b99d3d2d174cd74894ac26560b11",
+  "stdout_tail": "remote-terminal-ok\nCREDENTIAL_ENV_PRESENT=False\nfiles=['command.sh', 'output.txt', 'stderr.txt', 'stdout.txt']\n",
+  "timed_out": false
+ },
+ "run_conclusion": "success",
+ "run_id": 52033095874,
+ "schema": "aetherius.remote-terminal-qualification/v1",
+ "stdout": "remote-terminal-ok\nCREDENTIAL_ENV_PRESENT=False\nfiles=['command.sh', 'output.txt', 'stderr.txt', 'stdout.txt']",
+ "work_file_created": "output.txt",
+ "workflow": "remote-terminal",
+ "workflow_commit": "9ad79019d1b642542f1466e0d7aa79a031ae3ce80b33e4b7a46d75ce50db305a"
+}

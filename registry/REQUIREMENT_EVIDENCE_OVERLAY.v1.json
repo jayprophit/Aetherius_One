@@ -1,0 +1,2454 @@
+{
+  "baseline_sha256": "471e208983de7f4e6df5276a027ef24159b32e2ec6e0140b956304a7b5139393",
+  "entries": [
+    {
+      "attribution": "Dot-assisted implementation and tests using a verified source revision; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "f215ac064deac51a6dee966195352938771dc50cd31b942a6c2505558d48cb26",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/audit_chain.py:AuditChain.append",
+        "harness/audit_chain.py:AuditChain.verify"
+      ],
+      "known_limitations": [
+        "Local hash-chained audit events and local head anchor only; legacy unchained events excluded.",
+        "No authenticated external signing, WORM retention, or protection against an attacker rewriting both log and head; no crash-durable fsync guarantee."
+      ],
+      "next_action": "Independently reproduce exact local controls; specify and qualify externally anchored chain of custody without conflating local tamper evidence with immutable custody.",
+      "outstanding_blockers": [
+        "Independent requirement review and approved complete acceptance criteria pending.",
+        "Authenticated signing, independent anchoring, retention and legacy provenance coverage unqualified."
+      ],
+      "requirement_id": "INF-375",
+      "reviewed_source_revision": "5b8e85d4b203c17faac07c7eebd9b819b0cedc95683ddaa9d9085c1941c98a01",
+      "source_files_sha256": {
+        "harness/audit_chain.py": "aa20db073765c78af9ead680749070a92bed848a4df95dd3685aca97c096878f",
+        "harness/tests/test_audit_chain_integrity.py": "63f147b081733031b0146b49390286a6ac9ed7a5a540a4fb0390fdc613db9c7c"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_reserved_fields_rejected_without_writing"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_empty_truncation_with_surviving_head_is_invalid"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_corrupt_head_cannot_be_reanchored_by_append"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_event_identity_is_derived_and_head_matches"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_corruption_is_structured_and_refuses_append"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_interrupted_head_write_cannot_silently_recover"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_schema_changed_to_legacy_detected_and_legacy_not_counted"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_verify_refuses_unavailable_snapshot_lock"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_canonical_fields_snapshot_and_round_trip"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_symlinked_audit_path_refused"
+        },
+        {
+          "path": "harness/tests/test_audit_chain_integrity.py",
+          "test": "AuditChainIntegrityTests.test_good_chain_with_interleaved_legacy_rows"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "bb621ccb80fae8d8b052f51f7681f10605751ef49681272ab4c3f889b65f8e7d",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/distributed_leases.py:LeaseManager",
+        "harness/distributed_leases.py:MemoryCASStore"
+      ],
+      "known_limitations": [
+        "Local in-memory CAS lease and fencing unit backend, not actual distributed compute or independent multi-host authority."
+      ],
+      "next_action": "Qualify distributed compute through real isolated workers and multi-host coordination.",
+      "outstanding_blockers": [
+        "Actual distributed execution, durable multi-host operation and independent requirement acceptance pending."
+      ],
+      "requirement_id": "INF-007",
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "source_files_sha256": {
+        "harness/distributed_leases.py": "c7b1a1b03caacd9ef49338dd40edbdaa8477d9a1df755af0cfd116f1df68fa30",
+        "harness/tests/test_distributed_leases.py": "46410d343fa9673a5fb990c82d576c5ceab695f89d9cace49db1a8c2a3c27f0e"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_atomic_concurrent_acquisition_single_winner"
+        },
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_renew_and_expiry_takeover_with_fencing"
+        },
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_expired_takeover_stale_worker_rejected"
+        },
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_duplicate_execution_prevented_across_leases"
+        },
+        {
+          "path": "harness/tests/test_distributed_leases.py",
+          "test": "DistributedLeaseTests.test_persistent_history_and_clock_expiry"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "0e5d13a0a73ba4cfbd07bed5cb5ea4fc70d8f1d166036095d47243dc3c41e280",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/rea.py:inspect",
+        "harness/rea.py:write_spec"
+      ],
+      "known_limitations": [
+        "Authorized static bounded directory inspection and functional spec only, no target execution, binary reverse engineering, universal analysis or hostile filesystem isolation.",
+        "Source digest covers selected bounded inventory; skipped or excluded data not analyzed."
+      ],
+      "next_action": "Expand authorized source analysis with measured coverage and independently reproduced confinement tests.",
+      "outstanding_blockers": [
+        "Broader language and behavioral analysis, native isolation and independent acceptance unqualified."
+      ],
+      "requirement_id": "INF-018",
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "source_files_sha256": {
+        "harness/rea.py": "fdd06dbdb0f3fa04822a625571d8807b30614607ff4cbd954c6b6ce687281810",
+        "harness/tests/test_p2_modules.py": "ca7b71f51e695cee297cdbb97e045bd2ba34a382bb7a8eef461880a1e517104d",
+        "harness/tests/test_rea_craft_scope.py": "b10de3cabd94a751cc13921149c5715332666867be409ba746bfb9df0ff18b56"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestREA.test_inspect_is_readonly_and_evidence_tagged"
+        },
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestREA.test_write_spec_markdown_and_json"
+        },
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestREA.test_missing_dir_raises"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_symlink_and_protected_file_not_read"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_readme_symlink_refused"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_size_bound_and_secret_redaction"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_same_size_source_changes_change_inventory_digest"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "REAScopeTests.test_output_symlink_not_overwritten"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "02d9ce7c0212e422e1942e12a55a029100997e96c50edfbdc384aaa6c53c9b27",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/craft.py:plan_from_spec"
+      ],
+      "known_limitations": [
+        "Clean-room task plan only, exact canonical spec/agent binding; no automatic product build, deployment or license acceptance."
+      ],
+      "next_action": "Connect approved plan to qualified execution and retain actual product/evidence gates.",
+      "outstanding_blockers": [
+        "Actual implementation and independent end-to-end acceptance of arbitrary clean-room products pending."
+      ],
+      "requirement_id": "INF-019",
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "source_files_sha256": {
+        "harness/craft.py": "00e2fd02541f5787271f2842d62f1dce7d73c72a481b72dc0c2f9c8b56ff896b",
+        "harness/tests/test_p2_modules.py": "ca7b71f51e695cee297cdbb97e045bd2ba34a382bb7a8eef461880a1e517104d",
+        "harness/tests/test_rea_craft_scope.py": "b10de3cabd94a751cc13921149c5715332666867be409ba746bfb9df0ff18b56"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestCraft.test_plan_creates_parent_and_steps_with_criteria"
+        },
+        {
+          "path": "harness/tests/test_p2_modules.py",
+          "test": "TestCraft.test_plan_is_idempotent"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "CraftScopeTests.test_timestamp_only_reinspection_reuses_exact_plan"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "CraftScopeTests.test_changed_source_spec_is_conflict_not_false_reuse"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "CraftScopeTests.test_legacy_unbound_plan_needs_reconciliation"
+        },
+        {
+          "path": "harness/tests/test_rea_craft_scope.py",
+          "test": "CraftScopeTests.test_changed_agent_refused"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "f188fc0ef31d80f0f0325b1358bc66def2dc9ba5b0e51c2db5559d626e723935",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/skills.py:load_skill",
+        "harness/skills.py:parse_frontmatter"
+      ],
+      "known_limitations": [
+        "Local SKILL.md simple frontmatter parser and static scan fixtures; not a fully universal format, compatibility guarantee or sandbox."
+      ],
+      "next_action": "Qualify a formal versioned skill schema and exact supported adapters.",
+      "outstanding_blockers": [
+        "Complete schema validation, provider adapters, runtime boundary and independent acceptance pending."
+      ],
+      "requirement_id": "INF-070",
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "source_files_sha256": {
+        "harness/skills.py": "7cbaf53a8b33b2d237d4b05e897226ffcb77b9ff9687a7b8987a30500bde6142",
+        "harness/tests/test_skillscan_mcp.py": "73bf0ca7d0bd846928928ce08de864af63ccca42b079f32158adfcc5e5bb48e2"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_skillscan_mcp.py",
+          "test": "TestSkillSecurityScan.test_malicious_skills_rejected"
+        },
+        {
+          "path": "harness/tests/test_skillscan_mcp.py",
+          "test": "TestSkillSecurityScan.test_safe_skill_reports_security"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "2d0f274d9fb9dafdbf8c8932888a3525309c61f77b80db933d6cfff74eed51ab",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/plugins.py:validate_manifest",
+        "harness/plugins.py:PluginRegistry.register"
+      ],
+      "known_limitations": [
+        "Local plugin-manifest/v1 validation and registration/disable; plugin execution disabled, no universal adapter coverage."
+      ],
+      "next_action": "Qualify external plugin adapters under isolated execution and explicit authorization.",
+      "outstanding_blockers": [
+        "Actual safe cross-provider execution, signed package provenance and independent acceptance pending."
+      ],
+      "requirement_id": "INF-071",
+      "reviewed_source_revision": "95889458622240d6ced80a173ab6b282a553259592b9fbe4362988dd200c8ea6",
+      "source_files_sha256": {
+        "harness/plugins.py": "f1b5c4a664e316a2e3185ecb5b1a515ea2fc74c921e73ff229e9e7a3cb137281",
+        "harness/tests/test_benchmark_plugins.py": "d772836f988dfbef79a104adbbff75fca4bde2c5e3de364cacefa8bd35b0c70b"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_benchmark_plugins.py",
+          "test": "TestPlugins.test_manifest_validation_rejects_unsafe_manifests"
+        },
+        {
+          "path": "harness/tests/test_benchmark_plugins.py",
+          "test": "TestPlugins.test_registry_register_idempotent_list_disable"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "a7a08ea4f4652f71293864462f58710b2431679b7f106a5647943245bb451cc2",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/hive_mind_orchestrator.py:AgentSession",
+        "harness/hive_mind_orchestrator.py:UniversalHiveMind.register_agent",
+        "harness/hive_mind_orchestrator.py:UniversalHiveMind._agent_view"
+      ],
+      "known_limitations": [
+        "Local Hive Mind agent session and persisted metadata only; not universal interchange or agent packaging.",
+        "Token hashes excluded from public state snapshot; not external identity attestation."
+      ],
+      "next_action": "Specify and qualify a portable agent descriptor using existing authority boundaries.",
+      "outstanding_blockers": [
+        "Versioned cross-provider exchange, conformance and independent review pending."
+      ],
+      "requirement_id": "INF-072",
+      "reviewed_source_revision": "26f3cf83ebef60d1df5c542e44f08b14e296f6c52dca01c10fde7f9f044187eb",
+      "source_files_sha256": {
+        "harness/hive_mind_orchestrator.py": "f71ee3e382fb04e76755f780d544539030a2ae86216f7382c281519ea505b12f",
+        "harness/tests/test_hive_mind_orchestrator.py": "d1f785a7cad99526f97c486489842102e40f5c43ccf9b46b14625091317cf38c"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_hive_mind_orchestrator.py",
+          "test": "TestHardening.test_empty_capabilities_cannot_bypass_permission_and_parent_ceiling"
+        },
+        {
+          "path": "harness/tests/test_hive_mind_orchestrator.py",
+          "test": "TestHardening.test_state_and_tokens_survive_restart_without_leaking_hashes"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "3b8a9072fcd8f34f603d16975219cc04f7c11cbf6cf1b3204d559a28bfcee93c",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/workflow.py:WorkflowStore",
+        "harness/workflow.py:WorkflowEngine"
+      ],
+      "known_limitations": [
+        "Local workflows/v1 durable records with synthetic lifecycle and recovery testing; not a universal workflow exchange format."
+      ],
+      "next_action": "Qualify explicit versioned exchange without bypassing execution authority.",
+      "outstanding_blockers": [
+        "External workflow compatibility, multi-runtime conformance and independent acceptance pending."
+      ],
+      "requirement_id": "INF-073",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/tests/test_round22.py": "1620ce29b64373cda82a6059a2bd51a4d18c1688bd2ffaeafc24276816983ded",
+        "harness/workflow.py": "0a775ee100ef4dbc6a69a362ba2dd6e99534f9ccbc7b7dfbada76130b7413c5d"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round22.py",
+          "test": "TestPCELifecycle.test_workflow_recovery_after_interruption_and_reinitialisation"
+        },
+        {
+          "path": "harness/tests/test_round22.py",
+          "test": "TestPCELifecycle.test_dependency_enforcement_and_cycle_rejection"
+        },
+        {
+          "path": "harness/tests/test_round22.py",
+          "test": "TestPCELifecycle.test_failed_acceptance_criteria_preventing_completion"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "9487c9c9981745d0df106eec9a013beb8b0dc4153689bb5dc08bf749a9e3dfe0",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/requirement_package_validator.py:validate_packages",
+        "harness/requirement_package_validator.py:load_and_validate"
+      ],
+      "known_limitations": [
+        "Versioned engineering requirement evidence package validation, not universal package format or generic installation."
+      ],
+      "next_action": "Define broader package interchange against qualified format and signing policy.",
+      "outstanding_blockers": [
+        "Cross-runtime package conformance, installation and independent review pending."
+      ],
+      "requirement_id": "INF-074",
+      "reviewed_source_revision": "fc2ff4eef6b20b9a986aaac3f6fa2e12053c9f68b3d3b748c0d41db1d3ed8b7e",
+      "source_files_sha256": {
+        "harness/requirement_package_validator.py": "7d546c66ba5b3815fff6d06dab08bc346d97eea97b1cc04405f2f0b5566c8633",
+        "harness/tests/test_requirement_package_validator.py": "17286447f691800118ff0008131c2baacc7143251374ae26c314fca7d043158c"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_self_contained_fixture_passes"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_rpk001_002_scope_substitution_rejected"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_rpk005_missing_criterion_mapping_rejected"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_incorrect_manifest_digest_rejected"
+        },
+        {
+          "path": "harness/tests/test_requirement_package_validator.py",
+          "test": "TestRequirementPackageValidator.test_strict_schema_rejects_unknown_fields_and_bad_shapes_without_raising"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "0c60c0e9c5bd068631e0a23ef36c8ee853a84951d5499adda2f3feaecc95b0bb",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/federation_orchestration.py:FederationOrchestrator.register_peer",
+        "harness/federation_orchestration.py:FederationOrchestrator.dispatch_task"
+      ],
+      "known_limitations": [
+        "Functional agent-to-agent analogue using project-specific federation protocol and local loopback fixtures; NOT conformance with external A2A wire standard."
+      ],
+      "next_action": "Implement and qualify A2A-standard wire adapter independently from local protocol.",
+      "outstanding_blockers": [
+        "Standards adapter, independent cross-provider interoperability and security review pending."
+      ],
+      "requirement_id": "INF-082",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
+      "source_files_sha256": {
+        "harness/federation_orchestration.py": "d182ffc4eeef8de970e9855bef39b957c3fac9846cae36e60656f733cc598ef0",
+        "harness/tests/test_federation_orchestration.py": "df2978182b49eb862c2eb39e97ea4524fd2ae765c8a44cfed9ffe5ff344e6275"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_capabilities_and_discovery"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_full_dispatch_completes_task_with_verified_evidence"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_conflicting_payload_same_task_refused"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_invalid_authentication_classified"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_restart_recovery_preserves_completed_state_and_evidence"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "e87254fb2de120cffa96191eef597700ed8558da4d0c6c67ae2af75fd2401ad8",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/mcp_client.py:MCPHttpClient.initialize",
+        "harness/mcp_client.py:MCPHttpClient.call_tool"
+      ],
+      "known_limitations": [
+        "One MCP HTTP/JSON-RPC adapter with injected local/mock transport; no universal API compatibility or live external service qualification claimed."
+      ],
+      "next_action": "Qualify additional adapter types with exact protocol and authorization receipts.",
+      "outstanding_blockers": [
+        "Authenticated live authorized endpoints, other adapter protocols and independent review pending."
+      ],
+      "requirement_id": "INF-083",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/mcp_client.py": "b82ed852f65e6b22cbbb14802b7dbcb4aa95e80ec7605b0f52986ae80f484c47",
+        "harness/tests/test_agent_bridge_integration.py": "10f8bcb2fd0e1d2877a6e9ee4a7b834a332b05899193543a1c567bed0531b2dc",
+        "harness/tests/test_mcp_client_web.py": "98b8700e29e1c6d27d7984402331062ecf35ac90a98d1bc2127635ebefebabb9"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_mcp_client_web.py",
+          "test": "TestMCPClient.test_endpoint_policy_and_mock_transport"
+        },
+        {
+          "path": "harness/tests/test_agent_bridge_integration.py",
+          "test": "TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "98f7de2a072adf4d114af80674218d0311ffcd493334715dd33bd225d02d4ce8",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/skills.py:discover",
+        "harness/skills.py:load_skill"
+      ],
+      "known_limitations": [
+        "Dynamic discovery and metadata loading of local SKILL.md only; does not execute or grant arbitrary skill code."
+      ],
+      "next_action": "Qualify explicit lifecycle and runtime admission while retaining capability policy.",
+      "outstanding_blockers": [
+        "Versioned lifecycle, signed provenance, isolated execution and independent acceptance pending."
+      ],
+      "requirement_id": "INF-085",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/skills.py": "7cbaf53a8b33b2d237d4b05e897226ffcb77b9ff9687a7b8987a30500bde6142",
+        "harness/tests/test_p1_modules.py": "515d78cd19da4d35ce893e1e96d6bc5ba4ad393521775d3d9576cc4ff5239471"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_p1_modules.py",
+          "test": "TestSkills.test_discover_valid_and_invalid"
+        },
+        {
+          "path": "harness/tests/test_p1_modules.py",
+          "test": "TestSkills.test_unrestricted_permission_rejected"
+        },
+        {
+          "path": "harness/tests/test_p1_modules.py",
+          "test": "TestSkills.test_declared_permissions_kept_and_frontmatter_parsed"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "5d524406804d0f923836bc89fcca7b6303a0f5108cf756c896a2dc2e622e0c2f",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/sandbox.py:ToolSandbox.register",
+        "harness/sandbox.py:ToolSandbox.call"
+      ],
+      "known_limitations": [
+        "Logical in-process boundary for trusted registered callables only, no OS/process/memory isolation or malicious-code sandbox.",
+        "Supported schema subset and output-size check, no universal JSON Schema semantics or streaming output bound."
+      ],
+      "next_action": "Integrate this admission control with qualified isolated plugin execution; do not run untrusted code in-process.",
+      "outstanding_blockers": [
+        "Real isolated plugin worker, executable provenance, resource limits and independent review pending."
+      ],
+      "requirement_id": "INF-096",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/sandbox.py": "b804a565f6da6adb6d74501b8d323a372e49fee1230ef24dc4d2a0090d41d2d3",
+        "harness/tests/test_capability_permission_boundary.py": "06b4b86537867d3004544ebb5697aea99796bac915763e19e4dd47ffa1fb2d56"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_explicit_empty_permissions_never_default_to_read"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_revocation_before_dispatch_refuses_callable"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_mutated_registration_or_schema_does_not_change_authority"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_falsey_invalid_arguments_and_schema_refused"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_bad_schema_and_nonfinite_result_refused"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_callable_exception_not_exposed_in_audit"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "LogicalSandboxPermissionTests.test_capabilities_remain_explicitly_logical"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "6e179a7f7b9aaa75bbfcd2297ad577a187674e7a9ce222577de0293d139dfd20",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/capability_registry.py:CapabilityRegistry.register",
+        "harness/capability_registry.py:CapabilityRegistry.unregister",
+        "harness/capability_registry.py:CapabilityRegistry.request"
+      ],
+      "known_limitations": [
+        "Local metadata authority and explicit permission/environment admission; trusted caller supplies granted permission set.",
+        "No cryptographic universal identity, distributed authorization or isolation from arbitrary Python code."
+      ],
+      "next_action": "Connect the bounded descriptor gate to authoritative execution identities and independently reproduce denied cases.",
+      "outstanding_blockers": [
+        "Cross-device/provider identity and execution-time policy binding plus independent review pending."
+      ],
+      "requirement_id": "INF-101",
+      "reviewed_source_revision": "d30d550200176a39575d3703ce68416268564629d3d53a9a967f96d280550539",
+      "source_files_sha256": {
+        "harness/capability_registry.py": "cceadaa777283d240cfa73b6e25293ad0cf62654f703616d05fdc8e6458b4a01",
+        "harness/tests/test_capability_permission_boundary.py": "06b4b86537867d3004544ebb5697aea99796bac915763e19e4dd47ffa1fb2d56"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_registration_receipt_cannot_change_stored_authority"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_unregister_requires_registration_authority"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_pending_and_unconfigured_remote_are_not_available"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_malformed_grants_or_descriptors_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_capability_permission_boundary.py",
+          "test": "CapabilityPermissionTests.test_valid_request_returns_detached_metadata"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "0687c7a5a4e9742e60f9f1662d2493f15a9353dd2cad01246747021c9a4075a1",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/engineering_scheduler.py:EngineeringScheduler.eligible",
+        "harness/engineering_scheduler.py:EngineeringScheduler.run_cycle",
+        "harness/engineering_scheduler.py:EngineeringScheduler._state_pairs",
+        "harness/engineering_scheduler.py:EngineeringScheduler._read_state_bytes",
+        "harness/engineering_scheduler.py:EngineeringScheduler._read_state",
+        "harness/engineering_scheduler.py:EngineeringScheduler._quarantine"
+      ],
+      "known_limitations": [
+        "Local deterministic scheduler and injected executor; dependency order, bounded retry, cancellation and checkpoint recovery only.",
+        "Malformed/ambiguous local scheduler state fails closed before dispatch; duplicate keys, nonfinite values and linked/oversized state refused. Unique quarantine retains safely read bytes only; this is not tamper-proof storage against a compromised local writer or a guarantee of cancellation of already executing work."
+      ],
+      "next_action": "Qualify actual recurring event/clock scheduling and real isolated worker execution with restart and concurrency evidence.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Qualify actual recurring event/clock scheduling and real isolated worker execution with restart and concurrency evidence."
+      ],
+      "requirement_id": "INF-143",
+      "reviewed_source_revision": "2a56e6fbb712aee321e9f39e8709ee00ca54c3129c141b03f8e7bf86cdb3e02c",
+      "source_files_sha256": {
+        "harness/engineering_scheduler.py": "a9321004067128d598fda8c38a82717acf7c75d9b89bb095e6f979ac978c084a",
+        "harness/tests/test_engineering_scheduler.py": "90572ea3219fb9d355c1e69da4672b4a617123cf823ae07f9fe3892210b8d5e5",
+        "harness/tests/test_scheduler_state_boundary.py": "b204a3889f0a45f6cce487ebf6395f3d0824f694f866789acf26219c63953277"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_engineering_scheduler.py",
+          "test": "SchedulerTests.test_dependency_aware_ordering"
+        },
+        {
+          "path": "harness/tests/test_engineering_scheduler.py",
+          "test": "SchedulerTests.test_failure_backoff_retry_then_success"
+        },
+        {
+          "path": "harness/tests/test_engineering_scheduler.py",
+          "test": "SchedulerTests.test_cancelled_task_never_selected"
+        },
+        {
+          "path": "harness/tests/test_engineering_scheduler.py",
+          "test": "SchedulerTests.test_restart_recovery_preserves_budget_and_attempts"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_duplicate_emergency_stop_cannot_dispatch"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_duplicate_budget_cannot_reserve_second_action"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_nested_duplicate_attempt_and_nonfinite_history_refused"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_symlinked_state_refused_without_copying_link_target"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "4e8f552acb8db5f40f98acb643d35d1b1765bca5aaed259dfd91eec93bc24803",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/programme_control.py:ProgrammeControlStore.register_task",
+        "harness/queue.py:DurableQueue.enqueue",
+        "harness/agent_runtime.py:MessageBus.send",
+        "harness/local_json_state.py:LocalJsonState.mutate"
+      ],
+      "known_limitations": [
+        "ProgrammeControlStore registration and cooperating local JSON queue/message exact client-key deduplication; stale lease token refusal and atomic file update in local fixtures.",
+        "No distributed exactly-once side effects, remote sender authentication or cross-repository provider execution qualification."
+      ],
+      "next_action": "Qualify distributed execution idempotency, durable downstream deduplication and ambiguous side-effect reconciliation.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Qualify distributed execution idempotency, durable downstream deduplication and ambiguous side-effect reconciliation."
+      ],
+      "requirement_id": "INF-148",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
+      "source_files_sha256": {
+        "harness/agent_runtime.py": "f520f04ad705e51cff9611db95b0d15c8b407bc8a4e5c4e5a8ee475ea7c2c2c7",
+        "harness/local_json_state.py": "6d27e45b1a07ed76a7f228fdc855e5b319cc1b34c464cfb87ba181bd93ee4b5b",
+        "harness/programme_control.py": "b5af5a0ac26bff49a5054a54d2ac069de3f803b0b06513656992dd2e0f66f2c2",
+        "harness/queue.py": "257054ace125955d2230bba7dbe2aacc41590fd45fa5079acd5f49cc20786ad5",
+        "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",
+        "harness/tests/test_programme_control.py": "6783a0a06ec8f488b4e591729fe2f16a7539d81b04cc11007037957b8e6d2603"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_programme_control.py",
+          "test": "TestProgrammeControl.test_idempotent_registration_and_duplicate_prevention"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_conflicting_key_does_not_return_unrelated_work"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_two_instances_do_not_lose_updates"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_old_lease_cannot_ack_new_worker_or_unleased_item"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_exact_client_key_and_detached_handoff"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_bus_read_flags_and_write_failure_preserve_exact_contents"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "0448b6c16e9b073ea43e39d1b10804a3af927d3923583a697b625a599c372853",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/sdk.py:AetheriusSDK"
+      ],
+      "known_limitations": [
+        "Python local SDK facade construction and install metadata smoke; no published packages, external language binding or developer compatibility qualification."
+      ],
+      "next_action": "Build and install versioned SDK packages in clean interpreters; exercise documented API across supported OS and language bindings.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Build and install versioned SDK packages in clean interpreters; exercise documented API across supported OS and language bindings."
+      ],
+      "requirement_id": "INF-159",
+      "reviewed_source_revision": "b9558a82aa1d37607297e1ad91cd18b7ad8c896ba6f2e6f5e5d6c3582c440489",
+      "source_files_sha256": {
+        "harness/sdk.py": "f0f84b106d4c40f8702e4476ba67e79f87d77658716b023e6d3c43039838949e",
+        "harness/tests/test_roadmap_modules.py": "124a40665df0bdc8ab7de1a942a11efaf3f2e767ba755e20c953b9f9226a25a9"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_roadmap_modules.py",
+          "test": "TestMemoryObservabilityQueueSDK.test_sdk_facade_and_install_metadata"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "1789fa85a7f1df5631cc5e2a5da0a8ff03679e813400a0f1cf1267b098243aa7",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/iface.py:dispatch"
+      ],
+      "known_limitations": [
+        "In-process command dispatcher supports structured project/task/runtime operations and rejects unauthorized or unknown fixture requests; no network or universal API contract qualification."
+      ],
+      "next_action": "Specify versioned authenticated external API and verify authorization, error semantics, compatibility and live transport.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Specify versioned authenticated external API and verify authorization, error semantics, compatibility and live transport."
+      ],
+      "requirement_id": "INF-160",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/iface.py": "026ff62b5e98df24b679f7808b2c615a78ac13812edae52391857ce983419709",
+        "harness/tests/test_round7.py": "9b2dc4deeed9c5f6d76460034efa43162ae6e6a7a911815a503aeac7ecc1bf19"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round7.py",
+          "test": "TestInterfaceAndDashboard.test_iface_registry_assess_budget_and_capabilities"
+        },
+        {
+          "path": "harness/tests/test_round7.py",
+          "test": "TestInterfaceAndDashboard.test_iface_task_ops_and_synthetic_run_patch_handover"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "f790c909c7e8e85e3ef9f858f6da8926e624eddb262affe7f66d4a93837418e6",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/benchmark.py:evaluate",
+        "harness/benchmark.py:render_markdown"
+      ],
+      "known_limitations": [
+        "Static source-marker rubric produces bounded dimension scores and Markdown; not measured runtime/throughput/latency or external competitive benchmarking."
+      ],
+      "next_action": "Create repeatable behavioural and performance benchmarks with measured workload, baselines, environment and independent reproduction.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Create repeatable behavioural and performance benchmarks with measured workload, baselines, environment and independent reproduction."
+      ],
+      "requirement_id": "INF-169",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/benchmark.py": "061dfc5e548ab5e227894c28c3217a04c4f6c2ca3aec3c60cfa23bbbaed0990e",
+        "harness/tests/test_benchmark_plugins.py": "d772836f988dfbef79a104adbbff75fca4bde2c5e3de364cacefa8bd35b0c70b"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_benchmark_plugins.py",
+          "test": "TestBenchmark.test_benchmark_runs_and_reports_all_dimensions"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "70760eb21c9a9193df09e80ff72b4040aa7e659b763aa2b8aa07e34aba5d6533",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/storage.py:JsonExecutionStore.migrate_legacy",
+        "harness/storage.py:JsonExecutionStore.rollback_from"
+      ],
+      "known_limitations": [
+        "Local JSON legacy budget/request state migration and rollback qualification with disposable fixtures; other databases, online migration and operational migrations not qualified."
+      ],
+      "next_action": "Qualify representative real migration copies with schema/version matrices, independently verified backups and failure/recovery rehearsals.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Qualify representative real migration copies with schema/version matrices, independently verified backups and failure/recovery rehearsals."
+      ],
+      "requirement_id": "INF-172",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/storage.py": "9a804a5e98ee89e6015c963d0782e3df846e9cbf89adb108736c84c3ffae2a77",
+        "harness/tests/test_round21.py": "723fd2282b1ebaae068b04501e70c8a84ad3bef780df87f7a23e5df5a363f4ac"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_populated_migration_and_subsequent_settlement_updates_unified_doc"
+        },
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_legacy_writer_rejection_after_cutover"
+        },
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_stale_rollback_refusal_and_backup_integrity"
+        },
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_invalid_schema_and_state_fail_closed"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source review and scoped local testing; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "cd2147818b4eccf3c4bf45464655a8674ff49568d7f7034cab568c12e4fdec85",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/identity.py:IdentityStore.enroll",
+        "harness/identity.py:IdentityStore.request_challenge",
+        "harness/identity.py:IdentityStore.verify",
+        "harness/identity.py:IdentityStore.revoke"
+      ],
+      "known_limitations": [
+        "Local identity enrollment, role separation, bound one-use challenges and revocation on disposable fixtures; no fleet-wide identity, hardware attestation or independent crypto audit."
+      ],
+      "next_action": "Qualify audited identity protocol, multi-device federation, key lifecycle and revocation through all execution boundaries.",
+      "outstanding_blockers": [
+        "Approved complete acceptance criteria and independent acceptance pending.",
+        "Qualify audited identity protocol, multi-device federation, key lifecycle and revocation through all execution boundaries."
+      ],
+      "requirement_id": "INF-180",
+      "reviewed_source_revision": "b1be792d764bedf0f6e32ac0513cdfe33833a32fef8ce30ba6f93d87f193b76e",
+      "source_files_sha256": {
+        "harness/identity.py": "21c3ecaf5cc1748b52802f7c89e00e22bf4454998e9fbf346d6ef838cc82b703",
+        "harness/tests/test_round14.py": "2cf03bec3778875b7d0dd3259a9d66766c513f06fbb1bf129257d49c71fc73ac",
+        "harness/tests/test_round16.py": "2affee6cbee3335b1a3fc198110705f1c98c9d25072703242cc2816d6c7d0fc5",
+        "harness/tests/test_round17.py": "443d417300d51d470218a393007dd04dd16d29e87c78dd85e174da10b4e87fa9"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_enrollment_requires_owner_key_and_challenge_is_one_use_bound"
+        },
+        {
+          "path": "harness/tests/test_round16.py",
+          "test": "TestRound16.test_two_instances_consume_challenge_once"
+        },
+        {
+          "path": "harness/tests/test_round16.py",
+          "test": "TestRound16.test_two_instances_redeem_recovery_once_and_stale_revoked_identity_refused"
+        },
+        {
+          "path": "harness/tests/test_round17.py",
+          "test": "TestRound17.test_roles_need_distinct_keys_and_reenroll_invalidates_old_challenges"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
+      "baseline_row_sha256": "51def119f0838a6f68b8de43c9da384a81ebb1c3abcc17dfd1353cb5a8af2aaa",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/standing_policy.py:StandingPolicy.start_session",
+        "harness/standing_policy.py:StandingPolicy.record",
+        "harness/standing_policy.py:StandingPolicy.reserve_provider_request",
+        "harness/standing_policy.py:StandingPolicy.settle_provider_request",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge.dispatch",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge.recover",
+        "harness/provider_gate.py:ProviderGate.consume",
+        "harness/provider_gate.py:ProviderGate.settle"
+      ],
+      "known_limitations": [
+        "Configured local standing policy digest, finite nonnegative counters, shared session/aggregate limits and pending estimates, per-request input/output limits, optional configured provider/model scope, exact one-use irreversible dispatch and atomic provider + policy settlement verified with injected local transport.",
+        "Caller-configured approved status is not owner-authenticated; no real provider calls, universal delegated credentials, external payment, complete attempt limits or independent acceptance. Explicit stopped recovery conservatively charges estimate; late actual response requires separate review."
+      ],
+      "next_action": "Bind policy activation/revocation to authenticated owner evidence, route actual approved transport through atomic bridge, qualify attempt and late reconciliation semantics without charging any real provider now.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Authenticated owner activation/revocation and actual provider transport, per-requirement attempts and late reconciliation workflow require further qualification."
+      ],
+      "requirement_id": "INF-121",
+      "reviewed_source_revision": "afb201d8fb9652a962b8c8b0cf42d9b6e1fb6e8807c27a7cbe4f109013c7369c",
+      "source_files_sha256": {
+        "harness/provider_gate.py": "3a336e19cf57b0dc20ecc77cad16aae8e598ce424059413de3ac8790cbd3e22e",
+        "harness/provider_policy_bridge.py": "6f01b22fe3dfa5020146804b4c8cbb53ee034c84970b66a5ccaca27e440cafe1",
+        "harness/standing_policy.py": "8b038031ca407802d182a9a81d9faa2cb0bb6c443c9ce19dfef933aa190611ab",
+        "harness/tests/test_provider_policy_boundary.py": "093c203c51c5893ddc8e66a40fbff31c25519b8859ba124797858105a1e4a08c",
+        "harness/tests/test_standing_policy_integrity.py": "c905d7b3d8f7fabe470d183670783045a5ef04625b81340805cae33508e60de0",
+        "harness/tests/test_targeted_requirement_slice.py": "94116df4cea0fbfb88520ea9504c1cb43b2bbe47f793f989915032b5e79135a2"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_invalid_policy_values_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_negative_fractional_boolean_and_nonfinite_usage_do_not_mutate"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_policy_substitution_and_original_mutation_rejected"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_active_worker_limit_shared_between_instances"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_wall_time_and_policy_expiry_refuse_new_work"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_pending_estimates_count_toward_aggregate_and_invalid_estimates_refused"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_reservations_bound_to_session_and_exact_settlement_idempotent"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_settlement_of_existing_reservation_survives_session_close"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_corrupted_aggregate_and_unbound_reservations_are_refused"
+        },
+        {
+          "path": "harness/tests/test_standing_policy_integrity.py",
+          "test": "StandingPolicyIntegrityTests.test_actual_overrun_is_recorded_not_silently_discarded"
+        },
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestStandingPolicyAggregate.test_enforces_aggregate_request_token_and_session_limits"
+        },
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_malformed_auth_and_replay_do_not_account_or_touch_transport"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_invalid_usage_is_uncertain_and_charged_in_both_ledgers"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_transport_exception_is_conservative_without_private_error"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_closed_session_during_injected_transport_does_not_lose_usage"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_gate_direct_settlement_cannot_bypass_bridge_accounting"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_gate_and_policy_must_share_canonical_root"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_input_output_bound_and_pending_aggregate_refuse_before_transport"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_recovery_explicitly_confirmed_stopped_charges_once"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_exact_output_allowance_refused"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_settlement_failure_rolls_back_both_ledgers_and_recovery_is_exact"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_late_result_after_explicit_recovery_is_not_reported_completed"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_provider_scope_and_input_bound_refuse_pre_dispatch"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_session_and_intent_survive_reopen_with_identical_bound_policy"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
+      "baseline_row_sha256": "460398a2d86adc16dfd4dd79c088872153eddc9ecac2606bc5dab9de27d6bbf5",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/workers.py:WorkerRegistry",
+        "harness/workers.py:AgentBridge"
+      ],
+      "known_limitations": [
+        "Local delegated worker job lifecycle and restart/orphan/accounting fixtures; not independent multi-provider lifecycle, real remote workers or platform-wide management."
+      ],
+      "next_action": "Qualify identity-bound lifecycle from registration through retirement on actual independent worker hosts, including recovery and revocation.",
+      "outstanding_blockers": [
+        "Approved criteria and independent acceptance pending.",
+        "Qualify identity-bound lifecycle from registration through retirement on actual independent worker hosts, including recovery and revocation."
+      ],
+      "requirement_id": "INF-146",
+      "reviewed_source_revision": "45bf4844e9e7d9aadb81b97af1fa46dc9136510e77659969075d3f8394b247a5",
+      "source_files_sha256": {
+        "harness/tests/test_round23.py": "291ec3ed73cd25459eab35ae57625f76c34ad0ebeb4986a9775ee671e59431a9",
+        "harness/tests/test_round23_contracts.py": "406fb01ce8c499bc9865c85df96c0f9daf644620dc1868ed65107d3235a5cd5a",
+        "harness/workers.py": "ec73ea00e2b0c61f09d9658a4c8b1c860180cdbcf31acb797591de340e122214"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round23.py",
+          "test": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle"
+        },
+        {
+          "path": "harness/tests/test_round23_contracts.py",
+          "test": "TestLifecycleAndSecurity.test_lifecycle_restart_orphans_duplicate_and_accounting"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source implementation and review; scoped local fixtures, not autonomous Aetherius execution.",
+      "baseline_row_sha256": "2db4e88f9e0e23c7feba322192ef9fed92ac1e6de10595bc89020e6c6228ab25",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/programme_control.py:ProgrammeControlStore.heartbeat",
+        "harness/workers.py:WorkerRegistry.heartbeat"
+      ],
+      "known_limitations": [
+        "Local lease heartbeat extension and stale worker exclusion fixtures; not fleet liveness monitoring or remote heartbeat transport."
+      ],
+      "next_action": "Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices.",
+      "outstanding_blockers": [
+        "Approved criteria and independent acceptance pending.",
+        "Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices."
+      ],
+      "requirement_id": "INF-150",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
+      "source_files_sha256": {
+        "harness/programme_control.py": "b5af5a0ac26bff49a5054a54d2ac069de3f803b0b06513656992dd2e0f66f2c2",
+        "harness/tests/test_programme_control.py": "6783a0a06ec8f488b4e591729fe2f16a7539d81b04cc11007037957b8e6d2603",
+        "harness/tests/test_round23.py": "291ec3ed73cd25459eab35ae57625f76c34ad0ebeb4986a9775ee671e59431a9",
+        "harness/workers.py": "ec73ea00e2b0c61f09d9658a4c8b1c860180cdbcf31acb797591de340e122214"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_programme_control.py",
+          "test": "TestProgrammeControl.test_lease_exclusivity_heartbeat_release_and_expiry_recovery"
+        },
+        {
+          "path": "harness/tests/test_round23.py",
+          "test": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact source implementation and local fixture review; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "e3a7206ba30f9cfac00f0141ad60bda2b14e5a04db65c9ae129dfbf4d4c07b2a",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/standing_policy.py:StandingPolicy.start_session",
+        "harness/standing_policy.py:StandingPolicy.close_session",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge.dispatch",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge.intents"
+      ],
+      "known_limitations": [
+        "Local configured standing policy session, intent and accounting resume across re-opened store instances. Closed sessions cannot start new work; recovery requires explicit stopped confirmation.",
+        "Not universal persistent UI/chat/remote identity sessions or production crash/host-loss qualification."
+      ],
+      "next_action": "Qualify actual persisted session lifecycle across supported authenticated runtimes, including process/device restart and owner revocation.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Authenticated sessions and cross-device/host recovery remain unqualified."
+      ],
+      "requirement_id": "INF-141",
+      "reviewed_source_revision": "afb201d8fb9652a962b8c8b0cf42d9b6e1fb6e8807c27a7cbe4f109013c7369c",
+      "source_files_sha256": {
+        "harness/provider_policy_bridge.py": "6f01b22fe3dfa5020146804b4c8cbb53ee034c84970b66a5ccaca27e440cafe1",
+        "harness/standing_policy.py": "8b038031ca407802d182a9a81d9faa2cb0bb6c443c9ce19dfef933aa190611ab",
+        "harness/tests/test_provider_policy_boundary.py": "093c203c51c5893ddc8e66a40fbff31c25519b8859ba124797858105a1e4a08c"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_session_and_intent_survive_reopen_with_identical_bound_policy"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_closed_session_during_injected_transport_does_not_lose_usage"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_recovery_explicitly_confirmed_stopped_charges_once"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "bc0316c236b14fadd40eeba34dc8547dd69964c6326e6dac7a107369ac2f2424",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/providers.py:ProviderRegistry.candidates",
+        "harness/providers.py:ProviderRegistry.mark_quota",
+        "harness/llm.py:route_and_call",
+        "harness/llm.py:chat"
+      ],
+      "known_limitations": [
+        "Local declared subscription/free/local selection, unknown/inconsistent economic route refusal, typed inputs, immutable descriptors, cooldown expiry, exact gate admission and injected transport outcome tests.",
+        "No live pricing/provider verification, local backend transport, arbitrary model integration, cross-device quota persistence or universal API qualification. Explicit quota-only fallback is scoped to the injected HTTP fixture."
+      ],
+      "next_action": "Independently qualify live approved provider catalog, economic evidence, persistent quota and authenticated local/remote adapters. No new paid route or live call implied.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Independently qualify live approved provider catalog, economic evidence, persistent quota and authenticated local/remote adapters. No new paid route or live call implied."
+      ],
+      "requirement_id": "INF-137",
+      "reviewed_source_revision": "d91322850f58272c6662777f6ddbdd91460e5b7509946bdebdedf1e50cae0075",
+      "source_files_sha256": {
+        "harness/llm.py": "8d3115d4afa12fee5977c824495178443a679e72efe3b2a54ffb6e6d163977a0",
+        "harness/providers.py": "2d54b167cead22176cedc75d8440df995a58e59629e5519f16f3d6d3672f39c6",
+        "harness/tests/test_llm.py": "6bc2ce42ed0789e729c9d3cace82a7c62f96856dafabbccd677174ac85d21dbf",
+        "harness/tests/test_llm_transport_boundary.py": "3a5fe41f8b01cf3843b426aa8c4e690bb62c4d4b5fcca8e5557384577342be0f",
+        "harness/tests/test_provider_registry_boundary.py": "4bf0c5528f1e2ea403b26e75a3398fb1d3d8e7adac3c26f1ef743fafc7a0bfa1"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_explicit_empty_registry_does_not_restore_defaults"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_default_and_configured_snapshots_are_detached"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_available_and_configuration_results_are_detached"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_economic_identity_cannot_be_reclassified"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_unregistered_provider_is_never_selected_as_free"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_malformed_policy_and_capability_inputs_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_duplicate_provider_id_and_malformed_descriptors_refused"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_clock_default_and_cooldown_expiry_monotonic"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_declared_capabilities_and_model_name_bounds"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_no_injected_transport_never_reserves"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_ambiguous_callback_failure_never_retries_other_provider"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_missing_or_invalid_usage_never_succeeds_or_falls_back"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_malformed_result_and_non_success_status_refuse"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_explicit_quota_fallback_and_model_labels"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_prior_contradictory_settlement_cannot_return_success"
+        },
+        {
+          "path": "harness/tests/test_llm_transport_boundary.py",
+          "test": "LLMTransportBoundaryTests.test_reported_overrun_is_charged_without_returning_success"
+        },
+        {
+          "path": "harness/tests/test_llm.py",
+          "test": "TestLLM.test_primary_route_uses_go_and_sends_session_header"
+        },
+        {
+          "path": "harness/tests/test_llm.py",
+          "test": "TestLLM.test_advanced_uses_pro_model"
+        },
+        {
+          "path": "harness/tests/test_llm.py",
+          "test": "TestLLM.test_quota_falls_back_to_free_only"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "d293cd4acaf877521a9784dae46c5c5b6a1a07c80217f64320bc7ca4706e582a",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/providers.py:ProviderRegistry.candidates",
+        "harness/providers.py:ProviderRegistry.configure"
+      ],
+      "known_limitations": [
+        "Local requested capability matching against validated declared provider metadata and configured model choice. No actual external model capability discovery, handshake, multimodal negotiation or verified compatibility."
+      ],
+      "next_action": "Specify and independently qualify real authenticated capability negotiation with versioned descriptors, incompatible requests and provider evidence.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Specify and independently qualify real authenticated capability negotiation with versioned descriptors, incompatible requests and provider evidence."
+      ],
+      "requirement_id": "INF-139",
+      "reviewed_source_revision": "d91322850f58272c6662777f6ddbdd91460e5b7509946bdebdedf1e50cae0075",
+      "source_files_sha256": {
+        "harness/providers.py": "2d54b167cead22176cedc75d8440df995a58e59629e5519f16f3d6d3672f39c6",
+        "harness/tests/test_harness.py": "be25bca4af2251a96724d9e953af647a3545c96d5d42da7df47cf142c1123018",
+        "harness/tests/test_provider_registry_boundary.py": "4bf0c5528f1e2ea403b26e75a3398fb1d3d8e7adac3c26f1ef743fafc7a0bfa1"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_declared_capabilities_and_model_name_bounds"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_malformed_policy_and_capability_inputs_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_provider_registry_boundary.py",
+          "test": "ProviderRegistryBoundaryTests.test_default_and_configured_snapshots_are_detached"
+        },
+        {
+          "path": "harness/tests/test_harness.py",
+          "test": "TestProviders.test_advanced_tier_model"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "8d9f288b6262e90f9f3688c9e7f1729d7c0f1c09eaacc03e1cc4aa51ae35bb17",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/agent_runtime.py:AgentRuntime.run",
+        "harness/agent_runtime.py:check_guardrails",
+        "harness/agent_runtime.py:evaluate_runtime",
+        "harness/agent_runtime.py:MessageBus.send",
+        "harness/local_json_state.py:LocalJsonState.mutate"
+      ],
+      "known_limitations": [
+        "Native stdlib injected local agent loop with bounded tool usage/context, plus exact local message handoff idempotency, detached snapshots and durable cooperating-writer persistence.",
+        "No external model calls, distributed delivery, authenticated remote sender, OS/tenant isolation, real autonomous execution or independent qualification."
+      ],
+      "next_action": "Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify native process-isolated worker and authorised provider integration with exact permissions, persistent task evidence and independent execution."
+      ],
+      "requirement_id": "INF-132",
+      "reviewed_source_revision": "b9558a82aa1d37607297e1ad91cd18b7ad8c896ba6f2e6f5e5d6c3582c440489",
+      "source_files_sha256": {
+        "harness/agent_runtime.py": "f520f04ad705e51cff9611db95b0d15c8b407bc8a4e5c4e5a8ee475ea7c2c2c7",
+        "harness/local_json_state.py": "6d27e45b1a07ed76a7f228fdc855e5b319cc1b34c464cfb87ba181bd93ee4b5b",
+        "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",
+        "harness/tests/test_native_agent_boundary.py": "8ee6c1457f27e116e12fc419346d66b0e62d7b3674e3c96ccc2ae1cc646c7136",
+        "harness/tests/test_roadmap_modules.py": "124a40665df0bdc8ab7de1a942a11efaf3f2e767ba755e20c953b9f9226a25a9"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_explicit_empty_allowlist_denies_tool_and_hides_metadata"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_entire_tool_batch_preflight_prevents_partial_effects"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_tool_argument_patterns_and_invalid_json_refuse_before_call"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_missing_or_invalid_usage_and_call_shape_are_not_success"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_messages_and_traces_isolate_runs"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_tool_result_finite_and_exception_sanitisation"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_strict_bounds_and_context_mutation"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_usage_and_batch_bounds_precede_tool_call"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_expected_error_evaluation_never_passes_success"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_trace_metadata_does_not_store_raw_tool_arguments_or_results"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_mutation_cannot_change_prior_message_on_second_step"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_context_overrun_stops_remaining_tool_calls"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_custom_pattern_list_cannot_disable_baseline_patterns"
+        },
+        {
+          "path": "harness/tests/test_roadmap_modules.py",
+          "test": "TestAgentRuntime.test_tool_loop_handoff_and_guardrails"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_exact_client_key_and_detached_handoff"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_malformed_message_file_not_reset_and_multi_instance_preserves"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "MessageBoundaryTests.test_bus_read_flags_and_write_failure_preserve_exact_contents"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "f29b83f460deee56ea87f7b527c2da118e45468a53f3780da595dfc22ab9b77c",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/agent_runtime.py:AgentRuntime.run"
+      ],
+      "known_limitations": [
+        "Local structured message history maintained across injected steps with context-size and token bounds, detached model snapshots and stop on context overflow.",
+        "No persistent multi-agent memory retrieval, context compression, long-context relevance or cross-device context manager."
+      ],
+      "next_action": "Specify versioned context management including authorised retrieval, compression fidelity, context accounting and independent large-workload qualification.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Specify versioned context management including authorised retrieval, compression fidelity, context accounting and independent large-workload qualification."
+      ],
+      "requirement_id": "INF-134",
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "source_files_sha256": {
+        "harness/agent_runtime.py": "f520f04ad705e51cff9611db95b0d15c8b407bc8a4e5c4e5a8ee475ea7c2c2c7",
+        "harness/tests/test_native_agent_boundary.py": "8ee6c1457f27e116e12fc419346d66b0e62d7b3674e3c96ccc2ae1cc646c7136"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_mutation_cannot_change_prior_message_on_second_step"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_context_overrun_stops_remaining_tool_calls"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_usage_and_batch_bounds_precede_tool_call"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and scoped injected fixtures; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "ec84fe10d8cb5b19d5d7e353babb897f4f799408596806db40fa15fd5b0dbe96",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/agent_runtime.py:AgentRuntime.run",
+        "harness/agent_runtime.py:AgentRuntime.trace"
+      ],
+      "known_limitations": [
+        "Logical per-run context and traces, defensive model/callable arguments and digest-only tool trace metadata on local fixtures.",
+        "Not OS/process isolation, tenant confidentiality, full secret detection or externally authenticated runtime identity."
+      ],
+      "next_action": "Qualify actual isolated context across host/process/tenant boundaries with synthetic negative access fixtures and independent verification.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify actual isolated context across host/process/tenant boundaries with synthetic negative access fixtures and independent verification."
+      ],
+      "requirement_id": "INF-136",
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "source_files_sha256": {
+        "harness/agent_runtime.py": "f520f04ad705e51cff9611db95b0d15c8b407bc8a4e5c4e5a8ee475ea7c2c2c7",
+        "harness/tests/test_native_agent_boundary.py": "8ee6c1457f27e116e12fc419346d66b0e62d7b3674e3c96ccc2ae1cc646c7136"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_messages_and_traces_isolate_runs"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_model_mutation_cannot_change_prior_message_on_second_step"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_trace_metadata_does_not_store_raw_tool_arguments_or_results"
+        },
+        {
+          "path": "harness/tests/test_native_agent_boundary.py",
+          "test": "NativeAgentBoundaryTests.test_strict_bounds_and_context_mutation"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and local synthetic fixture evidence; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "1422416149a3694d75973cc951a218ac7804b9a6888b10cc04a265e39f8bc7ee",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/queue.py:DurableQueue.reserve",
+        "harness/queue.py:DurableQueue.ack",
+        "harness/federation_orchestration.py:FederationOrchestrator",
+        "harness/programme_control.py:ProgrammeControlStore",
+        "harness/programme_control.py:ProgrammeControlStore._read",
+        "harness/programme_control.py:_FileLock",
+        "harness/programme_control.py:ProgrammeControlStore._read_journal",
+        "harness/programme_control.py:ProgrammeControlStore.journal_health",
+        "harness/programme_sync.py:apply_sync",
+        "harness/programme_sync.py:_load_json",
+        "harness/programme_control.py:ProgrammeControlStore.acquire_lease",
+        "harness/federation_orchestration.py:FederationOrchestrator._unleased_failure"
+      ],
+      "known_limitations": [
+        "Cooperating local subprocess queue lease fencing and existing programme-control/federation task routes exercised with a local fake peer and verified evidence bindings.",
+        "No remote distributed broker, network partition tolerance, independent host execution or exactly-once external effects; local locking is not distributed consensus.",
+        "Local cooperating programme state rejects ambiguous or missing-after-journal input and native lock failure. No authenticated storage, both-file-loss detection, distributed filesystem guarantees or automatic verified restore.",
+        "Local sync rejects ambiguous source JSON, invalid journal row digest and revision discontinuity/missing history before registration; post-state faults mark partial application unsuccessful without rolling back prior durable creates. Journal is not authenticated, no complete recovery-group membership proof for legacy rows, and no guarantee against hostile or concurrent out-of-band modification, distributed state, or independent acceptance.",
+        "Local same-session active lease reacquisition denied; losing direct federation callers cannot mutate durable request or dispatch. Explicit scheduler-held lease path retained. No new proof of unique session identity, expired legacy unfenced caller safety, concurrent managed dispatch with same exact token or cross-host request-store locking."
+      ],
+      "next_action": "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria."
+      ],
+      "requirement_id": "INF-145",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
+      "source_files_sha256": {
+        "harness/federation_orchestration.py": "d182ffc4eeef8de970e9855bef39b957c3fac9846cae36e60656f733cc598ef0",
+        "harness/programme_control.py": "b5af5a0ac26bff49a5054a54d2ac069de3f803b0b06513656992dd2e0f66f2c2",
+        "harness/programme_sync.py": "6bc107e322350aba09edb80cde41bcb86b0e8535d16d161cba656e0bb56df9f3",
+        "harness/queue.py": "257054ace125955d2230bba7dbe2aacc41590fd45fa5079acd5f49cc20786ad5",
+        "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",
+        "harness/tests/test_federation_orchestration.py": "df2978182b49eb862c2eb39e97ea4524fd2ae765c8a44cfed9ffe5ff344e6275",
+        "harness/tests/test_programme_journal_authority.py": "e0eb0ad07bc7394fd303a9defc96ec29d896a334b92b95f183020440ae52c43e",
+        "harness/tests/test_programme_lease_exclusivity.py": "8692f1e7db16916b56cf484c1c090cd4b8c8c97f783edf6a7a2aa8e4c1d304ff",
+        "harness/tests/test_programme_state_safety.py": "d065ef71838a72da771ccdf63f9d0a33b42c8246be8b5425076a244f1c28951d"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_cross_process_claims_are_serialized"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_old_lease_cannot_ack_new_worker_or_unleased_item"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_reopen_requires_exact_token_and_replay_is_refused"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_full_dispatch_completes_task_with_verified_evidence"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_duplicate_dispatch_does_not_call_remote_again"
+        },
+        {
+          "path": "harness/tests/test_federation_orchestration.py",
+          "test": "FederationOrchestrationTests.test_restart_recovery_preserves_completed_state_and_evidence"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_missing_initialized_state_cannot_reregister_or_issue_fresh_lease"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_duplicate_lease_map_must_not_hide_active_lease"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_nested_duplicate_and_nonfinite_state_refused"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_oversized_or_linked_state_refused_without_touching_original"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_write_size_limit_preserves_initialized_state"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_native_lock_failure_denies_lease_and_allows_recovery"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_lock_open_failure_denies_mutation_without_leaking_thread_lock"
+        },
+        {
+          "path": "harness/tests/test_programme_journal_authority.py",
+          "test": "ProgrammeJournalAuthorityTests.test_duplicate_event_key_cannot_verify_or_sync"
+        },
+        {
+          "path": "harness/tests/test_programme_journal_authority.py",
+          "test": "ProgrammeJournalAuthorityTests.test_invalid_digest_cannot_register_new_work"
+        },
+        {
+          "path": "harness/tests/test_programme_journal_authority.py",
+          "test": "ProgrammeJournalAuthorityTests.test_torn_truncated_missing_or_duplicate_journal_denied"
+        },
+        {
+          "path": "harness/tests/test_programme_journal_authority.py",
+          "test": "ProgrammeJournalAuthorityTests.test_strict_registry_json_rejects_ambiguous_fields"
+        },
+        {
+          "path": "harness/tests/test_programme_journal_authority.py",
+          "test": "ProgrammeJournalAuthorityTests.test_legacy_and_current_multi_task_expiry_group_reconciles"
+        },
+        {
+          "path": "harness/tests/test_programme_journal_authority.py",
+          "test": "ProgrammeJournalAuthorityTests.test_post_state_corruption_reports_partial_not_applied"
+        },
+        {
+          "path": "harness/tests/test_programme_journal_authority.py",
+          "test": "ProgrammeJournalAuthorityTests.test_valid_journal_sync_is_idempotent"
+        },
+        {
+          "path": "harness/tests/test_programme_journal_authority.py",
+          "test": "ProgrammeJournalAuthorityTests.test_rehashed_nonfinite_or_wrong_revision_does_not_qualify_journal"
+        },
+        {
+          "path": "harness/tests/test_programme_journal_authority.py",
+          "test": "ProgrammeJournalAuthorityTests.test_linked_journal_refused_without_touching_target"
+        },
+        {
+          "path": "harness/tests/test_programme_lease_exclusivity.py",
+          "test": "ProgrammeLeaseExclusivityTests.test_concurrent_same_session_acquisition_has_one_winner"
+        },
+        {
+          "path": "harness/tests/test_programme_lease_exclusivity.py",
+          "test": "ProgrammeLeaseExclusivityTests.test_same_session_direct_dispatch_cannot_replace_live_request_or_lease"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and local synthetic fixture evidence; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "b1d642cdbc9d3a45c6e8ee8968e9297458da8604563a4d4aa856055351512f35",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/local_json_state.py:LocalJsonState.read",
+        "harness/queue.py:DurableQueue",
+        "harness/storage.py:JsonExecutionStore.migrate_legacy"
+      ],
+      "known_limitations": [
+        "Valid historical local queued shape remains readable and fenced when freshly claimed; old active unbound lease explicitly refused, malformed state not reset. Existing local execution-store legacy migration and rollback fixtures preserved usage.",
+        "No universal backward compatibility, unsupported active legacy state migration, arbitrary historical formats or cross-device compatibility matrix."
+      ],
+      "next_action": "Define supported version matrix, authenticated migration/reconciliation of active legacy leases, upgrade/rollback evidence and independent acceptance.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Define supported version matrix, authenticated migration/reconciliation of active legacy leases, upgrade/rollback evidence and independent acceptance."
+      ],
+      "requirement_id": "INF-171",
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "source_files_sha256": {
+        "harness/local_json_state.py": "6d27e45b1a07ed76a7f228fdc855e5b319cc1b34c464cfb87ba181bd93ee4b5b",
+        "harness/queue.py": "257054ace125955d2230bba7dbe2aacc41590fd45fa5079acd5f49cc20786ad5",
+        "harness/storage.py": "9a804a5e98ee89e6015c963d0782e3df846e9cbf89adb108736c84c3ffae2a77",
+        "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",
+        "harness/tests/test_round20.py": "d5d8a9c50e697b4d8910c1346045083c672cda212900e805add80aa12b44ca6d",
+        "harness/tests/test_round21.py": "723fd2282b1ebaae068b04501e70c8a84ad3bef780df87f7a23e5df5a363f4ac"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_prior_schema_queued_is_readable_active_legacy_fails_closed"
+        },
+        {
+          "path": "harness/tests/test_durable_queue_message_boundary.py",
+          "test": "DurableQueueBoundaryTests.test_corruption_is_not_silently_reset_or_overwritten"
+        },
+        {
+          "path": "harness/tests/test_round20.py",
+          "test": "TestRound20.test_migration_preserves_usage_and_rolls_back"
+        },
+        {
+          "path": "harness/tests/test_round21.py",
+          "test": "TestMigrationAndFailClosed.test_populated_migration_and_subsequent_settlement_updates_unified_doc"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted exact reviewed source and local synthetic fixture evidence; not autonomous Aetherius execution.",
+      "baseline_row_sha256": "e1ad2cc9aade0e135afde622e4fe28dfef300e696a03df101264c42b0a4469a8",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/storage.py:JsonExecutionStore",
+        "harness/budgets.py:BudgetService",
+        "harness/standing_policy.py:StandingPolicy",
+        "harness/provider_policy_bridge.py:ProviderPolicyBridge"
+      ],
+      "known_limitations": [
+        "Local canonical JSON execution store authority for provider-budget-policy accounting and transactional failure/recovery fixtures.",
+        "Not a universal single store across every subsystem; queue/message records are separate owner-scoped stores; no global distributed authority or independent acceptance."
+      ],
+      "next_action": "Qualify explicit per-domain authoritative owners and cross-service consistency/reconciliation against real independent deployments and accepted criteria.",
+      "outstanding_blockers": [
+        "Complete approved criteria and independent acceptance pending.",
+        "Qualify explicit per-domain authoritative owners and cross-service consistency/reconciliation against real independent deployments and accepted criteria."
+      ],
+      "requirement_id": "INF-177",
+      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "source_files_sha256": {
+        "harness/budgets.py": "1e6e2e6ff1ef62fa68777f2d2d379e2e0e19ce20bcab7a3777efee72a2b9b156",
+        "harness/provider_policy_bridge.py": "6f01b22fe3dfa5020146804b4c8cbb53ee034c84970b66a5ccaca27e440cafe1",
+        "harness/standing_policy.py": "8b038031ca407802d182a9a81d9faa2cb0bb6c443c9ce19dfef933aa190611ab",
+        "harness/storage.py": "9a804a5e98ee89e6015c963d0782e3df846e9cbf89adb108736c84c3ffae2a77",
+        "harness/tests/test_provider_policy_boundary.py": "093c203c51c5893ddc8e66a40fbff31c25519b8859ba124797858105a1e4a08c",
+        "harness/tests/test_targeted_requirement_slice.py": "94116df4cea0fbfb88520ea9504c1cb43b2bbe47f793f989915032b5e79135a2"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority"
+        },
+        {
+          "path": "harness/tests/test_targeted_requirement_slice.py",
+          "test": "TestBudgetStorageIntegration.test_budget_service_reconciles_provider_usage_in_canonical_execution_store"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_malformed_auth_and_replay_do_not_account_or_touch_transport"
+        },
+        {
+          "path": "harness/tests/test_provider_policy_boundary.py",
+          "test": "ProviderPolicyBoundaryTests.test_settlement_failure_rolls_back_both_ledgers_and_recovery_is_exact"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted implementation and local injected-executor regression tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "b6d2a36c3791ee44232f56f2887f84df0ae8db4e8582eb690059343ed08cef9b",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/engineering_scheduler.py:EngineeringScheduler.failure_memory",
+        "harness/engineering_scheduler.py:EngineeringScheduler._remember_failure",
+        "harness/engineering_scheduler.py:EngineeringScheduler._fail",
+        "harness/engineering_scheduler.py:EngineeringScheduler._late"
+      ],
+      "known_limitations": [
+        "Local scheduler retains per-task observed failure summaries only; no process-death attribution, cross-host replication, root-cause synthesis or production provider qualification."
+      ],
+      "next_action": "Qualify failure memory retrieval and crash recovery across independent sessions and additional runtime implementations.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify crash-event reconstruction, searchable retention and cross-runtime failure memory before operational acceptance."
+      ],
+      "requirement_id": "INF-236",
+      "reviewed_source_revision": "2a56e6fbb712aee321e9f39e8709ee00ca54c3129c141b03f8e7bf86cdb3e02c",
+      "source_files_sha256": {
+        "harness/engineering_scheduler.py": "a9321004067128d598fda8c38a82717acf7c75d9b89bb095e6f979ac978c084a",
+        "harness/tests/test_scheduler_failure_memory.py": "d0cad620c4d55b7ee9cbc624be3ac991f3de81f6e5faf92c0a4168c4fda72818"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_failure_memory_survives_restart_and_success"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_invalid_result_exhaustion_blocks_authoritative_task"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_invalid_result_payload_does_not_strand_lease"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_late_result_is_remembered_without_completion"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_legacy_state_migrates_without_inventing_prior_failures"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_malformed_failure_memory_fails_closed"
+        },
+        {
+          "path": "harness/tests/test_scheduler_failure_memory.py",
+          "test": "SchedulerFailureMemoryTests.test_failure_summary_outlives_bounded_dispatch_history"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted implementation and local fixture tests including real persisted execution journal; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "a56815a48548c560d0e41dc6972e252f37d6dd389274a5871ba71b00455a71f1",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/implementation_executor.py:replay_completed_execution",
+        "harness/implementation_executor.py:_journal_trace",
+        "harness/implementation_executor.py:ImplementationExecutor.import_state",
+        "harness/implementation_executor.py:ImplementationExecutor._assert_current"
+      ],
+      "known_limitations": [
+        "Local completed implementation trace replay reconstructs recorded tool names/outcomes/digests without executing actions; no model regeneration, cross-host replay, external signatures or independent review.",
+        "Legacy records lacking the raw-result journal hash or exact checkpoint bindings are preserved but refused for the stronger contract."
+      ],
+      "next_action": "Independently qualify replay provenance across additional execution runtimes and explicitly design safe deterministic re-execution for pure operations.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify distributed trace persistence, independent provenance and deterministic re-execution before operational acceptance."
+      ],
+      "requirement_id": "INF-151",
+      "reviewed_source_revision": "43e08e7f0b841d3bccad5753c1a1443c7ef96c31459f53bff0078c8061452699",
+      "source_files_sha256": {
+        "harness/implementation_executor.py": "bbbf83b36e63c9421775601219b66305037d1e3e380ebe79b31235413b553c01",
+        "harness/tests/test_execution_replay.py": "d1b69ca32daea7925dc28e086aa1aaca1c291743dfcd6842d19304ccd9b602b4"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_restore_is_read_only_and_continues_exact_sequence"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_stale_checkpoint_cannot_restart_after_new_tool_result"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_completed_journal_cannot_be_reopened_or_mutated"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_replay_completed_trace_is_read_only_and_exact"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_replay_refuses_tampered_and_incomplete_journal"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_replay_requires_anchor_in_raw_result"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_two_restored_instances_cannot_dispatch_from_same_checkpoint"
+        },
+        {
+          "path": "harness/tests/test_execution_replay.py",
+          "test": "ExecutionReplayTests.test_tampered_checkpoint_and_uncertain_intent_refused"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted implementation and actual local CLI subprocess regressions; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "5546fb957af6a68579dc9328c90644b3a9e87c91795ee9b79729caeb97689086",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "tools/live_implementation_cli.py:cmd_replay",
+        "tools/live_implementation_cli.py:main"
+      ],
+      "known_limitations": [
+        "Local operator CLI replays recorded trace only with a separately supplied trusted output digest; does not rerun actions, authenticate external source, or provide GUI/distributed service."
+      ],
+      "next_action": "Independently test receipt delivery and replay interface across supported clients.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify independently authenticated receipt delivery and interfaces across additional runtimes/devices."
+      ],
+      "requirement_id": "INF-295",
+      "reviewed_source_revision": "351f41d622a7055cd899bf3e7f297bed60b01ec4f9e528685206c7361f0275f9",
+      "source_files_sha256": {
+        "harness/tests/test_execution_replay_interface.py": "b171c4a473720cf15310e641ac633c12f7e487f98a5c201c7a82626082afbefa",
+        "tools/live_implementation_cli.py": "077f3488493903a8d45892c20ae5f8153dc12efcdee0174eb72878169f6549ef"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_execution_replay_interface.py",
+          "test": "ExecutionReplayInterfaceTests.test_operator_replay_requires_expected_receipt_and_writes_nothing"
+        },
+        {
+          "path": "harness/tests/test_execution_replay_interface.py",
+          "test": "ExecutionReplayInterfaceTests.test_wrong_or_malformed_receipts_and_missing_tasks_fail_closed"
+        },
+        {
+          "path": "harness/tests/test_execution_replay_interface.py",
+          "test": "ExecutionReplayInterfaceTests.test_rehashed_coherent_local_record_cannot_match_trusted_receipt"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual local subprocess and replay regression tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "a28c9db258dbfc93fb67c20c2b5c4bbe417a562f9cd2dead6609295ff16b4b38",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/process_evidence.py:build_receipt",
+        "harness/process_evidence.py:validate_receipt",
+        "harness/process_evidence.py:scope_snapshot",
+        "tools/live_implementation_cli.py:_run_approved_test",
+        "tools/live_implementation_cli.py:cmd_run_test",
+        "tools/live_implementation_cli.py:_require_current_process_tests",
+        "harness/implementation_executor.py:replay_completed_execution"
+      ],
+      "known_limitations": [
+        "Local authoritative parent observes a separate credential-stripped unittest process, exact returncode/callback metrics and bounded authorised source snapshot; no hostile-code isolation, independent reviewer, external process authentication or independent acceptance.",
+        "Same-host trusted coordinator and declared paths only; no complete cross-host/runtime provenance."
+      ],
+      "next_action": "Independently reproduce and qualify isolated worker process evidence with externally authenticated receipt lineage.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify independently isolated runtime and authenticated process evidence across hosts and additional runtimes."
+      ],
+      "requirement_id": "INF-170",
+      "reviewed_source_revision": "351f41d622a7055cd899bf3e7f297bed60b01ec4f9e528685206c7361f0275f9",
+      "source_files_sha256": {
+        "harness/implementation_executor.py": "bbbf83b36e63c9421775601219b66305037d1e3e380ebe79b31235413b553c01",
+        "harness/process_evidence.py": "5e898fa87473d67c335002efab0085178a32c99c387f322da7afaac0f7731ba7",
+        "harness/tests/test_authoritative_process_receipt.py": "de08471fe3f761576e65d9b58d78a1b34103762580cc238a61086ea1acd0b5b1",
+        "tools/live_implementation_cli.py": "077f3488493903a8d45892c20ae5f8153dc12efcdee0174eb72878169f6549ef"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_fabricated_test_result_cannot_finish_changed_task"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_actual_success_is_bound_to_raw_result_and_replay"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_skipped_only_and_zero_test_process_are_not_success"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_post_test_change_invalidates_successful_receipt"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_process_success_cannot_hide_scope_mutation_or_extra_output"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_replay_refuses_forged_receipt_with_rehashed_raw_record"
+        },
+        {
+          "path": "harness/tests/test_authoritative_process_receipt.py",
+          "test": "AuthoritativeProcessReceiptTests.test_stale_workspace_bytecode_cannot_mask_current_source_failure"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual local CLI, persisted execution evidence and tamper regressions; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "fb07cad97b3b8039088c8486cccd68e2225fc4c5b1cd1732f6a5d3e85fc91303",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/evidence_memory.py:derive_execution_memory",
+        "harness/evidence_memory.py:EvidenceMemoryStore.remember_execution",
+        "harness/evidence_memory.py:EvidenceMemoryStore.recall_execution",
+        "tools/evidence_memory.py:main"
+      ],
+      "known_limitations": [
+        "Local execution replay-derived immutable memory keyed by externally supplied trusted receipt; recall revalidates current evidence, not general/distributed memory or independently authenticated provenance."
+      ],
+      "next_action": "Independently reproduce the protected evidence memory and extend explicit provenance policies to additional memory categories.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify additional memory categories, independently authenticated evidence channels and cross-runtime/host operation."
+      ],
+      "requirement_id": "INF-239",
+      "reviewed_source_revision": "f68e96ffe55f0e0395d97f7ae3c9b61b6fd4af019171d4ba4d3e406598031143",
+      "source_files_sha256": {
+        "harness/evidence_memory.py": "9901d77a2a79a528df91b5f143b2c6081fad212362316941e7aa130919d914dd",
+        "harness/tests/test_evidence_memory.py": "96739966725477e2f446b389324e2b04378bbbffd37f648b853b96da8a2b908d",
+        "tools/evidence_memory.py": "272505c8dc1166a7f6f760b73dbb4df710e550a8fc54af38c21eef676eaca918"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_remember_and_recall_exact_evidence_across_processes"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_idempotent_write_and_freeform_memory_are_separate"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_missing_memory_recall_does_not_create_database"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_concurrent_identical_remember_is_one_immutable_row"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_memory_preserves_parent_observed_process_receipts_without_raw_content"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual local CLI, persisted execution evidence and tamper regressions; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "a954947a047514443269469f706de5084af21623232f0efe876607ef308f101b",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/evidence_memory.py:derive_execution_memory",
+        "harness/evidence_memory.py:EvidenceMemoryStore._matching_row",
+        "harness/evidence_memory.py:EvidenceMemoryStore._table",
+        "harness/evidence_memory.py:EvidenceMemoryStore.remember_execution",
+        "harness/evidence_memory.py:EvidenceMemoryStore.recall_execution",
+        "tools/evidence_memory.py:main"
+      ],
+      "known_limitations": [
+        "Protection is scoped to the separate verified execution-memory namespace and a prior trusted output receipt; general free-text/model memory, compromised receipt channels, hostile filesystem and distributed poisoning defenses remain unqualified."
+      ],
+      "next_action": "Independently reproduce the protected evidence memory and extend explicit provenance policies to additional memory categories.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify additional memory categories, independently authenticated evidence channels and cross-runtime/host operation."
+      ],
+      "requirement_id": "INF-353",
+      "reviewed_source_revision": "f68e96ffe55f0e0395d97f7ae3c9b61b6fd4af019171d4ba4d3e406598031143",
+      "source_files_sha256": {
+        "harness/evidence_memory.py": "9901d77a2a79a528df91b5f143b2c6081fad212362316941e7aa130919d914dd",
+        "harness/tests/test_evidence_memory.py": "96739966725477e2f446b389324e2b04378bbbffd37f648b853b96da8a2b908d",
+        "tools/evidence_memory.py": "272505c8dc1166a7f6f760b73dbb4df710e550a8fc54af38c21eef676eaca918"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_wrong_trusted_receipt_never_creates_memory"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_rehashed_poisoned_memory_refused_not_overwritten"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_stale_source_evidence_rejects_recall"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_coherently_rehashed_source_cannot_satisfy_prior_trusted_receipt"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_unexpected_database_trigger_fails_closed"
+        },
+        {
+          "path": "harness/tests/test_evidence_memory.py",
+          "test": "EvidenceMemoryTests.test_renamed_receipt_identity_cannot_be_silently_recreated"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual local recovery rehearsal and CLI tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "b5af770550be84f944e092f91a4b92ac2f024b0499f9262c1eff0bf7350aa170",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/recovery_rehearsal.py:rehearse_execution_recovery",
+        "tools/recovery_rehearsal.py:main",
+        "harness/vault.py:_validate_files",
+        "harness/vault.py:verify_archive",
+        "harness/vault.py:restore_backup",
+        "harness/recovery_rehearsal.py:verified_archive_restore"
+      ],
+      "known_limitations": [
+        "Actual isolated restoration and read-only replay of one completed engineering task from a local encrypted A1 backup and two prior trusted digests; not full-system disaster recovery, secure erasure, hostile host isolation, remote/production qualification, or independent acceptance.",
+        "Authentication and selected UTF-8 text/path policy are enforced symmetrically on archive creation, verification and restore; this is not semantic secret scanning, certified cryptography or protection against compromised local filesystem writers."
+      ],
+      "next_action": "Independently reproduce recovery on another host and broaden explicit recovery objectives and selected state coverage.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify multi-task, application state, infrastructure failover and off-host restoration against service objectives."
+      ],
+      "requirement_id": "INF-185",
+      "reviewed_source_revision": "01d4c33121c57333c1ff8650bdf4a8f2230a074e87c1897050ed14e4e7b480f1",
+      "source_files_sha256": {
+        "harness/recovery_rehearsal.py": "aa8a43bbdd46f4cbebb37b276f7ff2107dc41aea550ae4459455d334e2c3812a",
+        "harness/tests/test_backup_integrity.py": "81e4113921f869782f962f5ba40914fe0514c0dbb68f75f633716dd472343b7a",
+        "harness/tests/test_recovery_rehearsal.py": "beb4a8a190474d35d9b99c47e40fddc79f7f4f02ddfb7f3e778f2059ac2680a6",
+        "harness/vault.py": "e4986cbaa429589d5f6991e2a0173074a84b5710f0604de1fa9e6ffa597514ff",
+        "tools/recovery_rehearsal.py": "03949267166e49df78fa8277f330a0994872ed449bb3eb1cc61312a369391ec7"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_actual_recovery_after_original_evidence_destroyed"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_authentic_incomplete_archive_is_not_task_recovery"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_wrong_prior_archive_or_output_receipt_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_tampered_archive_even_with_rehashed_receipt_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_wrong_passphrase_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_authentic_backup_with_corrupt_journal_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_symlink_archive_path_refused"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_recovered_real_process_receipt"
+        },
+        {
+          "path": "harness/tests/test_backup_integrity.py",
+          "test": "BackupIntegrityTests.test_authenticated_unselected_members_rejected_before_restore"
+        },
+        {
+          "path": "harness/tests/test_backup_integrity.py",
+          "test": "BackupIntegrityTests.test_authenticated_binary_under_selected_text_name_refused"
+        },
+        {
+          "path": "harness/tests/test_backup_integrity.py",
+          "test": "BackupIntegrityTests.test_selected_utf8_archive_roundtrip_keeps_exact_bytes"
+        },
+        {
+          "path": "harness/tests/test_backup_integrity.py",
+          "test": "BackupIntegrityTests.test_operator_cli_refuses_authenticated_out_of_scope_archive"
+        },
+        {
+          "path": "harness/tests/test_recovery_rehearsal.py",
+          "test": "ExecutionRecoveryRehearsalTests.test_native_crlf_passphrase_pipe_preserves_exact_text"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual local selective import, persistent evidence replay and operator CLI tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "3840adfa2378d2b4c21b0604a31275200a95403a4d137ba688906457ec8dc42d",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/portable_evidence.py:import_execution_evidence",
+        "harness/portable_evidence.py:_write_private",
+        "harness/recovery_rehearsal.py:verified_archive_restore",
+        "harness/implementation_executor.py:replay_completed_execution",
+        "tools/portable_evidence.py:main",
+        "tools/qualify_cross_host_portability.py:produce",
+        "tools/qualify_cross_host_portability.py:checked_manifest",
+        "tools/qualify_cross_host_portability.py:consume",
+        ".github/workflows/cross-host-portability.yml",
+        "harness/portable_export.py:export_execution_evidence",
+        "tools/export_portable_evidence.py:main"
+      ],
+      "known_limitations": [
+        "Selected local encrypted export and selective import of exact task record/raw response/journal; destination contains potentially sensitive original plaintext. Dedicated versioned Linux-to-Windows synthetic fixture workflow requires exact hosted report; same-host tests do not prove cross-host. No universal interchange, semantic redaction, active-task migration, live-state merge, confidential credential transfer, production data or independent acceptance."
+      ],
+      "next_action": "Reproduce synthetic hosted artifact qualification independently, then qualify approved real-world cross-device transfer and explicit schema/version migration.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify real user data and cross-device/host transfer under explicit privacy and authentication authority, additional data classes, active tasks and version migration."
+      ],
+      "requirement_id": "INF-184",
+      "reviewed_source_revision": "00a6e6cebfd8eef59d58a2e498d834b59fb4d2fe96bf15de07d4a05bed354f94",
+      "source_files_sha256": {
+        ".github/workflows/cross-host-portability.yml": "9381a5a2a397673f7f7c059e91820d57512889e541960e5b1b9315593931bcea",
+        "harness/implementation_executor.py": "bbbf83b36e63c9421775601219b66305037d1e3e380ebe79b31235413b553c01",
+        "harness/portable_evidence.py": "cdaf03f99a1cebc5b737a129e36aa036399a383258d2020cca0863b5442fa2c6",
+        "harness/portable_export.py": "e23bb3cb481eebd968d665db6e36ce6961b647bcc2541b507d9a6521d7941718",
+        "harness/recovery_rehearsal.py": "aa8a43bbdd46f4cbebb37b276f7ff2107dc41aea550ae4459455d334e2c3812a",
+        "harness/tests/test_cross_host_portability.py": "967610432be477b96b18364a148b72dc79811b40d17efd35457a93873c33817a",
+        "harness/tests/test_portable_evidence.py": "a888bc94d6930df87c26c8ab793febe53872b8382ffbe838bc98da05d6095c91",
+        "harness/tests/test_portable_export.py": "42fcaf15810e5c7d039381b17f31554933b414eb86ab51be1fcd2e98cf37f77e",
+        "tools/export_portable_evidence.py": "e35413caa924e34e64b7dcd4e3ccd121a61b0cbd1693cafb8d106a8df03dd0f7",
+        "tools/portable_evidence.py": "a31a6a76bc8d0a152db949570515a874027480e50acac025a6d08ecce3ce68be",
+        "tools/qualify_cross_host_portability.py": "cf5d7da50cef1d675df872181072e2be7779c20ca5fd9db3795487c86d6d9538"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_selective_portable_recovery_exact_bytes_and_operator_replay"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_wrong_prior_archive_output_and_passphrase_leave_no_destination"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_authentic_incomplete_or_corrupt_task_not_imported"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_existing_destination_never_modified_or_replaced"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_linked_destination_parent_and_archive_refused"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_competing_imports_never_overwrite_existing_store"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_interrupted_publication_removes_only_fresh_output"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_imported_process_receipt_still_verified"
+        },
+        {
+          "path": "harness/tests/test_cross_host_portability.py",
+          "test": "CrossHostPortabilityProtocolTests.test_local_fixture_protocol_rehearsal_is_not_cross_host_claim"
+        },
+        {
+          "path": "harness/tests/test_cross_host_portability.py",
+          "test": "CrossHostPortabilityProtocolTests.test_manifest_rehash_cannot_match_prior_job_output"
+        },
+        {
+          "path": "harness/tests/test_cross_host_portability.py",
+          "test": "CrossHostPortabilityProtocolTests.test_workflow_identity_and_wrong_platform_are_rejected"
+        },
+        {
+          "path": "harness/tests/test_cross_host_portability.py",
+          "test": "CrossHostPortabilityProtocolTests.test_altered_archive_rejected_before_import"
+        },
+        {
+          "path": "harness/tests/test_portable_evidence.py",
+          "test": "PortableEvidenceTests.test_native_crlf_passphrase_pipe_preserves_exact_text"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_exact_selected_archive_excludes_other_task_and_programme_state"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_roundtrip_import_after_original_programme_removed"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_wrong_prior_receipt_missing_task_or_corrupt_evidence_refused"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_existing_target_and_source_internal_target_refused"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_linked_source_and_archive_destination_refused"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_concurrent_export_never_overwrites_selected_archive"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_incomplete_archive_selection_never_publishes"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_actual_process_receipt_export_and_import"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual selected encrypted evidence export and CLI regressions; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "cf1d95afe7098f0399e226e2c984fb52780cf53b1476f05fe67e6784b29128fc",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/portable_export.py:export_execution_evidence",
+        "tools/export_portable_evidence.py:main"
+      ],
+      "known_limitations": [
+        "Only explicit data-minimisation/local disclosure boundary for an encrypted archive containing the exact three evidence files of one receipt-bound completed task; no other task or programme state, no source mutation, no overwrite, digest-only receipt. Not semantic PII/secret detection, privacy regulations compliance, certified cryptography, secure erase, hostile filesystem protection or independent acceptance."
+      ],
+      "next_action": "Independently reproduce selective local encrypted export privacy minimisation and expand explicit user-controlled lifecycle and disclosure policies.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify broader privacy/data-governance policies, retention, permitted disclosure, identity and audited cross-host confidential transfer."
+      ],
+      "requirement_id": "INF-050",
+      "reviewed_source_revision": "00a6e6cebfd8eef59d58a2e498d834b59fb4d2fe96bf15de07d4a05bed354f94",
+      "source_files_sha256": {
+        "harness/portable_export.py": "e23bb3cb481eebd968d665db6e36ce6961b647bcc2541b507d9a6521d7941718",
+        "harness/tests/test_portable_export.py": "42fcaf15810e5c7d039381b17f31554933b414eb86ab51be1fcd2e98cf37f77e",
+        "tools/export_portable_evidence.py": "e35413caa924e34e64b7dcd4e3ccd121a61b0cbd1693cafb8d106a8df03dd0f7"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_exact_selected_archive_excludes_other_task_and_programme_state"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_wrong_prior_receipt_missing_task_or_corrupt_evidence_refused"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_existing_target_and_source_internal_target_refused"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_linked_source_and_archive_destination_refused"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_concurrent_export_never_overwrites_selected_archive"
+        },
+        {
+          "path": "harness/tests/test_portable_export.py",
+          "test": "PortableExportTests.test_incomplete_archive_selection_never_publishes"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual preserved-source migration verifier and operator CLI regressions; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "f0d6112f9432859c5fe6ed39f99f40dcfb9803e7bbe2e66da9b2c31764f41bcf",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "migrations/consolidated/pi-agent/verify_migration.py:main",
+        "migrations/consolidated/pi-agent/verify_migration.py:verify_snapshot",
+        "migrations/consolidated/pi-agent/verify_migration.py:_validated_manifest",
+        "migrations/consolidated/source_archive_verify.py:_verify_archive",
+        "migrations/consolidated/pi-agent/verify_migration.py:_validate_evolution",
+        "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json",
+        "migrations/consolidated/source_archive_verify.py:_validated_manifest",
+        "migrations/consolidated/source_archive_verify.py:_read_regular",
+        "migrations/consolidated/ide-workspace/verify_migration.py:main",
+        "migrations/consolidated/ide-workspace/verify_migration.py:verify_snapshot",
+        "migrations/consolidated/ide-workspace/verify_migration.py:_read_chunks",
+        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json"
+      ],
+      "known_limitations": [
+        "Automated verification of the pinned preserved Pi-Agent and chunked IDE-Workspace source manifests, exact archive inventory/bytes, integrated exact byte parity and (Pi-Agent only) structurally valid declared evolution; IDE visual references are explicitly preserved archive-only. Local cooperating repository only; does not establish remote snapshot authenticity, historical ledger completeness against compromised repository/verifier, semantic equivalence, canonical ownership migration, third-party licensing acceptance, source retirement or independent acceptance."
+      ],
+      "next_action": "Independently reproduce both pinned source verification workflows and extend trusted inventory and semantic qualification to additional consolidation sources; preserve source repositories until retirement gates.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify remote provenance and independently reproduce migrations of other source repositories and runtime/semantic equivalence before any retirement."
+      ],
+      "requirement_id": "INF-616",
+      "reviewed_source_revision": "394a44b8936b998dfae42ae4398cfec511cd4a893c3ee9dd976252d125413595",
+      "source_files_sha256": {
+        "harness/tests/test_ide_migration_verification.py": "7502f69e7764e7d0b3a373150a9045ba0879ad8af505c67204739f8acccd3c5c",
+        "harness/tests/test_migration_verification.py": "1333dc4162b02dcf3a5ca1491b727e45f4a6cc03be93c08333edace4ff60e1df",
+        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json": "c9aa1d19a2199c854acb30b621f130404586c7c66082487d270317d4b32a2494",
+        "migrations/consolidated/ide-workspace/verify_migration.py": "fa8f870634c03d88966c7c68a9dec552f3e47bbc7bb8e9cec43b569e1d58ad3a",
+        "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json": "0a6ab43d1d5b56a65cde402deda4e4072e7555407f5ec0b05eabb8929c5a7bb2",
+        "migrations/consolidated/pi-agent/verify_migration.py": "f474a0b4f640bb74eb804de76501f1c7320e009b32bf05bae399867f6c1edb0c",
+        "migrations/consolidated/source_archive_verify.py": "6006eaa789692e1abc17372c3cd27e25b1c9e786a2ed8d71150a873157a42a63"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_real_pinned_source_and_destination_exact_parity"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_coherently_substituted_manifest_archive_cannot_reanchor_cli"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_untouched_manifest_with_modified_archive_refused"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_malformed_snapshot_and_nested_history_refused"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_duplicate_evolution_json_key_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_symlinked_integrated_file_refused_even_if_exact_hash"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "ArchiveInventoryTests.test_exact_archive_inventory_and_extra_duplicate_link_or_missing_refused"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_real_pinned_chunks_and_integrated_parity_archive_only_visuals"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_coherent_substituted_chunk_manifest_refused_by_cli"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_unchanged_manifest_tampered_or_missing_chunk_refused"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_missing_or_changed_integrated_file_refused"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_symlinked_chunk_and_integrated_bytes_refused_even_if_exact"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEChunkInventoryTests.test_exact_chunk_order_and_inventory_and_unlisted_member_refused"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual local task-store, sync and loopback federation regression tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "f0dfac0b1c519220680ac9a0e137a6e194a71e6973f1c020cfeebf23251c4c94",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/programme_control.py:ProgrammeControlStore.register_task",
+        "harness/programme_control.py:ProgrammeControlStore._completed_dependency",
+        "harness/programme_control.py:ProgrammeControlStore._require_dependencies",
+        "harness/programme_control.py:ProgrammeControlStore.acquire_lease",
+        "harness/programme_control.py:ProgrammeControlStore.complete_task",
+        "harness/programme_control.py:ProgrammeControlStore.eligible_tasks",
+        "harness/programme_control.py:ProgrammeControlStore.scheduling_report",
+        "harness/programme_sync.py:build_plan"
+      ],
+      "known_limitations": [
+        "Local authoritative task registration, prerequisite-gated lease/acquisition and completion, exact completion digest syntax, evidence-backed ready queue and missing-history conflict during sync; actual loopback federation rejects before dispatch. Valid digest syntax does not itself prove result authenticity or independent acceptance; hostile persisted-state writes, pre-existing legacy leases, multi-host production authority, and complete dependency lifecycle/semantic acceptance remain unqualified."
+      ],
+      "next_action": "Independently reproduce dependency authority and extend remote provenance and cross-host cancellation/lease verification.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify independently authenticated provenance and distributed dependency lifecycle under production authority."
+      ],
+      "requirement_id": "INF-090",
+      "reviewed_source_revision": "537309595be9fd2394f172415f9ff10e455b9b71b0128a15e3003922afcfe336",
+      "source_files_sha256": {
+        "harness/programme_control.py": "b5af5a0ac26bff49a5054a54d2ac069de3f803b0b06513656992dd2e0f66f2c2",
+        "harness/programme_sync.py": "6bc107e322350aba09edb80cde41bcb86b0e8535d16d161cba656e0bb56df9f3",
+        "harness/tests/test_programme_authority_boundary.py": "81195ba72b160eec4bb1c66c254784f3d898ac6dcfdec8911611a47199315bd1"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_forged_initial_completion_or_lease_status_refused"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_unmet_dependencies_cannot_acquire_effect_capable_lease"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_legacy_completed_status_without_receipt_cannot_unlock_dependency"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_malformed_completion_digest_does_not_mutate_or_release"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_sync_missing_historical_completion_is_conflict_not_new_authority"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_self_or_duplicate_dependency_rejected_before_registration"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_direct_federation_never_dispatches_unmet_dependency"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_completion_rechecks_dependency_receipt_after_lease"
+        }
+      ]
+    }
+  ],
+  "schema": "aetherius.requirement-evidence-overlay/v1"
+}

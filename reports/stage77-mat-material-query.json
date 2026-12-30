@@ -1,0 +1,11 @@
+{
+ "capability": "Authoritative material property query over records data/properties YAML; returns value/unit/reference conditions/uncertainty/provenance/review status; never fabricates missing properties; unit-mismatch comparison refused",
+ "commit": "3b68842f993a31f8385579b47ad3f1d800c8e669",
+ "example": "MAT:0011 state_transition.melting_point = 97.794 degC, SRC-000226, NEEDS-SCIENTIFIC-REVIEW",
+ "generated_at": "2026-12-27T09:32:43Z",
+ "report": "MAT commit 3b68842; workflow 52088519190 success",
+ "repository": "jayprophit/Materials-Atlas-Table-Codex---MAT",
+ "schema": "aetherius.stage77-mat-material-query/v1",
+ "tests": "node --test scripts/tests/material-query.test.mjs; 2 tests passed on clean Node 24 runner",
+ "workflow_run": 52088519190
+}

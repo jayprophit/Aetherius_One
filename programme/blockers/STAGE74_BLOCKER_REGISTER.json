@@ -1,0 +1,105 @@
+{
+ "blockers": [
+  {
+   "id": "BLK-001",
+   "requirement": "INF-149",
+   "status": "resolved_accepted"
+  },
+  {
+   "id": "BLK-002",
+   "repository": "Ergynth",
+   "status": "resolved_ci_verified"
+  },
+  {
+   "id": "BLK-003",
+   "requirement": "INF-049",
+   "status": "resolved_accepted"
+  },
+  {
+   "id": "BLK-004",
+   "requirement": "INF-004",
+   "status": "resolved_accepted"
+  },
+  {
+   "id": "BLK-005",
+   "requirement": "INF-023",
+   "status": "resolved_accepted"
+  },
+  {
+   "id": "BLK-006",
+   "requirement": "INF-027",
+   "root_cause": "No cross-device pairing/client/server implementation and qualification; remains awaiting reviewer",
+   "status": "unresolved"
+  },
+  {
+   "component": "computer use",
+   "id": "BLK-007",
+   "status": "partially_mitigated",
+   "status_note": "Xvfb virtual display qualification passed; physical/multi-OS desktop still unqualified"
+  },
+  {
+   "component": "Genesis model quality",
+   "id": "BLK-008",
+   "status": "partially_mitigated",
+   "status_note": "Qualification models only; capacity/data experiment underperformed; no production weights"
+  },
+  {
+   "component": "kernel-connected ISA v2",
+   "id": "BLK-009",
+   "status": "unresolved",
+   "status_note": "ISA v2 worker and kernel boot preserved; no kernel-connected execution implementation in Stage74"
+  },
+  {
+   "component": "MyCo knowledge",
+   "id": "BLK-010",
+   "status": "partially_mitigated",
+   "status_note": "Reconciliation tool/report preserved; original attachment missing; 18 candidates unallocated"
+  },
+  {
+   "component": "Universal-Bridge licensing",
+   "id": "BLK-011",
+   "remaining": "per-file third-party audit before native C++ migration",
+   "resolution": "LICENSE_DECISIONS.json; 8 profiles integrated in Agent-Bridge with notice",
+   "status": "resolved_for_owner_controlled_profiles"
+  },
+  {
+   "component": "Genesis-Model retirement",
+   "id": "BLK-012",
+   "resolution": "tests integrated (77 pass), docs/workflow preserved, bundle restore verified, repo deleted verified 404",
+   "status": "resolved_deleted"
+  },
+  {
+   "component": "IDE-Workspace functional absorption",
+   "id": "BLK-013",
+   "root_cause": "240 unique components not functionally migrated",
+   "status": "open"
+  },
+  {
+   "component": "Poietek functional absorption",
+   "id": "BLK-014",
+   "root_cause": "891 unique components not functionally migrated",
+   "status": "open"
+  },
+  {
+   "component": "Universal-Bridge native absorption",
+   "id": "BLK-015",
+   "root_cause": "native C++ core/platform/plugin components pending per-file audit and migration",
+   "status": "open"
+  },
+  {
+   "component": "next 25-requirement batch",
+   "id": "BLK-016",
+   "root_cause": "not executed; 586 requirements remaining",
+   "status": "open"
+  },
+  {
+   "component": "automated evidence dependency management",
+   "id": "BLK-017",
+   "root_cause": "manual rebinding still required",
+   "status": "open"
+  }
+ ],
+ "generated_at": "2026-12-27T03:04:20Z",
+ "schema": "aetherius.blocker-register/v1",
+ "stage": 74
+}

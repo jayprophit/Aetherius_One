@@ -1,0 +1,2059 @@
+{
+ "schema": "aetherius.independent-acceptance-report/v1",
+ "generated_at_utc": "2026-12-26T11:44:43Z",
+ "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+ "crosswalk_sha256": "50ca97b76dd8453fd33713017f6dbac2e4e60a832815174b7899e7c0247afda1",
+ "runtime": {
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "github_actions": true,
+  "runner": "github-actions-clean-runner"
+ },
+ "independence": {
+  "environment_separate_from_implementing_device": true,
+  "reviewer": "automated acceptance checks (no human or second-agent sign-off)",
+  "independent_reviewer_signoff": false,
+  "not_claimed": [
+   "independent human review",
+   "functional acceptance beyond cited tests",
+   "requirements without cited tests"
+  ]
+ },
+ "citation_findings": {
+  "distinct_citations": 58,
+  "class_qualified_in_crosswalk": 42,
+  "resolved_by_ast_class_lookup": 16,
+  "unresolved": 0,
+  "unqualified_entries": [
+   {
+    "path": "harness/tests/test_round22.py",
+    "cited_as": "test_invalid_or_mismatched_evidence_rejection",
+    "resolved_node": "TestIsolationAndEvidence.test_invalid_or_mismatched_evidence_rejection",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_round7.py",
+    "cited_as": "test_over_budget_reservation_fails",
+    "resolved_node": "TestBudgets.test_over_budget_reservation_fails",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_round22.py",
+    "cited_as": "test_unified_round21_accounting_remains_authoritative",
+    "resolved_node": "TestControlsAndChangeProduction.test_unified_round21_accounting_remains_authoritative",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_targeted_requirement_slice.py",
+    "cited_as": "test_enforces_aggregate_request_token_and_session_limits",
+    "resolved_node": "TestStandingPolicyAggregate.test_enforces_aggregate_request_token_and_session_limits",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_targeted_requirement_slice.py",
+    "cited_as": "test_standing_policy_uses_canonical_execution_store_and_authority",
+    "resolved_node": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_requirements_cli_commands.py",
+    "cited_as": "test_req_status_and_evidence",
+    "resolved_node": "TestRequirementCommands.test_req_status_and_evidence",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_round22.py",
+    "cited_as": "test_cancellation_and_emergency_stop_enforcement",
+    "resolved_node": "TestControlsAndChangeProduction.test_cancellation_and_emergency_stop_enforcement",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_round22.py",
+    "cited_as": "test_workflow_recovery_after_interruption_and_reinitialisation",
+    "resolved_node": "TestPCELifecycle.test_workflow_recovery_after_interruption_and_reinitialisation",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_harness.py",
+    "cited_as": "test_save_load_resume_after_disconnect",
+    "resolved_node": "TestCheckpoints.test_save_load_resume_after_disconnect",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_harness.py",
+    "cited_as": "test_checkpoint_sequence_increments",
+    "resolved_node": "TestCheckpoints.test_checkpoint_sequence_increments",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_round22.py",
+    "cited_as": "test_concurrent_workflow_attempts_no_duplicate_charge",
+    "resolved_node": "TestPCELifecycle.test_concurrent_workflow_attempts_no_duplicate_charge",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_round22.py",
+    "cited_as": "test_approval_binding_and_expiry_enforcement",
+    "resolved_node": "TestControlsAndChangeProduction.test_approval_binding_and_expiry_enforcement",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_hardening2.py",
+    "cited_as": "test_approval_expiry",
+    "resolved_node": "TestPhaseD.test_approval_expiry",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_tools_authority.py",
+    "cited_as": "test_path_confinement_and_operations",
+    "resolved_node": "TestEngineeringTools.test_path_confinement_and_operations",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_roadmap_modules.py",
+    "cited_as": "test_sandbox_permissions_and_output_limit",
+    "resolved_node": "TestSandboxStreaming.test_sandbox_permissions_and_output_limit",
+    "resolution": "resolved_by_ast_class_lookup"
+   },
+   {
+    "path": "harness/tests/test_targeted_requirement_slice.py",
+    "cited_as": "test_tool_bridge_runs_real_unittest_inprocess",
+    "resolved_node": "TestActualToolTestExecution.test_tool_bridge_runs_real_unittest_inprocess",
+    "resolution": "resolved_by_ast_class_lookup"
+   }
+  ],
+  "note": "The crosswalk was NOT rewritten (its digest is pinned by Stage 39 tests). Bare-method citations are resolved by AST and reported as a register defect to fix without renumbering."
+ },
+ "population": {
+  "requirements_total": 620,
+  "requirements_with_cited_tests": 33,
+  "requirements_without_cited_tests": 587
+ },
+ "summary": {
+  "distinct_tests_run": 58,
+  "distinct_tests_passed": 58,
+  "distinct_tests_failed": 0,
+  "requirements_automated_checks_passed": 33,
+  "requirements_automated_checks_failed": 0,
+  "requirements_accepted": 0
+ },
+ "requirements": [
+  {
+   "requirement_id": "INF-001",
+   "name": "Pi orchestration",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round8",
+     "node": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.25,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.122s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "resolved_node": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round8.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "Pi conversation UI is not replaced; ordinary Pi model access is outside the Aetherius budget ledger",
+    "execution is deterministic synthetic fixtures only"
+   ],
+   "next_action": "independent Round 10 review of shared workflow tests"
+  },
+  {
+   "requirement_id": "INF-002",
+   "name": "Multi-agent teams",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round9",
+     "node": "R9.test_global_cycles_blocked_descendants_and_cancelled_not_done",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.09,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.001s",
+      "",
+      "OK"
+     ],
+     "cited_as": "R9.test_global_cycles_blocked_descendants_and_cancelled_not_done",
+     "resolved_node": "R9.test_global_cycles_blocked_descendants_and_cancelled_not_done",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round9.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "subagent gateway transport is disabled in Round 9; only task/agent identities and planning are exercised"
+   ],
+   "next_action": "review planner/task tests; keep gateway disabled"
+  },
+  {
+   "requirement_id": "INF-003",
+   "name": "Agent Bridge",
+   "cited_tests": 3,
+   "tests_passed": 3,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round23",
+     "node": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.12,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.041s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle",
+     "resolved_node": "TestDelegationLifecycle.test_controlled_delegation_approval_and_full_job_lifecycle",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round23.py"
+    },
+    {
+     "module": "harness.tests.test_round23",
+     "node": "TestCancellationRecoveryAndControl.test_interrupted_worker_recovery_and_explicit_requeue",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.68,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.603s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestCancellationRecoveryAndControl.test_interrupted_worker_recovery_and_explicit_requeue",
+     "resolved_node": "TestCancellationRecoveryAndControl.test_interrupted_worker_recovery_and_explicit_requeue",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round23.py"
+    },
+    {
+     "module": "harness.tests.test_round23_isolation",
+     "node": "TestAdapterContracts.test_bridge_dispatch_requires_valid_proof_and_owner_authorisation",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.11,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.033s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestAdapterContracts.test_bridge_dispatch_requires_valid_proof_and_owner_authorisation",
+     "resolved_node": "TestAdapterContracts.test_bridge_dispatch_requires_valid_proof_and_owner_authorisation",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round23_isolation.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "durable job lifecycle and controlled dispatch are tested with local/synthetic contracts; connected remote worker execution remains disabled until valid qualification proof and owner approval",
+    "no hosted persistent Agent Bridge daemon"
+   ],
+   "next_action": "complete remote-isolation-requalification binding and execute authorised remote qualification"
+  },
+  {
+   "requirement_id": "INF-005",
+   "name": "Centralised infrastructure",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round8",
+     "node": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.25,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.122s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "resolved_node": "TestIntegratedWorkflow.test_end_to_end_workflow_shared_state",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round8.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "centralisation is local shared harness state, not a hosted service"
+   ],
+   "next_action": "review workflow evidence"
+  },
+  {
+   "requirement_id": "INF-008",
+   "name": "Local-first computing",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round7",
+     "node": "TestProjectRegistry.test_export_import_roundtrip_and_stale_import_rejected",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.09,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.016s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestProjectRegistry.test_export_import_roundtrip_and_stale_import_rejected",
+     "resolved_node": "TestProjectRegistry.test_export_import_roundtrip_and_stale_import_rejected",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round7.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "single-device local state; cross-device sync not implemented"
+   ],
+   "next_action": "independent review of local state tests"
+  },
+  {
+   "requirement_id": "INF-017",
+   "name": "Browser automation and pagination",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round6",
+     "node": "TestPaginationRound6.test_stale_second_paginator_instance_cannot_reprocess",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.07,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.004s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestPaginationRound6.test_stale_second_paginator_instance_cannot_reprocess",
+     "resolved_node": "TestPaginationRound6.test_stale_second_paginator_instance_cannot_reprocess",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round6.py"
+    },
+    {
+     "module": "harness.tests.test_round6",
+     "node": "TestPaginationRound6.test_concurrent_worker_lock_blocks_second",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.06,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.001s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestPaginationRound6.test_concurrent_worker_lock_blocks_second",
+     "resolved_node": "TestPaginationRound6.test_concurrent_worker_lock_blocks_second",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round6.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "no live browser automation driver; pagination is a state/transaction contract only"
+   ],
+   "next_action": "review paginator tests"
+  },
+  {
+   "requirement_id": "INF-022",
+   "name": "Knowledge and capability registry",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round7",
+     "node": "TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.08,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.010s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos",
+     "resolved_node": "TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round7.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "most requirements remain evidence-unmapped; registry records include historical and superseded claims"
+   ],
+   "next_action": "continue evidence-bound mapping of remaining INF records"
+  },
+  {
+   "requirement_id": "INF-023",
+   "name": "Continuous improvement",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round9",
+     "node": "R9.test_recovery_reservation_before_execution_and_no_free_completion",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.2,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.106s",
+      "",
+      "OK"
+     ],
+     "cited_as": "R9.test_recovery_reservation_before_execution_and_no_free_completion",
+     "resolved_node": "R9.test_recovery_reservation_before_execution_and_no_free_completion",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round9.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "improvement is human/reviewer-driven; no autonomous self-modification is implemented"
+   ],
+   "next_action": "review recovery tests"
+  },
+  {
+   "requirement_id": "INF-024",
+   "name": "Independent verification",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round8",
+     "node": "TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.1,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.034s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task",
+     "resolved_node": "TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round8.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "PCE reviewer is deterministic self-review; Kai's external review is a separate manual process",
+    "status staleness across dashboard is structurally checked, not proven for every UI"
+   ],
+   "next_action": "independent verification of gate tests"
+  },
+  {
+   "requirement_id": "INF-025",
+   "name": "Free-paid-hybrid routing",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_llm",
+     "node": "TestLLM.test_quota_falls_back_to_free_only",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.11,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.028s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestLLM.test_quota_falls_back_to_free_only",
+     "resolved_node": "TestLLM.test_quota_falls_back_to_free_only",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_llm.py"
+    },
+    {
+     "module": "harness.tests.test_llm",
+     "node": "TestLLM.test_unknown_cost_openrouter_model_rejected",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.09,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.014s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestLLM.test_unknown_cost_openrouter_model_rejected",
+     "resolved_node": "TestLLM.test_unknown_cost_openrouter_model_rejected",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_llm.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "live calls disabled",
+    "OpenCode Go is a paid subscription primary, OpenRouter free-only fallback",
+    "TypeScript gateway disabled"
+   ],
+   "next_action": "independent mocked-transport verification"
+  },
+  {
+   "requirement_id": "INF-026",
+   "name": "Security and governance",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round8",
+     "node": "TestBudgetAuthority.test_overrun_reported_and_suspends",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.08,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.016s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestBudgetAuthority.test_overrun_reported_and_suspends",
+     "resolved_node": "TestBudgetAuthority.test_overrun_reported_and_suspends",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round8.py"
+    },
+    {
+     "module": "harness.tests.test_round9",
+     "node": "R9.test_python_transport_requires_real_bound_one_use_authorisation",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.1,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.020s",
+      "",
+      "OK"
+     ],
+     "cited_as": "R9.test_python_transport_requires_real_bound_one_use_authorisation",
+     "resolved_node": "R9.test_python_transport_requires_real_bound_one_use_authorisation",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round9.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "owner authority is configured secret comparison, not Secure Enclave challenge-response",
+    "no isolated worker"
+   ],
+   "next_action": "independent security review"
+  },
+  {
+   "requirement_id": "INF-028",
+   "name": "Backup and disaster recovery",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_vault",
+     "node": "TestBackupRestore.test_restore_roundtrip_hashes_match",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.16,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.101s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestBackupRestore.test_restore_roundtrip_hashes_match",
+     "resolved_node": "TestBackupRestore.test_restore_roundtrip_hashes_match",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_vault.py"
+    },
+    {
+     "module": "harness.tests.test_vault",
+     "node": "TestBackupRestore.test_tampered_archive_rejected",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.16,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.098s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestBackupRestore.test_tampered_archive_rejected",
+     "resolved_node": "TestBackupRestore.test_tampered_archive_rejected",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_vault.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "experimental",
+   "known_limitations": [
+    "custom ChaCha20-Poly1305/scrypt vault is experimental and unaudited; no scheduled off-device backup"
+   ],
+   "next_action": "review tests; keep marking experimental"
+  },
+  {
+   "requirement_id": "INF-032",
+   "name": "System observability",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_roadmap_modules",
+     "node": "TestMemoryObservabilityQueueSDK.test_tracer_metrics_alerts_and_export",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.1,
+     "output_tail": [
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.002s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestMemoryObservabilityQueueSDK.test_tracer_metrics_alerts_and_export",
+     "resolved_node": "TestMemoryObservabilityQueueSDK.test_tracer_metrics_alerts_and_export",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_roadmap_modules.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "local tracer/metrics/alerts/export only; no operational deployment monitoring or external telemetry backend"
+   ],
+   "next_action": "integrate tracer with durable execution events and review export evidence"
+  },
+  {
+   "requirement_id": "INF-047",
+   "name": "Evidence and provenance tracking",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round22",
+     "node": "TestIsolationAndEvidence.test_invalid_or_mismatched_evidence_rejection",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.08,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.012s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_invalid_or_mismatched_evidence_rejection",
+     "resolved_node": "TestIsolationAndEvidence.test_invalid_or_mismatched_evidence_rejection",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_round22.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "hash-bound evidence/change proposals; not every event cryptographically receipted"
+   ],
+   "next_action": "review evidence tests; keep partial"
+  },
+  {
+   "requirement_id": "INF-049",
+   "name": "Resource and budget monitoring",
+   "cited_tests": 4,
+   "tests_passed": 4,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round7",
+     "node": "TestBudgets.test_over_budget_reservation_fails",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.07,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.010s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_over_budget_reservation_fails",
+     "resolved_node": "TestBudgets.test_over_budget_reservation_fails",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_round7.py"
+    },
+    {
+     "module": "harness.tests.test_round22",
+     "node": "TestControlsAndChangeProduction.test_unified_round21_accounting_remains_authoritative",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.16,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.096s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_unified_round21_accounting_remains_authoritative",
+     "resolved_node": "TestControlsAndChangeProduction.test_unified_round21_accounting_remains_authoritative",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_round22.py"
+    },
+    {
+     "module": "harness.tests.test_targeted_requirement_slice",
+     "node": "TestStandingPolicyAggregate.test_enforces_aggregate_request_token_and_session_limits",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.07,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.006s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_enforces_aggregate_request_token_and_session_limits",
+     "resolved_node": "TestStandingPolicyAggregate.test_enforces_aggregate_request_token_and_session_limits",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_targeted_requirement_slice.py"
+    },
+    {
+     "module": "harness.tests.test_targeted_requirement_slice",
+     "node": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.06,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.008s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_standing_policy_uses_canonical_execution_store_and_authority",
+     "resolved_node": "TestStandingPolicyAggregate.test_standing_policy_uses_canonical_execution_store_and_authority",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_targeted_requirement_slice.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "live provider cost telemetry disabled; synthetic/mock usage only"
+   ],
+   "next_action": "verify canonical budget bridge with live/mock provider tests"
+  },
+  {
+   "requirement_id": "INF-064",
+   "name": "Universal command interface",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_requirements_cli_commands",
+     "node": "TestRequirementCommands.test_req_status_and_evidence",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.73,
+     "output_tail": [
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.662s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_req_status_and_evidence",
+     "resolved_node": "TestRequirementCommands.test_req_status_and_evidence",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_requirements_cli_commands.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "bounded local CLI slice only: req-status/req-evidence; original registry contains title/status only, no complete universal command interface spec; trusted-test execution was Pi-assisted with injected authenticator, not independent security acceptance"
+   ],
+   "next_action": "independent review of INF-064 bounded slice; do not mark complete"
+  },
+  {
+   "requirement_id": "INF-067",
+   "name": "Emergency stop mechanism",
+   "cited_tests": 3,
+   "tests_passed": 3,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round22",
+     "node": "TestControlsAndChangeProduction.test_cancellation_and_emergency_stop_enforcement",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.13,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.063s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_cancellation_and_emergency_stop_enforcement",
+     "resolved_node": "TestControlsAndChangeProduction.test_cancellation_and_emergency_stop_enforcement",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_round22.py"
+    },
+    {
+     "module": "harness.tests.test_continuous_controller_controls",
+     "node": "TestContinuousControllerControls.test_stop_between_packages_is_persisted",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.11,
+     "output_tail": [
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.007s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestContinuousControllerControls.test_stop_between_packages_is_persisted",
+     "resolved_node": "TestContinuousControllerControls.test_stop_between_packages_is_persisted",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_continuous_controller_controls.py"
+    },
+    {
+     "module": "harness.tests.test_continuous_controller_controls",
+     "node": "TestContinuousControllerControls.test_stop_during_selection_prevents_dispatch",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.09,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.003s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestContinuousControllerControls.test_stop_during_selection_prevents_dispatch",
+     "resolved_node": "TestContinuousControllerControls.test_stop_during_selection_prevents_dispatch",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_continuous_controller_controls.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "local budget and cooperative batch stop only; no preemption of an already dispatched package",
+    "not a validated distributed or physical emergency stop"
+   ],
+   "next_action": "exercise stop against qualified worker and in-flight callbacks; independently review fail-closed controls"
+  },
+  {
+   "requirement_id": "INF-081",
+   "name": "MCP integration",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_skillscan_mcp",
+     "node": "TestMCPContracts.test_mcp_tools_convert_to_safe_plugin_manifest",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.07,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.000s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestMCPContracts.test_mcp_tools_convert_to_safe_plugin_manifest",
+     "resolved_node": "TestMCPContracts.test_mcp_tools_convert_to_safe_plugin_manifest",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_skillscan_mcp.py"
+    },
+    {
+     "module": "harness.tests.test_agent_bridge_integration",
+     "node": "TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.11,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.002s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls",
+     "resolved_node": "TestMCPClientSecurity.test_endpoint_userinfo_private_and_response_controls",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_agent_bridge_integration.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "transport and manifest contracts tested with injected/mock HTTP; no live third-party MCP server interoperability acceptance",
+    "SSRF/security checks are partial and require independent review"
+   ],
+   "next_action": "review transport security and test against qualified MCP server"
+  },
+  {
+   "requirement_id": "INF-133",
+   "name": "Agent execution loop",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_roadmap_modules",
+     "node": "TestAgentRuntime.test_tool_loop_handoff_and_guardrails",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.07,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.001s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestAgentRuntime.test_tool_loop_handoff_and_guardrails",
+     "resolved_node": "TestAgentRuntime.test_tool_loop_handoff_and_guardrails",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_roadmap_modules.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "bounded deterministic runtime/tool-loop contract only; live model-directed execution remains gated by budgets and suspension",
+    "no operational remote worker loop"
+   ],
+   "next_action": "connect runtime to canonical ToolBoundary and authorised provider path; test recovery"
+  },
+  {
+   "requirement_id": "INF-138",
+   "name": "Provider failover",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_llm",
+     "node": "TestLLM.test_quota_falls_back_to_free_only",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.11,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.028s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestLLM.test_quota_falls_back_to_free_only",
+     "resolved_node": "TestLLM.test_quota_falls_back_to_free_only",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_llm.py"
+    },
+    {
+     "module": "harness.tests.test_llm",
+     "node": "TestLLM.test_no_keys_reports_errors_never_invents",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.1,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.018s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestLLM.test_no_keys_reports_errors_never_invents",
+     "resolved_node": "TestLLM.test_no_keys_reports_errors_never_invents",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_llm.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "failover ordering and quota fallback are covered with injected transports; no live paid failback is authorised",
+    "live provider path requires explicit budget/approval ledger"
+   ],
+   "next_action": "verify live OpenCode Go routing with conservative reservation and preserved failures"
+  },
+  {
+   "requirement_id": "INF-140",
+   "name": "Durable workflow execution",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round22",
+     "node": "TestPCELifecycle.test_workflow_recovery_after_interruption_and_reinitialisation",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.17,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.100s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_workflow_recovery_after_interruption_and_reinitialisation",
+     "resolved_node": "TestPCELifecycle.test_workflow_recovery_after_interruption_and_reinitialisation",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_round22.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "single-device durable state; no distributed saga/compensation layer"
+   ],
+   "next_action": "review workflow recovery tests"
+  },
+  {
+   "requirement_id": "INF-142",
+   "name": "Execution checkpointing",
+   "cited_tests": 3,
+   "tests_passed": 3,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_continuous_controller_controls",
+     "node": "TestContinuousControllerControls.test_normal_batch_and_pause_preserve_checkpoint",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.1,
+     "output_tail": [
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.010s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestContinuousControllerControls.test_normal_batch_and_pause_preserve_checkpoint",
+     "resolved_node": "TestContinuousControllerControls.test_normal_batch_and_pause_preserve_checkpoint",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_continuous_controller_controls.py"
+    },
+    {
+     "module": "harness.tests.test_harness",
+     "node": "TestCheckpoints.test_save_load_resume_after_disconnect",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.06,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.005s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_save_load_resume_after_disconnect",
+     "resolved_node": "TestCheckpoints.test_save_load_resume_after_disconnect",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_harness.py"
+    },
+    {
+     "module": "harness.tests.test_harness",
+     "node": "TestCheckpoints.test_checkpoint_sequence_increments",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.06,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.005s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_checkpoint_sequence_increments",
+     "resolved_node": "TestCheckpoints.test_checkpoint_sequence_increments",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_harness.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "batch-boundary checkpoint and local task recovery tests only; no atomic multi-package commit or remote crash recovery"
+   ],
+   "next_action": "test crash between package completion and checkpoint persistence, then qualified-worker recovery"
+  },
+  {
+   "requirement_id": "INF-147",
+   "name": "Concurrency management",
+   "cited_tests": 3,
+   "tests_passed": 3,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_continuous_controller_controls",
+     "node": "TestContinuousControllerControls.test_concurrent_runner_lock_fails_closed",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.09,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.002s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestContinuousControllerControls.test_concurrent_runner_lock_fails_closed",
+     "resolved_node": "TestContinuousControllerControls.test_concurrent_runner_lock_fails_closed",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_continuous_controller_controls.py"
+    },
+    {
+     "module": "harness.tests.test_continuous_controller_controls",
+     "node": "TestContinuousControllerControls.test_runner_lock_released_on_exception",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.09,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.001s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestContinuousControllerControls.test_runner_lock_released_on_exception",
+     "resolved_node": "TestContinuousControllerControls.test_runner_lock_released_on_exception",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_continuous_controller_controls.py"
+    },
+    {
+     "module": "harness.tests.test_round22",
+     "node": "TestPCELifecycle.test_concurrent_workflow_attempts_no_duplicate_charge",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.18,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.116s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_concurrent_workflow_attempts_no_duplicate_charge",
+     "resolved_node": "TestPCELifecycle.test_concurrent_workflow_attempts_no_duplicate_charge",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_round22.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "exclusive local filesystem locks and budget/workflow tests; stale runner lock needs explicit recovery",
+    "no distributed consensus or multi-host exclusivity guarantee"
+   ],
+   "next_action": "rehearse multi-process crash/lock recovery and qualified multi-host scheduling"
+  },
+  {
+   "requirement_id": "INF-149",
+   "name": "Distributed task leasing",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_roadmap_modules",
+     "node": "TestMemoryObservabilityQueueSDK.test_queue_lease_ack_nack_idempotent",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.07,
+     "output_tail": [
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.004s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestMemoryObservabilityQueueSDK.test_queue_lease_ack_nack_idempotent",
+     "resolved_node": "TestMemoryObservabilityQueueSDK.test_queue_lease_ack_nack_idempotent",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_roadmap_modules.py"
+    },
+    {
+     "module": "harness.tests.test_round23",
+     "node": "TestDelegationLifecycle.test_duplicate_job_dispatch_and_concurrent_lease_rejection",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.13,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.062s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestDelegationLifecycle.test_duplicate_job_dispatch_and_concurrent_lease_rejection",
+     "resolved_node": "TestDelegationLifecycle.test_duplicate_job_dispatch_and_concurrent_lease_rejection",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_round23.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "durable local lease/ack/nack and local worker lease contracts; no operational distributed remote queue"
+   ],
+   "next_action": "integrate qualified remote workers with lease heartbeats and recovery"
+  },
+  {
+   "requirement_id": "INF-161",
+   "name": "Integrated development environment",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_ide_surface",
+     "node": "TestIDESurface.test_tree_read_search_and_private_filter",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.07,
+     "output_tail": [
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.003s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestIDESurface.test_tree_read_search_and_private_filter",
+     "resolved_node": "TestIDESurface.test_tree_read_search_and_private_filter",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_ide_surface.py"
+    },
+    {
+     "module": "harness.tests.test_ide_surface",
+     "node": "TestIDESurface.test_web_routes_functional_and_read_only",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.06,
+     "output_tail": [
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.003s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestIDESurface.test_web_routes_functional_and_read_only",
+     "resolved_node": "TestIDESurface.test_web_routes_functional_and_read_only",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_ide_surface.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "initial read-only IDE slice only: explorer, file digest viewer and search; no code editing, terminal, git UI or authenticated project selection",
+    "web surface lacks authenticated session/project isolation",
+    "project isolation and XSS-hardening not yet independently assessed"
+   ],
+   "next_action": "implement authenticated project selection, secure edit-through-approval and integrate existing IDE Workspace capabilities"
+  },
+  {
+   "requirement_id": "INF-176",
+   "name": "Requirements traceability",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_requirements_engine",
+     "node": "TestRequirementsEngine.test_ingest_all_620_preserves_ids_and_dependency_graph",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.16,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.095s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestRequirementsEngine.test_ingest_all_620_preserves_ids_and_dependency_graph",
+     "resolved_node": "TestRequirementsEngine.test_ingest_all_620_preserves_ids_and_dependency_graph",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_requirements_engine.py"
+    },
+    {
+     "module": "harness.tests.test_requirements_cli_commands",
+     "node": "TestRequirementCommands.test_req_status_and_evidence",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.72,
+     "output_tail": [
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.660s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestRequirementCommands.test_req_status_and_evidence",
+     "resolved_node": "TestRequirementCommands.test_req_status_and_evidence",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_requirements_cli_commands.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "crosswalk guard verifies path/test existence but is not proof of functional or independent completion",
+    "597 requirements remain evidence-unmapped at this review",
+    "mapping eligibility does not equal full specification acceptance"
+   ],
+   "next_action": "continue evidence-bound mapping batches and connect each implementation to exact revision/tests"
+  },
+  {
+   "requirement_id": "INF-202",
+   "name": "Memory consolidation engine",
+   "cited_tests": 1,
+   "tests_passed": 1,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_roadmap_modules",
+     "node": "TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.07,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.009s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations",
+     "resolved_node": "TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_roadmap_modules.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "local deterministic vector/graph/citation storage; no background consolidation scheduler or independently validated memory-quality metrics"
+   ],
+   "next_action": "add durable persistence/consolidation tests and independent evaluation"
+  },
+  {
+   "requirement_id": "INF-296",
+   "name": "Approval inbox",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_round22",
+     "node": "TestControlsAndChangeProduction.test_approval_binding_and_expiry_enforcement",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.2,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.138s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_approval_binding_and_expiry_enforcement",
+     "resolved_node": "TestControlsAndChangeProduction.test_approval_binding_and_expiry_enforcement",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_round22.py"
+    },
+    {
+     "module": "harness.tests.test_hardening2",
+     "node": "TestPhaseD.test_approval_expiry",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.12,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.037s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_approval_expiry",
+     "resolved_node": "TestPhaseD.test_approval_expiry",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_hardening2.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "owner identity caller/owner-key based; no Secure Enclave UI challenge in approvals path"
+   ],
+   "next_action": "review approval binding tests"
+  },
+  {
+   "requirement_id": "INF-357",
+   "name": "Tool execution security",
+   "cited_tests": 3,
+   "tests_passed": 3,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_tools_authority",
+     "node": "TestEngineeringTools.test_path_confinement_and_operations",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.06,
+     "output_tail": [
+      "  _warnings.warn(warn_message, ResourceWarning)",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.003s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_path_confinement_and_operations",
+     "resolved_node": "TestEngineeringTools.test_path_confinement_and_operations",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_tools_authority.py"
+    },
+    {
+     "module": "harness.tests.test_roadmap_modules",
+     "node": "TestSandboxStreaming.test_sandbox_permissions_and_output_limit",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.06,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.000s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_sandbox_permissions_and_output_limit",
+     "resolved_node": "TestSandboxStreaming.test_sandbox_permissions_and_output_limit",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_roadmap_modules.py"
+    },
+    {
+     "module": "harness.tests.test_targeted_requirement_slice",
+     "node": "TestActualToolTestExecution.test_tool_bridge_runs_real_unittest_inprocess",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.07,
+     "output_tail": [
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.010s",
+      "",
+      "OK"
+     ],
+     "cited_as": "test_tool_bridge_runs_real_unittest_inprocess",
+     "resolved_node": "TestActualToolTestExecution.test_tool_bridge_runs_real_unittest_inprocess",
+     "citation_resolution": "resolved_by_ast_class_lookup",
+     "path": "harness/tests/test_targeted_requirement_slice.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "logical permission/output sandbox only; not OS/container isolation for untrusted tools"
+   ],
+   "next_action": "review tool confinement tests"
+  },
+  {
+   "requirement_id": "INF-411",
+   "name": "Balanced ternary arithmetic",
+   "cited_tests": 3,
+   "tests_passed": 3,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_ternary",
+     "node": "T.test_roundtrip_and_ops",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.05,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.000s",
+      "",
+      "OK"
+     ],
+     "cited_as": "T.test_roundtrip_and_ops",
+     "resolved_node": "T.test_roundtrip_and_ops",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_ternary.py"
+    },
+    {
+     "module": "harness.tests.test_ternary",
+     "node": "T.test_unbalanced_and_errors",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.15,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.096s",
+      "",
+      "OK"
+     ],
+     "cited_as": "T.test_unbalanced_and_errors",
+     "resolved_node": "T.test_unbalanced_and_errors",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_ternary.py"
+    },
+    {
+     "module": "harness.tests.test_ternary",
+     "node": "T.test_public_validation_bound",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.05,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.002s",
+      "",
+      "OK"
+     ],
+     "cited_as": "T.test_public_validation_bound",
+     "resolved_node": "T.test_public_validation_bound",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_ternary.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "bounded exact Python integer arithmetic; no native ternary device, division or full instruction set"
+   ],
+   "next_action": "compare arithmetic against independent vectors and measured hardware when available"
+  },
+  {
+   "requirement_id": "INF-412",
+   "name": "Unbalanced ternary arithmetic",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_ternary",
+     "node": "T.test_unsigned_arithmetic_and_roundtrip",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.09,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.039s",
+      "",
+      "OK"
+     ],
+     "cited_as": "T.test_unsigned_arithmetic_and_roundtrip",
+     "resolved_node": "T.test_unsigned_arithmetic_and_roundtrip",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_ternary.py"
+    },
+    {
+     "module": "harness.tests.test_ternary",
+     "node": "T.test_public_validation_bound",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.05,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.002s",
+      "",
+      "OK"
+     ],
+     "cited_as": "T.test_public_validation_bound",
+     "resolved_node": "T.test_public_validation_bound",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_ternary.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "nonnegative bounded integer software reference only; no native processor"
+   ],
+   "next_action": "compare exact unsigned arithmetic and overflow against independent vectors"
+  },
+  {
+   "requirement_id": "INF-413",
+   "name": "Ternary logic engine",
+   "cited_tests": 2,
+   "tests_passed": 2,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_compute_reference",
+     "node": "TestComputeReference.test_complete_kleene_truth_tables",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.06,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.001s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestComputeReference.test_complete_kleene_truth_tables",
+     "resolved_node": "TestComputeReference.test_complete_kleene_truth_tables",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_compute_reference.py"
+    },
+    {
+     "module": "harness.tests.test_compute_reference",
+     "node": "TestComputeReference.test_strict_shape_and_unsupported_backends",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.05,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.000s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestComputeReference.test_strict_shape_and_unsupported_backends",
+     "resolved_node": "TestComputeReference.test_strict_shape_and_unsupported_backends",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_compute_reference.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "scalar strong Kleene three-valued logic only; no general-purpose programmable logic engine or hardware"
+   ],
+   "next_action": "independently verify truth tables and integrate only through reviewed computation contracts"
+  },
+  {
+   "requirement_id": "INF-414",
+   "name": "Binary-ternary conversion",
+   "cited_tests": 4,
+   "tests_passed": 4,
+   "tests_failed": 0,
+   "tests": [
+    {
+     "module": "harness.tests.test_ternary",
+     "node": "T.test_roundtrip_and_ops",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.05,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.000s",
+      "",
+      "OK"
+     ],
+     "cited_as": "T.test_roundtrip_and_ops",
+     "resolved_node": "T.test_roundtrip_and_ops",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_ternary.py"
+    },
+    {
+     "module": "harness.tests.test_ternary",
+     "node": "T.test_unsigned_arithmetic_and_roundtrip",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.09,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.039s",
+      "",
+      "OK"
+     ],
+     "cited_as": "T.test_unsigned_arithmetic_and_roundtrip",
+     "resolved_node": "T.test_unsigned_arithmetic_and_roundtrip",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_ternary.py"
+    },
+    {
+     "module": "harness.tests.test_compute_reference",
+     "node": "TestComputeReference.test_binary_known_vectors_and_range",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.08,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.027s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestComputeReference.test_binary_known_vectors_and_range",
+     "resolved_node": "TestComputeReference.test_binary_known_vectors_and_range",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_compute_reference.py"
+    },
+    {
+     "module": "harness.tests.test_compute_reference",
+     "node": "TestComputeReference.test_explicit_cross_format_conversion",
+     "returncode": 0,
+     "passed": true,
+     "seconds": 0.12,
+     "output_tail": [
+      ".",
+      "----------------------------------------------------------------------",
+      "Ran 1 test in 0.066s",
+      "",
+      "OK"
+     ],
+     "cited_as": "TestComputeReference.test_explicit_cross_format_conversion",
+     "resolved_node": "TestComputeReference.test_explicit_cross_format_conversion",
+     "citation_resolution": "class_qualified_in_crosswalk",
+     "path": "harness/tests/test_compute_reference.py"
+    }
+   ],
+   "criteria": {
+    "AC-1_cited_tests_exist_and_execute": true,
+    "AC-2_cited_tests_pass_in_recorded_runtime": true,
+    "AC-3_known_limitations_accepted_by_owner": "pending_owner_acceptance"
+   },
+   "automated_checks": "pass",
+   "independent_reviewer_signoff": false,
+   "accepted": false,
+   "evidence_status_in_registry": "partial",
+   "known_limitations": [
+    "bounded exact classical software conversion; signed two's-complement and canonical ternary digit arrays only"
+   ],
+   "next_action": "verify cross-format boundary vectors independently and against actual supported device adapters"
+  }
+ ]
+}

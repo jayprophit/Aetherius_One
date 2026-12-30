@@ -1,0 +1,28 @@
+{
+ "approval_basis": "Owner standing authorisation Stage 72/73; delegated technical criteria approval",
+ "criteria": [
+  {
+   "acceptance_criteria": [
+    "AC-1: The committed extensions/repo_batch.ts executes under a real TypeScript runtime (Node + tsx in a clean runner) and exercises dry-run preview, repository/branch allowlists, workspace containment, secret-scan refusal, approval binding and mocked publish/ref-update.",
+    "AC-2: Every cited runtime test passes in the authoritative clean-runner report at the bound commit, including the TypeScript runtime test, with test command, runtime versions and exit code recorded.",
+    "AC-3: Known limitations are accepted as scope exclusions: exporter targets allowlisted Pi-Agent/foundation-hardening branch and owner approval remains a manifest digest, not cryptographic identification."
+   ],
+   "criteria_status": "APPROVED (Stage 73 delegated technical approval under standing owner authorisation)",
+   "name": "GitHub",
+   "requirement_id": "INF-004"
+  },
+  {
+   "acceptance_criteria": [
+    "AC-1: The cited test exercises harness/validation.py:validate_checkpoint, demonstrating checkpoint gate acceptance and refusal after patch or staging tampering.",
+    "AC-2: Every cited test executes and passes in the recorded clean-runner runtime at the bound commit.",
+    "AC-3: Known limitation is accepted as a scope exclusion: improvement remains human/reviewer-driven and no autonomous self-modification is claimed."
+   ],
+   "criteria_status": "APPROVED (Stage 73 delegated technical approval under standing owner authorisation)",
+   "name": "Continuous improvement",
+   "requirement_id": "INF-023"
+  }
+ ],
+ "date": "2026-12-27",
+ "schema": "requirements/acceptance-criteria-batch-2/v1",
+ "scope": "Stage 73 governed criteria for INF-004 runtime TypeScript evidence and INF-023 validate_checkpoint citation repair"
+}

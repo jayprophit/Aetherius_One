@@ -1,0 +1,65 @@
+{
+ "schema": "aetherius.stage41-receipt/v1",
+ "recorded_at": "2026-12-26T11:47:13.497332+00:00",
+ "session": "pi-38848-stage41-2026-12-26",
+ "base_main_commit": "55ee3f1d351c47110e5426af48e44b12f28aed1bf83fc536cb1dfb481685ba9d",
+ "branch": "stage41/coordination-and-acceptance-2026-12-26",
+ "verified_commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+ "ci": {
+  "validate_run_id": 51942915787,
+  "validate_conclusion": "success",
+  "acceptance_run_id": 51942915696,
+  "acceptance_conclusion": "success",
+  "harness_tests": "663 OK"
+ },
+ "tasks_completed": [
+  "TASK-SYNC-002"
+ ],
+ "state": {
+  "revision": 222,
+  "journal_events": 222,
+  "evidence_file": "programme/control-state/evidence/TASK-SYNC-002.json",
+  "evidence_digest": "sha256:2f6446ba3a44dd831dd0c48c911727f40a523250ede41f03f76501c73a8d5828"
+ },
+ "task_counts": {
+  "completed": 14,
+  "total": 173
+ },
+ "blocker_progress": {
+  "BLK-001": "open (progress recorded: clean-runner acceptance checks live; no reviewer sign-off yet)"
+ },
+ "acceptance_checks": {
+  "report": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+  "sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+  "summary": {
+   "distinct_tests_run": 58,
+   "distinct_tests_passed": 58,
+   "distinct_tests_failed": 0,
+   "requirements_automated_checks_passed": 33,
+   "requirements_automated_checks_failed": 0,
+   "requirements_accepted": 0
+  },
+  "citation_findings": {
+   "distinct_citations": 58,
+   "class_qualified_in_crosswalk": 42,
+   "resolved_by_ast_class_lookup": 16,
+   "unresolved": 0,
+   "note": "The crosswalk was NOT rewritten (its digest is pinned by Stage 39 tests). Bare-method citations are resolved by AST and reported as a register defect to fix without renumbering."
+  }
+ },
+ "defects_fixed": [
+  "16 of 58 crosswalk test citations are bare method names without a class; resolved by AST; crosswalk digest left untouched (pinned by Stage 39 tests)",
+  "harness/tests/test_round23_contracts.py: 0.01s lease raced job start on slow CI runners; now lease-then-shorten via heartbeat (test failed validate run 51941725555)"
+ ],
+ "new_findings": [
+  "CI run 51941725654 showed 16/58 cited tests could not be loaded from crosswalk citations as written (errors, not assertion failures) \u2014 a register citation defect",
+  "validate run 51941725555 failed on test_round23_contracts lease-expiry flake (time-dependent) \u2014 fixed in 53cdf560"
+ ],
+ "independent_verification": false,
+ "boundaries": [
+  "Automated clean-runner re-execution is environment-level evidence only; acceptance 0/620; independent reviewer sign-off false; 587 requirements without criteria unassessed."
+ ],
+ "cost": {
+  "paid_spend_gbp": 0
+ }
+}

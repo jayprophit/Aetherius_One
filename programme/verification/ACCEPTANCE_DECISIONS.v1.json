@@ -1,0 +1,859 @@
+{
+ "schema": "aetherius.acceptance-decisions/v1",
+ "generated_at": "2026-12-29T20:31:01Z",
+ "packets_schema": "aetherius.acceptance-review-packets/v1",
+ "reports_registry": [
+  {
+   "file": "ACCEPTANCE_CHECKS_51942915696.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_51942915696.json",
+   "sha256": "4f4178fd003597b178ade00836902f50d6033a5eebc64768c1b396833f667e72",
+   "run_id": 51942915696,
+   "commit": "1fa2cc8bf119fe1b911406929c923a7b89f3f8efd6fb46afaa5bf0be6dc23feb",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_51946976564.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_51946976564.json",
+   "sha256": "b21b90a40e6e4567c9e6f63a9794130e74e6d2a58bb35963e8290d4ba01a20f3",
+   "run_id": 51946976564,
+   "commit": "a4cf3249c39ac33a67fe01c0cd674aed50d896ef05f0903e934c313add044573",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_51956486753.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_51956486753.json",
+   "sha256": "42686e55f2e2442f5e67dc7355fe7636a6939bdea3d2476bce8d555b4a4c543f",
+   "run_id": 51956486753,
+   "commit": "f31b25d9dbb6b130e98d5dcde1d483c6e501634b1f318db870146febfd668b7a",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52029397537.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+   "sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+   "run_id": 52029397537,
+   "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52041083993.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52041083993.json",
+   "sha256": "512a595037183acd169d702065833bda3a79ab712ea3196419cb4f9fd8a9014b",
+   "run_id": 52041083993,
+   "commit": "227eea08d13ed6ddae7017706583e461c5717cb866c9575daa8df7895ab8f964",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52041259730.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52041259730.json",
+   "sha256": "d7969df850488fde2fa99206f90e6dd92e573486c09f0e12fc6a1cfa8fca50f7",
+   "run_id": 52041259730,
+   "commit": "ad2630b26be64a90e611a74868f0dbe86d6345a8ce96f4b60c3e13798e100927",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 33,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52045784688.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52045784688.json",
+   "sha256": "f763d6761d937beb563d67024dde569d18ada5cc4e53ed4e6911711d6bdbdb88",
+   "run_id": 52045784688,
+   "commit": "81c36e6f6e22f103c6357cbe68ac97cbdd11fed20370ebd903ac16051e258fe5",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 34,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52046012633.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52046012633.json",
+   "sha256": "33e241b35a47fe4233e2217ed13b45641898203e693d071104b35200ee5a18a7",
+   "run_id": 52046012633,
+   "commit": "e7419766748e252caa15eebae1cd31fdb5d0bc55c8d04ddf257b717701ed3904",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 58,
+    "distinct_tests_passed": 58,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 34,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52085805270.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52085805270.json",
+   "sha256": "fb271fc66b5b46c5d8134994101c49efba0fb84d3183d6a16d26554492014054",
+   "run_id": 52085805270,
+   "commit": "58b324325d00718aeaa37d87c5bd079afda37d719704ae9c3b849be01b6d7af8",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 61,
+    "distinct_tests_passed": 61,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 39,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52088933010.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52088933010.json",
+   "sha256": "29ba638c3cb3aff858dc7a5d2cd61d06a29f6f39d209930e2ea2bb64f213564b",
+   "run_id": 52088933010,
+   "commit": "7c49123a6ce018ff39c8e535fbf36617384022047e1d503e7ee240396313151e",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 61,
+    "distinct_tests_passed": 61,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 39,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52089385965.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52089385965.json",
+   "sha256": "9ba1d99abe3f63cb2d547b4ed673262f80742f1e11d95c37b3c51826ab81a168",
+   "run_id": 52089385965,
+   "commit": "1f8d6f5c30da4a92f54bae1d797c79a6b9749482bc0d1df0c50c0816553d5d73",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 61,
+    "distinct_tests_passed": 61,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 39,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52108282767.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52108282767.json",
+   "sha256": "53a51c4de23be8af406b4c8d07eb277f18ddd1277de0ce48ffaf368e95065dab",
+   "run_id": 52108282767,
+   "commit": "e42a8e02bd532fe863141479d4d457f1061a54e6ccdb4c47e124ef8f6c3ea5d8",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 65,
+    "distinct_tests_passed": 65,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 43,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52118501238.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52118501238.json",
+   "sha256": "e2e2f0bc3c1618c852add194f5acd4c60271facd11c7c041e3c2bb627e94c4b0",
+   "run_id": 52118501238,
+   "commit": "29316dc89a5989d054520c4e28746e8e91fde1e55a3f17b8d7519701ea6bdb78",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 75,
+    "distinct_tests_passed": 75,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 44,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  },
+  {
+   "file": "ACCEPTANCE_CHECKS_52123399791.json",
+   "path": "programme/verification/ACCEPTANCE_CHECKS_52123399791.json",
+   "sha256": "2b234bfe8aba987ed2a57571aeaa3f63341fe0bc5ff0586d6d4ca39e59811e75",
+   "run_id": 52123399791,
+   "commit": "2300ad3b8f2c726f8ae728fd48576f14097d05218936430073b2c70f26c1510e",
+   "runtime": {
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "github_actions": true,
+    "runner": "github-actions-clean-runner"
+   },
+   "summary": {
+    "distinct_tests_run": 76,
+    "distinct_tests_passed": 76,
+    "distinct_tests_failed": 0,
+    "requirements_automated_checks_passed": 47,
+    "requirements_automated_checks_failed": 0,
+    "requirements_accepted": 0
+   }
+  }
+ ],
+ "summary": {
+  "requirements_with_criteria": 47,
+  "decisions_recorded": 46,
+  "accepted": 29,
+  "accepted_with_conditions": 0,
+  "returned_for_remediation": 0,
+  "rejected": 0,
+  "awaiting_reviewer": 18,
+  "stale_decisions": 17,
+  "superseded_decisions": 0,
+  "invalid_decisions": 0,
+  "active_accepted": 29,
+  "historical_accepted_decisions": 46,
+  "decision_states": {
+   "current": 29,
+   "stale": 17
+  },
+  "requirements_total_population": 620
+ },
+ "decisions": [
+  {
+   "requirement_id": "INF-001",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-001.json"
+  },
+  {
+   "requirement_id": "INF-002",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-002.json"
+  },
+  {
+   "requirement_id": "INF-003",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52089385965.json",
+   "decided_at": "2026-12-27T09:40:50Z",
+   "file": "programme/verification/decisions/INF-003.json"
+  },
+  {
+   "requirement_id": "INF-004",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage73-governed-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52088933010.json",
+   "decided_at": "2026-12-27T09:36:21Z",
+   "file": "programme/verification/decisions/INF-004.json"
+  },
+  {
+   "requirement_id": "INF-005",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-005.json"
+  },
+  {
+   "requirement_id": "INF-008",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-008.json"
+  },
+  {
+   "requirement_id": "INF-016",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage76-batch3-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52085805270.json",
+   "decided_at": "2026-12-27T09:09:02Z",
+   "file": "programme/verification/decisions/INF-016.json"
+  },
+  {
+   "requirement_id": "INF-017",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage69-batch-b-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:38:57Z",
+   "file": "programme/verification/decisions/INF-017.json"
+  },
+  {
+   "requirement_id": "INF-022",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage47",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-26T13:27:29Z",
+   "file": "programme/verification/decisions/INF-022.json"
+  },
+  {
+   "requirement_id": "INF-023",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage73-governed-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52108282767.json",
+   "decided_at": "2026-12-27T09:09:02Z",
+   "file": "programme/verification/decisions/INF-023.json"
+  },
+  {
+   "requirement_id": "INF-024",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage69-batch-b-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:38:57Z",
+   "file": "programme/verification/decisions/INF-024.json"
+  },
+  {
+   "requirement_id": "INF-025",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-025.json"
+  },
+  {
+   "requirement_id": "INF-026",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-026.json"
+  },
+  {
+   "requirement_id": "INF-028",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-028.json"
+  },
+  {
+   "requirement_id": "INF-032",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage53",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-26T14:28:33Z",
+   "file": "programme/verification/decisions/INF-032.json"
+  },
+  {
+   "requirement_id": "INF-039",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage76-batch3-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52085805270.json",
+   "decided_at": "2026-12-27T09:09:02Z",
+   "file": "programme/verification/decisions/INF-039.json"
+  },
+  {
+   "requirement_id": "INF-047",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage47",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-26T13:27:29Z",
+   "file": "programme/verification/decisions/INF-047.json"
+  },
+  {
+   "requirement_id": "INF-049",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage72-blocker-elimination-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52041259730.json",
+   "decided_at": "2026-12-27T02:00:27Z",
+   "file": "programme/verification/decisions/INF-049.json"
+  },
+  {
+   "requirement_id": "INF-064",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage49",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-26T13:49:23Z",
+   "file": "programme/verification/decisions/INF-064.json"
+  },
+  {
+   "requirement_id": "INF-067",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage69-batch-b-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:38:57Z",
+   "file": "programme/verification/decisions/INF-067.json"
+  },
+  {
+   "requirement_id": "INF-069",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage76-batch3-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52085805270.json",
+   "decided_at": "2026-12-27T09:09:02Z",
+   "file": "programme/verification/decisions/INF-069.json"
+  },
+  {
+   "requirement_id": "INF-081",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-081.json"
+  },
+  {
+   "requirement_id": "INF-084",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage76-batch3-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52085805270.json",
+   "decided_at": "2026-12-27T09:09:02Z",
+   "file": "programme/verification/decisions/INF-084.json"
+  },
+  {
+   "requirement_id": "INF-098",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage82-batch4-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52108282767.json",
+   "decided_at": "2026-12-27T12:27:34Z",
+   "file": "programme/verification/decisions/INF-098.json"
+  },
+  {
+   "requirement_id": "INF-120",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage76-batch3-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52085805270.json",
+   "decided_at": "2026-12-27T09:09:02Z",
+   "file": "programme/verification/decisions/INF-120.json"
+  },
+  {
+   "requirement_id": "INF-122",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage88-batch5-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52123399791.json",
+   "decided_at": "2026-12-27T14:34:10Z",
+   "file": "programme/verification/decisions/INF-122.json"
+  },
+  {
+   "requirement_id": "INF-133",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-133.json"
+  },
+  {
+   "requirement_id": "INF-138",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-138.json"
+  },
+  {
+   "requirement_id": "INF-140",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-140.json"
+  },
+  {
+   "requirement_id": "INF-142",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage69-batch-b-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:38:57Z",
+   "file": "programme/verification/decisions/INF-142.json"
+  },
+  {
+   "requirement_id": "INF-147",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage69-batch-b-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:38:57Z",
+   "file": "programme/verification/decisions/INF-147.json"
+  },
+  {
+   "requirement_id": "INF-149",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage72-blocker-elimination-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52089385965.json",
+   "decided_at": "2026-12-27T09:40:50Z",
+   "file": "programme/verification/decisions/INF-149.json"
+  },
+  {
+   "requirement_id": "INF-161",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-161.json"
+  },
+  {
+   "requirement_id": "INF-167",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage88-batch5-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52123399791.json",
+   "decided_at": "2026-12-27T14:34:10Z",
+   "file": "programme/verification/decisions/INF-167.json"
+  },
+  {
+   "requirement_id": "INF-168",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage88-batch5-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52123399791.json",
+   "decided_at": "2026-12-27T14:34:10Z",
+   "file": "programme/verification/decisions/INF-168.json"
+  },
+  {
+   "requirement_id": "INF-176",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage49",
+   "report": "ACCEPTANCE_CHECKS_52085805270.json",
+   "decided_at": "2026-12-27T09:09:02Z",
+   "file": "programme/verification/decisions/INF-176.json"
+  },
+  {
+   "requirement_id": "INF-202",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-27T00:07:39Z",
+   "file": "programme/verification/decisions/INF-202.json"
+  },
+  {
+   "requirement_id": "INF-296",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage53",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-26T14:28:33Z",
+   "file": "programme/verification/decisions/INF-296.json"
+  },
+  {
+   "requirement_id": "INF-349",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage82-batch4-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52108282767.json",
+   "decided_at": "2026-12-27T12:27:34Z",
+   "file": "programme/verification/decisions/INF-349.json"
+  },
+  {
+   "requirement_id": "INF-356",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage82-batch4-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52108282767.json",
+   "decided_at": "2026-12-27T12:27:34Z",
+   "file": "programme/verification/decisions/INF-356.json"
+  },
+  {
+   "requirement_id": "INF-357",
+   "decision": "accepted",
+   "state": "stale",
+   "active": false,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage67-batch-a-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52041259730.json",
+   "decided_at": "2026-12-27T02:00:27Z",
+   "file": "programme/verification/decisions/INF-357.json"
+  },
+  {
+   "requirement_id": "INF-393",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-stage82-batch4-reviewer",
+   "report": "ACCEPTANCE_CHECKS_52108282767.json",
+   "decided_at": "2026-12-27T12:27:34Z",
+   "file": "programme/verification/decisions/INF-393.json"
+  },
+  {
+   "requirement_id": "INF-411",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage42",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-26T12:20:06Z",
+   "file": "programme/verification/decisions/INF-411.json"
+  },
+  {
+   "requirement_id": "INF-412",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage42",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-26T12:24:10Z",
+   "file": "programme/verification/decisions/INF-412.json"
+  },
+  {
+   "requirement_id": "INF-413",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage42",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-26T12:20:06Z",
+   "file": "programme/verification/decisions/INF-413.json"
+  },
+  {
+   "requirement_id": "INF-414",
+   "decision": "accepted",
+   "state": "current",
+   "active": true,
+   "assurance_level": "L3",
+   "reviewer": "pi-review-38848-stage42",
+   "report": "ACCEPTANCE_CHECKS_52029397537.json",
+   "decided_at": "2026-12-26T12:20:06Z",
+   "file": "programme/verification/decisions/INF-414.json"
+  }
+ ],
+ "validation": {
+  "problems": [],
+  "stale": [
+   "INF-004: bound file .github/workflows/independent-acceptance.yml changed since review \u2014 re-review required",
+   "INF-023: bound file harness/crosswalk.py changed since review \u2014 re-review required",
+   "INF-023: bound file registry/REQUIREMENT_CROSSWALK.json changed since review \u2014 re-review required",
+   "INF-025: bound file harness/llm.py changed since review \u2014 re-review required",
+   "INF-025: bound file harness/provider_gate.py changed since review \u2014 re-review required",
+   "INF-025: bound file harness/providers.py changed since review \u2014 re-review required",
+   "INF-026: bound file harness/approvals.py changed since review \u2014 re-review required",
+   "INF-026: bound file harness/provider_gate.py changed since review \u2014 re-review required",
+   "INF-028: bound file harness/vault.py changed since review \u2014 re-review required",
+   "INF-032: bound file harness/tests/test_roadmap_modules.py changed since review \u2014 re-review required",
+   "INF-039: bound file harness/tests/test_roadmap_modules.py changed since review \u2014 re-review required",
+   "INF-069: bound file harness/capability_registry.py changed since review \u2014 re-review required",
+   "INF-084: bound file harness/capability_registry.py changed since review \u2014 re-review required",
+   "INF-120: bound file harness/capability_registry.py changed since review \u2014 re-review required",
+   "INF-133: bound file harness/agent_runtime.py changed since review \u2014 re-review required",
+   "INF-133: bound file harness/tests/test_roadmap_modules.py changed since review \u2014 re-review required",
+   "INF-138: bound file harness/llm.py changed since review \u2014 re-review required",
+   "INF-138: bound file harness/providers.py changed since review \u2014 re-review required",
+   "INF-149: bound file harness/queue.py changed since review \u2014 re-review required",
+   "INF-149: bound file harness/tests/test_roadmap_modules.py changed since review \u2014 re-review required",
+   "INF-176: bound file harness/crosswalk.py changed since review \u2014 re-review required",
+   "INF-202: bound file harness/tests/test_roadmap_modules.py changed since review \u2014 re-review required",
+   "INF-296: bound file harness/approvals.py changed since review \u2014 re-review required",
+   "INF-357: bound file harness/sandbox.py changed since review \u2014 re-review required",
+   "INF-357: bound file harness/tests/test_roadmap_modules.py changed since review \u2014 re-review required"
+  ],
+  "valid": true
+ }
+}

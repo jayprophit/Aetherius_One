@@ -2,7 +2,7 @@
 
 ## 1. Mandatory owner-original baseline
 
-- Repository: `jayprophit/hive-mind-rea-template`
+- Repository: [`jayprophit/hive-mind`](https://github.com/jayprophit/hive-mind) (formerly `hive-mind-rea-template`)
 - Revision: `151e7ef36bcfd7e68533ca43019669e829b4805e` (default branch `main`)
 - Licence: AGPL-3.0-or-later (see preserved snapshot and destination `THIRD_PARTY_NOTICES.md`)
 - Sanitised snapshot in this repository: `migrations/consolidated/hive-mind-rea-template/`

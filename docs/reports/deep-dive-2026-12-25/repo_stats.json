@@ -1,0 +1,2848 @@
+{
+  "Aetherius-OS": {
+    "branch": "master",
+    "bytes": 256761521,
+    "categories": {
+      "assets": 307,
+      "code": 6068,
+      "config": 1027,
+      "data": 24,
+      "docs": 3477,
+      "other": 258
+    },
+    "directories": 2270,
+    "doc_like_files": 3102,
+    "extensions": [
+      [
+        ".md",
+        2965
+      ],
+      [
+        ".py",
+        2535
+      ],
+      [
+        ".ts",
+        1495
+      ],
+      [
+        ".tsx",
+        984
+      ],
+      [
+        ".json",
+        548
+      ],
+      [
+        ".txt",
+        510
+      ],
+      [
+        ".jsx",
+        298
+      ],
+      [
+        ".yaml",
+        264
+      ],
+      [
+        ".js",
+        249
+      ],
+      [
+        ".css",
+        158
+      ],
+      [
+        ".svg",
+        155
+      ],
+      [
+        "(noext)",
+        113
+      ],
+      [
+        ".sql",
+        71
+      ],
+      [
+        ".mjs",
+        70
+      ],
+      [
+        ".yml",
+        68
+      ],
+      [
+        ".sh",
+        63
+      ],
+      [
+        ".html",
+        60
+      ],
+      [
+        ".png",
+        58
+      ]
+    ],
+    "files": 11161,
+    "has_license": true,
+    "has_readme": true,
+    "revision": "2e2e80b0c982d0f761a584afea35f39f3041fa0c",
+    "test_like_files": 754,
+    "top_level": [
+      [
+        "legacy-imports",
+        6782
+      ],
+      [
+        "apps",
+        1439
+      ],
+      [
+        "books",
+        798
+      ],
+      [
+        "docs",
+        550
+      ],
+      [
+        "migrations",
+        465
+      ],
+      [
+        "src",
+        259
+      ],
+      [
+        "components",
+        202
+      ],
+      [
+        "research",
+        193
+      ],
+      [
+        "tools",
+        98
+      ],
+      [
+        "native",
+        68
+      ],
+      [
+        "tests",
+        68
+      ],
+      [
+        "(root file)",
+        42
+      ],
+      [
+        "orchestration",
+        28
+      ],
+      [
+        "scripts",
+        26
+      ],
+      [
+        "kernel",
+        23
+      ],
+      [
+        ".github",
+        13
+      ],
+      [
+        "src-tauri",
+        13
+      ],
+      [
+        ".opencode",
+        11
+      ],
+      [
+        "predecessors",
+        11
+      ],
+      [
+        "registry",
+        10
+      ]
+    ],
+    "top_level2": [
+      [
+        "legacy-imports/Veyra",
+        1749
+      ],
+      [
+        "legacy-imports/Aetherial",
+        1622
+      ],
+      [
+        "legacy-imports/aetherium",
+        1461
+      ],
+      [
+        "legacy-imports/aetherial-platform",
+        1256
+      ],
+      [
+        "books/Architecture of Shadows Book",
+        798
+      ],
+      [
+        "migrations/consolidated",
+        416
+      ],
+      [
+        "legacy-imports/Niche_platform",
+        272
+      ],
+      [
+        "apps/football-card-game",
+        232
+      ],
+      [
+        "apps/LedgerLands",
+        188
+      ],
+      [
+        "legacy-imports/Quantum-OS",
+        165
+      ],
+      [
+        "legacy-imports/Web-platform-with-E-commerce-E-learning-social-media-job-hunting-post-articles-blockchain-ai",
+        142
+      ],
+      [
+        "docs/absorbed",
+        116
+      ],
+      [
+        "research/build81",
+        79
+      ],
+      [
+        "docs/reference",
+        64
+      ],
+      [
+        "apps/aetherius-app-suite",
+        60
+      ],
+      [
+        "apps/aetherius-recorder",
+        60
+      ],
+      [
+        "src/programme",
+        52
+      ],
+      [
+        "components/apps",
+        44
+      ],
+      [
+        "legacy-imports/self-building-ai",
+        39
+      ],
+      [
+        "migrations/retirement",
+        37
+      ],
+      [
+        "apps/aetherius-cloud",
+        36
+      ],
+      [
+        "legacy-imports/QVA-merged",
+        35
+      ],
+      [
+        "apps/aetherius-engineering-studio",
+        32
+      ],
+      [
+        "src/providers",
+        31
+      ],
+      [
+        "src/workflows",
+        27
+      ]
+    ],
+    "truncated": false
+  },
+  "Aetherius_One": {
+    "branch": "main",
+    "bytes": 61359586,
+    "categories": {
+      "assets": 6,
+      "code": 386,
+      "config": 142,
+      "data": 4,
+      "docs": 235,
+      "other": 13
+    },
+    "directories": 83,
+    "doc_like_files": 231,
+    "extensions": [
+      [
+        ".py",
+        239
+      ],
+      [
+        ".md",
+        229
+      ],
+      [
+        ".json",
+        113
+      ],
+      [
+        ".tsx",
+        73
+      ],
+      [
+        ".ts",
+        56
+      ],
+      [
+        ".yml",
+        8
+      ],
+      [
+        ".yaml",
+        8
+      ],
+      [
+        ".html",
+        6
+      ],
+      [
+        ".png",
+        6
+      ],
+      [
+        "(noext)",
+        5
+      ],
+      [
+        ".txt",
+        5
+      ],
+      [
+        ".css",
+        5
+      ],
+      [
+        ".gz",
+        3
+      ],
+      [
+        ".jsonl",
+        3
+      ],
+      [
+        ".example",
+        2
+      ],
+      [
+        ".h",
+        2
+      ],
+      [
+        ".log",
+        2
+      ],
+      [
+        ".err",
+        2
+      ]
+    ],
+    "files": 786,
+    "has_license": true,
+    "has_readme": true,
+    "revision": "807968cadbbaba972b8f035cf5dcc1013ea304b9ef16b603d3c61e5b29462bb6",
+    "test_like_files": 147,
+    "top_level": [
+      [
+        "ide",
+        271
+      ],
+      [
+        "harness",
+        182
+      ],
+      [
+        "docs",
+        114
+      ],
+      [
+        "programme",
+        63
+      ],
+      [
+        "migrations",
+        33
+      ],
+      [
+        "reports",
+        30
+      ],
+      [
+        "registry",
+        19
+      ],
+      [
+        "(root file)",
+        16
+      ],
+      [
+        "second-brain",
+        14
+      ],
+      [
+        "extensions",
+        8
+      ],
+      [
+        "audit",
+        7
+      ],
+      [
+        "assessments",
+        6
+      ],
+      [
+        ".github",
+        5
+      ],
+      [
+        "agents",
+        5
+      ],
+      [
+        "research",
+        3
+      ],
+      [
+        "skills",
+        3
+      ],
+      [
+        "web",
+        3
+      ],
+      [
+        "visual-studio",
+        2
+      ],
+      [
+        "departments",
+        1
+      ],
+      [
+        "tools",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "ide/workspace",
+        158
+      ],
+      [
+        "harness/tests",
+        85
+      ],
+      [
+        "ide/references",
+        43
+      ],
+      [
+        "ide/docs",
+        40
+      ],
+      [
+        "migrations/consolidated",
+        32
+      ],
+      [
+        "programme/knowledge",
+        18
+      ],
+      [
+        "programme/control-state",
+        12
+      ],
+      [
+        "programme/tracking",
+        12
+      ],
+      [
+        "second-brain/notes",
+        10
+      ],
+      [
+        "docs/reviews",
+        7
+      ],
+      [
+        "programme/registries",
+        7
+      ],
+      [
+        "audit/2026-12-25",
+        6
+      ],
+      [
+        ".github/workflows",
+        5
+      ],
+      [
+        "docs/historical",
+        4
+      ],
+      [
+        "docs/qualification-history",
+        4
+      ],
+      [
+        "programme/reconciliation",
+        4
+      ],
+      [
+        "harness/integration_tests",
+        2
+      ],
+      [
+        "ide/.github",
+        2
+      ],
+      [
+        "programme/policies",
+        2
+      ],
+      [
+        "programme/recovered",
+        2
+      ],
+      [
+        "programme/review-packages",
+        2
+      ],
+      [
+        "research/genesis",
+        2
+      ],
+      [
+        "audit/tools",
+        1
+      ],
+      [
+        "docs/architecture",
+        1
+      ],
+      [
+        "docs/scope",
+        1
+      ]
+    ],
+    "truncated": false
+  },
+  "Agent-Bridge": {
+    "branch": "main",
+    "bytes": 16380116,
+    "categories": {
+      "assets": 9,
+      "code": 526,
+      "config": 107,
+      "docs": 159,
+      "other": 2
+    },
+    "directories": 53,
+    "doc_like_files": 142,
+    "extensions": [
+      [
+        ".py",
+        505
+      ],
+      [
+        ".md",
+        142
+      ],
+      [
+        ".json",
+        102
+      ],
+      [
+        ".txt",
+        16
+      ],
+      [
+        ".ps1",
+        11
+      ],
+      [
+        ".png",
+        8
+      ],
+      [
+        ".js",
+        6
+      ],
+      [
+        "(noext)",
+        3
+      ],
+      [
+        ".mjs",
+        2
+      ],
+      [
+        ".html",
+        2
+      ],
+      [
+        ".yml",
+        1
+      ],
+      [
+        ".yaml",
+        1
+      ],
+      [
+        ".jsonl",
+        1
+      ],
+      [
+        ".csv",
+        1
+      ],
+      [
+        ".toml",
+        1
+      ],
+      [
+        ".glb",
+        1
+      ]
+    ],
+    "files": 803,
+    "has_license": true,
+    "has_readme": true,
+    "revision": "67f25ad9fc68426f3bdb93e11477757308e3a080",
+    "test_like_files": 198,
+    "top_level": [
+      [
+        "(root file)",
+        204
+      ],
+      [
+        "tests",
+        174
+      ],
+      [
+        "docs",
+        139
+      ],
+      [
+        "reports",
+        35
+      ],
+      [
+        "migration",
+        29
+      ],
+      [
+        "compute",
+        28
+      ],
+      [
+        "models",
+        28
+      ],
+      [
+        "scripts",
+        26
+      ],
+      [
+        "tools",
+        17
+      ],
+      [
+        "knowledge_fabric",
+        10
+      ],
+      [
+        "nodes",
+        10
+      ],
+      [
+        "ui",
+        10
+      ],
+      [
+        "multimodal",
+        7
+      ],
+      [
+        "resources",
+        7
+      ],
+      [
+        "agents",
+        6
+      ],
+      [
+        "ides",
+        6
+      ],
+      [
+        "prompts",
+        6
+      ],
+      [
+        "agent",
+        5
+      ],
+      [
+        "benchmarks",
+        5
+      ],
+      [
+        "compat",
+        5
+      ]
+    ],
+    "top_level2": [
+      [
+        "docs/releases",
+        39
+      ],
+      [
+        "reports/v0.8",
+        35
+      ],
+      [
+        "docs/architecture",
+        28
+      ],
+      [
+        "docs/requirements",
+        16
+      ],
+      [
+        "migration/reports",
+        11
+      ],
+      [
+        "models/providers",
+        11
+      ],
+      [
+        "migration/evidence",
+        10
+      ],
+      [
+        "docs/adr",
+        2
+      ],
+      [
+        "knowledge_fabric/evidence",
+        2
+      ],
+      [
+        "ui/assets",
+        2
+      ],
+      [
+        "ui/vendor",
+        2
+      ],
+      [
+        ".github/workflows",
+        1
+      ],
+      [
+        "docs/contracts",
+        1
+      ],
+      [
+        "examples/basic",
+        1
+      ],
+      [
+        "examples/integrations",
+        1
+      ],
+      [
+        "examples/local-model",
+        1
+      ],
+      [
+        "examples/tool-use",
+        1
+      ],
+      [
+        "skills/aetherius-orchestrator",
+        1
+      ],
+      [
+        "ui/utils",
+        1
+      ]
+    ],
+    "truncated": false
+  },
+  "CryptoMonopoly": {
+    "bytes": 1117,
+    "categories": {
+      "config": 1,
+      "docs": 1
+    },
+    "directories": 1,
+    "doc_like_files": 1,
+    "extensions": [
+      [
+        "(noext)",
+        1
+      ],
+      [
+        ".md",
+        1
+      ]
+    ],
+    "files": 2,
+    "has_license": true,
+    "has_readme": true,
+    "markers": {},
+    "source_path": "migration/src/CryptoMonopoly",
+    "test_like_files": 0,
+    "top_level": [
+      [
+        "(root file)",
+        2
+      ]
+    ],
+    "top_level2": []
+  },
+  "Genesis": {
+    "branch": "main",
+    "bytes": 1563281,
+    "categories": {
+      "code": 38,
+      "config": 14,
+      "data": 1,
+      "docs": 72,
+      "other": 2
+    },
+    "directories": 14,
+    "doc_like_files": 71,
+    "extensions": [
+      [
+        ".md",
+        71
+      ],
+      [
+        ".py",
+        38
+      ],
+      [
+        ".json",
+        10
+      ],
+      [
+        "(noext)",
+        2
+      ],
+      [
+        ".txt",
+        1
+      ],
+      [
+        ".jsonl",
+        1
+      ],
+      [
+        ".bak",
+        1
+      ],
+      [
+        ".yaml",
+        1
+      ],
+      [
+        ".toml",
+        1
+      ],
+      [
+        ".zip",
+        1
+      ]
+    ],
+    "files": 127,
+    "has_license": true,
+    "has_readme": true,
+    "revision": "ac7a77c01444aa3fe4cac52f514eb9ec2b2d07ed",
+    "test_like_files": 10,
+    "top_level": [
+      [
+        "docs",
+        65
+      ],
+      [
+        "genesis_model",
+        16
+      ],
+      [
+        "scripts",
+        13
+      ],
+      [
+        "(root file)",
+        11
+      ],
+      [
+        "tests",
+        9
+      ],
+      [
+        "configs",
+        3
+      ],
+      [
+        "data",
+        3
+      ],
+      [
+        "registry",
+        3
+      ],
+      [
+        "reports",
+        3
+      ],
+      [
+        "resources",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "docs/historical",
+        3
+      ],
+      [
+        "data/sft",
+        2
+      ],
+      [
+        "docs/architecture",
+        2
+      ],
+      [
+        "data/corpus",
+        1
+      ],
+      [
+        "docs/scope",
+        1
+      ],
+      [
+        "resources/datasets",
+        1
+      ]
+    ],
+    "truncated": false
+  },
+  "Genesis-Model": {
+    "bytes": 1045726,
+    "categories": {
+      "code": 66,
+      "config": 13,
+      "data": 1,
+      "docs": 57,
+      "other": 2
+    },
+    "directories": 12,
+    "doc_like_files": 56,
+    "extensions": [
+      [
+        ".py",
+        66
+      ],
+      [
+        ".md",
+        56
+      ],
+      [
+        ".json",
+        8
+      ],
+      [
+        "(noext)",
+        2
+      ],
+      [
+        ".toml",
+        1
+      ],
+      [
+        ".zip",
+        1
+      ],
+      [
+        ".yaml",
+        1
+      ],
+      [
+        ".yml",
+        1
+      ],
+      [
+        ".txt",
+        1
+      ],
+      [
+        ".jsonl",
+        1
+      ],
+      [
+        ".bak",
+        1
+      ]
+    ],
+    "files": 139,
+    "has_license": true,
+    "has_readme": true,
+    "markers": {
+      "TODO": 14,
+      "not implemented": 2
+    },
+    "source_path": "migration/src/Genesis-Model",
+    "test_like_files": 24,
+    "top_level": [
+      [
+        "docs",
+        50
+      ],
+      [
+        "genesis_model",
+        30
+      ],
+      [
+        "tests",
+        23
+      ],
+      [
+        "scripts",
+        13
+      ],
+      [
+        "(root file)",
+        11
+      ],
+      [
+        "configs",
+        3
+      ],
+      [
+        "data",
+        3
+      ],
+      [
+        "reports",
+        3
+      ],
+      [
+        "resources",
+        1
+      ],
+      [
+        ".github",
+        1
+      ],
+      [
+        "registry",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "data/sft",
+        2
+      ],
+      [
+        "resources/datasets",
+        1
+      ],
+      [
+        ".github/workflows",
+        1
+      ],
+      [
+        "data/corpus",
+        1
+      ]
+    ]
+  },
+  "IDE-Workspace": {
+    "bytes": 37052687,
+    "categories": {
+      "assets": 24,
+      "code": 183,
+      "config": 17,
+      "data": 1,
+      "docs": 57,
+      "other": 7
+    },
+    "directories": 37,
+    "doc_like_files": 52,
+    "extensions": [
+      [
+        ".tsx",
+        73
+      ],
+      [
+        ".md",
+        52
+      ],
+      [
+        ".ts",
+        48
+      ],
+      [
+        ".py",
+        45
+      ],
+      [
+        ".png",
+        24
+      ],
+      [
+        ".json",
+        9
+      ],
+      [
+        ".txt",
+        5
+      ],
+      [
+        ".html",
+        5
+      ],
+      [
+        ".css",
+        5
+      ],
+      [
+        "(noext)",
+        4
+      ],
+      [
+        ".example",
+        2
+      ],
+      [
+        ".ps1",
+        2
+      ],
+      [
+        ".log",
+        2
+      ],
+      [
+        ".err",
+        2
+      ],
+      [
+        ".h",
+        2
+      ],
+      [
+        ".yml",
+        2
+      ],
+      [
+        ".test",
+        1
+      ],
+      [
+        ".yaml",
+        1
+      ]
+    ],
+    "files": 289,
+    "has_license": true,
+    "has_readme": true,
+    "markers": {
+      "PLACEHOLDER": 6,
+      "TODO": 20,
+      "not implemented": 5,
+      "pass  #": 1
+    },
+    "source_path": "migration/src/IDE-Workspace-master",
+    "test_like_files": 54,
+    "top_level": [
+      [
+        "workspace",
+        158
+      ],
+      [
+        "references",
+        61
+      ],
+      [
+        "docs",
+        40
+      ],
+      [
+        "(root file)",
+        28
+      ],
+      [
+        ".github",
+        2
+      ]
+    ],
+    "top_level2": [
+      [
+        "workspace/app",
+        115
+      ],
+      [
+        "references/vibe-prototype",
+        43
+      ],
+      [
+        "references/visuals",
+        18
+      ],
+      [
+        "workspace/integration",
+        13
+      ],
+      [
+        "docs/handoffs",
+        6
+      ],
+      [
+        "docs/design",
+        3
+      ],
+      [
+        "workspace/src",
+        2
+      ],
+      [
+        ".github/workflows",
+        2
+      ],
+      [
+        "workspace/Inventory",
+        1
+      ]
+    ]
+  },
+  "LedgerLands": {
+    "bytes": 1170916,
+    "categories": {
+      "code": 97,
+      "config": 43,
+      "docs": 41,
+      "other": 3
+    },
+    "directories": 56,
+    "doc_like_files": 41,
+    "extensions": [
+      [
+        ".ts",
+        81
+      ],
+      [
+        ".md",
+        41
+      ],
+      [
+        ".json",
+        38
+      ],
+      [
+        ".mjs",
+        12
+      ],
+      [
+        "(noext)",
+        3
+      ],
+      [
+        ".yml",
+        2
+      ],
+      [
+        ".tsx",
+        2
+      ],
+      [
+        ".example",
+        1
+      ],
+      [
+        ".yaml",
+        1
+      ],
+      [
+        ".prisma",
+        1
+      ],
+      [
+        ".html",
+        1
+      ],
+      [
+        ".css",
+        1
+      ]
+    ],
+    "files": 184,
+    "has_license": true,
+    "has_readme": true,
+    "markers": {
+      "TODO": 27,
+      "XXX": 1,
+      "not implemented": 2
+    },
+    "source_path": "migration/src/LedgerLands",
+    "test_like_files": 40,
+    "top_level": [
+      [
+        "packages",
+        96
+      ],
+      [
+        "docs",
+        38
+      ],
+      [
+        "apps",
+        19
+      ],
+      [
+        "(root file)",
+        14
+      ],
+      [
+        "scripts",
+        12
+      ],
+      [
+        "integrations",
+        2
+      ],
+      [
+        "prisma",
+        1
+      ],
+      [
+        "tests",
+        1
+      ],
+      [
+        ".github",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "packages/game-engine",
+        20
+      ],
+      [
+        "packages/match-store",
+        15
+      ],
+      [
+        "apps/web",
+        12
+      ],
+      [
+        "packages/matchmaking",
+        10
+      ],
+      [
+        "packages/game-ai",
+        9
+      ],
+      [
+        "packages/auth",
+        8
+      ],
+      [
+        "packages/tournaments",
+        8
+      ],
+      [
+        "packages/marketplace",
+        7
+      ],
+      [
+        "apps/api",
+        7
+      ],
+      [
+        "packages/ranked",
+        5
+      ],
+      [
+        "packages/ledger",
+        4
+      ],
+      [
+        "packages/blockchain",
+        4
+      ],
+      [
+        "docs/audit",
+        3
+      ],
+      [
+        "packages/aetherius-sdk",
+        3
+      ],
+      [
+        "packages/shared-types",
+        3
+      ],
+      [
+        "docs/adr",
+        2
+      ],
+      [
+        "docs/analysis",
+        2
+      ],
+      [
+        "docs/security",
+        2
+      ],
+      [
+        "docs/simulation",
+        2
+      ],
+      [
+        "integrations/aetherius",
+        2
+      ],
+      [
+        "tests/e2e",
+        1
+      ],
+      [
+        "docs/DESIGN",
+        1
+      ],
+      [
+        "docs/compliance",
+        1
+      ],
+      [
+        "docs/DECISIONS",
+        1
+      ],
+      [
+        "scripts/lib",
+        1
+      ]
+    ]
+  },
+  "MAT": {
+    "bytes": 421875261,
+    "categories": {
+      "assets": 642,
+      "code": 291,
+      "config": 5031,
+      "data": 2,
+      "docs": 1287,
+      "other": 8
+    },
+    "directories": 2855,
+    "doc_like_files": 998,
+    "extensions": [
+      [
+        "(noext)",
+        1993
+      ],
+      [
+        ".yaml",
+        1733
+      ],
+      [
+        ".json",
+        1305
+      ],
+      [
+        ".md",
+        998
+      ],
+      [
+        ".svg",
+        582
+      ],
+      [
+        ".txt",
+        199
+      ],
+      [
+        ".mjs",
+        193
+      ],
+      [
+        ".csv",
+        84
+      ],
+      [
+        ".png",
+        35
+      ],
+      [
+        ".ts",
+        23
+      ],
+      [
+        ".css",
+        20
+      ],
+      [
+        ".glb",
+        19
+      ],
+      [
+        ".tsx",
+        19
+      ],
+      [
+        ".py",
+        15
+      ],
+      [
+        ".html",
+        10
+      ],
+      [
+        ".js",
+        8
+      ],
+      [
+        ".pdf",
+        6
+      ],
+      [
+        ".pyc",
+        4
+      ]
+    ],
+    "files": 7261,
+    "has_license": true,
+    "has_readme": true,
+    "note": "tree captured from audit inventory at 14b01e5 parent; policy merge added 2 files",
+    "revision": "14b01e55fc72d99179de3fd0fb17c56b2d2c891d (+ Stage32 policy files)",
+    "test_like_files": 69,
+    "top_level": [
+      [
+        "records",
+        5229
+      ],
+      [
+        "data",
+        1467
+      ],
+      [
+        "scripts",
+        186
+      ],
+      [
+        "docs",
+        123
+      ],
+      [
+        "book",
+        107
+      ],
+      [
+        "studio",
+        51
+      ],
+      [
+        "archive",
+        50
+      ],
+      [
+        "(root file)",
+        16
+      ],
+      [
+        "downloadfiles",
+        15
+      ],
+      [
+        "templates",
+        7
+      ],
+      [
+        "assets",
+        5
+      ],
+      [
+        "dist",
+        3
+      ],
+      [
+        ".github",
+        1
+      ],
+      [
+        "output",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "data/publication",
+        962
+      ],
+      [
+        "data/catalog",
+        185
+      ],
+      [
+        "data/quality",
+        176
+      ],
+      [
+        "records/0009-Fluorine-F",
+        111
+      ],
+      [
+        "data/research",
+        110
+      ],
+      [
+        "records/0006-Carbon-C",
+        110
+      ],
+      [
+        "records/0003-Lithium-Li",
+        105
+      ],
+      [
+        "records/0008-Oxygen-O",
+        105
+      ],
+      [
+        "records/0004-Beryllium-Be",
+        100
+      ],
+      [
+        "records/0001-Hydrogen-H",
+        99
+      ],
+      [
+        "records/0007-Nitrogen-N",
+        94
+      ],
+      [
+        "records/0012-Magnesium-Mg",
+        94
+      ],
+      [
+        "records/0002-Helium-He",
+        90
+      ],
+      [
+        "records/0005-Boron-B",
+        90
+      ],
+      [
+        "records/0011-Sodium-Na",
+        90
+      ],
+      [
+        "records/0013-Aluminium-Al",
+        78
+      ],
+      [
+        "scripts/tests",
+        50
+      ],
+      [
+        "archive/source-intake",
+        49
+      ],
+      [
+        "records/0010-Neon-Ne",
+        45
+      ],
+      [
+        "records/0026-Iron-Fe",
+        45
+      ],
+      [
+        "records/0014-Silicon-Si",
+        40
+      ],
+      [
+        "records/0015-Phosphorus-P",
+        40
+      ],
+      [
+        "records/0016-Sulfur-S",
+        40
+      ],
+      [
+        "records/0017-Chlorine-Cl",
+        40
+      ],
+      [
+        "records/0018-Argon-Ar",
+        40
+      ]
+    ]
+  },
+  "Pi-Agent": {
+    "bytes": 26066562,
+    "categories": {
+      "code": 181,
+      "config": 84,
+      "data": 9,
+      "docs": 258,
+      "other": 36
+    },
+    "directories": 47,
+    "doc_like_files": 161,
+    "extensions": [
+      [
+        ".py",
+        173
+      ],
+      [
+        ".md",
+        161
+      ],
+      [
+        ".txt",
+        96
+      ],
+      [
+        ".json",
+        71
+      ],
+      [
+        ".log",
+        21
+      ],
+      [
+        ".rc",
+        11
+      ],
+      [
+        ".gz",
+        9
+      ],
+      [
+        ".ts",
+        8
+      ],
+      [
+        ".yaml",
+        6
+      ],
+      [
+        ".yml",
+        5
+      ],
+      [
+        "(noext)",
+        2
+      ],
+      [
+        ".out",
+        2
+      ],
+      [
+        ".toml",
+        1
+      ],
+      [
+        ".csv",
+        1
+      ],
+      [
+        ".diff",
+        1
+      ]
+    ],
+    "files": 568,
+    "has_license": true,
+    "has_readme": true,
+    "markers": {
+      "FIXME": 18,
+      "HACK": 3,
+      "NotImplemented": 2,
+      "TODO": 228,
+      "XXX": 3,
+      "not implemented": 15
+    },
+    "source_path": "migration/src/Pi-Agent-9e64c8e",
+    "test_like_files": 92,
+    "top_level": [
+      [
+        "verification",
+        194
+      ],
+      [
+        "harness",
+        169
+      ],
+      [
+        "docs",
+        103
+      ],
+      [
+        "reports",
+        30
+      ],
+      [
+        "second-brain",
+        14
+      ],
+      [
+        "registry",
+        13
+      ],
+      [
+        "(root file)",
+        12
+      ],
+      [
+        "extensions",
+        8
+      ],
+      [
+        "assessments",
+        6
+      ],
+      [
+        "agents",
+        5
+      ],
+      [
+        ".github",
+        4
+      ],
+      [
+        "research",
+        3
+      ],
+      [
+        "web",
+        3
+      ],
+      [
+        "skills",
+        3
+      ],
+      [
+        "departments",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "verification/g19-logs",
+        153
+      ],
+      [
+        "harness/tests",
+        78
+      ],
+      [
+        "verification/migrations",
+        32
+      ],
+      [
+        "second-brain/notes",
+        10
+      ],
+      [
+        "verification/requirement-packages",
+        9
+      ],
+      [
+        "docs/reviews",
+        7
+      ],
+      [
+        "docs/qualification-history",
+        4
+      ],
+      [
+        ".github/workflows",
+        4
+      ],
+      [
+        "research/genesis",
+        2
+      ],
+      [
+        "harness/integration_tests",
+        2
+      ],
+      [
+        "skills/aetherius-cloud-sync",
+        1
+      ],
+      [
+        "skills/genesis-model-build",
+        1
+      ],
+      [
+        "skills/pi-agent-engineering",
+        1
+      ]
+    ]
+  },
+  "Poietek": {
+    "bytes": null,
+    "categories": {
+      "assets": 25,
+      "code": 474,
+      "config": 106,
+      "data": 3,
+      "docs": 329,
+      "other": 169
+    },
+    "directories": 152,
+    "doc_like_files": 104,
+    "extensions": [
+      [
+        ".ts",
+        297
+      ],
+      [
+        ".txt",
+        221
+      ],
+      [
+        "(noext)",
+        188
+      ],
+      [
+        ".md",
+        93
+      ],
+      [
+        ".tsx",
+        70
+      ],
+      [
+        ".json",
+        56
+      ],
+      [
+        ".js",
+        49
+      ],
+      [
+        ".png",
+        22
+      ],
+      [
+        ".rs",
+        15
+      ],
+      [
+        ".mjs",
+        15
+      ],
+      [
+        ".csv",
+        14
+      ],
+      [
+        ".css",
+        10
+      ],
+      [
+        ".patch",
+        8
+      ],
+      [
+        ".yml",
+        7
+      ],
+      [
+        ".cpp",
+        7
+      ],
+      [
+        ".toml",
+        5
+      ],
+      [
+        ".sql",
+        5
+      ],
+      [
+        ".webmanifest",
+        4
+      ]
+    ],
+    "files": 1106,
+    "has_license": true,
+    "has_readme": true,
+    "note": "path list from GitHub tree (dirs+files); approximate",
+    "revision": "6917206379a47740cc9559a349006b0d12a52b35",
+    "test_like_files": 66,
+    "top_level": [
+      [
+        "_archive",
+        468
+      ],
+      [
+        "src",
+        328
+      ],
+      [
+        "docs",
+        74
+      ],
+      [
+        "native-core",
+        57
+      ],
+      [
+        "tests",
+        46
+      ],
+      [
+        "(root file)",
+        34
+      ],
+      [
+        "src-tauri",
+        29
+      ],
+      [
+        "references",
+        14
+      ],
+      [
+        "scripts",
+        14
+      ],
+      [
+        "packages",
+        10
+      ],
+      [
+        "bridges",
+        8
+      ],
+      [
+        "platform",
+        8
+      ],
+      [
+        "public",
+        8
+      ],
+      [
+        ".github",
+        7
+      ],
+      [
+        "deployment",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "_archive/legacy-sds-2026-08-22",
+        467
+      ],
+      [
+        "src/poietek",
+        252
+      ],
+      [
+        "src/components",
+        62
+      ],
+      [
+        "native-core/include",
+        24
+      ],
+      [
+        "native-core/src",
+        22
+      ],
+      [
+        "docs/volumes",
+        15
+      ],
+      [
+        "src-tauri/src",
+        10
+      ],
+      [
+        ".github/workflows",
+        5
+      ],
+      [
+        "src-tauri/icons",
+        5
+      ],
+      [
+        "native-core/tests",
+        4
+      ],
+      [
+        "bridges/c-api",
+        1
+      ],
+      [
+        "bridges/rust",
+        1
+      ],
+      [
+        "bridges/ub-session",
+        1
+      ],
+      [
+        "bridges/web-preview",
+        1
+      ],
+      [
+        "native-core/bench",
+        1
+      ],
+      [
+        "packages/commands",
+        1
+      ],
+      [
+        "packages/import-export",
+        1
+      ],
+      [
+        "packages/persistence",
+        1
+      ],
+      [
+        "packages/project-model",
+        1
+      ],
+      [
+        "packages/shared-types",
+        1
+      ],
+      [
+        "platform/linux",
+        1
+      ],
+      [
+        "platform/macos",
+        1
+      ],
+      [
+        "platform/mobile",
+        1
+      ],
+      [
+        "platform/windows",
+        1
+      ],
+      [
+        "src-tauri/capabilities",
+        1
+      ]
+    ]
+  },
+  "Universal-Bridge": {
+    "bytes": null,
+    "categories": {
+      "assets": 14,
+      "code": 47,
+      "config": 41,
+      "docs": 46,
+      "other": 48
+    },
+    "directories": 40,
+    "doc_like_files": 44,
+    "extensions": [
+      [
+        "(noext)",
+        44
+      ],
+      [
+        ".md",
+        44
+      ],
+      [
+        ".json",
+        35
+      ],
+      [
+        ".cpp",
+        22
+      ],
+      [
+        ".hpp",
+        19
+      ],
+      [
+        ".wav",
+        12
+      ],
+      [
+        ".py",
+        4
+      ],
+      [
+        ".yml",
+        3
+      ],
+      [
+        ".txt",
+        2
+      ],
+      [
+        ".svg",
+        2
+      ],
+      [
+        ".xpj",
+        2
+      ],
+      [
+        ".yaml",
+        1
+      ],
+      [
+        ".ps1",
+        1
+      ],
+      [
+        ".mid",
+        1
+      ],
+      [
+        ".unknown",
+        1
+      ],
+      [
+        ".rtf",
+        1
+      ],
+      [
+        ".jsonl",
+        1
+      ],
+      [
+        ".sql",
+        1
+      ]
+    ],
+    "files": 196,
+    "has_license": true,
+    "has_readme": true,
+    "note": "path list from GitHub tree (dirs+files); approximate",
+    "revision": "c7be53bfbd03206daaac39194fe0c44e24032519",
+    "test_like_files": 6,
+    "top_level": [
+      [
+        "src",
+        34
+      ],
+      [
+        "(root file)",
+        33
+      ],
+      [
+        "docs",
+        31
+      ],
+      [
+        "include",
+        19
+      ],
+      [
+        "output",
+        19
+      ],
+      [
+        "evidence",
+        18
+      ],
+      [
+        "profiles",
+        8
+      ],
+      [
+        "fixtures",
+        7
+      ],
+      [
+        "licenses",
+        7
+      ],
+      [
+        "research",
+        5
+      ],
+      [
+        ".github",
+        4
+      ],
+      [
+        "packaging",
+        3
+      ],
+      [
+        ".vscode",
+        2
+      ],
+      [
+        "tests",
+        2
+      ],
+      [
+        "tools",
+        2
+      ],
+      [
+        "examples",
+        1
+      ],
+      [
+        "release",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "include/ubridge",
+        18
+      ],
+      [
+        "evidence/windows",
+        17
+      ],
+      [
+        "output/UBRIDGE-CERT-001",
+        12
+      ],
+      [
+        "src/core",
+        10
+      ],
+      [
+        "src/plugins",
+        8
+      ],
+      [
+        "fixtures/mpc_sample_demo",
+        6
+      ],
+      [
+        "research/poietek-project",
+        3
+      ],
+      [
+        "src/platform",
+        3
+      ],
+      [
+        ".github/workflows",
+        2
+      ],
+      [
+        "docs/assets",
+        2
+      ],
+      [
+        "packaging/windows",
+        2
+      ],
+      [
+        "src/test_lab",
+        2
+      ],
+      [
+        "output/UBRIDE-CERT-001-event-map-v2",
+        1
+      ],
+      [
+        "output/UBRIDE-CERT-001-events",
+        1
+      ],
+      [
+        "output/UBRIDE-CERT-001-import",
+        1
+      ],
+      [
+        "src/adapters",
+        1
+      ],
+      [
+        "src/orchestrator",
+        1
+      ],
+      [
+        "src/service",
+        1
+      ]
+    ]
+  },
+  "football-card-game": {
+    "bytes": 2423347,
+    "categories": {
+      "assets": 17,
+      "code": 108,
+      "config": 15,
+      "docs": 88,
+      "other": 2
+    },
+    "directories": 45,
+    "doc_like_files": 62,
+    "extensions": [
+      [
+        ".md",
+        55
+      ],
+      [
+        ".tsx",
+        41
+      ],
+      [
+        ".txt",
+        33
+      ],
+      [
+        ".ts",
+        28
+      ],
+      [
+        ".js",
+        25
+      ],
+      [
+        ".svg",
+        17
+      ],
+      [
+        ".json",
+        12
+      ],
+      [
+        ".css",
+        10
+      ],
+      [
+        "(noext)",
+        3
+      ],
+      [
+        ".html",
+        3
+      ],
+      [
+        ".sh",
+        1
+      ],
+      [
+        ".yaml",
+        1
+      ],
+      [
+        ".mermaid",
+        1
+      ]
+    ],
+    "files": 230,
+    "has_license": true,
+    "has_readme": true,
+    "markers": {
+      "TODO": 2,
+      "not implemented": 2
+    },
+    "source_path": "migration/src/football-card-game",
+    "test_like_files": 5,
+    "top_level": [
+      [
+        "src",
+        161
+      ],
+      [
+        "(root file)",
+        31
+      ],
+      [
+        "public",
+        13
+      ],
+      [
+        "docs",
+        7
+      ],
+      [
+        "server",
+        6
+      ],
+      [
+        "private",
+        6
+      ],
+      [
+        "docker",
+        2
+      ],
+      [
+        "other main files",
+        2
+      ],
+      [
+        ".devcontainer",
+        1
+      ],
+      [
+        ".vscode",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "src/docs",
+        51
+      ],
+      [
+        "src/components",
+        45
+      ],
+      [
+        "src/assets",
+        10
+      ],
+      [
+        "src/styles",
+        9
+      ],
+      [
+        "public/image",
+        7
+      ],
+      [
+        "src/utils",
+        7
+      ],
+      [
+        "src/data",
+        4
+      ],
+      [
+        "src/Dashboards",
+        4
+      ],
+      [
+        "server/models",
+        3
+      ],
+      [
+        "private/testData",
+        3
+      ],
+      [
+        "src/constants",
+        3
+      ],
+      [
+        "src/blockchain",
+        3
+      ],
+      [
+        "server/config",
+        2
+      ],
+      [
+        "private/devTools",
+        2
+      ],
+      [
+        "src/docs2",
+        2
+      ],
+      [
+        "src/hooks",
+        2
+      ],
+      [
+        "src/componets2",
+        2
+      ],
+      [
+        "public/styles",
+        1
+      ],
+      [
+        "src/styles2",
+        1
+      ],
+      [
+        "src/devops",
+        1
+      ],
+      [
+        "src/Diagrams",
+        1
+      ],
+      [
+        "src/Market",
+        1
+      ],
+      [
+        "src/logic",
+        1
+      ],
+      [
+        "src/models",
+        1
+      ],
+      [
+        "src/state",
+        1
+      ]
+    ]
+  },
+  "hive-mind-rea-template": {
+    "bytes": 14896400,
+    "categories": {
+      "assets": 16,
+      "code": 24,
+      "config": 70,
+      "data": 1,
+      "docs": 127,
+      "other": 1
+    },
+    "directories": 61,
+    "doc_like_files": 120,
+    "extensions": [
+      [
+        ".md",
+        120
+      ],
+      [
+        ".json",
+        27
+      ],
+      [
+        ".yaml",
+        26
+      ],
+      [
+        ".py",
+        17
+      ],
+      [
+        ".png",
+        16
+      ],
+      [
+        "(noext)",
+        15
+      ],
+      [
+        ".txt",
+        7
+      ],
+      [
+        ".ps1",
+        5
+      ],
+      [
+        ".yml",
+        2
+      ],
+      [
+        ".js",
+        1
+      ],
+      [
+        ".sig",
+        1
+      ],
+      [
+        ".html",
+        1
+      ],
+      [
+        ".db",
+        1
+      ]
+    ],
+    "files": 239,
+    "has_license": true,
+    "has_readme": true,
+    "markers": {
+      "TODO": 2,
+      "not implemented": 3
+    },
+    "source_path": "migration/src/hive-mind-rea",
+    "test_like_files": 16,
+    "top_level": [
+      [
+        "hermes",
+        57
+      ],
+      [
+        "docs",
+        44
+      ],
+      [
+        "opencode",
+        22
+      ],
+      [
+        "scripts",
+        17
+      ],
+      [
+        "tests",
+        16
+      ],
+      [
+        "obsidian-vault",
+        12
+      ],
+      [
+        "graphify-out",
+        12
+      ],
+      [
+        "evidence",
+        11
+      ],
+      [
+        ".opencode",
+        11
+      ],
+      [
+        "(root file)",
+        9
+      ],
+      [
+        "samples",
+        8
+      ],
+      [
+        "tools",
+        5
+      ],
+      [
+        "data",
+        5
+      ],
+      [
+        "platforms",
+        3
+      ],
+      [
+        "grafana",
+        3
+      ],
+      [
+        "docker",
+        1
+      ],
+      [
+        "core",
+        1
+      ],
+      [
+        "mcp",
+        1
+      ],
+      [
+        ".github",
+        1
+      ]
+    ],
+    "top_level2": [
+      [
+        "hermes/profiles",
+        57
+      ],
+      [
+        "opencode/agents",
+        22
+      ],
+      [
+        "tests/visual",
+        16
+      ],
+      [
+        "evidence/rea",
+        11
+      ],
+      [
+        ".opencode/skills",
+        10
+      ],
+      [
+        "samples/dashboard-evidence",
+        7
+      ],
+      [
+        "obsidian-vault/Projects",
+        4
+      ],
+      [
+        "obsidian-vault/Daily",
+        3
+      ],
+      [
+        "obsidian-vault/Work",
+        3
+      ],
+      [
+        "grafana/provisioning",
+        3
+      ],
+      [
+        "platforms/macos",
+        1
+      ],
+      [
+        "platforms/linux",
+        1
+      ],
+      [
+        "platforms/windows",
+        1
+      ],
+      [
+        ".opencode/plugins",
+        1
+      ],
+      [
+        ".github/workflows",
+        1
+      ]
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+ "blockers": [
+  {
+   "id": "BLK-006",
+   "requirement": "INF-027",
+   "status": "unresolved"
+  },
+  {
+   "component": "computer use",
+   "id": "BLK-007",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "Genesis model quality",
+   "id": "BLK-008",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "kernel ISA v2",
+   "id": "BLK-009",
+   "note": "booted kernel/AUDF pending",
+   "status": "resolved_qualified_host_bridge"
+  },
+  {
+   "component": "MyCo",
+   "id": "BLK-010",
+   "note": "18 dispositions recorded; original missing",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "Universal-Bridge",
+   "id": "BLK-011",
+   "note": "10/157 integrated; 130 unique pending",
+   "status": "partially_resolved"
+  },
+  {
+   "component": "Genesis-Model",
+   "id": "BLK-012",
+   "status": "resolved_deleted"
+  },
+  {
+   "component": "IDE-Workspace",
+   "id": "BLK-013",
+   "note": "first functional group state.ts migrated/tested; remaining pending",
+   "status": "partially_in_progress"
+  },
+  {
+   "component": "Poietek",
+   "id": "BLK-014",
+   "note": "first functional group soundRecipes.ts migrated/tested; remaining pending",
+   "status": "partially_in_progress"
+  },
+  {
+   "component": "Universal-Bridge native",
+   "id": "BLK-015",
+   "note": "no new native group Stage77",
+   "status": "partially_resolved"
+  },
+  {
+   "component": "batch 3",
+   "id": "BLK-016",
+   "note": "5/25 accepted; 20 pending",
+   "status": "in_progress"
+  },
+  {
+   "component": "evidence dependency management",
+   "id": "BLK-017",
+   "status": "resolved_implemented_pr_workflow"
+  },
+  {
+   "component": "federated Hive Mind",
+   "id": "BLK-018",
+   "note": "shared two-process qualification; four per-project runtimes not integrated",
+   "status": "partially_implemented"
+  },
+  {
+   "component": "AUDF F001-F046",
+   "id": "BLK-019",
+   "status": "open"
+  },
+  {
+   "component": "MAT",
+   "id": "BLK-020",
+   "note": "material property query capability delivered",
+   "status": "partially_in_progress"
+  },
+  {
+   "component": "INF-027 remains open",
+   "id": "BLK-021",
+   "status": "open"
+  }
+ ],
+ "generated_at": "2026-12-27T09:32:43Z",
+ "schema": "aetherius.blocker-register/v1",
+ "stage": 77
+}

@@ -1,0 +1,90 @@
+{
+ "blockers": [
+  {
+   "id": "BLK-006",
+   "requirement": "INF-027",
+   "root_cause": "no cross-device implementation/qualification",
+   "status": "unresolved"
+  },
+  {
+   "component": "computer use",
+   "id": "BLK-007",
+   "note": "Xvfb checkpoint/resume added; physical/multi-OS desktops unqualified",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "Genesis model quality",
+   "id": "BLK-008",
+   "note": "LR experiment 7.5e-4 ppl 69.63 worse than 1.5e-3 ppl 50.28; generation degraded; qualification only",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "kernel ISA v2",
+   "evidence": [
+    "reports/stage75-isa-v2-kernel-qualification.json",
+    "Aetherius-OS workflow 52080232362 success",
+    "commit e8c76b9dc30d0436db6def37f3f3883f56d62d86"
+   ],
+   "id": "BLK-009",
+   "note": "native kernel bridge compiled; 14/15 then EIO mapping fixed; final run pending",
+   "status": "resolved_qualified_host_kernel_bridge"
+  },
+  {
+   "component": "MyCo knowledge",
+   "id": "BLK-010",
+   "note": "0 false unregistered refs after fix; 18 candidates unallocated; original attachment missing",
+   "status": "partially_mitigated"
+  },
+  {
+   "component": "Universal-Bridge licensing/profiles",
+   "id": "BLK-011",
+   "note": "Agent-Bridge CI 52047925521 success; native per-file audit outstanding",
+   "status": "resolved_owner_profiles_verified_ci"
+  },
+  {
+   "component": "Genesis-Model retirement",
+   "id": "BLK-012",
+   "status": "resolved_deleted"
+  },
+  {
+   "component": "IDE-Workspace functional absorption",
+   "id": "BLK-013",
+   "status": "open"
+  },
+  {
+   "component": "Poietek functional absorption",
+   "id": "BLK-014",
+   "status": "open"
+  },
+  {
+   "component": "Universal-Bridge native absorption",
+   "id": "BLK-015",
+   "status": "open"
+  },
+  {
+   "component": "next 25-requirement batch",
+   "id": "BLK-016",
+   "status": "open"
+  },
+  {
+   "component": "automated evidence dependency management",
+   "id": "BLK-017",
+   "status": "resolved_implemented_tests5"
+  },
+  {
+   "component": "federated independent Hive Minds",
+   "id": "BLK-018",
+   "note": "architecture required; no new implementation",
+   "status": "open"
+  },
+  {
+   "component": "AUDF F001-F046",
+   "id": "BLK-019",
+   "note": "not advanced",
+   "status": "open"
+  }
+ ],
+ "generated_at": "2026-12-27T08:17:34Z",
+ "schema": "aetherius.blocker-register/v1",
+ "stage": 75
+}

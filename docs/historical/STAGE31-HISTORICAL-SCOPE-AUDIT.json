@@ -1,0 +1,114 @@
+{
+  "canonical_readme_audit": {
+    "findings": [
+      {
+        "bytes": 9264,
+        "correction_commit": "e1b72a50eb183e0de174874a0987fd667af247e8",
+        "finding": "README incorrectly marked Genesis superseded by Genesis-Model",
+        "repository": "Genesis",
+        "revision_before": "51ff08b61007226cbe3ed16b88c135e931009833",
+        "status": "corrected"
+      },
+      {
+        "bytes": 2272,
+        "finding": "README architectural scope insufficient",
+        "repository": "Aetherius_One",
+        "revision_before": "92e9cbb778529459ad00ceb9763cdaa157b93d0c92646c894d843f5220e2c936",
+        "status": "expanded_on_stage31_branch"
+      },
+      {
+        "bytes": 19633,
+        "finding": "broad architecture retained; detailed historical comparison pending",
+        "repository": "Aetherius-OS",
+        "revision_before": "71110138ca8660a5ebbd6a5304aa18a05ab992bd",
+        "status": "partially_reconciled"
+      },
+      {
+        "bytes": 3780,
+        "finding": "README primarily current runtime; full historical scope comparison pending",
+        "repository": "Agent-Bridge",
+        "revision_before": "65903ae1fd9fb559b71eebd12276d651eb57654a",
+        "status": "pending"
+      },
+      {
+        "bytes": 8730,
+        "finding": "README primarily scientific atlas/records; full historical scope comparison pending",
+        "repository": "Materials-Atlas-Table-Codex---MAT",
+        "revision_before": "14b01e55fc72d99179de3fd0fb17c56b2d2c891d",
+        "status": "pending"
+      }
+    ],
+    "inspected": 5
+  },
+  "deleted_repository_restoration_audit": {
+    "limitations": [
+      "Restoration proven from retained backup copies with matching recorded heads; does not by itself prove functional equivalence in destinations",
+      "Full historical source-vs-destination functional regression audit not completed this turn"
+    ],
+    "method": "Extracted native Git mirror tarballs (digests verified against remote chunks earlier for IDE/Poietek; deletion backups recorded and present locally) into isolated workspaces work/stage31-restore",
+    "repositories": [
+      {
+        "head_main": "ed93a1c15a25076f98ee715a591cb84a63c7965d",
+        "head_matches_recorded": true,
+        "name": "CryptoMonopoly",
+        "readme_restored_content_available": true,
+        "refs": 4,
+        "restored": true
+      },
+      {
+        "head_main": "9a20f9410cb9e9a03fb03cd8521525f29d537b5d",
+        "head_matches_recorded": true,
+        "name": "Pi-Agent",
+        "refs": 48,
+        "restored": true
+      },
+      {
+        "head_main": "039961d431fec6e1b0fcb319331f72b7f7e5aaab",
+        "head_matches_recorded": true,
+        "name": "LedgerLands",
+        "refs": 6,
+        "restored": true
+      },
+      {
+        "head_main": "07b965b97c2c9bf219f42729e55469669d77f377",
+        "head_matches_recorded": true,
+        "name": "football-card-game",
+        "refs": 2,
+        "restored": true
+      }
+    ],
+    "restored_from_backups": true
+  },
+  "generated_at": "2026-12-25T13:06:22Z",
+  "handoff_ingestion": {
+    "attachment_filename": "Pasted text(20261225-124852).txt",
+    "blocker": "SCOPE-REC-001",
+    "directive_sections": 102,
+    "preserved_scope_summary": "Genesis docs/scope/COMPLETE_PRODUCT_SCOPE.md and architecture docs from Stage 31 owner directive content; verbatim text not fabricated",
+    "verbatim_artifact_found": false
+  },
+  "policy": {
+    "POL-SCOPE-0001": "registered in Genesis and Aetherius_One development branches; pending owner confirmation"
+  },
+  "remaining_audit_work": [
+    "Obtain verbatim 102-section handoff (SCOPE-REC-001)",
+    "Complete README revision comparison for Agent-Bridge, MAT, Aetherius-OS",
+    "Run systematic historical-vs-current source function regression audit",
+    "Recover any missing historical requirements into typed registry without renumbering",
+    "Complete Kai review decisions (0 recorded)"
+  ],
+  "requirement_universe": {
+    "elaborated": 35,
+    "gmr_declared": 5264,
+    "gmr_historical": 3433,
+    "gmr_unrecovered": 1831,
+    "handoff_sections": 102,
+    "original_inf": 620,
+    "research_candidates": 280,
+    "review_packages": 110,
+    "title_only": 585,
+    "unique_total": "unknown pending full decomposition; 620 is not treated as ceiling"
+  },
+  "schema": "aetherius.historical-scope-audit/v1",
+  "stage": 31
+}

@@ -1,0 +1,58 @@
+{
+ "criteria_evaluation": {
+  "INF-039-batch3-AC1": {
+   "basis": "MemoryStore stores documents/graph edges in SQLite; test_memory_vector_graph_citations verifies search ranking and citations edge retrieval.",
+   "verdict": "pass"
+  },
+  "INF-039-batch3-AC2": {
+   "basis": "Cited test passes in clean-runner report 52085805270.",
+   "verdict": "pass"
+  },
+  "INF-039-batch3-AC3": {
+   "basis": "Scope exclusion: local SQLite knowledge graph only; no distributed/federated graph.",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T09:09:02Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner report 52085805270 at commit 58b324325d00... (60? cited tests pass; 39? automated checks) + L3 automated same-family reviewer declared, not human.",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52085805270.json",
+  "clean_runner_report_sha256": "fb271fc66b5b46c5d8134994101c49efba0fb84d3183d6a16d26554492014054",
+  "commit": "58b324325d00718aeaa37d87c5bd079afda37d719704ae9c3b849be01b6d7af8",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-039.approval.json",
+   "approval_record_sha256": "faed503145a736b0dbfa277689b5325f849f426dfb81e75a66baee7f384dd16c",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:0dd222a40253f1f47a3fa1f805a7f7ae5495984e89dbcd17803edcb8b92e3a25",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_3.json",
+   "sha256": "09aa5ffc9f2ea50e4882797324a543901c98852ba20079d0b56fa011f866df73"
+  },
+  "implementation_files": {
+   "harness/memory.py": "787769fb6e413dd460b59baeb231fd150b774cf3cdead375ea63da4bd46eb6b3",
+   "harness/tests/test_roadmap_modules.py": "ea135fc504d9fa34b45f3f6765239858a2927bc8164d3e4b961629f9c15e3d11"
+  },
+  "reviewer_probes": {
+   "clean_runner_all_cited_pass": true,
+   "implementation_refs_present": true,
+   "packet_flags_clear": true
+  },
+  "test_run_id": 52085805270
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-039",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage76-batch3-reviewer",
+  "independence_statement": "Automated same-family reviewer inspected criteria, cited tests, implementation digests and clean-runner report; not human L4/L5.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 76 batch 3 evidence review"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

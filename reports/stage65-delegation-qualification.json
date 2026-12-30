@@ -1,0 +1,55 @@
+{
+ "auto_merge": false,
+ "children": [
+  {
+   "deliverable": "- Stub missing deps before imports: in aetherius_bridge.py, insert try/except around `import torch` setting `torch = None`, and create a lightweight `agent_bridge` shim module (or sys.modules entry) exposing minimal AgentBridge symbols, so `from agent_bridge import AgentBridge` succeeds; keep AetheriusBackend and AgentBridgeToolExecutor class definitions untouched.\n\n- AgentBridgeToolExecutor should raise: `RuntimeError(\"AgentBridge unavailable: agent_bridge/torch dependencies not installed; tool execution disabled\")`.",
+   "model": "glm-5.3-flash",
+   "output_digest": "sha256:8095a07e3fde542cbdd3f06d91d818a50968b251898fd50380a6f09288de7b30",
+   "parent_task_id": "LEAD-B-STAGE65-DELEG-001",
+   "published": true,
+   "task_id": "DEC-SUB-1",
+   "worker_id": "W-SUB-1"
+  },
+  {
+   "deliverable": "- `test_import_without_torch`: patch `sys.modules` to omit `torch`/`aetherius_bridge`; assert module imports via stdlib fallback and exposes expected API.\n- `test_no_hardcoded_windows_path`: scan source for `C:\\\\`/drive-letter patterns; assert none.\n- `test_runtime_error_when_bridge_missing`: with Agent-Bridge import blocked, calling bridge entrypoint raises `RuntimeError` matching \"Agent-Bridge unavailable\".",
+   "model": "glm-5.3-flash",
+   "output_digest": "sha256:7ecdd3d85e4a9a4395c7b2b7b26b9ce1fb6bb04ee6464094a2dd7ce00522b1c5",
+   "parent_task_id": "LEAD-B-STAGE65-DELEG-001",
+   "published": true,
+   "task_id": "DEC-SUB-2",
+   "worker_id": "W-SUB-2"
+  }
+ ],
+ "delegation_status": "completed",
+ "generated_at": "2026-12-26T23:36:06Z",
+ "independent_review_required": true,
+ "integrated_summary": {
+  "all_children_published": true,
+  "auto_merge": false,
+  "changed_files": [],
+  "child_count": 2,
+  "children": [
+   {
+    "output_digest": "sha256:8095a07e3fde542cbdd3f06d91d818a50968b251898fd50380a6f09288de7b30",
+    "published": true,
+    "summary": "- Stub missing deps before imports: in aetherius_bridge.py, insert try/except around `import torch` setting `torch = None`, and create a lightweight `agent_bridge` shim module (or sys.modules entry) exposing minimal AgentBridge symbols, so `from agent_bridge import AgentBridge` succeeds; keep Aether",
+    "task_id": "DEC-SUB-1",
+    "worker_id": "W-SUB-1"
+   },
+   {
+    "output_digest": "sha256:7ecdd3d85e4a9a4395c7b2b7b26b9ce1fb6bb04ee6464094a2dd7ce00522b1c5",
+    "published": true,
+    "summary": "- `test_import_without_torch`: patch `sys.modules` to omit `torch`/`aetherius_bridge`; assert module imports via stdlib fallback and exposes expected API.\n- `test_no_hardcoded_windows_path`: scan source for `C:\\\\`/drive-letter patterns; assert none.\n- `test_runtime_error_when_bridge_missing`: with A",
+    "task_id": "DEC-SUB-2",
+    "worker_id": "W-SUB-2"
+   }
+  ],
+  "independent_review_required": true,
+  "lead_id": "LEAD-B",
+  "parent_task_id": "LEAD-B-STAGE65-DELEG-001"
+ },
+ "lead": "Genesis, Genesis Model and AI runtime",
+ "parent_output_digest": "sha256:22a0acccd4df991d1ce5097e4cf211e50a99867c4c8f94cd5e36a47fd579082f",
+ "parent_task_id": "LEAD-B-STAGE65-DELEG-001",
+ "schema": "aetherius.stage65-delegation-qualification/v1"
+}

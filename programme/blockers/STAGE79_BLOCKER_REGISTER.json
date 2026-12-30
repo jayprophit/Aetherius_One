@@ -1,0 +1,71 @@
+{
+ "blockers": [
+  {
+   "id": "BLK-006",
+   "requirement": "INF-027",
+   "status": "unresolved"
+  },
+  {
+   "component": "INF-027",
+   "id": "BLK-021",
+   "status": "open"
+  },
+  {
+   "component": "Universal-Bridge",
+   "id": "BLK-011",
+   "note": "10/157 canonical in Aetherius-OS",
+   "status": "partially_resolved"
+  },
+  {
+   "component": "Poietek",
+   "id": "BLK-014",
+   "note": "1/955 canonical in Aetherius-OS",
+   "status": "partially_in_progress"
+  },
+  {
+   "component": "IDE-Workspace",
+   "id": "BLK-013",
+   "status": "partially_in_progress"
+  },
+  {
+   "component": "batch 3",
+   "id": "BLK-016",
+   "note": "5/25 accepted;20 pending",
+   "status": "in_progress"
+  },
+  {
+   "component": "AUDF F001-F046",
+   "id": "BLK-019",
+   "status": "open"
+  },
+  {
+   "component": "generated app auth/public deployment",
+   "id": "BLK-023",
+   "status": "open"
+  },
+  {
+   "component": "visual editor/IDE loop/multi-project registry",
+   "id": "BLK-027",
+   "status": "open"
+  },
+  {
+   "component": "Poietek+Universal-Bridge canonical Aetherius-OS absorption",
+   "id": "BLK-029",
+   "note": "registry corrected; 11 components in OS; sources retained pending remaining unique integration",
+   "status": "in_progress_corrected"
+  },
+  {
+   "component": "Genesis-Model",
+   "id": "BLK-012",
+   "status": "resolved_deleted"
+  },
+  {
+   "component": "evidence dependency",
+   "id": "BLK-017",
+   "status": "resolved_implemented_pr_workflow"
+  }
+ ],
+ "generated_at": "2026-12-27T10:21:36Z",
+ "schema": "aetherius.blocker-register/v1",
+ "stage": 79
+}

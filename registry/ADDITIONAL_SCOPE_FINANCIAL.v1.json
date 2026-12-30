@@ -1,0 +1,295 @@
+{
+ "schema": "aetherius.additional-scope-registry/v1",
+ "domain": "financial_treasury_investment",
+ "registered_at": "2026-12-28T02:35:43Z",
+ "separate_denominator": true,
+ "original_denominator_preserved": "620 (acceptance 46 unchanged)",
+ "counts": {
+  "total": 28,
+  "implemented_partial": 19,
+  "specified": 9
+ },
+ "note": "Registration of the additional financial scope provided in Stage 109. Status is implementation tracking only; no independent acceptance is claimed.",
+ "requirements": [
+  {
+   "requirement_id": "FIN-0001",
+   "namespace": "FIN-ACCOUNTING",
+   "title": "double-entry financial ledger with integer minor units",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "server/finance_ledger.py post_entry/trial_balance; 15 tests; schema v32",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0002",
+   "namespace": "FIN-ACCOUNTING",
+   "title": "immutable journal with compensating corrections",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "reverse_entry; append-only postings",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0003",
+   "namespace": "FIN-ACCOUNTING",
+   "title": "idempotent transaction processing",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "idempotency_key on entries, trades and reinvestment; conflict on differing payload",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0004",
+   "namespace": "FIN-ACCOUNTING",
+   "title": "financial statements",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "financial_statement assets/liabilities/equity/income/expenses/net profit",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0005",
+   "namespace": "FIN-ACCOUNTING",
+   "title": "backup and restoration of ledger data",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "test_backup_restore_preserves_ledger",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0006",
+   "namespace": "FIN-BUSINESS",
+   "title": "business and personal account separation",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "owner_type separation; owner_scope rejection; explicit owner_distribution",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0007",
+   "namespace": "FIN-BUSINESS",
+   "title": "owner distributions with recorded accounting",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "owner_distribution posts balanced four-line entry",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0008",
+   "namespace": "FIN-TREASURY",
+   "title": "protected reserves / restricted funds excluded from investable cash",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "cash_balances splits available vs protected (restricted/reserve/tax/payroll)",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0009",
+   "namespace": "FIN-TREASURY",
+   "title": "revenue, expenses, profit/loss tracking",
+   "canonical_owner": "Ergynth",
+   "status": "specified",
+   "implementation_note": "income/expense accounts exist; API/UI outstanding",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0010",
+   "namespace": "FIN-TREASURY",
+   "title": "cash-flow forecasting and working capital",
+   "canonical_owner": "Ergynth",
+   "status": "specified",
+   "implementation_note": "no implementation yet",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0011",
+   "namespace": "FIN-ALLOCATION",
+   "title": "versioned allocation policies (percentage/fixed/max caps)",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "create_policy/latest_policy/plan_allocation; live allocation zero by default",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0012",
+   "namespace": "FIN-ALLOCATION",
+   "title": "conservative available surplus calculation",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "available minus protected reserve, committed obligations, additional reserves",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0013",
+   "namespace": "FIN-ALLOCATION",
+   "title": "percentage-based earnings and asset allocation",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "plan_allocation largest-remainder split; example verified",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0014",
+   "namespace": "FIN-INVESTMENT",
+   "title": "simulated multi-asset portfolio positions",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "fin_positions; paper_trade buy/sell",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0015",
+   "namespace": "FIN-TRADING",
+   "title": "simulated buy/sell/hold with fees and slippage",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "paper_trade; hold = no order; risk checks",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0016",
+   "namespace": "FIN-TRADING",
+   "title": "order lifecycle and external settlement",
+   "canonical_owner": "Ergynth",
+   "status": "specified",
+   "implementation_note": "no live order lifecycle",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0017",
+   "namespace": "FIN-RISK",
+   "title": "deterministic risk limits independent of AI proposals",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "kill switch, max order/position/exposure/daily loss",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0018",
+   "namespace": "FIN-RISK",
+   "title": "portfolio-level drawdown/concentration/correlation risk engine",
+   "canonical_owner": "Ergynth",
+   "status": "specified",
+   "implementation_note": "no implementation yet",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0019",
+   "namespace": "FIN-REINVESTMENT",
+   "title": "reinvest realised profit at most once",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "reinvest_realised with unique (tenant,trade,bucket)",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0020",
+   "namespace": "FIN-REINVESTMENT",
+   "title": "configurable reinvestment destinations",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "REINVEST_BUCKETS classification; business expansion/equipment/inventory/marketing/R&D etc.",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0021",
+   "namespace": "FIN-REINVESTMENT",
+   "title": "unrealised profit never treated as settled cash",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "only positive realised_pnl_minor eligible",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0022",
+   "namespace": "FIN-PERSONAL",
+   "title": "personal wealth accounts separate from business",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "personal owner_type ledger accounts; personal portfolio UI outstanding",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0023",
+   "namespace": "FIN-PERSONAL",
+   "title": "savings goals, retirement planning, budgets",
+   "canonical_owner": "Ergynth",
+   "status": "specified",
+   "implementation_note": "no implementation yet",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0024",
+   "namespace": "FIN-MARKET",
+   "title": "market data provider integration and freshness controls",
+   "canonical_owner": "Agent-Bridge/Ergynth",
+   "status": "specified",
+   "implementation_note": "not implemented",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0025",
+   "namespace": "FIN-STRATEGY",
+   "title": "versioned strategy research, backtesting, walk-forward",
+   "canonical_owner": "Ergynth/Genesis",
+   "status": "specified",
+   "implementation_note": "not implemented",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0026",
+   "namespace": "FIN-BROKER",
+   "title": "broker/exchange/market-data provider interfaces",
+   "canonical_owner": "Agent-Bridge",
+   "status": "specified",
+   "implementation_note": "design only",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0027",
+   "namespace": "FIN-COMPLIANCE",
+   "title": "regulatory boundaries and jurisdiction controls",
+   "canonical_owner": "Aetherius ONE",
+   "status": "specified",
+   "implementation_note": "no live financial execution authorised; simulation only",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  },
+  {
+   "requirement_id": "FIN-0028",
+   "namespace": "FIN-AUDIT",
+   "title": "financial audit trail and tenant isolation",
+   "canonical_owner": "Ergynth",
+   "status": "implemented_partial",
+   "implementation_note": "tenant-scoped entries; tenant isolation test; not yet wired to unified audit API",
+   "provenance": "Stage 109 owner financial scope directive (2026-12-28)",
+   "acceptance_claimed": false
+  }
+ ]
+}

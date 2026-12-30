@@ -1,0 +1,46 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 81,
+ "date": "2026-12-27T11:42:00Z",
+ "baseline": "Stage 80 checkpoint (39/620 accepted) and Stage 81 owner consolidation correction",
+ "status": "P0 secure application generation complete for both generated app types; IDE-Workspace canonical ownership corrected and first canonical component qualified",
+ "workstreams": {
+  "P0_project_research_manager_auth": {
+   "status": "SECURED_AND_QUALIFIED",
+   "implementation_commit": "b8d56e370c7620b6f22ac6055f857742a6fb40a91fde9b2e5041c830e0bd5c00",
+   "prior_commit": "1310d17447659cf8dde819fceed06bcd8720657c8db5e2ef0d8fee46f9526ae0",
+   "qualification_run_id": 52102888467,
+   "qualification_conclusion": "success",
+   "checks_passed": 44,
+   "checks_total": 44,
+   "evidence": "reports/stage81-secure-project-qualification.json",
+   "screenshots": ["reports/stage81-01-secure-project-dashboard.png", "reports/stage81-02-secure-project-detail.png"],
+   "covered": ["registration/login/logout", "PBKDF2 password hashing via shared auth module", "session cookie HttpOnly SameSite=Strict", "session expiry", "CSRF double-submit required", "RBAC admin-only user listing", "object-level ownership project/task/note", "cross-user isolation", "rate limit code path in shared auth", "input validation", "SQLite restart persistence", "progress tracking", "notes API", "path traversal refusal", "browser Playwright login/create/list flow", "no admin credentials in frontend"],
+   "defect_found_and_fixed": "initial run 52101987370 failed because generated route regex was over-escaped; corrected in b8d56e37 and rerun all 44 checks green"
+  },
+  "IDE_Workspace_ownership_correction": {
+   "status": "FIRST_CANONICAL_COMPONENT_ABSORBED_AND_QUALIFIED",
+   "owner_directive": "IDE-Workspace, Poietek and Universal-Bridge canonical parent is Aetherius-OS; source repos deleted only after full retirement gates",
+   "repo": "jayprophit/Aetherius-OS",
+   "commit": "2b6d13efcd6035090fa80f7cc77ab6d4ff3226df",
+   "workflow_run_id": 52102041528,
+   "conclusion": "success",
+   "paths": ["absorbed/ide_workspace/workspace_state.ts", "absorbed/ide_workspace/workspace_state.test.ts", "absorbed/ide_workspace/PROVENANCE.md"],
+   "registry_updated": "programme/consolidation/STAGE73_RETIREMENT_REGISTRY.json",
+   "correction_record": "programme/consolidation/DESTINATION_CORRECTION_STAGE81.json",
+   "components_remapped_to_Aetherius_OS": 289,
+   "compatibility_consumer": "Aetherius_One ide/workspace_state.ts and tests-ts/workspace_state.test.ts retained as non-canonical frontend consumer",
+   "not_deleted": "IDE-Workspace source remains; only first component functionally migrated/qualified"
+  },
+  "acceptance": {
+   "accepted": 39,
+   "total": 620,
+   "percent": 6.29,
+   "delta_this_stage": 0,
+   "note": "No acceptance decision fabricated; P0 security qualification strengthens future acceptance evidence but no new requirement was independently accepted in this run."
+  },
+  "not_completed": ["genuine AI feature-level change engine (inventory location feature) not implemented; bounded replace_text remains only AI change", "multi-project registry, full integrated IDE execution loop, visual editor not implemented", "batch-3 20 pending requirements and INF-027 remain unresolved", "Poietek 890 and Universal-Bridge 130 outstanding components not functionally migrated", "four Hive Mind runtime adapters not implemented", "Genesis/kernel/AUDF/MAT/Ergynth workstreams not advanced this run", "source repositories not deleted; full source preservation/history archive still required"]
+ },
+ "expenditure_gbp": 0,
+ "integrity_notes": ["Only claims backed by workflow 52102888467 and 52102041528 are marked qualified.", "Generated apps remain non-publicly deployable; public deployment refusal gate unchanged.", "No credentials exposed."]
+}

@@ -62,6 +62,7 @@ CROSS_HIVE_PERMISSIONS = frozenset({"hive.message", "knowledge.share"})
 TERMINAL_TASK_STATUSES = frozenset({"completed", "failed"})
 RECOVERABLE_TASK_STATUSES = frozenset({"running", "recovered_running"})
 HM_SCHEMA = "hive-mind-orchestration/v2"
+MAX_CONSENSUS_WEIGHT = 100  # upper bound on a single voter's consensus weight
 MAX_ACTIVE_STATUSES = frozenset({"running", "recovered_running", "executing"})
 
 
@@ -180,6 +181,7 @@ class AgentSession:
     capabilities: frozenset[str]
     permissions: frozenset[str]
     budget_limit: int
+    voting_weight: int | None = None
 
 
 def _empty_state() -> dict[str, Any]:
@@ -260,6 +262,11 @@ class UniversalHiveMind:
             if not isinstance(a.get("active"), bool):
                 raise OrchestrationError("malformed agent active flag")
             _nonneg_int(a.get("budget_limit"), "agent budget_limit")
+            a_weight = a.get("voting_weight")
+            if a_weight is not None:
+                _nonneg_int(a_weight, "agent voting_weight", positive=True)
+                if a_weight > MAX_CONSENSUS_WEIGHT:
+                    raise OrchestrationError("agent voting_weight exceeds maximum %d" % MAX_CONSENSUS_WEIGHT)
             if not isinstance(a.get("failed_tasks", []), list):
                 raise OrchestrationError("malformed agent failed_tasks")
         for tid, t in hm["tasks"].items():
@@ -318,6 +325,7 @@ class UniversalHiveMind:
             "capabilities": sorted(rec["capabilities"]),
             "permissions": sorted(rec["permissions"]),
             "budget_limit": rec["budget_limit"], "active": rec["active"],
+            "voting_weight": rec.get("voting_weight"),
         }
 
     def _get_task(self, hm: dict[str, Any], task_id: str) -> dict[str, Any]:
@@ -391,12 +399,17 @@ class UniversalHiveMind:
     # ------------------------------------------------------------- registration
     def register_agent(self, agent_id: str, provider: str, capabilities: list[str],
                        permissions: list[str] | None = None,
-                       budget_limit: int = 0) -> AgentSession:
+                       budget_limit: int = 0,
+                       voting_weight: int | None = None) -> AgentSession:
         agent_id = _nonempty_str(agent_id, "agent_id")
         provider = _nonempty_str(provider, "provider")
         caps = _string_set(capabilities, "capabilities")
         perms = _string_set(permissions, "permissions")
         limit = _nonneg_int(budget_limit, "budget_limit")
+        if voting_weight is not None:
+            voting_weight = _nonneg_int(voting_weight, "voting_weight", positive=True)
+            if voting_weight > MAX_CONSENSUS_WEIGHT:
+                raise OrchestrationError("voting_weight exceeds maximum %d" % MAX_CONSENSUS_WEIGHT)
         token = secrets.token_hex(24)
 
         def do(d: dict[str, Any], b: dict[str, Any], hm: dict[str, Any]) -> AgentSession:
@@ -406,14 +419,17 @@ class UniversalHiveMind:
                 "agent_id": agent_id, "provider": provider,
                 "capabilities": sorted(caps), "permissions": sorted(perms),
                 "budget_limit": limit, "active": True,
+                "voting_weight": voting_weight,
                 "token_hash": _sha256_text(token), "failed_tasks": [],
                 "registered_at": _now(),
             }
             hm["agents"][agent_id] = rec
             self._lookup_agent(hm, agent_id)  # internal integrity check
             self._audit(hm, "register_agent", agent_id, provider=provider,
-                        capabilities=sorted(caps), permissions=sorted(perms), budget_limit=limit)
-            return AgentSession(agent_id, provider, token, frozenset(caps), frozenset(perms), limit)
+                        capabilities=sorted(caps), permissions=sorted(perms), budget_limit=limit,
+                        voting_weight=voting_weight)
+            return AgentSession(agent_id, provider, token, frozenset(caps), frozenset(perms), limit,
+                                voting_weight=voting_weight)
 
         return self._transaction(do)
 
@@ -632,7 +648,24 @@ class UniversalHiveMind:
                     raise OrchestrationError("ballot must be an object")
                 rec = self._authenticate(hm, aid, ballot.get("token", ""))
                 choice = _nonempty_str(ballot.get("choice"), "ballot choice")
-                weight = _nonneg_int(ballot.get("weight", 1), "ballot weight", positive=True)
+                supplied = ballot.get("weight", None)
+                policy_weight = rec.get("voting_weight")
+                if policy_weight is not None:
+                    # registered policy weight controls the ballot; a caller may
+                    # restate it but never override it
+                    if supplied is not None:
+                        supplied = _nonneg_int(supplied, "ballot weight", positive=True)
+                        if supplied != policy_weight:
+                            raise OrchestrationError(
+                                "ballot weight %d does not match registered voting_weight %d for %s"
+                                % (supplied, policy_weight, aid))
+                    weight = _nonneg_int(policy_weight, "voting_weight", positive=True)
+                else:
+                    weight = _nonneg_int(supplied if supplied is not None else 1,
+                                         "ballot weight", positive=True)
+                if weight > MAX_CONSENSUS_WEIGHT:
+                    raise OrchestrationError(
+                        "ballot weight exceeds maximum %d" % MAX_CONSENSUS_WEIGHT)
                 evidence = _nonempty_str(ballot.get("evidence"), "ballot evidence")
                 voters.append(aid)
                 tallies[choice] = tallies.get(choice, 0) + weight

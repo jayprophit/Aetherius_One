@@ -1,0 +1,85 @@
+name: stage108-orchestration
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - harness/federation_orchestration.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_authority_boundary.py
+      - harness/tests/test_federation_orchestration.py
+      - tools/qualify_stage108_orchestration.py
+      - tools/stage108_hive_node.py
+      - tools/stage108_agent_bridge_launcher.py
+      - .github/workflows/stage108-orchestration.yml
+  push:
+    paths:
+      - harness/federation_orchestration.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_authority_boundary.py
+      - harness/tests/test_federation_orchestration.py
+      - tools/qualify_stage108_orchestration.py
+      - tools/stage108_hive_node.py
+      - tools/stage108_agent_bridge_launcher.py
+      - .github/workflows/stage108-orchestration.yml
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Materialize Aetherius ONE snapshot
+        run: |
+          set -eu
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          sha256sum repo.tar.gz > aone-archive.sha256
+          tar -xzf repo.tar.gz --strip-components=1
+          rm -f repo.tar.gz
+      - name: Materialize Agent-Bridge (pinned 25f85508)
+        run: |
+          set -eu
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/jayprophit/Agent-Bridge/tarball/25f855080f2ce994141b328119f144fbe3a2b0fe" -o ab.tar.gz
+          mkdir -p /tmp/agent-bridge
+          tar -xzf ab.tar.gz --strip-components=1 -C /tmp/agent-bridge
+          rm -f ab.tar.gz
+      - name: Materialize Hive Mind (pinned 082d6d8c)
+        run: |
+          set -eu
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/jayprophit/hive-mind-rea-template/tarball/082d6d8c7466a57b61008259e843dc39291b9249" -o hive.tar.gz
+          mkdir -p /tmp/hive
+          tar -xzf hive.tar.gz --strip-components=1 -C /tmp/hive
+          rm -f hive.tar.gz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Federation orchestration unit tests
+        run: python3 -m unittest harness.tests.test_federation_orchestration -v
+      - name: Live programme-control orchestration qualification
+        env:
+          AGENT_BRIDGE_DIR: /tmp/agent-bridge
+          STAGE108_HIVE_DIR: /tmp/hive
+        run: python3 tools/qualify_stage108_orchestration.py
+      - name: Record source binding
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          binding = {"schema": "aetherius.stage108-source-binding/v1",
+                     "repository": os.environ.get("GITHUB_REPOSITORY"),
+                     "authoritative_remote_revision": os.environ.get("GITHUB_SHA"),
+                     "agent_bridge_pinned": "25f855080f2ce994141b328119f144fbe3a2b0fe",
+                     "hive_pinned": "082d6d8c7466a57b61008259e843dc39291b9249",
+                     "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+                     "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+          open("stage108-source-binding.json", "w").write(json.dumps(binding, indent=1, sort_keys=True) + "\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage108-orchestration-evidence
+          path: |
+            stage108-orchestration-report.json
+            stage108-source-binding.json

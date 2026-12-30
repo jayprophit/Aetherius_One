@@ -1,0 +1,35 @@
+name: repository-consolidation-preserve
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Materialize repository archive via API
+        run: |
+          set -eu
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          tar -xzf repo.tar.gz --strip-components=1
+          rm -f repo.tar.gz
+      - name: Ensure git-lfs is available for pointer/LFS preservation checks
+        run: |
+          git lfs version || (sudo apt-get update -qq && sudo apt-get install -y -qq git-lfs)
+          git lfs install --skip-repo
+      - name: Mirror, bundle, restore-verify and export metadata for retiring repos
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 tools/consolidation_preserve.py
+      - name: Upload preservation report and manifest artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retirement-preservation-report
+          path: |
+            dist/preservation-report.json
+            dist/preservation/PRESERVATION_MANIFEST.json
+            dist/preservation-release.json

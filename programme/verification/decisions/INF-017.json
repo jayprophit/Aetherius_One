@@ -1,0 +1,64 @@
+{
+ "criteria_evaluation": {
+  "INF-017-batch1-AC1": {
+   "basis": "Cited tests re-executed in-process on current tree: all passed; symbol resolution corrected to resolve class.method implementation references: harness/pagination.py:Paginator.run, harness/pagination.py:Paginator.resolve_uncertain",
+   "verdict": "pass"
+  },
+  "INF-017-batch1-AC2": {
+   "basis": "Fresh clean-runner report 52029397537 at commit 0fe9c0912c88 reports all cited tests passed.",
+   "verdict": "pass"
+  },
+  "INF-017-batch1-AC3": {
+   "basis": "Recorded known limitations accepted as scope exclusions under owner-delegated batch approval: no live browser automation driver; pagination is a state/transaction contract only",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-27T00:38:57Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner report 52029397537 + L3 automated review with corrected class-method resolution and in-process cited tests",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "clean_runner_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-017.approval.json",
+   "approval_record_sha256": "0cee2247a92655be91792bc8badebec4e6e8d5254875667cac855afef3c13ba3",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:d002f63995bea5217333639de4809d56400cdd4326f2b4bcd070967e10d9bca9",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/pagination.py": "9bb74ce370f350fbf1f7c75ddb0e24a20ebea21066581bbb8694b5b5d4645c38",
+   "harness/tests/test_round6.py": "b2094ff6767a051d6bdae0b8d26f909190a78a7d6e5079eab1d83cfa10c04948"
+  },
+  "reviewer_probes": {
+   "all_cited_tests_passed_clean_runner": true,
+   "class_qualified_symbol_resolution_verified": true,
+   "implementation_refs_present": true,
+   "packet_flags_empty": true
+  },
+  "test_run_id": 52029397537
+ },
+ "findings": [
+  {
+   "id": "EV-SYMBOL-DOTTED",
+   "note": "acceptance_review.symbol_present previously failed class.method symbols; corrected to resolve class body definitions; flags cleared."
+  }
+ ],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-017",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-stage69-batch-b-reviewer",
+  "independence_statement": "Automated reviewer inspected packets, implementation class methods and clean-runner evidence; corrected class-qualified symbol resolution; same AI family as implementer, not human.",
+  "kind": "automated-agent-reviewer",
+  "session": "Stage 69 Batch B review (LEAD-A)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

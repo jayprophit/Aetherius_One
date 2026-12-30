@@ -1,0 +1,67 @@
+{
+ "criteria_evaluation": {
+  "INF-022-batch1-AC1": {
+   "basis": "cited test test_defaults_pending_verification_and_no_invented_repos exercises ProjectRegistry.seed_defaults/list: 7 defaults, only PROJ-PI-AGENT non-pending with a repo, all others pending with repo=None; plus registry CAPABILITIES.yaml and REQUIREMENT_CROSSWALK.json present",
+   "verdict": "pass"
+  },
+  "INF-022-batch1-AC2": {
+   "basis": "cited node passes in clean runner (report 51946976564) and passed reviewer in-process re-execution on a separate runtime",
+   "verdict": "pass"
+  },
+  "INF-022-batch1-AC3": {
+   "basis": "recorded limitation (most requirements evidence-unmapped; historical/superseded claims kept) accepted as scope exclusion; reviewer probes confirm no invented repositories and bad-prefix ids rejected",
+   "verdict": "pass"
+  }
+ },
+ "decided_at": "2026-12-26T13:27:29Z",
+ "decision": "accepted",
+ "evidence": {
+  "assurance_basis": "L2 fresh clean-runner validation report 52029397537 at commit 0fe9c0912c88 (all cited tests pass) + L3 automated separate review pass with in-process cited test re-execution",
+  "assurance_level": "L3",
+  "clean_runner_report": "programme/verification/ACCEPTANCE_CHECKS_52029397537.json",
+  "clean_runner_report_sha256": "9b584da3bb1403be4a2e0fe8feb3ed55eb066921559d2babf974f31c95ac8690",
+  "commit": "0fe9c0912c88a3ed5b337dcdf68937a554fa5c6af67b5702dca9a91ff7f0f87f",
+  "criteria_binding": {
+   "approval_record": "programme/verification/criteria/approvals/INF-022.approval.json",
+   "approval_record_sha256": "835009eb3ae89bf2a6442afe33e78a0fe3ca4986e68ac8ef5e7d6e1acd7eafc7",
+   "approval_type": "OWNER-DELEGATED",
+   "criteria_digest": "sha256:bfc25561c6851d505580032081deae2d220da3d25f86e4cfb9e1fc2afbac4761",
+   "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+   "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb"
+  },
+  "implementation_files": {
+   "harness/tests/test_round7.py": "9b2dc4deeed9c5f6d76460034efa43162ae6e6a7a911815a503aeac7ecc1bf19"
+  },
+  "reviewer_probes": {
+   "only_pi_agent_has_repo": true,
+   "pending_projects_have_no_repo": true,
+   "register_rejects_bad_prefix": true,
+   "seed_defaults_count_7": true
+  },
+  "reviewer_reruns": [
+   {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "run": 1,
+    "test": "harness.tests.test_round7.TestProjectRegistry.test_defaults_pending_verification_and_no_invented_repos"
+   }
+  ],
+  "test_run_id": 52029397537
+ },
+ "findings": [],
+ "outstanding_conditions": [],
+ "remediation": [],
+ "requirement_id": "INF-022",
+ "reviewer": {
+  "conflicts": [
+   "same AI system as implementing agent family (declared; not human)"
+  ],
+  "human": false,
+  "identity": "pi-review-38848-stage47",
+  "independence_statement": "Separate session; reviewer read the cited tests and implementation, re-executed the cited test node in-process, and ran reviewer-owned probes. Same AI system as implementer (not human). Evidence bound to commit and file digests.",
+  "kind": "automated-agent-reviewer",
+  "session": "38848 Stage 47 (separate from implementing sessions)"
+ },
+ "schema": "aetherius.acceptance-decision/v1"
+}

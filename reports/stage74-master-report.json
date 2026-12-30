@@ -1,0 +1,220 @@
+{
+ "acceptance": {
+  "inf027": "unresolved",
+  "new_this_stage": [],
+  "next_25_batch": "not completed",
+  "note": "No new acceptance claimed in Stage 74; continued implementation/consolidation focus.",
+  "percent": 5.48,
+  "population": 620,
+  "remaining": 586,
+  "total": 34
+ },
+ "baseline_verification": {
+  "Aetherius-OS": "f3d4954771a1fbdb7f0c180afe04b4ecf3c221e0",
+  "Aetherius_One": "465595efd495df15a2ba05a0bbefa66f46944b43d8535a2dacb72c7986a740b5",
+  "Ergynth": "01361ec38a321e5cc41c452b1ee62f9003da339a4d183ce142c181f494e6bcb2",
+  "Genesis": "fbd47d7afd659630db13a3b31c110ea0d359477c",
+  "Genesis_experiment": "28460ead2bda5a494b13d0b9e6943fdb11f719f5",
+  "clean_runner_report_before": 52046012633,
+  "formal_acceptance_before": 34,
+  "preservation_release": "https://github.com/jayprophit/Aetherius_One/releases/tag/preservation-retiring-repos-2026-12-27",
+  "preservation_workflow": 52045419568
+ },
+ "component_reconciliation": {
+  "conflicting_superseded": 39,
+  "duplicate_content_elsewhere": 51,
+  "exact_duplicates": 158,
+  "file_migration_pct": 1.95,
+  "file_migration_total": 30,
+  "functional_component_integration_total": 22,
+  "functional_integration_pct": 1.43,
+  "genesis_model_discrepancy_resolved": {
+   "conflict": 7,
+   "duplicate_elsewhere": 1,
+   "exact": 110,
+   "explanation": "22 files copied = 21 unique files (14 tests + 6 docs + 1 historical workflow) + 1 exact-duplicate doc (docs/AGENT-COMMUNICATION-BRIDGE.md) discovered already present in canonical content; registry now records duplicate disposition and source copies are not double-counted as unique.",
+   "files_copied_in_stage73": 22,
+   "total": 139,
+   "unique": 21
+  },
+  "total": 1540,
+  "unique": 1292,
+  "unique_functionally_integrated": 22,
+  "unique_integration_pct": 1.7,
+  "unique_migrated": 29
+ },
+ "evidence_dependency_management": {
+  "automated_implementation": "not completed this stage",
+  "manual_rebindings": "INF-004/INF-023/INF-176 and prior INF-357",
+  "status": "pending"
+ },
+ "generated_at": "2026-12-27T03:04:12Z",
+ "genesis_model_absorption": {
+  "canonical_model_tests_passed": 16,
+  "deletion": {
+   "api": "DELETE /repos/jayprophit/Genesis-Model",
+   "deleted_at": "2026-12-27T03:04:12Z",
+   "post_delete_get": 404,
+   "source_id": 1433180520,
+   "source_repo": "jayprophit/Genesis-Model"
+  },
+  "destination_commit_migration": "fbd47d7afd659630db13a3b31c110ea0d359477c",
+  "destination_commit_tests": "dd177e57d59465d0ebbe4fc74f25860f7e1f9c71",
+  "docs_preserved": 6,
+  "functional_integration_pct_unique": 66.67,
+  "historical_workflows_preserved": 1,
+  "migrated_test_cases_passed": 77,
+  "post_delete_qualification_run": 52048050157,
+  "post_delete_run_result": "success after source deletion (run 52048050157), proving destination independence",
+  "preservation_pct": 100.0,
+  "qualification_run": 52047697368,
+  "qualification_status": "initial and post-delete reruns both success",
+  "retirement_readiness_pct": 100.0,
+  "status": "retired_deleted_verified_404",
+  "tests_integrated": 14,
+  "unique_components": 21,
+  "unique_source_code_conflicts_superseded": 7
+ },
+ "hive_mind": {
+  "actual_scope": "Hive Mind REA Template - local Hermes/Ollama/OpenClaw + Grafana/Obsidian + reverse-engineering stack; 311 tree entries",
+  "id": 1454420236,
+  "note": "Retained as canonical Hive Mind repository; no new orchestration implementation this stage; existing Genesis Hive Mind policy remains authoritative",
+  "production_orchestration_implemented": false,
+  "repository": "hive-mind-rea-template",
+  "verified": true
+ },
+ "ide_workspace_absorption": {
+  "new_functional_integration": 0,
+  "remaining": "workspace UI/IDE components require integration into Aetherius_One/Aetherius-OS/Genesis/Agent-Bridge/Hive Mind",
+  "status": "preserved; functional absorption not completed",
+  "total": 289,
+  "unique": 240
+ },
+ "lead_progress": {
+  "LEAD-A": {
+   "acceptance": 34,
+   "new": [
+    "component registry reconciliation",
+    "Genesis-Model retirement"
+   ]
+  },
+  "LEAD-B": {
+   "new": [],
+   "preserved": [
+    "Stage73 capacity experiment and Stage72 600-step baseline"
+   ]
+  },
+  "LEAD-C": {
+   "new": [],
+   "preserved": [
+    "Xvfb native virtual-display qualification"
+   ]
+  },
+  "LEAD-D": {
+   "new": [],
+   "preserved": [
+    "POSIX flock multiprocess business lock and CI"
+   ]
+  },
+  "LEAD-E": {
+   "new": [],
+   "note": "No new kernel implementation in Stage 74; still outstanding",
+   "preserved": [
+    "ISA v2 worker and kernel boot"
+   ]
+  },
+  "LEAD-F": {
+   "new": [
+    "incorporated consolidation/license/reconciliation knowledge registry updates"
+   ],
+   "preserved": [
+    "knowledge reconciliation tool/report"
+   ]
+  }
+ },
+ "licensing": {
+  "Universal-Bridge": {
+   "decision": "owner-controlled profile/protocol files relicensed for internal consolidation under Agent-Bridge AGPL-3.0; original notice/attribution retained",
+   "integration": "8 profile/platform JSON files + ProfileRegistry module + 3 tests in Agent-Bridge commit 6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+   "remaining": "per-file audit before copying native C++ or third-party references",
+   "rights_evidence": [
+    "contributors API: jayprophit (47 commits) + automation bot only",
+    "README AI disclosure: AI tools not authors/copyright holders; owner Jonathan Powell",
+    "original LICENSE proprietary/all rights reserved; legacy v0.4.0 CC0 preserved",
+    "EULA not approved; no commercial distribution",
+    "UPSTREAM-PROVENANCE PROVENANCE_INGESTED_NOT_VENDORED"
+   ],
+   "status": "resolved_for_owner_controlled_profiles_and_protocol_data"
+  }
+ },
+ "next_priorities": [
+  "Complete Universal-Bridge native/component migration after per-file audit and verify Agent-Bridge CI",
+  "Migrate IDE-Workspace functional workspace groups into Aetherius_One/Aetherius-OS",
+  "Migrate Poietek research/native/creative domains by team",
+  "Resolve INF-027 and execute the next 25-requirement batch",
+  "Implement kernel-connected ISA v2 execution",
+  "Automate evidence dependency rebinding"
+ ],
+ "poietek_absorption": {
+  "new_functional_integration": 0,
+  "remaining": "audio workspace/native core/research/knowledge domains pending",
+  "status": "preserved; functional absorption not completed",
+  "total": 955,
+  "unique": 891
+ },
+ "provider": {
+  "additional_spend_gbp": 0
+ },
+ "repository_retirement": {
+  "canonical": [
+   "Ergynth",
+   "Aetherius_One",
+   "Aetherius-OS",
+   "Genesis",
+   "Agent-Bridge",
+   "Materials-Atlas-Table-Codex---MAT",
+   "hive-mind-rea-template"
+  ],
+  "deleted": [
+   "Genesis-Model"
+  ],
+  "deleted_count": 1,
+  "deletion_pct": 25.0,
+  "remaining_retiring": [
+   "Poietek",
+   "Universal-Bridge",
+   "IDE-Workspace"
+  ],
+  "retiring_total": 4
+ },
+ "schema": "aetherius.stage74-master-report/v1",
+ "security_licensing": {
+  "Universal_Bridge_notice_retained": true,
+  "licensing_decision_document": "programme/consolidation/LICENSE_DECISIONS.json",
+  "secret_scan": "clean",
+  "third_party": "no third-party code relicensed or copied; provenance references retained"
+ },
+ "stage": 74,
+ "tests": {
+  "Aetherius_One": "acceptance/evidence tests passed locally; final validate pending commit",
+  "Ergynth": "preserved Stage73 success 52043710107",
+  "agent_bridge_profile_registry": "3/3 local pass",
+  "genesis_migration_qualification": {
+   "canonical_tests_passed": 16,
+   "migrated_tests_passed": 77,
+   "result": "success",
+   "run": 52047697368
+  }
+ },
+ "universal_bridge_absorption": {
+  "destination_commit": "6dca7ad01f722fb0dd3c7a038e32d4ef76e42fcc",
+  "functional_integration_pct": 5.1,
+  "integrated_components": 8,
+  "migrated_components": 8,
+  "remaining": "native C++ core/platform/plugin and repository tooling/tests not yet migrated",
+  "test_status": "3/3 local pass; Agent-Bridge CI run 52047925521 in progress",
+  "tests": 3,
+  "total": 157,
+  "unique": 140
+ }
+}

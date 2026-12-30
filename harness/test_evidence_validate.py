@@ -19,6 +19,45 @@ def _isint(v):
     return isinstance(v, int) and not isinstance(v, bool)
 
 
+_SEVERITY = {"pass": 0, "skip": 1, "expected_failure": 1,
+             "failure": 2, "unexpected_success": 3, "error": 4}
+
+
+def row_integrity_errors(row):
+    """Reject incomplete rows and adverse callback evidence hidden by a summary."""
+    if not isinstance(row, dict):
+        return ["malformed result row"]
+    rid = row.get("id")
+    errs = []
+    if row.get("started") is not True:
+        errs.append("row not marked started: %s" % rid)
+    if row.get("completed") is not True:
+        errs.append("row not marked completed: %s" % rid)
+    outcome = row.get("outcome")
+    declared = _SEVERITY.get(outcome) if isinstance(outcome, str) else None
+    observations = []
+    events = row.get("events")
+    if not isinstance(events, list):
+        errs.append("malformed callback events: %s" % rid)
+    else:
+        observations.extend(events)
+    subtests = row.get("subtests")
+    if not isinstance(subtests, list):
+        errs.append("malformed subtests: %s" % rid)
+    else:
+        for sub in subtests:
+            if not isinstance(sub, dict) or not isinstance(sub.get("subtest"), str):
+                errs.append("malformed subtest row: %s" % rid)
+                continue
+            observations.append(sub.get("outcome"))
+    for observed in observations:
+        if not isinstance(observed, str) or observed not in _SEVERITY:
+            errs.append("unknown callback/subtest outcome: %s" % rid)
+        elif declared is not None and _SEVERITY[observed] > declared:
+            errs.append("callback/subtest contradicts declared outcome: %s" % rid)
+    return errs
+
+
 def check_v31(doc):
     se, ie, pe = [], [], []
     if not isinstance(doc, dict):
@@ -93,10 +132,7 @@ def check_v31(doc):
             ie.append("unknown outcome for %s" % rid)
             continue
         counts[out] = counts.get(out, 0) + 1
-        if r.get("started") is not True:
-            ie.append("row not marked started: %s" % rid)
-        if r.get("completed") is not True:
-            ie.append("row not marked completed: %s" % rid)
+        ie.extend(row_integrity_errors(r))
     if _isint(dsc) and len(rows) != dsc:
         ie.append("result rows %d != discovered %d" % (len(rows), dsc))
     tr = sm.get("tests_run")

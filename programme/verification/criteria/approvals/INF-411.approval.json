@@ -1,0 +1,86 @@
+{
+ "schema": "aetherius.criteria-approval/v1",
+ "requirement_id": "INF-411",
+ "approval_type": "OWNER-DELEGATED",
+ "authority": "Owner standing authorisation \u2014 Stage 43 directive, 2026-12-26: qualified engineering and verification agents may elaborate, reconcile, validate and approve technical acceptance criteria on the owner's behalf within the established programme scope, recorded as OWNER-DELEGATED.",
+ "approved_by": {
+  "identity": "pi-38848-stage43",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "approved_at": "2026-12-26T12:19:03Z",
+ "criteria_document": {
+  "path": "registry/REQUIREMENT_CRITERIA.json",
+  "sha256": "3b81f69aebc66c4c15d8d2c7ba4053f9d9fc0d14be220c0c983eeff53c40a109",
+  "document_status": "PROPOSED \u2014 OWNER APPROVAL PENDING",
+  "note": "original proposed document preserved unchanged; status field not rewritten"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-411-AC01",
+   "text": "Balanced encoding/decoding exactness"
+  },
+  {
+   "id": "INF-411-AC02",
+   "text": "Signed addition and multiplication exactness"
+  },
+  {
+   "id": "INF-411-AC03",
+   "text": "Negation, canonicalisation and immutability"
+  },
+  {
+   "id": "INF-411-AC04",
+   "text": "Reject invalid trits/booleans/overflow"
+  },
+  {
+   "id": "INF-411-AC05",
+   "text": "Independent arithmetic oracle and bounds"
+  }
+ ],
+ "criteria_digest": "sha256:3b393dbab97a3c2396fb5ad2ecd5639176a4c5dd77012fd73166a3a7528ba3cd",
+ "criterion_count": 5,
+ "policy_checks": {
+  "1_preserves_owner_intent": {
+   "ok": true,
+   "basis": "criteria are the existing register criteria for INF-411 (proposed document unchanged, digest preserved)"
+  },
+  "2_preserves_or_strengthens_function": {
+   "ok": true,
+   "basis": "criteria require exactness vs an independent oracle plus rejections; no functional requirement removed"
+  },
+  "3_no_silent_scope_removal": {
+   "ok": true,
+   "basis": "scope exclusions are the registered known limitations, unchanged and referenced"
+  },
+  "4_measurable_reproducible": {
+   "ok": true,
+   "basis": "each criterion maps to deterministic assertions in cited/oracle tests and reviewer probes"
+  },
+  "5_positive_negative_boundary_failure_tests": {
+   "ok": true,
+   "basis": "criteria include validity/rejection/overflow/boundary coverage; INF-412 evidence extended in Stage 43"
+  },
+  "6_security_safety_privacy_integrity": {
+   "ok": true,
+   "basis": "pure deterministic integer arithmetic with strict input validation; no I/O, secrets or side effects"
+  },
+  "7_integration_dependency_requirements": {
+   "ok": true,
+   "basis": "bounded software-reference scope; kernel/virtual-hardware integration is tracked separately and NOT claimed"
+  },
+  "8_provenance_version_history": {
+   "ok": true,
+   "basis": "approval record cites source document digest, criteria digest and this record's own digest chain"
+  },
+  "9_assurance_scrutiny": {
+   "ok": true,
+   "basis": "reviewer separation is recorded separately in the acceptance decision (assurance level L3); criteria approval does not substitute for independent verification"
+  },
+  "10_no_unauthorised_spend_or_objective_change": {
+   "ok": true,
+   "basis": "zero spend; no programme objective change"
+  }
+ },
+ "known_limitations_reference": "registry/REQUIREMENT_CROSSWALK.json requirement known_limitations (unchanged)",
+ "not_owner_personal_review": true
+}

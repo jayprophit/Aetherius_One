@@ -1,0 +1,146 @@
+{
+ "acceptance": {
+  "inf027": "unresolved",
+  "new_this_stage": [],
+  "pending_batch3": 20,
+  "percent": 6.29,
+  "population": 620,
+  "total": 39
+ },
+ "ai_functional_change": {
+  "prior": "Stage79 bounded subtitle replace_text only",
+  "required_next": "feature-level location field/filter with migration/frontend/backend/tests",
+  "status": "not accomplished Stage80"
+ },
+ "baseline_verification": {
+  "Aetherius-OS": "600b069b778da72176f5053d40b820f65c08bf43",
+  "Aetherius_One": "6c5fc2d61befd51a774dd220ca4396de2ab0a238fb02193ecde2aba1cf3490ac",
+  "acceptance": 39,
+  "retired": [
+   "Genesis-Model"
+  ],
+  "spend_gbp": 0
+ },
+ "blockers": {
+  "remaining": [
+   "Project & Research Manager auth integration",
+   "feature-level AI change",
+   "visual editor/IDE loop/multi-project registry",
+   "Poietek 890 + UB 130 unique integration",
+   "Hive adapters",
+   "INF-027 + 20 batch3",
+   "AUDF/booted kernel",
+   "Genesis quality",
+   "Ergynth integration",
+   "MyCo IDs"
+  ],
+  "resolved_bounded": [
+   "inventory authentication/RBAC/ownership end-to-end qualified",
+   "creation runtime connects idea/generator/change/gate/state",
+   "deployment refusal wired to runtime path",
+   "Poietek+UB canonical OS qualification workflows pass"
+  ]
+ },
+ "consolidation_correction": {
+  "aetherius_os_commit": "600b069b778da72176f5053d40b820f65c08bf43",
+  "canonical": "Aetherius-OS for Poietek+Universal-Bridge",
+  "reason": "remaining functional integration and verification gates unmet",
+  "remaining_unique": {
+   "Poietek": 890,
+   "Universal-Bridge": 130
+  },
+  "sources_deleted": false,
+  "workflows": {
+   "poietek": 52093895228,
+   "universal_bridge": 52093895126
+  }
+ },
+ "creation_runtime": {
+  "features": [
+   "idea->app project state persistence",
+   "evidence/deployment gate assessment",
+   "change request via checkpoint manager",
+   "duplicate suppression",
+   "rollback on failed verification",
+   "public deployment refusal recorded"
+  ],
+  "module": "harness/creation_runtime.py",
+  "tests": "3/3 passed"
+ },
+ "deployment_gate": {
+  "module": "harness/deployment_gate.py",
+  "runtime_integration": "creation_runtime.request_public_deployment refuses with blockers",
+  "tests": "3/3"
+ },
+ "generated_at": "2026-12-27T11:22:47Z",
+ "other_workstreams": {
+  "AUDF_booted_kernel": "not progressed",
+  "Ergynth": "no new Stage80 integration",
+  "Genesis_model": "no new experiment",
+  "Hive_project_adapters": "not implemented",
+  "IDE_workspace": "no new group; generated source not connected to editor UI",
+  "MAT": "no new Stage80 extension",
+  "MyCo": "no new IDs",
+  "repository_retirement": "1/4"
+ },
+ "project_manager_auth": {
+  "integrated": false,
+  "note": "Stage80 target for both apps only inventory completed; Project & Research Manager still unauthenticated and must not be deployed"
+ },
+ "provider": {
+  "additional_spend_gbp": 0,
+  "glm_stage79_tokens": 249
+ },
+ "regeneration_conflict": {
+  "module": "harness/app_change_manager.py",
+  "runtime_integration": "connected through creation_runtime.request_change",
+  "tests": "7/7 preserved"
+ },
+ "schema": "aetherius.stage80-master-report/v1",
+ "secure_inventory_auth": {
+  "checks_passed": 46,
+  "checks_total": 46,
+  "commit": "ae0e480fc1e6496d22178463c278480a19c7763d6697c96317a490beca006ce4",
+  "implemented": [
+   "PBKDF2 password hashing",
+   "session cookie HttpOnly SameSite Strict",
+   "CSRF double-submit token",
+   "deny-by-default user/admin RBAC",
+   "per-user ownership of categories/items/movements",
+   "admin provisioning only env-based no default creds",
+   "login rate limiting",
+   "audit events",
+   "logout revocation",
+   "session expiry",
+   "frontend login/register/logout + CSRF fetch wrapper"
+  ],
+  "ok": true,
+  "report": "reports/stage80-secure-inventory-qualification.json",
+  "verified": [
+   "unauthenticated 401",
+   "invalid login 401",
+   "register/duplicate/validation",
+   "valid login",
+   "CSRF required",
+   "permission/cross-user isolation",
+   "admin users endpoint",
+   "regular user admin forbidden",
+   "logout refusal",
+   "expired session refusal",
+   "restart persistence",
+   "real browser login and CRUD"
+  ],
+  "workflow_run": 52100800065
+ },
+ "stage": 80,
+ "tests": {
+  "final_validate": "pending Stage80 commit",
+  "local_stage80_new": "creation_runtime 3/3; generated inventory auth 3/3; inventory builder 2/2",
+  "secure_inventory_workflow": "46/46 checks run 52100800065"
+ },
+ "ucr": {
+  "cumulative_nested": 28,
+  "families": 32,
+  "stage80_nested": 11
+ }
+}

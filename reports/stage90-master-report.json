@@ -1,0 +1,44 @@
+{
+ "schema": "aetherius.stage-master-report/v1",
+ "stage": 90,
+ "date": "2026-12-27T15:29:00Z",
+ "baseline_commit": "38d9792079e6e933d92606b6a9b71381ca50abab4135b39670015b98f88b2ed7",
+ "implementation_commit": "c0d8829a91c630ea7b20c3ed4068add51280417dff1719b22a192b18b55ee79e",
+ "status": "S90-F001 multi-stage provider-call-level budget accounting remediated and validated; acceptance unchanged at 46/620; live inference and Batch-6 not executed",
+ "S90_F001_multi_stage_accounting": {
+  "status": "FIXED_AND_TESTED",
+  "implementation": [
+   "OperationMeter tracks parent reservation, per-provider-call child reservations, cumulative consumed tokens and remaining capacity",
+   "Durable SQLite budget_child_calls table stores requested_limit, clamped reserved_limit, actual/input/output tokens, status and timestamps",
+   "ErgynthBackend.generate_project_metered wraps server.ai_runtime.chat for the duration of generate_fullstack_ai, classifying architecture/backend/frontend/tests/repair stages",
+   "Provider max_tokens is clamped to remaining authorised capacity before each call; requested original limit is recorded separately from granted limit",
+   "Each completed call settles durably; failed call records 0 actual and failed status; previously consumed calls are never released",
+   "Overall generation failure settles parent reservation with cumulative partial usage and re-raises structured generation_failed with partial_usage_preserved true",
+   "Unknown/missing usage conservatively charges granted child limit and marks unknown_usage",
+   "Durable recovery_operations operation settles outstanding parent reservations from child usage after process restart",
+   "Concurrent parent reservations remain isolated in durable account accounting"
+  ],
+  "regression_scenarios": {
+   "kai_reproduction_architecture_then_backend_failure": "budget 1000; architecture requested 1800 clamped to 1000; reported 300 settled; backend provider failed; final used 300, remaining 700, reserved 0; no candidate created",
+   "frontend_failure_after_two_successful_stages": "architecture 300 + backend 200 consumed; final used 500, remaining 500, reserved 0",
+   "restart_outstanding_reservation_recovery": "parent reserve 500, child settle 150, restart new service, recover_operations -> used 150, remaining 850, reserved 0",
+   "concurrent_parent_reservations": "active 400 reservation prevents 200 request exceeding 500 limit (budget_exceeded)"
+  },
+  "tests": "10/10 harness/tests/test_ergynth_adapter.py locally passed (4 new Stage 90 tests)"
+ },
+ "verification": {
+  "validate_run_id": 52129807972,
+  "validate_conclusion": "success",
+  "runtime_proof_limitation": "Tests exercise ErgynthBackend metering wrapper with controlled server modules/providers; actual live provider inference not run"
+ },
+ "acceptance": {"accepted": 46, "total": 620, "percent": 7.42, "delta_this_stage": 0, "awaiting_review": 1, "awaiting_review_ids": ["INF-027"]},
+ "not_completed": [
+  "Actual live Ergynth Batch 6 provider inference with authorised credential, schema v20 DB and qualified tenant not executed",
+  "Multi-model engineering teams, development graph integration and remaining live adapter operations not completed",
+  "Genuine AI feature modifications (equipment locations, project dependencies) not executed",
+  "Batch-6 acceptance not advanced; acceptance remains 46/620",
+  "Phase-two AST discovery, repository absorption, Hive Mind adapters, native clients, kernel/AUDF, Genesis, MAT, Agent-Bridge not advanced"
+ ],
+ "additional_expenditure_gbp": 0,
+ "honesty": "Only Stage 90 budget-accounting remediation and validate run are claimed; no live inference or new acceptance."
+}

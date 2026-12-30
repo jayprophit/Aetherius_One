@@ -1,0 +1,56 @@
+{
+ "checks": {
+  "cross_project_delegation": true,
+  "discover_a": true,
+  "discover_b_independent_process": true,
+  "duplicate_prevention": true,
+  "node_a_standalone_start": true,
+  "peer_failure_isolated": true,
+  "peer_marked_offline": true,
+  "permission_refusal": true,
+  "reconnection_delegation": true,
+  "restart_state_persisted": true,
+  "standalone_local_execution": true
+ },
+ "classification": "TWO_INDEPENDENT_NODE_PROCESSES_HTTP_OPTIONAL_FEDERATION",
+ "details": {
+  "cross_1": {
+   "capability": "echo.upper",
+   "duplicate_suppressed": false,
+   "error": null,
+   "evidence": {
+    "input_sha256": "d2b621ec8122e8b7232eafcba9dc047f29f592317f6bfc041c02fdff5557fd08",
+    "output_sha256": "2ba4816eb160707abb5beff3b0dd4fc115be4fcf75d928ae99ce9f81598a7600"
+   },
+   "fence": 1,
+   "node_id": "node-b",
+   "origin": "delegated_to_node-b",
+   "output": "FEDERATED",
+   "payload_sha256": "d2b621ec8122e8b7232eafcba9dc047f29f592317f6bfc041c02fdff5557fd08",
+   "project_id": "Aetherius_One",
+   "status": "completed",
+   "task_id": "cross-1"
+  },
+  "cross_after": {
+   "capability": "math.add",
+   "duplicate_suppressed": false,
+   "error": null,
+   "evidence": {
+    "input_sha256": "b99d7dd9d2bafdffa5b99eec90d283107d93d22a4581e7482364fcafea1e4422",
+    "output_sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+   },
+   "fence": 2,
+   "node_id": "node-b",
+   "origin": "delegated_to_node-b",
+   "output": 42,
+   "payload_sha256": "b99d7dd9d2bafdffa5b99eec90d283107d93d22a4581e7482364fcafea1e4422",
+   "project_id": "Aetherius_One",
+   "status": "completed",
+   "task_id": "cross-after"
+  }
+ },
+ "ok": true,
+ "protocol_version": "aetherius.federation/v1",
+ "schema": "aetherius.hive-federation-qualification/v1",
+ "timestamp": "2026-12-27T09:10:06Z"
+}

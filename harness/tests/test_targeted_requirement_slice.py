@@ -3,6 +3,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 from harness import engineering_tools
 from harness.agent_bridge_tools import EngineeringToolBridge
 from harness.standing_policy import StandingPolicy, PolicyError, DEFAULT_LIMITS
+from harness.budgets import BudgetService, BudgetError
+from harness.storage import JsonExecutionStore
 
 class TestActualToolTestExecution(unittest.TestCase):
     def test_tool_bridge_runs_real_unittest_inprocess(self):
@@ -67,5 +69,27 @@ class TestStandingPolicyAggregate(unittest.TestCase):
             self.assertIn("standing_policy", doc)
             self.assertEqual(doc["standing_policy"]["aggregate"]["requests"], 1)
             self.assertEqual(doc["standing_policy"]["aggregate"]["tokens"], 30)
+
+
+class TestBudgetStorageIntegration(unittest.TestCase):
+    def test_budget_service_reconciles_provider_usage_in_canonical_execution_store(self):
+        with tempfile.TemporaryDirectory() as td:
+            svc = BudgetService(td, limits={"global": 1000, "task": 1000, "project": 1000, "agent": 1000})
+            self.assertIsInstance(svc.exec_store, JsonExecutionStore)
+            res = svc.reserve("agent-a", "TASK-BUDGET", project="PROJ", estimate=100, max_output=80)
+            rid = res["reservation_id"] if isinstance(res, dict) else res
+            self.assertTrue(isinstance(rid, str) and rid)
+            settled = svc.reconcile(rid, 64)
+            self.assertEqual(settled["charged"], 64)
+            status = svc.status()
+            self.assertEqual(status["usage"]["global"], 64)
+            self.assertEqual(status["usage"]["task"]["TASK-BUDGET"], 64)
+            self.assertEqual(status["active_reservations"], 0)
+            with self.assertRaises(BudgetError):
+                svc.reserve("agent-a", "TASK-BUDGET", project="PROJ", estimate=5000, max_output=5000)
+            doc = JsonExecutionStore(td).read()
+            self.assertIn("budgets", doc)
+            self.assertEqual(doc["budgets"]["usage"]["global"], 64)
+
 
 if __name__=="__main__": unittest.main()

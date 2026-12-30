@@ -4,8 +4,10 @@ not proof that the entire requirement is implemented or operational."""
 import json, os, re, sys
 if __package__:
     from .evidence_paths import implementation_reference_valid, test_reference_valid
+    from . import crosswalk_evolution
 else:  # supported direct invocation: python3 harness/crosswalk.py --check .
     from evidence_paths import implementation_reference_valid, test_reference_valid
+    import crosswalk_evolution
 
 REVIEWED = "7e3ef72788e2dafab1190c7a94ec0c143bb1d61e"
 CURRENT_REVIEWED = "b4fe4f2c192ff6b10343c6c3b7c6a15bb36eb1f4"
@@ -30,7 +32,7 @@ EVIDENCE = [
          ["subagent gateway transport is disabled in Round 9; only task/agent identities and planning are exercised"],
          "partial", "self-tested", ["subagent transport not budget-gated across runtimes"], "review planner/task tests; keep gateway disabled"),
     _rec("INF-004", "GitHub", ["CAP-INF-0001", "CAP-INF-0008", "CAP-GOV-0006"], ["extensions/repo_batch.ts:repo_batch"],
-         [], ["TypeScript exporter negative suite cannot execute on iPad; Kai mocked verification only", "owner authentication is manifest digest, not cryptographic"],
+         [["harness/tests/test_ts_repo_batch_runtime.py", "RepoBatchTSRuntimeTest.test_typescript_exporter_runtime_gates"]], ["TypeScript exporter runs in clean GitHub Actions Node runner; local iPad still lacks Node", "owner authentication is manifest digest, not cryptographic"],
          "partial", "restricted/manual", ["no on-device TS test run", "no trusted owner-auth boundary"], "re-run mocked exporter suite against committed file"),
     _rec("INF-008", "Local-first computing", ["CAP-HRN-0001", "CAP-GOV-0008"], ["harness/store.py:JsonStore", "harness/projects.py:ProjectRegistry"],
          [["harness/tests/test_round7.py", "TestProjectRegistry.test_export_import_roundtrip_and_stale_import_rejected"]],
@@ -45,7 +47,7 @@ EVIDENCE = [
          ["most requirements remain evidence-unmapped; registry records include historical and superseded claims"], "partial", "self-tested",
          ["semantic crosswalk requires continued review"], "continue evidence-bound mapping of remaining INF records"),
     _rec("INF-023", "Continuous improvement", ["CAP-GOV-0009", "CAP-GOV-0010"], ["harness/validation.py:validate_checkpoint", "docs/FOUNDATION_HARDENING_REPORT.md"],
-         [["harness/tests/test_round9.py", "R9.test_recovery_reservation_before_execution_and_no_free_completion"]],
+         [["harness/tests/test_round8.py", "TestTrustAndValidationGate.test_gate_detects_changed_staging_patch_and_task"]],
          ["improvement is human/reviewer-driven; no autonomous self-modification is implemented"], "partial", "self-tested",
          ["no autonomous improvement loop"], "review recovery tests"),
     _rec("INF-024", "Independent verification", ["CAP-HRN-0001", "CAP-GOV-0009"], ["harness/validation.py:validate_checkpoint", "harness/tasks.py:TaskBoard.verify", "harness/dashboard.py:project_view"],
@@ -126,6 +128,26 @@ EVIDENCE = [
          [["harness/tests/test_roadmap_modules.py", "TestMemoryObservabilityQueueSDK.test_queue_lease_ack_nack_idempotent"], ["harness/tests/test_round23.py", "TestDelegationLifecycle.test_duplicate_job_dispatch_and_concurrent_lease_rejection"]],
          ["durable local lease/ack/nack and local worker lease contracts; no operational distributed remote queue"], "partial", "self-tested",
          ["distributed persistent broker absent", "remote worker qualification pending", "independent verification pending"], "integrate qualified remote workers with lease heartbeats and recovery", reviewed=NEW_REVIEWED),
+    _rec("INF-016", "Computer-use automation", [], ["tools/computer_use_adapter.py:VirtualDisplayAdapter"],
+         [["harness/tests/test_computer_use_adapter.py", "AdapterTests.test_actions_are_argv_only_and_audited"]],
+         ["X11/Xvfb virtual-display control only; physical desktop and multi-OS native control not qualified"], "partial", "self-tested",
+         ["physical/multi-OS desktop qualification pending", "independent verification pending"], "extend to full persistent development workflows", reviewed=CURRENT_REVIEWED),
+    _rec("INF-039", "Knowledge graphs", [], ["harness/memory.py:MemoryStore"],
+         [["harness/tests/test_roadmap_modules.py", "TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations"]],
+         ["local SQLite vector/graph memory store; no distributed knowledge graph or semantic evaluation"], "partial", "self-tested",
+         ["distributed knowledge graph federation pending", "independent verification pending"], "connect knowledge graph to federated Hive Mind", reviewed=CURRENT_REVIEWED),
+    _rec("INF-069", "Universal Capability Engine", [], ["harness/capability_registry.py:CapabilityRegistry"],
+         [["harness/tests/test_stage66_universal.py", "CapabilityRegistryTests.test_default_inventory_and_dynamic_registration"]],
+         ["registry and permission gate only; live third-party capability backends not qualified"], "partial", "self-tested",
+         ["live backends and independent review pending"], "connect qualified external capability adapters", reviewed=CURRENT_REVIEWED),
+    _rec("INF-084", "Intelligent capability discovery", [], ["harness/capability_registry.py:CapabilityRegistry"],
+         [["harness/tests/test_stage66_universal.py", "CapabilityRegistryTests.test_default_inventory_and_dynamic_registration"]],
+         ["deterministic capability/environment/permission filtering; no semantic model-ranked discovery"], "partial", "self-tested",
+         ["semantic ranking and external capability discovery pending"], "add ranked discovery with independent evaluation", reviewed=CURRENT_REVIEWED),
+    _rec("INF-120", "Granular resource permissions", [], ["harness/capability_registry.py:CapabilityRegistry"],
+         [["harness/tests/test_stage66_universal.py", "CapabilityRegistryTests.test_request_enforces_environment_permissions_and_untrusted_boundary"]],
+         ["capability environment/permission checks only; OS-level resource isolation is not provided"], "partial", "self-tested",
+         ["OS-level resource enforcement pending"], "integrate capability permissions with sandbox/resource limits", reviewed=CURRENT_REVIEWED),
     _rec("INF-202", "Memory consolidation engine", ["CAP-HRN-0001"], ["harness/memory.py:MemoryStore", "harness/memory.py:embed_text"],
          [["harness/tests/test_roadmap_modules.py", "TestMemoryObservabilityQueueSDK.test_memory_vector_graph_citations"]],
          ["local deterministic vector/graph/citation storage; no background consolidation scheduler or independently validated memory-quality metrics"], "partial", "self-tested",
@@ -213,6 +235,9 @@ EVIDENCE.extend([
 ])
 
 def merge(root):
+    if os.path.isfile(os.path.join(root, crosswalk_evolution.OVERLAY_PATH)):
+        # The historical EVIDENCE table must not erase explicit later mappings.
+        return crosswalk_evolution.materialize(root)
     p = os.path.join(root, "registry", "REQUIREMENT_CROSSWALK.json")
     d = json.load(open(p, encoding="utf-8"))
     by = {r["requirement_id"]: r for r in d["requirements"]}
@@ -257,6 +282,11 @@ def merge(root):
 def verify(root="."):
     """CI guard (PI-005): mapped evidence paths/tests must exist; unmapped records must stay explicit."""
     reasons = []
+    if os.path.isfile(os.path.join(root, crosswalk_evolution.BASELINE_PATH)) or os.path.exists(os.path.join(root, crosswalk_evolution.OVERLAY_PATH)):
+        try:
+            crosswalk_evolution.verify(root)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            reasons.append("crosswalk evolution integrity: " + str(exc))
     try:
         d = json.load(open(os.path.join(root, "registry", "REQUIREMENT_CROSSWALK.json"), encoding="utf-8"))
     except Exception as e:

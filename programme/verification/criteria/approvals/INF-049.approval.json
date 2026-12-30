@@ -1,0 +1,76 @@
+{
+ "schema": "aetherius.criteria-approval/v1",
+ "requirement_id": "INF-049",
+ "approval_type": "OWNER-DELEGATED",
+ "approved_at": "2026-12-27T02:00:27Z",
+ "approved_by": {
+  "identity": "pi-stage72-blocker-approver",
+  "kind": "delegated-criteria-approver-agent",
+  "not_owner_personal_review": true
+ },
+ "authority": "Owner standing authorisation (Stage 72 directive): delegated approval of qualifying criteria and technical decisions.",
+ "criteria_digest": "sha256:c52c9368103506ace433403bed9110c7ff25e892799f58e1f0365d9bf6a138a2",
+ "criteria_document": {
+  "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_1.json",
+  "sha256": "856a7a61d8117c198ce200a5ca9bfbdf09d061820f07cfda924a8647b3f521cb",
+  "document_status": "batch-1 criteria; owner-delegated approval recorded 2026-12-23; Stage 72 standing authorisation reaffirmed"
+ },
+ "criteria_snapshot": [
+  {
+   "id": "INF-049-batch1-AC1",
+   "text": "AC-1: The behaviour named by this requirement ('Resource and budget monitoring') is exercised by the cited test(s): test_over_budget_reservation_fails, test_unified_round21_accounting_remains_authoritative, test_enforces_aggregate_request_token_and_session_limits, test_standing_policy_uses_canonical_execution_store_and_authority."
+  },
+  {
+   "id": "INF-049-batch1-AC2",
+   "text": "AC-2: Every cited test executes in the recorded runtime and passes (see verification/test-run-CP-0004.json)."
+  },
+  {
+   "id": "INF-049-batch1-AC3",
+   "text": "AC-3: The recorded known limitations are accepted as scope exclusions for this batch."
+  }
+ ],
+ "criterion_count": 3,
+ "not_owner_personal_review": true,
+ "policy_checks": {
+  "1_preserves_owner_intent": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  },
+  "2_preserves_or_strengthens_function": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  },
+  "3_no_silent_scope_removal": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  },
+  "4_measurable_reproducible": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  },
+  "5_positive_negative_boundary_tests": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  },
+  "6_security_safety_privacy_integrity": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  },
+  "7_integration_dependency_requirements": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  },
+  "8_provenance_version_history": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  },
+  "9_assurance_scrutiny": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  },
+  "10_no_unauthorised_spend_or_objective_change": {
+   "ok": true,
+   "basis": "Stage 72 standing owner authorisation; batch-1 criteria text unchanged for INF-049; evidence and known-limitation scope reviewed"
+  }
+ }
+}

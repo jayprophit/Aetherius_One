@@ -1,5 +1,8 @@
 """Structured unittest evidence adapter v3 (G19-F009). Fail-closed."""
 import argparse, hashlib, json, os, platform, subprocess, sys, time, traceback, unittest, warnings
+if not __package__:  # Preserve direct-script CI and ordinary discovery imports.
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from harness.test_evidence_validate import row_integrity_errors
 
 VALID = {"pass", "failure", "error", "skip", "expected_failure", "unexpected_success"}
 SEVERITY = {"pass": 0, "skip": 1, "expected_failure": 1, "failure": 2, "unexpected_success": 3, "error": 4}
@@ -67,7 +70,7 @@ class Collector(unittest.TestResult):
         return "".join(traceback.format_exception(*err))
 
     def addSuccess(self, test):
-        super().addSuccess(test); self._row(test)["outcome"] = "pass"
+        super().addSuccess(test); self._promote(self._row(test), "pass")
 
     def addFailure(self, test, err):
         super().addFailure(test, err); r = self._row(test); r["events"].append("failure"); self._promote(r, "failure", self._tb(err))
@@ -155,8 +158,30 @@ def validate(doc, native_ok):
     if d["loader_errors"]: e.append("loader errors: %d" % len(d["loader_errors"]))
     if d["unexecuted"]: e.append("unexecuted: %d" % len(d["unexecuted"]))
     if s["rows"] != d["discovered"]: e.append("executed %d != discovered %d" % (s["rows"], d["discovered"]))
-    bad = [r["id"] for r in doc["tests"] if r["outcome"] not in VALID]
-    if bad: e.append("unknown outcomes: %s" % bad[:5])
+    seen, reconstructed = set(), {}
+    for r in doc["tests"]:
+        if not isinstance(r, dict):
+            e.append("malformed result row")
+            continue
+        ident = r.get("id")
+        if not isinstance(ident, str) or not ident.strip():
+            e.append("missing/malformed result identity")
+        elif ident in seen:
+            e.append("duplicate result identity: %s" % ident)
+        else:
+            seen.add(ident)
+        outcome = r.get("outcome")
+        if not isinstance(outcome, str) or outcome not in VALID:
+            e.append("unknown outcome: %s" % ident)
+        else:
+            reconstructed[outcome] = reconstructed.get(outcome, 0) + 1
+        e.extend(row_integrity_errors(r))
+    if s["counts"] != reconstructed:
+        e.append("declared counts do not match reconstructed outcomes")
+    if len(doc["tests"]) != s["rows"]:
+        e.append("declared rows do not match result row count")
+    if d["counted"] != d["discovered"]:
+        e.append("counted tests do not match discovery")
     if sum(s["counts"].values()) != s["rows"]: e.append("counts do not sum to rows")
     if s["tests_run"] != s["rows"]: e.append("testsRun %d != rows %d" % (s["tests_run"], s["rows"]))
     failing = sum(s["counts"].get(k, 0) for k in ("failure", "error", "unexpected_success"))

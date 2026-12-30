@@ -1,0 +1,28 @@
+{
+  "executed_at": "2026-12-25T14:23:59Z",
+  "executed_by": "session-32772-local-worker",
+  "proof": {
+    "ci_runs": {
+      "Aetherius Apps 51798998871": "in_progress_at_checkpoint",
+      "Aetherius OS run 51798998968": "success",
+      "GitHub Pages 51798998914": "success",
+      "native kernel boot qualification 51798998926": "success"
+    },
+    "feature_commit": "9c8881dcec441fb1ebfd8b0c90209f68ea3f60cf",
+    "independent_verification": false,
+    "master_merge_commit": "2e2e80b0c982d0f761a584afea35f39f3041fa0c",
+    "repository": "jayprophit/Aetherius-OS",
+    "residual_limitations": {
+      "TCB-F015": "daemon thread cannot be forcibly killed; isolated worker required",
+      "TCB-F022": "shared ProgrammeControlStore ledger adapter pending",
+      "TCB-F024": "pre-allocation memory ceiling requires isolated worker"
+    },
+    "tests": {
+      "test_bridge.py": 11,
+      "test_bridge_residual.py": 8
+    },
+    "verification": "Bridge v3 remediated residual review findings: task allow_network narrows only with strict bool; frozen SecurityPolicy; runtime registration authority + hardware_verifier; durable inflight reservations with crash recovery charging; fcntl cross-process state lock; idempotent settlement/outbox retries; consistent failed replay; frozen nested dataclass/restored results; strict integer linear validators; dependency-chain provenance digests; independent pure-Python quantum reference statevector validation; concurrent history capacity reservation. 19 tests (11+8); local stub run 18 pass +1 numpy integration skip; CI kernel tests with numpy."
+  },
+  "schema": "aetherius.task-evidence/v1",
+  "task_id": "TASK-OS-BRIDGE-003"
+}
