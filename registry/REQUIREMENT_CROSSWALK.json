@@ -3240,12 +3240,17 @@
       "evidence_status": "partial",
       "implementation_evidence": [
         "harness/engineering_scheduler.py:EngineeringScheduler.eligible",
-        "harness/engineering_scheduler.py:EngineeringScheduler.run_cycle"
+        "harness/engineering_scheduler.py:EngineeringScheduler.run_cycle",
+        "harness/engineering_scheduler.py:EngineeringScheduler._state_pairs",
+        "harness/engineering_scheduler.py:EngineeringScheduler._read_state_bytes",
+        "harness/engineering_scheduler.py:EngineeringScheduler._read_state",
+        "harness/engineering_scheduler.py:EngineeringScheduler._quarantine"
       ],
       "independent_verification": false,
       "integration_status": "self-tested",
       "known_limitations": [
-        "Local deterministic scheduler and injected executor; dependency order, bounded retry, cancellation and checkpoint recovery only."
+        "Local deterministic scheduler and injected executor; dependency order, bounded retry, cancellation and checkpoint recovery only.",
+        "Malformed/ambiguous local scheduler state fails closed before dispatch; duplicate keys, nonfinite values and linked/oversized state refused. Unique quarantine retains safely read bytes only; this is not tamper-proof storage against a compromised local writer or a guarantee of cancellation of already executing work."
       ],
       "name": "Task scheduling",
       "next_action": "Qualify actual recurring event/clock scheduling and real isolated worker execution with restart and concurrency evidence.",
@@ -3255,7 +3260,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-143",
-      "reviewed_source_revision": "f32afbe05ca67ea06761d4f68eb72dd3c51d844431e1bedd8abee821f07a34c8",
+      "reviewed_source_revision": "2a56e6fbb712aee321e9f39e8709ee00ca54c3129c141b03f8e7bf86cdb3e02c",
       "test_evidence": [
         {
           "path": "harness/tests/test_engineering_scheduler.py",
@@ -3272,6 +3277,22 @@
         {
           "path": "harness/tests/test_engineering_scheduler.py",
           "test": "SchedulerTests.test_restart_recovery_preserves_budget_and_attempts"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_duplicate_emergency_stop_cannot_dispatch"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_duplicate_budget_cannot_reserve_second_action"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_nested_duplicate_attempt_and_nonfinite_history_refused"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_symlinked_state_refused_without_copying_link_target"
         }
       ]
     },
@@ -5166,7 +5187,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-236",
-      "reviewed_source_revision": "f32afbe05ca67ea06761d4f68eb72dd3c51d844431e1bedd8abee821f07a34c8",
+      "reviewed_source_revision": "2a56e6fbb712aee321e9f39e8709ee00ca54c3129c141b03f8e7bf86cdb3e02c",
       "test_evidence": [
         {
           "path": "harness/tests/test_scheduler_failure_memory.py",

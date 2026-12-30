@@ -617,10 +617,15 @@
       "capability_refs": [],
       "implementation_evidence": [
         "harness/engineering_scheduler.py:EngineeringScheduler.eligible",
-        "harness/engineering_scheduler.py:EngineeringScheduler.run_cycle"
+        "harness/engineering_scheduler.py:EngineeringScheduler.run_cycle",
+        "harness/engineering_scheduler.py:EngineeringScheduler._state_pairs",
+        "harness/engineering_scheduler.py:EngineeringScheduler._read_state_bytes",
+        "harness/engineering_scheduler.py:EngineeringScheduler._read_state",
+        "harness/engineering_scheduler.py:EngineeringScheduler._quarantine"
       ],
       "known_limitations": [
-        "Local deterministic scheduler and injected executor; dependency order, bounded retry, cancellation and checkpoint recovery only."
+        "Local deterministic scheduler and injected executor; dependency order, bounded retry, cancellation and checkpoint recovery only.",
+        "Malformed/ambiguous local scheduler state fails closed before dispatch; duplicate keys, nonfinite values and linked/oversized state refused. Unique quarantine retains safely read bytes only; this is not tamper-proof storage against a compromised local writer or a guarantee of cancellation of already executing work."
       ],
       "next_action": "Qualify actual recurring event/clock scheduling and real isolated worker execution with restart and concurrency evidence.",
       "outstanding_blockers": [
@@ -628,10 +633,11 @@
         "Qualify actual recurring event/clock scheduling and real isolated worker execution with restart and concurrency evidence."
       ],
       "requirement_id": "INF-143",
-      "reviewed_source_revision": "f32afbe05ca67ea06761d4f68eb72dd3c51d844431e1bedd8abee821f07a34c8",
+      "reviewed_source_revision": "2a56e6fbb712aee321e9f39e8709ee00ca54c3129c141b03f8e7bf86cdb3e02c",
       "source_files_sha256": {
-        "harness/engineering_scheduler.py": "974723abd08ca6f86ee444466006a30a10856fe80ca3f8962d4228a9f7f5de43",
-        "harness/tests/test_engineering_scheduler.py": "90572ea3219fb9d355c1e69da4672b4a617123cf823ae07f9fe3892210b8d5e5"
+        "harness/engineering_scheduler.py": "a9321004067128d598fda8c38a82717acf7c75d9b89bb095e6f979ac978c084a",
+        "harness/tests/test_engineering_scheduler.py": "90572ea3219fb9d355c1e69da4672b4a617123cf823ae07f9fe3892210b8d5e5",
+        "harness/tests/test_scheduler_state_boundary.py": "b204a3889f0a45f6cce487ebf6395f3d0824f694f866789acf26219c63953277"
       },
       "test_evidence": [
         {
@@ -649,6 +655,22 @@
         {
           "path": "harness/tests/test_engineering_scheduler.py",
           "test": "SchedulerTests.test_restart_recovery_preserves_budget_and_attempts"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_duplicate_emergency_stop_cannot_dispatch"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_duplicate_budget_cannot_reserve_second_action"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_nested_duplicate_attempt_and_nonfinite_history_refused"
+        },
+        {
+          "path": "harness/tests/test_scheduler_state_boundary.py",
+          "test": "SchedulerStateBoundaryTests.test_symlinked_state_refused_without_copying_link_target"
         }
       ]
     },
@@ -1626,9 +1648,9 @@
         "Qualify crash-event reconstruction, searchable retention and cross-runtime failure memory before operational acceptance."
       ],
       "requirement_id": "INF-236",
-      "reviewed_source_revision": "f32afbe05ca67ea06761d4f68eb72dd3c51d844431e1bedd8abee821f07a34c8",
+      "reviewed_source_revision": "2a56e6fbb712aee321e9f39e8709ee00ca54c3129c141b03f8e7bf86cdb3e02c",
       "source_files_sha256": {
-        "harness/engineering_scheduler.py": "974723abd08ca6f86ee444466006a30a10856fe80ca3f8962d4228a9f7f5de43",
+        "harness/engineering_scheduler.py": "a9321004067128d598fda8c38a82717acf7c75d9b89bb095e6f979ac978c084a",
         "harness/tests/test_scheduler_failure_memory.py": "d0cad620c4d55b7ee9cbc624be3ac991f3de81f6e5faf92c0a4168c4fda72818"
       },
       "test_evidence": [
