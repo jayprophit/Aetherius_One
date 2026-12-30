@@ -1,6 +1,6 @@
 {
   "schema": "aetherius.aone-work-packages/v1",
-  "updated_at": "2026-12-30T19:25:00Z",
+  "updated_at": "2026-12-30T20:05:00Z",
   "reconciliation": "Proposed IDs checked against registry/WORK_PACKAGES.json (WPK-A..I), registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json (WP-AONE-MIG-001..005, WP-AONE-DEP-001, WP-AONE-IDE-001, WP-AONE-FED-001, WP-AONE-FULLSTACK-001, WP-AONE-UI-001, WP-AONE-REQ-001) and programme/TASKS.json; no collisions found. Newly introduced identifiers are provisional pending owner permanent confirmation.",
   "proposed_findings": [
     {
@@ -68,14 +68,16 @@
     {
       "id": "AONE-F011",
       "concern": "Recorded authorisation text is not authenticated owner authorisation",
-      "status": "open_proposed",
-      "work_package": "WP-AONE-TRUST-001"
+      "status": "in_progress_implemented_pending_enrolled_reviewer_decision",
+      "work_package": "WP-AONE-TRUST-001",
+      "remediation": "AcceptanceAuthority uses enrolled P-256 reviewer challenge signatures, distinct controller/verifier/reviewer identities, one-use challenge replay refusal, valid_until expiry, current-candidate stale rejection, duplicate requirement-acceptance refusal and revocation audit."
     },
     {
       "id": "AONE-F012",
       "concern": "Different claimed identity strings do not establish independent identities",
-      "status": "open_proposed",
-      "work_package": "WP-AONE-TRUST-001"
+      "status": "in_progress_implemented_pending_enrolled_reviewer_decision",
+      "work_package": "WP-AONE-TRUST-001",
+      "remediation": "AcceptanceAuthority uses enrolled P-256 reviewer challenge signatures, distinct controller/verifier/reviewer identities, one-use challenge replay refusal, valid_until expiry, current-candidate stale rejection, duplicate requirement-acceptance refusal and revocation audit."
     },
     {
       "id": "AONE-F013",
@@ -111,14 +113,16 @@
     {
       "id": "AONE-F018",
       "concern": "Replay of previously valid verification evidence",
-      "status": "open_proposed",
-      "work_package": "WP-AONE-TRUST-001"
+      "status": "in_progress_implemented_pending_enrolled_reviewer_decision",
+      "work_package": "WP-AONE-TRUST-001",
+      "remediation": "AcceptanceAuthority uses enrolled P-256 reviewer challenge signatures, distinct controller/verifier/reviewer identities, one-use challenge replay refusal, valid_until expiry, current-candidate stale rejection, duplicate requirement-acceptance refusal and revocation audit."
     },
     {
       "id": "AONE-F019",
       "concern": "Stale acceptance after material candidate changes",
-      "status": "open_proposed",
-      "work_package": "WP-AONE-TRUST-001"
+      "status": "in_progress_implemented_pending_enrolled_reviewer_decision",
+      "work_package": "WP-AONE-TRUST-001",
+      "remediation": "AcceptanceAuthority uses enrolled P-256 reviewer challenge signatures, distinct controller/verifier/reviewer identities, one-use challenge replay refusal, valid_until expiry, current-candidate stale rejection, duplicate requirement-acceptance refusal and revocation audit."
     },
     {
       "id": "AONE-F020",
@@ -148,7 +152,7 @@
     {
       "id": "WP-AONE-TRUST-001",
       "title": "Strengthen migration authorisation and provenance",
-      "status": "hosted_attestation_verified_for_INF616_other_trust_controls_pending",
+      "status": "hosted_attestation_verified_acceptance_authority_implemented_pending_reviewer_enrollment_and_decision",
       "priority": "P0",
       "evidence": [
         "harness/attestation_policy.py",
@@ -158,7 +162,10 @@
         "harness/tests/test_attestation_policy.py (6 local tests pass)",
         "workflow run 52845630537 job 163590104183 success; artifact 18280466579 sha256:d294a0a9...",
         "programme/verification/independent/VR-INF-616-0001.attestation-result.json (evidence_digest sha256:290dd875ce81d99011bbbe0858d095d987a822a9d55774d24ea327c7c9881fbb)",
-        "official gh attestation verify --format json passed; all 13 policy checks true"
+        "official gh attestation verify --format json passed; all 13 policy checks true",
+        "harness/acceptance_authority.py (P-256 signed one-use reviewer challenge, atomic decisions, replay/expiry/stale/duplicate controls, revocation/audit)",
+        "harness/tests/test_acceptance_authority.py (6 local tests pass)",
+        "programme/verification/acceptance/ACC-INF-616-0001.request.json (pending; acceptance_granted remains false)"
       ]
     },
     {
