@@ -1,0 +1,55 @@
+{
+  "baseline_manifest_sha256": "c9aa1d19a2199c854acb30b621f130404586c7c66082487d270317d4b32a2494",
+  "migration_id": "ide-workspace",
+  "records": [
+    {
+      "authorization": "standing-owner-authority:WP-AONE-DEP-001",
+      "candidate_commit": "1a90095e2bba2d84738bb38e2eec48ade923de5b3cc18cf2e95b8951f2d2921f",
+      "category": "dependency_update",
+      "destination_path": "workspace/app/package.json",
+      "evolution_id": "EVO-IDE-000001",
+      "justification": "Recover blocked Dependabot PR #2 under WP-AONE-DEP-001: update vite ^6.4.6, vitest ^5.1.2 and source-map-js 1.3.0 within existing major versions after migration-evolution framework qualification.",
+      "operation": "modify",
+      "parent_evolution": null,
+      "previous_sha256": "a2e5994c554982a28f85cc9daa030f9405badf6fe562eb704b9b4ce128bee92b",
+      "qualification_evidence": [
+        ".github/workflows/ide-dependency-qualification.yml (npm ci, npm audit --audit-level=high, npm run build, npm test)",
+        "commit 1a90095e2bba2d84738bb38e2eec48ade923de5b3cc18cf2e95b8951f2d2921f"
+      ],
+      "requirement_ids": [
+        "INF-616"
+      ],
+      "resulting_sha256": "327773a5f5c044460e9f7346decdafaaf33940ed06c736607b32650cebffff09",
+      "review_status": "pending_independent_review",
+      "sequence": 1,
+      "source_paths": [
+        "workspace/app/package.json"
+      ]
+    },
+    {
+      "authorization": "standing-owner-authority:WP-AONE-DEP-001",
+      "candidate_commit": "1a90095e2bba2d84738bb38e2eec48ade923de5b3cc18cf2e95b8951f2d2921f",
+      "category": "dependency_update",
+      "destination_path": "workspace/app/package-lock.json",
+      "evolution_id": "EVO-IDE-000002",
+      "justification": "Recover blocked Dependabot PR #2 under WP-AONE-DEP-001: update vite ^6.4.6, vitest ^5.1.2 and source-map-js 1.3.0 within existing major versions after migration-evolution framework qualification.",
+      "operation": "modify",
+      "parent_evolution": null,
+      "previous_sha256": "e0a50d6df1f7c2ed4ee68475b218cbc33ada98730b8e4c070beaccf57a666ad4",
+      "qualification_evidence": [
+        ".github/workflows/ide-dependency-qualification.yml (npm ci, npm audit --audit-level=high, npm run build, npm test)",
+        "commit 1a90095e2bba2d84738bb38e2eec48ade923de5b3cc18cf2e95b8951f2d2921f"
+      ],
+      "requirement_ids": [
+        "INF-616"
+      ],
+      "resulting_sha256": "8bb641d6c36625665ac3854f425a7dc6d21bb54abc3743b39e829b139419be4e",
+      "review_status": "pending_independent_review",
+      "sequence": 2,
+      "source_paths": [
+        "workspace/app/package-lock.json"
+      ]
+    }
+  ],
+  "schema": "aetherius.migration-destination-evolution/v2"
+}
