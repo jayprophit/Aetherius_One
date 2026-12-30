@@ -1,0 +1,57 @@
+name: native-programme-lock
+on:
+  pull_request:
+    paths:
+      - .github/workflows/native-programme-lock.yml
+      - tools/qualify_native_programme_lock.py
+      - tools/coordination_demo.py
+      - harness/coordination_worker.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_state_safety.py
+  push:
+    paths:
+      - .github/workflows/native-programme-lock.yml
+      - tools/qualify_native_programme_lock.py
+      - tools/coordination_demo.py
+      - harness/coordination_worker.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_state_safety.py
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            backend: fcntl.flock
+          - os: windows-latest
+            backend: msvcrt.locking
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Materialize exact source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o repo.tar.gz
+          echo "SOURCE_ARCHIVE_SHA=$(python -c 'import hashlib; print(hashlib.sha256(open("repo.tar.gz","rb").read()).hexdigest())')" >> "$GITHUB_ENV"
+          mkdir source
+          tar -xzf repo.tar.gz --strip-components=1 -C source
+      - name: Native lock acquisition error and persisted state regressions
+        working-directory: source
+        shell: bash
+        run: python -m unittest harness.tests.test_programme_state_safety -v
+      - name: Native process contention, crashed lock holder and lease expiry
+        shell: bash
+        run: python source/tools/qualify_native_programme_lock.py native-lock-report.json --expected-backend "${{ matrix.backend }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-programme-lock-${{ matrix.os }}
+          path: native-lock-report.json
+          if-no-files-found: error
+          retention-days: 7
