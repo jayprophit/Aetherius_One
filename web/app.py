@@ -6,7 +6,43 @@ No state-changing routes exist here (non-GET -> 405 readOnly)."""
 import json
 import os
 import time
+from datetime import datetime
 from urllib.parse import parse_qs, urlsplit
+
+
+def _unique_pairs(pairs):
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError("duplicate state key")
+        out[key] = value
+    return out
+
+
+def _reject_constant(value):
+    raise ValueError("non-finite state number")
+
+
+def _read_object(path):
+    """Load a single local JSON object and confirm it can be sent as strict JSON."""
+    with open(path, encoding="utf-8") as stream:
+        data = json.load(stream, object_pairs_hook=_unique_pairs, parse_constant=_reject_constant)
+    if not isinstance(data, dict):
+        raise ValueError("state must be an object")
+    # Reject numbers such as 1e999 which decode to Infinity even when
+    # parse_constant is supplied. A successful response must be strict JSON.
+    return data, json.dumps(data, allow_nan=False)
+
+
+def _read_snapshot(path):
+    data, body = _read_object(path)
+    timestamp = data.get("generated_at")
+    if not isinstance(timestamp, str) or not 1 <= len(timestamp) <= 64:
+        raise ValueError("snapshot timestamp missing or invalid")
+    parsed = datetime.fromisoformat(timestamp.removesuffix("Z") + ("+00:00" if timestamp.endswith("Z") else ""))
+    if parsed.utcoffset() is None:
+        raise ValueError("snapshot timestamp must include a timezone")
+    return data, body
 
 
 def route(method, path, state_dir, dashboard_dir=None, workspace_root=None):
@@ -44,33 +80,42 @@ def route(method, path, state_dir, dashboard_dir=None, workspace_root=None):
         return 200, "text/html; charset=utf-8", open(f, encoding="utf-8").read()
     if p == "/api/snapshot.json":
         f = os.path.join(ddir, "mission.json")
-        if not os.path.isfile(f):
+        try:
+            _, body = _read_snapshot(f)
+        except FileNotFoundError:
             return 404, "application/json", json.dumps({"error": "snapshot not generated yet"})
-        return 200, "application/json", open(f, encoding="utf-8").read()
+        except (OSError, ValueError, TypeError, OverflowError, RecursionError):
+            return 503, "application/json", json.dumps({"error": "invalid or unreadable snapshot"})
+        return 200, "application/json", body
     if p == "/app":
         return 200, "text/html; charset=utf-8", _APP_HTML
     if p in ("/api/tasks", "/api/projects", "/api/workflows", "/api/workers", "/api/requirements"):
         name = p.rsplit("/", 1)[-1]
         fname = "requirements_programme.json" if name == "requirements" else name + ".json"
-        f = os.path.join(state_dir, "state", fname)
-        if not os.path.isfile(f):
-            f = os.path.join(state_dir, fname)
-        if not os.path.isfile(f):
-            return 200, "application/json", json.dumps({"items": [], "note": "state file not found"})
-        try:
-            data = json.load(open(f, encoding="utf-8"))
-        except Exception as e:
-            return 500, "application/json", json.dumps({"error": "unreadable state: %s" % e})
-        return 200, "application/json", json.dumps(data)
+        # Fallback applies to absence only, not present but invalid state.
+        for f in (os.path.join(state_dir, "state", fname), os.path.join(state_dir, fname)):
+            try:
+                _, body = _read_object(f)
+            except FileNotFoundError:
+                continue
+            except (OSError, ValueError, TypeError, OverflowError, RecursionError):
+                return 500, "application/json", json.dumps({"error": "invalid or unreadable state"})
+            return 200, "application/json", body
+        return 200, "application/json", json.dumps({"items": [], "note": "state file not found"})
     if p == "/api/health":
-        snap = None
-        try:
-            snap = json.load(open(os.path.join(ddir, "mission.json"), encoding="utf-8"))
-        except Exception:
-            pass
-        body = {"status": "ok" if snap else "no-snapshot", "generated_at": (snap or {}).get("generated_at"),
+        body = {"status": "no-snapshot", "generated_at": None,
                 "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-        return 200, "application/json", json.dumps(body)
+        code = 200
+        try:
+            snap, _ = _read_snapshot(os.path.join(ddir, "mission.json"))
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, TypeError, OverflowError, RecursionError):
+            body["status"] = "invalid-snapshot"
+            code = 503
+        else:
+            body.update(status="ok", generated_at=snap["generated_at"])
+        return code, "application/json", json.dumps(body)
     return 404, "application/json", json.dumps({"error": "not found", "path": p})
 
 

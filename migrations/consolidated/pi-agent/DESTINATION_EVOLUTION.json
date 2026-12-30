@@ -441,6 +441,18 @@
       "destination_snapshot": "21ebaf301ae1763f5951755a8f8941bfcf94528075c5621530c208c20ea22d6e",
       "disposition": "Current canonical destination differs from the immutable source archive; retained as an evolved snapshot, not identical or independently accepted.",
       "source_sha256": "f3188fc39883b696d469f5eb2ac3b87cc92dc5bec315b76133bf9d7557c6e7f1"
+    },
+    "web/README.md": {
+      "destination_sha256": "22960fa67ea30e5b829b1975304e03d1121d1bc0e3dcf43b746ec1aec1a582b7",
+      "destination_snapshot": "c215fd8b174261b4a59cd145019b441c5291e4ab3e8361375b602ebe1ea9f1c3",
+      "disposition": "Document strict local snapshot health and fixed error semantics; no authenticated or independent production qualification.",
+      "source_sha256": "650fd7cbc399286f93569eb3fdf1a0a2dd2baa8cdeb44ba5caa67d28c1e7edfa"
+    },
+    "web/app.py": {
+      "destination_sha256": "a2271bc894f5654433b845773f0d2f0d1e59c09f86489aad2666d40a8e50411e",
+      "destination_snapshot": "c215fd8b174261b4a59cd145019b441c5291e4ab3e8361375b602ebe1ea9f1c3",
+      "disposition": "Read-only Mission Control snapshot schema and honest health/error reporting; ordinary local functional tests only, independent acceptance pending.",
+      "source_sha256": "d796241c9b11088abc6c81c36a49d8bbb7dc9cf4fcc573c14df3844952deeda5"
     }
   },
   "note": "Exact digest-bound destination evolution. This is provenance reconciliation, not functional acceptance. All original archived bytes remain independently verified. Changes to current destination require explicit new record and functional evidence.",
