@@ -65,7 +65,8 @@
         "migrations/consolidated/migration_evolution.py",
         "harness/tests/test_migration_evolution.py",
         "harness/tests/test_ide_migration_verification.py",
-        "programme/verification/criteria/approvals/INF-616.approval.json"
+        "programme/verification/criteria/approvals/INF-616.approval.json",
+        "PR #43 merged framework + INF-616 Batch 6 criteria + hosted CI 19/19"
       ]
     }
   ],
@@ -110,11 +111,13 @@
     {
       "id": "WP-AONE-MIG-005",
       "title": "Mandatory regression qualification",
-      "status": "in_progress_pending_hosted_ci",
+      "status": "completed",
       "evidence": [
         "harness/tests/test_migration_evolution.py",
         "harness/tests/test_ide_migration_verification.py",
-        "programme/verification/criteria/approvals/INF-616.approval.json"
+        "programme/verification/criteria/approvals/INF-616.approval.json",
+        "PR #43 hosted CI 19/19 checks successful on a93babd0c418eeaf6b2e537c7722eaaaa1ea8a4e432bda69c2ecbfab1cbe4c3e",
+        "Local iPad: test_migration_evolution 17/17, crosswalk/acceptance suite 51/51; both migration CLIs ok=true"
       ]
     },
     {
