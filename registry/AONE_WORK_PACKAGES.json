@@ -1,6 +1,6 @@
 {
   "schema": "aetherius.aone-work-packages/v1",
-  "updated_at": "2026-12-30T13:50:00Z",
+  "updated_at": "2026-12-30T14:20:00Z",
   "reconciliation": "Proposed IDs checked against registry/WORK_PACKAGES.json (WPK-A..I), registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json (WP-AONE-MIG-001..005, WP-AONE-DEP-001, WP-AONE-IDE-001, WP-AONE-FED-001, WP-AONE-FULLSTACK-001, WP-AONE-UI-001, WP-AONE-REQ-001) and programme/TASKS.json; no collisions found. Newly introduced identifiers are provisional pending owner permanent confirmation.",
   "proposed_findings": [
     {
@@ -31,8 +31,9 @@
     {
       "id": "AONE-F005",
       "concern": "Canonical IDE ownership is unresolved",
-      "status": "open_proposed",
-      "work_package": "WP-AONE-IDE-001"
+      "status": "in_progress",
+      "work_package": "WP-AONE-IDE-001",
+      "remediation": "Canonical IDE ownership inventory recorded in registry/IDE_CAPABILITY_OWNERSHIP.json and docs/IDE_CANONICAL_OWNERSHIP.md."
     },
     {
       "id": "AONE-F006",
@@ -63,19 +64,80 @@
       "concern": "Historical and active acceptance decisions differ",
       "status": "open_proposed",
       "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-F011",
+      "concern": "Recorded authorisation text is not authenticated owner authorisation",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F012",
+      "concern": "Different claimed identity strings do not establish independent identities",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F013",
+      "concern": "Candidate-controlled tests may weaken their own acceptance criteria",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F014",
+      "concern": "Verifier workflow or trusted request source may be modified",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F015",
+      "concern": "Aggregate CI success may omit mandatory checks",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-VERIFY-001"
+    },
+    {
+      "id": "AONE-F016",
+      "concern": "Container image and dependency reproducibility",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-OPS-001"
+    },
+    {
+      "id": "AONE-F017",
+      "concern": "Attestation verification and trusted issuer enforcement",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F018",
+      "concern": "Replay of previously valid verification evidence",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F019",
+      "concern": "Stale acceptance after material candidate changes",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F020",
+      "concern": "Missing cross-repository verification contract",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-UHEF-001"
     }
   ],
   "work_packages": [
     {
       "id": "WP-AONE-VERIFY-001",
       "title": "Remove independent verification blocker",
-      "status": "verifier_interface_implemented_pending_workflow_dispatch_and_independent_result",
+      "status": "verifier_interface_merged_request_dispatched_queued",
       "priority": "P0",
       "evidence": [
         "tools/aone_independent_verify.py",
         "harness/independent_verification.py",
         ".github/workflows/aone-independent-verify.yml",
-        "programme/verification/requests/VR-INF-616-0001.json"
+        "programme/verification/requests/VR-INF-616-0001.json",
+        "PR #45 merged 74b5cd4e93c0547882f83426b020ac6cb23507964a3be66e8184e113d470adb1; workflow run 52794201906 dispatched for VR-INF-616-0001 and queued"
       ]
     },
     {
@@ -99,10 +161,14 @@
     {
       "id": "WP-AONE-IDE-001",
       "title": "Establish canonical IDE ownership",
-      "status": "proposed",
+      "status": "inventory_completed_contract_pending",
       "priority": "P0",
       "evidence": [
-        "IDE-Workspace historical source and migration preserved; shared ownership inventory pending"
+        "registry/IDE_CAPABILITY_OWNERSHIP.json",
+        "docs/IDE_CANONICAL_OWNERSHIP.md",
+        "ide/ (273 files)",
+        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json (289 files)",
+        "Aetherius OS apps terminal/textEditor/source inspected"
       ]
     },
     {
@@ -145,6 +211,41 @@
     {
       "id": "WP-AONE-DEVICE-001",
       "title": "Cross-platform and cross-device qualification",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-UHEF-001",
+      "title": "Map existing harnesses to UHEF",
+      "status": "proposed",
+      "priority": "P0",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-AUIE-001",
+      "title": "Universal language and file interoperability",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-AMAF-001",
+      "title": "Multidimensional engineering",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-INFRA-001",
+      "title": "Virtual and distributed environments",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-3DP-001",
+      "title": "Nostr and 3D+ integration",
       "status": "proposed",
       "priority": "P1",
       "evidence": []
