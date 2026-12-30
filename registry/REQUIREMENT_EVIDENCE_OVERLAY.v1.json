@@ -694,14 +694,14 @@
         "Qualify distributed execution idempotency, durable downstream deduplication and ambiguous side-effect reconciliation."
       ],
       "requirement_id": "INF-148",
-      "reviewed_source_revision": "4da2e0beb1c3ae8e0fe85384114bad44f0628a85cd35fe6cc7f5f78b7c7f3eb7",
+      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
       "source_files_sha256": {
         "harness/agent_runtime.py": "f520f04ad705e51cff9611db95b0d15c8b407bc8a4e5c4e5a8ee475ea7c2c2c7",
         "harness/local_json_state.py": "6d27e45b1a07ed76a7f228fdc855e5b319cc1b34c464cfb87ba181bd93ee4b5b",
-        "harness/programme_control.py": "8001363bb0ebcccd65d72d73e18968538304d3bf6d78335f7eba91f8853e4c6b",
+        "harness/programme_control.py": "33d2fbc1da3658a38365251f811436efecdd1c35d950864448ac7c1e9ac153fa",
         "harness/queue.py": "257054ace125955d2230bba7dbe2aacc41590fd45fa5079acd5f49cc20786ad5",
         "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",
-        "harness/tests/test_programme_control.py": "300c42b7e231d26c813b000381e94a345bc53e89aacd84ee70ea357ac44c7d52"
+        "harness/tests/test_programme_control.py": "6783a0a06ec8f488b4e591729fe2f16a7539d81b04cc11007037957b8e6d2603"
       },
       "test_evidence": [
         {
@@ -1092,10 +1092,10 @@
         "Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices."
       ],
       "requirement_id": "INF-150",
-      "reviewed_source_revision": "45bf4844e9e7d9aadb81b97af1fa46dc9136510e77659969075d3f8394b247a5",
+      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
       "source_files_sha256": {
-        "harness/programme_control.py": "8001363bb0ebcccd65d72d73e18968538304d3bf6d78335f7eba91f8853e4c6b",
-        "harness/tests/test_programme_control.py": "300c42b7e231d26c813b000381e94a345bc53e89aacd84ee70ea357ac44c7d52",
+        "harness/programme_control.py": "33d2fbc1da3658a38365251f811436efecdd1c35d950864448ac7c1e9ac153fa",
+        "harness/tests/test_programme_control.py": "6783a0a06ec8f488b4e591729fe2f16a7539d81b04cc11007037957b8e6d2603",
         "harness/tests/test_round23.py": "291ec3ed73cd25459eab35ae57625f76c34ad0ebeb4986a9775ee671e59431a9",
         "harness/workers.py": "ec73ea00e2b0c61f09d9658a4c8b1c860180cdbcf31acb797591de340e122214"
       },
@@ -1499,10 +1499,10 @@
         "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria."
       ],
       "requirement_id": "INF-145",
-      "reviewed_source_revision": "9bae8225654298f71adff2f1478a00802ad294d8e661fb888a95e69fa9784058",
+      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
       "source_files_sha256": {
         "harness/federation_orchestration.py": "d85944021357d036985e7b509ca535fcc68b2a51dd249a2cffd83946c986293e",
-        "harness/programme_control.py": "8001363bb0ebcccd65d72d73e18968538304d3bf6d78335f7eba91f8853e4c6b",
+        "harness/programme_control.py": "33d2fbc1da3658a38365251f811436efecdd1c35d950864448ac7c1e9ac153fa",
         "harness/queue.py": "257054ace125955d2230bba7dbe2aacc41590fd45fa5079acd5f49cc20786ad5",
         "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",
         "harness/tests/test_federation_orchestration.py": "df2978182b49eb862c2eb39e97ea4524fd2ae765c8a44cfed9ffe5ff344e6275"
@@ -2295,6 +2295,70 @@
         {
           "path": "harness/tests/test_ide_migration_verification.py",
           "test": "IDEChunkInventoryTests.test_exact_chunk_order_and_inventory_and_unlisted_member_refused"
+        }
+      ]
+    },
+    {
+      "attribution": "Dot-assisted actual local task-store, sync and loopback federation regression tests; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "f0dfac0b1c519220680ac9a0e137a6e194a71e6973f1c020cfeebf23251c4c94",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/programme_control.py:ProgrammeControlStore.register_task",
+        "harness/programme_control.py:ProgrammeControlStore._completed_dependency",
+        "harness/programme_control.py:ProgrammeControlStore._require_dependencies",
+        "harness/programme_control.py:ProgrammeControlStore.acquire_lease",
+        "harness/programme_control.py:ProgrammeControlStore.complete_task",
+        "harness/programme_control.py:ProgrammeControlStore.eligible_tasks",
+        "harness/programme_control.py:ProgrammeControlStore.scheduling_report",
+        "harness/programme_sync.py:build_plan"
+      ],
+      "known_limitations": [
+        "Local authoritative task registration, prerequisite-gated lease/acquisition and completion, exact completion digest syntax, evidence-backed ready queue and missing-history conflict during sync; actual loopback federation rejects before dispatch. Valid digest syntax does not itself prove result authenticity or independent acceptance; hostile persisted-state writes, pre-existing legacy leases, multi-host production authority, and complete dependency lifecycle/semantic acceptance remain unqualified."
+      ],
+      "next_action": "Independently reproduce dependency authority and extend remote provenance and cross-host cancellation/lease verification.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify independently authenticated provenance and distributed dependency lifecycle under production authority."
+      ],
+      "requirement_id": "INF-090",
+      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
+      "source_files_sha256": {
+        "harness/programme_control.py": "33d2fbc1da3658a38365251f811436efecdd1c35d950864448ac7c1e9ac153fa",
+        "harness/programme_sync.py": "cda1214cc11b7e1f44a28059f206ebc1314a78051169578d782db99cb67d2857",
+        "harness/tests/test_programme_authority_boundary.py": "81195ba72b160eec4bb1c66c254784f3d898ac6dcfdec8911611a47199315bd1"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_forged_initial_completion_or_lease_status_refused"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_unmet_dependencies_cannot_acquire_effect_capable_lease"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_legacy_completed_status_without_receipt_cannot_unlock_dependency"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_malformed_completion_digest_does_not_mutate_or_release"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_sync_missing_historical_completion_is_conflict_not_new_authority"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_self_or_duplicate_dependency_rejected_before_registration"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_direct_federation_never_dispatches_unmet_dependency"
+        },
+        {
+          "path": "harness/tests/test_programme_authority_boundary.py",
+          "test": "ProgrammeAuthorityBoundaryTests.test_completion_rechecks_dependency_receipt_after_lease"
         }
       ]
     }
