@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - harness/federation_orchestration.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_authority_boundary.py
       - harness/capability_result_contracts.py
       - harness/tests/test_capability_result_binding.py
       - harness/tests/test_capability_read_contracts.py
@@ -16,6 +18,8 @@ on:
   push:
     paths:
       - harness/federation_orchestration.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_authority_boundary.py
       - harness/capability_result_contracts.py
       - harness/tests/test_capability_result_binding.py
       - harness/tests/test_capability_read_contracts.py

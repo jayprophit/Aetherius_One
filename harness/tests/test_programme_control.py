@@ -63,10 +63,11 @@ class TestProgrammeControl(unittest.TestCase):
             store.register_task(task("TASK-0011", dependencies=["TASK-0010"]), session="owner", now=100)
             with self.assertRaises(PC.RevisionConflict):
                 store.acquire_lease("TASK-0010", session="session-a", now=101, expected_revision=99)
-            store.acquire_lease("TASK-0011", session="session-a", now=102)
+            with self.assertRaisesRegex(PC.ProgrammeControlError, "dependency not completed"):
+                store.acquire_lease("TASK-0011", session="session-a", now=102)
             with self.assertRaises(PC.ProgrammeControlError):
                 store.complete_task("TASK-0011", session="session-a", evidence_digest="sha256:" + "a" * 64, now=103)
-            store.release_lease("TASK-0011", session="session-a", now=104)
+            self.assertIsNone(store.get_task("TASK-0011", now=104)["lease"])
             # Dependency-aware ordering: only TASK-0010 is ready initially.
             self.assertEqual([t["task_id"] for t in store.eligible_tasks(now=105)], ["TASK-0010"])
             store.acquire_lease("TASK-0010", session="session-a", now=106)

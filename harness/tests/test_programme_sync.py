@@ -59,9 +59,29 @@ class ProgrammeSyncTests(unittest.TestCase):
                      if rec.get("body", {}).get("status") == "completed"]
         self.assertEqual({r["body"]["task_id"] for r in completed}, self.expected_completed)
         store = PC.ProgrammeControlStore(control)
-        for rec in sorted(completed, key=lambda x: x["body"]["task_id"]):
-            store.register_task(copy.deepcopy(rec["body"]), session="test-fixture-baseline",
-                                idempotency_key=rec.get("idempotency_key"))
+        remaining = {rec["body"]["task_id"]: rec for rec in completed}
+        seeded = set()
+        # Test fixture only: reproduce queued->lease->completion transitions
+        # using the stored historical receipt fields, not forged registration.
+        while remaining:
+            ready = [tid for tid, rec in remaining.items()
+                     if set(rec["body"].get("dependencies", [])) <= seeded]
+            self.assertTrue(ready, "historical fixture dependencies must be complete")
+            for tid in sorted(ready):
+                rec = remaining.pop(tid)
+                body = copy.deepcopy(rec["body"])
+                completion = body.pop("completion")
+                body.pop("completion_evidence", None)
+                body["status"] = "queued"
+                at = completion["at"]
+                session = completion["by"]
+                store.register_task(body, session=session, now=at-2,
+                                    idempotency_key=rec.get("idempotency_key"))
+                lease = store.acquire_lease(tid, session=session, now=at-1)["lease"]
+                store.complete_task(tid, session=session, now=at, lease_id=lease["lease_id"],
+                                    evidence_digest=completion["evidence_digest"],
+                                    result_summary=completion["result_summary"])
+                seeded.add(tid)
         self.assertEqual(len(store.list_tasks()["tasks"]), self.completed_count)
         self.assertEqual(len(store.list_blockers()["blockers"]), 0)
         return control
