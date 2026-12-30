@@ -1,7 +1,7 @@
 {
  "schema": "tracking/gap-register/v1",
  "generated_at": "2026-12-25T10:15:33Z",
- "count": 23,
+ "count": 24,
  "gaps": [
   {
    "id": "GAP-000001",
@@ -209,6 +209,15 @@
    "action": "GPU/CUDA, Supabase/Firebase, KMS/KYC, app signing and live chain/Nostr require owner credentials/approval.",
    "evidence": null,
    "source": "ARCH"
+  },
+  {
+   "id": "GAP-000013",
+   "title": "Historical migration parity coupled to evolving destination blocks qualified maintenance",
+   "severity": "HIGH",
+   "status": "REMEDIATED_PENDING_INDEPENDENT_ACCEPTANCE",
+   "action": "Use shared three-layer migration evolution framework (DEF-MIG-0001 / WP-AONE-MIG-001..005) for IDE-Workspace, Pi-Agent and future absorptions; qualify dependency update separately.",
+   "evidence": "PR #2; failed validate/migration-and-harness/acceptance-checks; 271-file exact parity; registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json DEF-MIG-0001",
+   "source": "OWNER-DIRECTIVE-WP-AONE-MIG-001"
   }
  ]
 }

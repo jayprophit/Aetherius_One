@@ -1,0 +1,84 @@
+{
+  "schema": "aetherius.criteria-approval/v1",
+  "requirement_id": "INF-616",
+  "approval_type": "OWNER-DIRECTED",
+  "approved_at": "2026-12-30T06:00:00Z",
+  "approved_by": {
+    "identity": "jayprophit",
+    "kind": "owner-directive",
+    "not_owner_personal_review": false
+  },
+  "authority": "Owner engineering directive 2026-12-30: migration architecture correction and next engineering phase (WP-AONE-MIG-005).",
+  "criteria_digest": "sha256:bba166dcca44f52c47ac50874d5c4be45005901e69f36a3a1ac8c7955460dc21",
+  "criteria_document": {
+    "path": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_6.json",
+    "sha256": "47033b99350774273b389cdf5771758b55d030bc0aa9eeec15e72adabded9c4b",
+    "document_status": "owner-directed INF-616 specification revision 2026-12-30"
+  },
+  "criteria_snapshot": [
+    {
+      "id": "INF-616-batch6-AC1",
+      "text": "AC-1: The immutable source archive chunks and digest-pinned source manifest remain independently verifiable byte-for-byte, including every original archive member and licence/provenance record."
+    },
+    {
+      "id": "INF-616-batch6-AC2",
+      "text": "AC-2: Historical migration baseline parity remains verifiable independently of the evolving destination: untouched integrated files match the pinned baseline and every changed, added, removed, renamed or moved destination file is covered by an ordered, authorized, qualified evolution lineage rooted in the baseline."
+    },
+    {
+      "id": "INF-616-batch6-AC3",
+      "text": "AC-3: Unauthorized destination changes, missing evolution records, wrong previous or resulting digests, reordered or duplicate records, broken parent lineage, unregistered extra files and unauthorized or incomplete records are refused without rewriting historical evidence."
+    },
+    {
+      "id": "INF-616-batch6-AC4",
+      "text": "AC-4: Positive and negative regression tests cover the three-layer architecture, dependency/security/refactor/integration/generated/configuration categories, add/modify/remove/rename/move operations, restart/reproducibility and both Pi-Agent legacy and shared v2 ledgers; cited tests pass in the clean-runner report at the bound commit."
+    },
+    {
+      "id": "INF-616-batch6-AC5",
+      "text": "AC-5: Scope exclusion: local cooperating-repository verification only; remote snapshot authenticity, ledger completeness against a compromised repository/verifier, semantic equivalence, source retirement, third-party licensing acceptance and independent acceptance remain outside this revision."
+    }
+  ],
+  "criterion_count": 5,
+  "not_owner_personal_review": false,
+  "policy_checks": {
+    "1_preserves_owner_intent": {
+      "ok": true,
+      "basis": "Implements the owner's three-layer migration architecture directive."
+    },
+    "2_preserves_or_strengthens_function": {
+      "ok": true,
+      "basis": "Preserves archive/manifest verification and strengthens destination change authorization."
+    },
+    "3_no_silent_scope_removal": {
+      "ok": true,
+      "basis": "Explicit scope exclusion AC05; no prior migration checks removed."
+    },
+    "4_measurable_reproducible": {
+      "ok": true,
+      "basis": "Deterministic ledger, digests and reproducible verification tests."
+    },
+    "5_positive_negative_boundary_tests": {
+      "ok": true,
+      "basis": "Positive/negative tests cover all required operations and rejection cases."
+    },
+    "6_security_safety_privacy_integrity": {
+      "ok": true,
+      "basis": "Unauthorized changes, tampering and ledger bypass attempts refused; history never rewritten."
+    },
+    "7_integration_dependencies_stated": {
+      "ok": true,
+      "basis": "Pi-Agent legacy ledger and IDE-Workspace verifier both integrated."
+    },
+    "8_provenance_version_history": {
+      "ok": true,
+      "basis": "Versioned v2 schema; legacy Pi-Agent v1 chain preserved."
+    },
+    "9_assurance_scrutiny_recorded_separately": {
+      "ok": true,
+      "basis": "Independent acceptance remains separate and pending."
+    },
+    "10_no_unauthorised_spend_or_objective_change": {
+      "ok": true,
+      "basis": "No spend; scope matches owner directive."
+    }
+  }
+}

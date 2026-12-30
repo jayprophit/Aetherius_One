@@ -1,0 +1,158 @@
+{
+  "schema": "aetherius.migration-evolution-work-packages/v1",
+  "updated_at": "2026-12-30T06:00:00Z",
+  "note": "Permanent migration-evolution defect and work-package register created under the owner's WP-AONE-MIG-001 directive. Closing a pull request does not resolve a defect.",
+  "defects": [
+    {
+      "defect_id": "DEF-MIG-0001",
+      "work_package_id": "WP-AONE-MIG-001",
+      "title": "Historical migration parity is permanently coupled to the evolving destination implementation",
+      "status": "remediated_pending_independent_acceptance",
+      "severity": "high",
+      "affected_requirements": [
+        "INF-616",
+        "INF-328",
+        "INF-047",
+        "INF-172"
+      ],
+      "primary_requirement": "INF-616",
+      "related_pull_requests": [
+        2
+      ],
+      "related_failed_jobs": [
+        {
+          "workflow": "validate",
+          "job": "check",
+          "failed_step": "Harness tests (stdlib only)",
+          "test": "test_ide_migration_verification.IDEMigrationVerificationTests.test_real_pinned_chunks_and_integrated_parity_archive_only_visuals"
+        },
+        {
+          "workflow": "pi-agent-migration-validation",
+          "job": "migration-and-harness",
+          "test": "migrations/consolidated/ide-workspace/verify_migration.py"
+        },
+        {
+          "workflow": "independent-acceptance-checks",
+          "job": "acceptance-checks",
+          "requirement": "INF-616"
+        }
+      ],
+      "original_source": {
+        "repository": "jayprophit/IDE-Workspace",
+        "revision": "f6ae5725defb0c50590ad6078839296505b7183f",
+        "archive": "migrations/consolidated/ide-workspace/archive/IDE-Workspace-master-source.tar.gz.part-00..08"
+      },
+      "destination_paths": [
+        "ide/workspace/app/package.json",
+        "ide/workspace/app/package-lock.json"
+      ],
+      "baseline_parity_requirement": "271 integrated IDE-Workspace files had to match digest-pinned SOURCE_MANIFEST.json exactly; manifest hashes also verify archive members, so the manifest could not be edited.",
+      "digest_pinned_manifests": [
+        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json (trust anchor c9aa1d19...)",
+        "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json (trust anchor 0a6ab43d...)"
+      ],
+      "root_cause": "IDE-Workspace verify_migration.py compared active destination bytes directly to the immutable historical source manifest and had no destination-evolution ledger. Dependency maintenance therefore invalidated historical migration parity; Pi-Agent had a legacy per-file evolution chain that was not reusable.",
+      "dependency_maintenance_implications": "Dependency updates, security patches, refactoring, features and integrations in absorbed applications were blocked or required bypassing historical verification.",
+      "security_implications": "A temporary bypass would allow unauthorized destination tampering or weaken historical provenance. The fix must authorize changes explicitly with lineage, digest binding, owner authorization and qualification evidence without permitting unrestricted bypass.",
+      "required_acceptance_criteria": [
+        "INF-616-AC01",
+        "INF-616-AC02",
+        "INF-616-AC03",
+        "INF-616-AC04",
+        "INF-616-AC05"
+      ],
+      "resolution_evidence": [
+        "migrations/consolidated/migration_evolution.py",
+        "harness/tests/test_migration_evolution.py",
+        "harness/tests/test_ide_migration_verification.py",
+        "programme/verification/criteria/approvals/INF-616.approval.json"
+      ]
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "WP-AONE-MIG-001",
+      "title": "Register the migration evolution defect",
+      "status": "completed",
+      "evidence": [
+        "DEF-MIG-0001",
+        "GAP-000013"
+      ]
+    },
+    {
+      "id": "WP-AONE-MIG-002",
+      "title": "Inspect existing evolution mechanisms",
+      "status": "completed",
+      "evidence": [
+        "migrations/consolidated/pi-agent/verify_migration.py",
+        "migrations/consolidated/pi-agent/DESTINATION_EVOLUTION.json",
+        "migrations/consolidated/migration_evolution.py"
+      ]
+    },
+    {
+      "id": "WP-AONE-MIG-003",
+      "title": "Separate historical integrity from destination evolution",
+      "status": "completed",
+      "evidence": [
+        "migrations/consolidated/migration_evolution.py",
+        "migrations/consolidated/ide-workspace/verify_migration.py",
+        "migrations/consolidated/pi-agent/verify_migration.py"
+      ]
+    },
+    {
+      "id": "WP-AONE-MIG-004",
+      "title": "Destination evolution ledger",
+      "status": "completed",
+      "evidence": [
+        "migrations/consolidated/migration_evolution.py:verify_evolution_ledger"
+      ]
+    },
+    {
+      "id": "WP-AONE-MIG-005",
+      "title": "Mandatory regression qualification",
+      "status": "in_progress_pending_hosted_ci",
+      "evidence": [
+        "harness/tests/test_migration_evolution.py",
+        "harness/tests/test_ide_migration_verification.py",
+        "programme/verification/criteria/approvals/INF-616.approval.json"
+      ]
+    },
+    {
+      "id": "WP-AONE-DEP-001",
+      "title": "Recover the blocked dependency update",
+      "status": "pending",
+      "evidence": [],
+      "note": "Requalify a fresh dependency branch after migration evolution is merged; do not merge stale PR #2."
+    },
+    {
+      "id": "WP-AONE-IDE-001",
+      "title": "Shared IDE architecture",
+      "status": "proposed",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-FED-001",
+      "title": "Ecosystem federation",
+      "status": "proposed",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-FULLSTACK-001",
+      "title": "Complete the engineering environment",
+      "status": "proposed",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-UI-001",
+      "title": "Rich engineering interface",
+      "status": "proposed",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-REQ-001",
+      "title": "Programme completion",
+      "status": "proposed",
+      "evidence": []
+    }
+  ]
+}
