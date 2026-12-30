@@ -694,11 +694,11 @@
         "Qualify distributed execution idempotency, durable downstream deduplication and ambiguous side-effect reconciliation."
       ],
       "requirement_id": "INF-148",
-      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
+      "reviewed_source_revision": "10c955b0f1c94a48aaf979d05d6b10b195c15a647a60b2216322359a65cc2f9a",
       "source_files_sha256": {
         "harness/agent_runtime.py": "f520f04ad705e51cff9611db95b0d15c8b407bc8a4e5c4e5a8ee475ea7c2c2c7",
         "harness/local_json_state.py": "6d27e45b1a07ed76a7f228fdc855e5b319cc1b34c464cfb87ba181bd93ee4b5b",
-        "harness/programme_control.py": "33d2fbc1da3658a38365251f811436efecdd1c35d950864448ac7c1e9ac153fa",
+        "harness/programme_control.py": "fcea860b53300b71980d62d5e114163a0549c0abc3c31b8fb8e853a7692220e1",
         "harness/queue.py": "257054ace125955d2230bba7dbe2aacc41590fd45fa5079acd5f49cc20786ad5",
         "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",
         "harness/tests/test_programme_control.py": "6783a0a06ec8f488b4e591729fe2f16a7539d81b04cc11007037957b8e6d2603"
@@ -1092,9 +1092,9 @@
         "Qualify independently hosted heartbeat protocol, clock uncertainty, fencing, alerting and recovery across supported devices."
       ],
       "requirement_id": "INF-150",
-      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
+      "reviewed_source_revision": "10c955b0f1c94a48aaf979d05d6b10b195c15a647a60b2216322359a65cc2f9a",
       "source_files_sha256": {
-        "harness/programme_control.py": "33d2fbc1da3658a38365251f811436efecdd1c35d950864448ac7c1e9ac153fa",
+        "harness/programme_control.py": "fcea860b53300b71980d62d5e114163a0549c0abc3c31b8fb8e853a7692220e1",
         "harness/tests/test_programme_control.py": "6783a0a06ec8f488b4e591729fe2f16a7539d81b04cc11007037957b8e6d2603",
         "harness/tests/test_round23.py": "291ec3ed73cd25459eab35ae57625f76c34ad0ebeb4986a9775ee671e59431a9",
         "harness/workers.py": "ec73ea00e2b0c61f09d9658a4c8b1c860180cdbcf31acb797591de340e122214"
@@ -1487,11 +1487,14 @@
         "harness/queue.py:DurableQueue.reserve",
         "harness/queue.py:DurableQueue.ack",
         "harness/federation_orchestration.py:FederationOrchestrator",
-        "harness/programme_control.py:ProgrammeControlStore"
+        "harness/programme_control.py:ProgrammeControlStore",
+        "harness/programme_control.py:ProgrammeControlStore._read",
+        "harness/programme_control.py:_FileLock"
       ],
       "known_limitations": [
         "Cooperating local subprocess queue lease fencing and existing programme-control/federation task routes exercised with a local fake peer and verified evidence bindings.",
-        "No remote distributed broker, network partition tolerance, independent host execution or exactly-once external effects; local locking is not distributed consensus."
+        "No remote distributed broker, network partition tolerance, independent host execution or exactly-once external effects; local locking is not distributed consensus.",
+        "Local cooperating programme state rejects ambiguous or missing-after-journal input and native lock failure. No authenticated storage, both-file-loss detection, distributed filesystem guarantees or automatic verified restore."
       ],
       "next_action": "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria.",
       "outstanding_blockers": [
@@ -1499,13 +1502,14 @@
         "Qualify actual independent hosts, authenticated federated broker, partition and recovery evidence and approved independent criteria."
       ],
       "requirement_id": "INF-145",
-      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
+      "reviewed_source_revision": "10c955b0f1c94a48aaf979d05d6b10b195c15a647a60b2216322359a65cc2f9a",
       "source_files_sha256": {
         "harness/federation_orchestration.py": "d85944021357d036985e7b509ca535fcc68b2a51dd249a2cffd83946c986293e",
-        "harness/programme_control.py": "33d2fbc1da3658a38365251f811436efecdd1c35d950864448ac7c1e9ac153fa",
+        "harness/programme_control.py": "fcea860b53300b71980d62d5e114163a0549c0abc3c31b8fb8e853a7692220e1",
         "harness/queue.py": "257054ace125955d2230bba7dbe2aacc41590fd45fa5079acd5f49cc20786ad5",
         "harness/tests/test_durable_queue_message_boundary.py": "90821efe358a784d89ba37702d3258b3e5ed18789d5af3c673ec7d47b3e75bfa",
-        "harness/tests/test_federation_orchestration.py": "df2978182b49eb862c2eb39e97ea4524fd2ae765c8a44cfed9ffe5ff344e6275"
+        "harness/tests/test_federation_orchestration.py": "df2978182b49eb862c2eb39e97ea4524fd2ae765c8a44cfed9ffe5ff344e6275",
+        "harness/tests/test_programme_state_safety.py": "d065ef71838a72da771ccdf63f9d0a33b42c8246be8b5425076a244f1c28951d"
       },
       "test_evidence": [
         {
@@ -1531,6 +1535,34 @@
         {
           "path": "harness/tests/test_federation_orchestration.py",
           "test": "FederationOrchestrationTests.test_restart_recovery_preserves_completed_state_and_evidence"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_missing_initialized_state_cannot_reregister_or_issue_fresh_lease"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_duplicate_lease_map_must_not_hide_active_lease"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_nested_duplicate_and_nonfinite_state_refused"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_oversized_or_linked_state_refused_without_touching_original"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_write_size_limit_preserves_initialized_state"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_native_lock_failure_denies_lease_and_allows_recovery"
+        },
+        {
+          "path": "harness/tests/test_programme_state_safety.py",
+          "test": "ProgrammeStateSafetyTests.test_lock_open_failure_denies_mutation_without_leaking_thread_lock"
         }
       ]
     },
@@ -2321,9 +2353,9 @@
         "Qualify independently authenticated provenance and distributed dependency lifecycle under production authority."
       ],
       "requirement_id": "INF-090",
-      "reviewed_source_revision": "130c0f0143b70171055cecf1952b92c9bbcc30092baaf3f2a410afa68346a10a",
+      "reviewed_source_revision": "10c955b0f1c94a48aaf979d05d6b10b195c15a647a60b2216322359a65cc2f9a",
       "source_files_sha256": {
-        "harness/programme_control.py": "33d2fbc1da3658a38365251f811436efecdd1c35d950864448ac7c1e9ac153fa",
+        "harness/programme_control.py": "fcea860b53300b71980d62d5e114163a0549c0abc3c31b8fb8e853a7692220e1",
         "harness/programme_sync.py": "cda1214cc11b7e1f44a28059f206ebc1314a78051169578d782db99cb67d2857",
         "harness/tests/test_programme_authority_boundary.py": "81195ba72b160eec4bb1c66c254784f3d898ac6dcfdec8911611a47199315bd1"
       },

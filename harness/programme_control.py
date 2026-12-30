@@ -7,9 +7,10 @@ coordination system; callers may point it at a directory under the harness
 state root.
 
 Concurrency: within a process a re-entrant lock serialises access; across
-processes a POSIX advisory lock (fcntl) serialises mutations on the state file.
-On platforms without fcntl the lock degrades to thread-only and this limitation
-is recorded in ``capabilities()``. All writes are temp-file + os.replace with
+processes a POSIX advisory lock (fcntl) or Windows byte-range lock (msvcrt)
+serialises mutations on the state file. When neither backend exists, the lock
+is explicitly thread-only; failure of an available backend denies the mutation.
+Backend availability is recorded in ``capabilities()``. All writes are temp-file + os.replace with
 fsync. No external services or paid infrastructure are required.
 """
 from __future__ import annotations
@@ -19,6 +20,7 @@ import json
 import math
 import os
 import re
+import stat
 import tempfile
 import threading
 import time
@@ -51,6 +53,7 @@ JOURNAL_SCHEMA = "aetherius.programme-event/v1"
 STATUSES = ("queued", "leased", "in_progress", "blocked", "completed", "cancelled")
 PRIORITIES = ("P0", "P1", "P2", "P3", "P4")
 EVIDENCE_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
+MAX_CONTROL_STATE_BYTES = 64 * 1024 * 1024
 
 
 class ProgrammeControlError(ValueError):
@@ -93,25 +96,46 @@ class _FileLock:
         self._thread_lock = _path_thread_lock(path) if path else None
         self._thread_held = False
 
+    def _release_thread(self):
+        if self._thread_held and self._thread_lock is not None:
+            self._thread_lock.release()
+            self._thread_held = False
+
     def __enter__(self):
         if self._thread_lock is not None:
             self._thread_lock.acquire()
             self._thread_held = True
-        if self.path:
-            os.makedirs(os.path.dirname(os.path.abspath(self.path)), exist_ok=True)
-            self.fd = os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600)
-            try:
+        try:
+            if self.path and (fcntl is not None or msvcrt is not None):
+                os.makedirs(os.path.dirname(os.path.abspath(self.path)), exist_ok=True)
+                self.fd = os.open(self.path, os.O_CREAT | os.O_RDWR |
+                                  getattr(os, "O_NOFOLLOW", 0) |
+                                  getattr(os, "O_NONBLOCK", 0) |
+                                  getattr(os, "O_BINARY", 0), 0o600)
+                info = os.fstat(self.fd)
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                    raise OSError("invalid programme lock file")
                 if fcntl is not None:
                     fcntl.flock(self.fd, fcntl.LOCK_EX)
                 elif msvcrt is not None:
-                    if os.fstat(self.fd).st_size == 0:
+                    if info.st_size == 0:
                         os.write(self.fd, b"\0")
                     os.lseek(self.fd, 0, 0)
                     msvcrt.locking(self.fd, msvcrt.LK_LOCK, 1)
-            except OSError:
-                os.close(self.fd)
-                self.fd = None
-        return self
+            return self
+        except BaseException as exc:
+            # __exit__ will not be called after a failed __enter__.
+            # A platform with a native lock backend must never silently
+            # acquire an effect-capable lease without the actual lock.
+            try:
+                if self.fd is not None:
+                    os.close(self.fd)
+                    self.fd = None
+            finally:
+                self._release_thread()
+            if isinstance(exc, OSError):
+                raise ProgrammeControlError("programme process lock unavailable") from exc
+            raise
 
     def __exit__(self, *exc):
         try:
@@ -126,9 +150,7 @@ class _FileLock:
                     os.close(self.fd)
                     self.fd = None
         finally:
-            if self._thread_held and self._thread_lock is not None:
-                self._thread_lock.release()
-                self._thread_held = False
+            self._release_thread()
 
 
 def _atomic_write(path, payload):
@@ -168,7 +190,7 @@ class ProgrammeControlStore:
     # ----- capabilities and state -----
 
     def capabilities(self):
-        return {"schema": STATE_SCHEMA, "cross_process_lock": fcntl is not None,
+        return {"schema": STATE_SCHEMA, "cross_process_lock": fcntl is not None or msvcrt is not None,
                 "atomic_replace": True, "journal": True, "optimistic_revisions": True,
                 "leases": True, "heartbeats": True, "dependency_scheduling": True,
                 "critical_path_analysis": True, "classification": True}
@@ -179,7 +201,7 @@ class ProgrammeControlStore:
     def _validate_state(self, data):
         if not isinstance(data, dict) or data.get("schema") != STATE_SCHEMA:
             raise ProgrammeControlError("malformed programme control schema")
-        if not isinstance(data.get("revision"), int) or data["revision"] < 0:
+        if type(data.get("revision")) is not int or data["revision"] < 0:
             raise ProgrammeControlError("invalid state revision")
         if not isinstance(data.get("tasks"), dict) or not isinstance(data.get("leases"), dict):
             raise ProgrammeControlError("invalid task/lease store")
@@ -188,13 +210,57 @@ class ProgrammeControlStore:
         data.setdefault("blockers", {})
         return data
 
+    @staticmethod
+    def _state_pairs(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ProgrammeControlError("duplicate programme state key")
+            obj[key] = value
+        return obj
+
+    @staticmethod
+    def _state_number(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ProgrammeControlError("non-finite programme state number")
+        return number
+
     def _read(self):
-        if not os.path.exists(self.state_path):
+        if not os.path.lexists(self.state_path):
+            # A prior journal is evidence of an initialized store. Never
+            # silently erase its authority/history by bootstrapping anew.
+            if os.path.lexists(self.journal_path):
+                raise ProgrammeControlError("programme state missing with existing journal; verified restore required")
             return self._initial()
-        with open(self.state_path, encoding="utf-8") as f:
-            return self._validate_state(json.load(f))
+        try:
+            info = os.lstat(self.state_path)
+            if stat.S_ISLNK(info.st_mode):
+                raise ProgrammeControlError("linked programme state")
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > MAX_CONTROL_STATE_BYTES:
+                raise ProgrammeControlError("invalid programme state file")
+            fd = os.open(self.state_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) |
+                         getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
+            with os.fdopen(fd, "rb") as source:
+                info = os.fstat(source.fileno())
+                # A concurrent atomic replacement may unlink the opened
+                # old snapshot (nlink=0); its complete bytes remain valid.
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink > 1 or info.st_size > MAX_CONTROL_STATE_BYTES:
+                    raise ProgrammeControlError("invalid programme state file")
+                raw = source.read(MAX_CONTROL_STATE_BYTES + 1)
+                if len(raw) != info.st_size or len(raw) > MAX_CONTROL_STATE_BYTES:
+                    raise ProgrammeControlError("invalid programme state length")
+            # Decode once from the opened snapshot, rejecting ambiguous keys
+            # at every depth and non-finite numeric values, including overflow.
+            data = json.loads(raw.decode("utf-8"), object_pairs_hook=self._state_pairs,
+                              parse_float=self._state_number, parse_constant=self._state_number)
+            return self._validate_state(data)
+        except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+            raise ProgrammeControlError("unreadable programme state; verified restore required") from exc
 
     def _write(self, state):
+        if len(_canonical(state)) > MAX_CONTROL_STATE_BYTES:
+            raise ProgrammeControlError("programme state exceeds size limit")
         _atomic_write(self.state_path, state)
 
     def _append_journal(self, event, task_id, session, at, extra=None):
