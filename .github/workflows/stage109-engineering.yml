@@ -6,6 +6,8 @@ on:
       - tools/stage109_hive_node.py
       - tools/qualify_stage109_engineering.py
       - harness/federation_orchestration.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_authority_boundary.py
       - harness/capability_result_contracts.py
       - .github/workflows/stage109-engineering.yml
   push:
@@ -13,6 +15,8 @@ on:
       - tools/stage109_hive_node.py
       - tools/qualify_stage109_engineering.py
       - harness/federation_orchestration.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_authority_boundary.py
       - harness/capability_result_contracts.py
       - .github/workflows/stage109-engineering.yml
 permissions:

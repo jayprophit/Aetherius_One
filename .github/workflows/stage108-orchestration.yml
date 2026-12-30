@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - harness/federation_orchestration.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_authority_boundary.py
       - harness/tests/test_federation_orchestration.py
       - tools/qualify_stage108_orchestration.py
       - tools/stage108_hive_node.py
@@ -12,6 +14,8 @@ on:
   push:
     paths:
       - harness/federation_orchestration.py
+      - harness/programme_control.py
+      - harness/tests/test_programme_authority_boundary.py
       - harness/tests/test_federation_orchestration.py
       - tools/qualify_stage108_orchestration.py
       - tools/stage108_hive_node.py
