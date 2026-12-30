@@ -1,0 +1,153 @@
+{
+  "schema": "aetherius.aone-work-packages/v1",
+  "updated_at": "2026-12-30T13:50:00Z",
+  "reconciliation": "Proposed IDs checked against registry/WORK_PACKAGES.json (WPK-A..I), registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json (WP-AONE-MIG-001..005, WP-AONE-DEP-001, WP-AONE-IDE-001, WP-AONE-FED-001, WP-AONE-FULLSTACK-001, WP-AONE-UI-001, WP-AONE-REQ-001) and programme/TASKS.json; no collisions found. Newly introduced identifiers are provisional pending owner permanent confirmation.",
+  "proposed_findings": [
+    {
+      "id": "AONE-F001",
+      "concern": "Ledger authorisation is policy text rather than authenticated approval",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F002",
+      "concern": "Repository compromise could affect both implementation and ledger",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F003",
+      "concern": "Remote snapshot authenticity is unqualified",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-F004",
+      "concern": "Independent acceptance remains 0/620",
+      "status": "in_progress",
+      "work_package": "WP-AONE-VERIFY-001",
+      "remediation": "Ergynth Stage161/162 verification and keyless attestation pattern inspected; request-driven independent verifier workflow and request VR-INF-616-0001 created."
+    },
+    {
+      "id": "AONE-F005",
+      "concern": "Canonical IDE ownership is unresolved",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-IDE-001"
+    },
+    {
+      "id": "AONE-F006",
+      "concern": "Federation remains incomplete",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-FED-001"
+    },
+    {
+      "id": "AONE-F007",
+      "concern": "Requirements elaboration is progressing slowly",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-F008",
+      "concern": "Full-stack operational coverage is unqualified",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-FULLSTACK-001"
+    },
+    {
+      "id": "AONE-F009",
+      "concern": "Vite major-version upgrade remains outstanding",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-DEP-002"
+    },
+    {
+      "id": "AONE-F010",
+      "concern": "Historical and active acceptance decisions differ",
+      "status": "open_proposed",
+      "work_package": "WP-AONE-REQ-001"
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "WP-AONE-VERIFY-001",
+      "title": "Remove independent verification blocker",
+      "status": "verifier_interface_implemented_pending_workflow_dispatch_and_independent_result",
+      "priority": "P0",
+      "evidence": [
+        "tools/aone_independent_verify.py",
+        "harness/independent_verification.py",
+        ".github/workflows/aone-independent-verify.yml",
+        "programme/verification/requests/VR-INF-616-0001.json"
+      ]
+    },
+    {
+      "id": "WP-AONE-TRUST-001",
+      "title": "Strengthen migration authorisation and provenance",
+      "status": "proposed",
+      "priority": "P0",
+      "evidence": [
+        "ergynth attestation/keyless pattern inspected"
+      ]
+    },
+    {
+      "id": "WP-AONE-REQ-001",
+      "title": "Accelerate requirements mapping and elaboration",
+      "status": "in_progress",
+      "priority": "P0",
+      "evidence": [
+        "INF-616 Batch 6 criteria added; 48/620 criteria packets; 91/620 mapped"
+      ]
+    },
+    {
+      "id": "WP-AONE-IDE-001",
+      "title": "Establish canonical IDE ownership",
+      "status": "proposed",
+      "priority": "P0",
+      "evidence": [
+        "IDE-Workspace historical source and migration preserved; shared ownership inventory pending"
+      ]
+    },
+    {
+      "id": "WP-AONE-FED-001",
+      "title": "Functional ecosystem integration",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-FULLSTACK-001",
+      "title": "Complete full-stack engineering capabilities",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-UI-001",
+      "title": "Rich responsive engineering workspace",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-DEP-002",
+      "title": "Vite major-version compatibility qualification",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": [
+        "npm latest vite 8.4.6 noted; current qualified baseline vite ^6.4.6"
+      ]
+    },
+    {
+      "id": "WP-AONE-OPS-001",
+      "title": "Persistent runtime and recovery",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": []
+    },
+    {
+      "id": "WP-AONE-DEVICE-001",
+      "title": "Cross-platform and cross-device qualification",
+      "status": "proposed",
+      "priority": "P1",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "allowed_files": [
+    ".github/workflows/ide-dependency-qualification.yml",
+    "harness/tests/test_ide_migration_verification.py",
+    "ide/workspace/app/package-lock.json",
+    "ide/workspace/app/package.json",
+    "migrations/consolidated/ide-workspace/DESTINATION_EVOLUTION.json",
+    "migrations/consolidated/ide-workspace/verify_migration.py",
+    "migrations/consolidated/pi-agent/DESTINATION_EVOLUTION.json",
+    "registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json",
+    "registry/REQUIREMENT_CROSSWALK.json",
+    "registry/REQUIREMENT_EVIDENCE_OVERLAY.v1.json"
+  ],
+  "authorization": "standing-owner-authority:WP-AONE-VERIFY-001",
+  "base_commit": "ee603224f2d7affa6e83fe0c7f743930c88f58bdd4b4e4e109ca4d7c5e40b8a3",
+  "branch": "main",
+  "candidate_commit": "bb8b1a4e7507a9ac9bb98537fc8b16389cd8597db4beade12b354c8bbc758b1b",
+  "ci_run_id": 52760775149,
+  "controller_id": "aetherius-one-controller:WP-AONE-VERIFY-001",
+  "created_at": "2026-12-30T13:50:00Z",
+  "criteria_digest": "sha256:bba166dcca44f52c47ac50874d5c4be45005901e69f36a3a1ac8c7955460dc21",
+  "repository": "jayprophit/Aetherius_One",
+  "request_id": "VR-INF-616-0001",
+  "requirement_ids": [
+    "INF-616"
+  ],
+  "schema": "aetherius.independent-verification-request/v1",
+  "test_modules": [
+    "harness.tests.test_ide_migration_verification",
+    "harness.tests.test_migration_evolution",
+    "harness.tests.test_migration_verification"
+  ],
+  "tree_sha": "2340e325c159991cbe61a13d7f06e5e6d12e0146295af12f3ab231b590cbbcce",
+  "verification_mode": "merged_baseline",
+  "verifier_id": "github-actions:aone-independent-verify",
+  "verifier_workflow": "jayprophit/Aetherius_One/.github/workflows/aone-independent-verify.yml"
+}
