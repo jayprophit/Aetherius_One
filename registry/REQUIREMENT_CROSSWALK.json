@@ -9921,22 +9921,27 @@
         "migrations/consolidated/ide-workspace/verify_migration.py:main",
         "migrations/consolidated/ide-workspace/verify_migration.py:verify_snapshot",
         "migrations/consolidated/ide-workspace/verify_migration.py:_read_chunks",
-        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json"
+        "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json",
+        "migrations/consolidated/migration_evolution.py:verify_evolution_ledger",
+        "migrations/consolidated/migration_evolution.py:verify_evolution_ledger_with_observed",
+        "migrations/consolidated/migration_evolution.py:validate_legacy_pi_agent_entry",
+        "migrations/consolidated/migration_evolution.py:load_ledger",
+        "migrations/consolidated/migration_evolution.py:parse_ledger_bytes"
       ],
       "independent_verification": false,
       "integration_status": "self-tested",
       "known_limitations": [
-        "Automated verification of the pinned preserved Pi-Agent and chunked IDE-Workspace source manifests, exact archive inventory/bytes, integrated exact byte parity and (Pi-Agent only) structurally valid declared evolution; IDE visual references are explicitly preserved archive-only. Local cooperating repository only; does not establish remote snapshot authenticity, historical ledger completeness against compromised repository/verifier, semantic equivalence, canonical ownership migration, third-party licensing acceptance, source retirement or independent acceptance."
+        "Automated verification of the pinned preserved Pi-Agent and chunked IDE-Workspace source manifests, exact archive inventory/bytes, integrated shared three-layer verification: immutable archive/manifests, baseline parity and authorized destination evolution (legacy Pi-Agent v1 and shared v2); IDE visual references are explicitly preserved archive-only. Local cooperating repository only; does not establish remote snapshot authenticity, historical ledger completeness against compromised repository/verifier, semantic equivalence, canonical ownership migration, third-party licensing acceptance, source retirement or independent acceptance."
       ],
       "name": "Automated migration verification",
-      "next_action": "Independently reproduce both pinned source verification workflows and extend trusted inventory and semantic qualification to additional consolidation sources; preserve source repositories until retirement gates.",
+      "next_action": "Independently reproduce both pinned source verification workflows and the shared destination-evolution ledger; recover the qualified IDE dependency update and extend trusted inventory and semantic qualification to additional consolidation sources; preserve source repositories until retirement gates.",
       "outstanding_blockers": [
         "Approved full acceptance criteria and independent verification pending.",
         "Qualify remote provenance and independently reproduce migrations of other source repositories and runtime/semantic equivalence before any retirement."
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-616",
-      "reviewed_source_revision": "394a44b8936b998dfae42ae4398cfec511cd4a893c3ee9dd976252d125413595",
+      "reviewed_source_revision": "24f2e24ccf1f06af97c6f3e94f9507b7ce7408153a18edbb686947dd04bf988a",
       "test_evidence": [
         {
           "path": "harness/tests/test_migration_verification.py",
@@ -9989,6 +9994,42 @@
         {
           "path": "harness/tests/test_ide_migration_verification.py",
           "test": "IDEChunkInventoryTests.test_exact_chunk_order_and_inventory_and_unlisted_member_refused"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "PositiveEvolutionTests.test_authorized_dependency_modifications_verify"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "PositiveEvolutionTests.test_add_modify_remove_rename_and_move"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_unauthorized_or_incomplete_record_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_missing_evolution_record_for_modified_file_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_reordered_or_duplicate_rows_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_broken_parent_lineage_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_unregistered_extra_file_rejected_when_observed"
+        },
+        {
+          "path": "harness/tests/test_migration_evolution.py",
+          "test": "NegativeEvolutionTests.test_legacy_pi_agent_chain_validation_preserved"
+        },
+        {
+          "path": "harness/tests/test_ide_migration_verification.py",
+          "test": "IDEMigrationVerificationTests.test_authorized_destination_evolution_accepts_modified_file"
         }
       ]
     },
