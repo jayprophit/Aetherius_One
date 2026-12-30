@@ -9941,7 +9941,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-616",
-      "reviewed_source_revision": "6e8c2482a143cb955e978a65f9894efda6bb7e0cf32ff600da1eece7e38eabe9",
+      "reviewed_source_revision": "7eea5e5538b6a5e3ace4b4caa2b5d8dd2add733ffe092f6e06e57022e2a2830e",
       "test_evidence": [
         {
           "path": "harness/tests/test_migration_verification.py",

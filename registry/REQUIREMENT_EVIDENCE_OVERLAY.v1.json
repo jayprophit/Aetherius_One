@@ -2325,13 +2325,13 @@
         "Qualify remote provenance and independently reproduce migrations of other source repositories and runtime/semantic equivalence before any retirement."
       ],
       "requirement_id": "INF-616",
-      "reviewed_source_revision": "6e8c2482a143cb955e978a65f9894efda6bb7e0cf32ff600da1eece7e38eabe9",
+      "reviewed_source_revision": "7eea5e5538b6a5e3ace4b4caa2b5d8dd2add733ffe092f6e06e57022e2a2830e",
       "source_files_sha256": {
         "harness/tests/test_ide_migration_verification.py": "057046eb82fd35ebcc794db465d6d4099bd34a9c2c61ebf4d6855b8e9f4c6627",
         "harness/tests/test_migration_evolution.py": "7900bb5a1035c923515373646965385f4ad1a0c60b87e869bf94516cc70f5492",
         "harness/tests/test_migration_verification.py": "1333dc4162b02dcf3a5ca1491b727e45f4a6cc03be93c08333edace4ff60e1df",
         "migrations/consolidated/ide-workspace/SOURCE_MANIFEST.json": "c9aa1d19a2199c854acb30b621f130404586c7c66082487d270317d4b32a2494",
-        "migrations/consolidated/ide-workspace/verify_migration.py": "4701436f3e43a112f9e82dd5168b1f1cf969396ff5e0560e5f194615cad99aed",
+        "migrations/consolidated/ide-workspace/verify_migration.py": "b4637ba0de364d78167d0f16a976527340888f138d53045082d866b974fd4250",
         "migrations/consolidated/migration_evolution.py": "e8ebafa23b0b42aa3fa8e96091b892398ed1fdee9ac827ae2fbeef189e52e815",
         "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json": "0a6ab43d1d5b56a65cde402deda4e4072e7555407f5ec0b05eabb8929c5a7bb2",
         "migrations/consolidated/pi-agent/verify_migration.py": "c71caf6a16f35299b4b094216c2a921023d347c74e166ea27dfd87a8ff3842b1",
