@@ -27,8 +27,8 @@
     "jsdom": "^30.1.1",
     "puppeteer-core": "^25.10.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.3",
-    "vitest": "^5.0.1"
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22"

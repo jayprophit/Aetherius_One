@@ -1,0 +1,51 @@
+name: ide-dependency-qualification
+on:
+  pull_request:
+    paths:
+      - 'ide/workspace/app/package.json'
+      - 'ide/workspace/app/package-lock.json'
+      - 'migrations/consolidated/ide-workspace/DESTINATION_EVOLUTION.json'
+      - '.github/workflows/ide-dependency-qualification.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ide/workspace/app/package.json'
+      - 'ide/workspace/app/package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Report toolchain and direct dependency versions
+        working-directory: ide/workspace/app
+        run: |
+          node --version
+          npm --version
+          npm ls vite vitest source-map-js --depth=0 || true
+      - name: Install locked dependencies
+        working-directory: ide/workspace/app
+        run: npm ci
+      - name: Security audit (high and above)
+        working-directory: ide/workspace/app
+        run: npm audit --audit-level=high
+      - name: Complete IDE build
+        working-directory: ide/workspace/app
+        run: npm run build
+      - name: Unit and component tests
+        working-directory: ide/workspace/app
+        run: npm test -- --reporter=dot
+      - name: Migration and acceptance checks
+        run: |
+          python3 migrations/consolidated/ide-workspace/verify_migration.py .
+          python3 migrations/consolidated/pi-agent/verify_migration.py .
+          python3 tools/acceptance_review.py --check
