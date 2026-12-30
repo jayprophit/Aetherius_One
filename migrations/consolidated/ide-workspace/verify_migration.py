@@ -93,6 +93,9 @@ def verify_snapshot(root, *, expected_manifest_digest, archive_root):
                     return _read_regular(path, MAX_FILE)
                 except FileNotFoundError:
                     return None
+                except (OSError, ValueError):
+                    # Unsafe/unreadable entries are a mismatch, not a crash.
+                    return b""
 
             result = verify_evolution_ledger(
                 ledger, baseline_files=baseline_files,
