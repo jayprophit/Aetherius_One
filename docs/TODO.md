@@ -25,7 +25,7 @@ MVP is **reached at the foundation layer**: repo live with all specs/registries;
 | OpenCode Go + DeepSeek V4.1 Flash / V4 Pro ($10) | gateway live-verified (CAP-AGT-0007) | ✅ |
 | JEV (own free version) | `harness/decision.py` + 11 tests; note `second-brain/notes/JEV.md` (CAP-HRN-0004) | ✅ |
 | Laya | unverified placeholder note `second-brain/notes/LAYA.md`; identity unknown | 🔵 owner input needed |
-| Hive Mind REA Template (jayprophit/hive-mind-rea-template) | inspected read-only; reuse map in `second-brain/notes/HIVE-MIND-REA-TEMPLATE.md`; COMPONENT_MAP/RESOURCES updated (CAP-KNW-0004) | ✅ |
+| Hive Mind REA Template ([jayprophit/hive-mind](https://github.com/jayprophit/hive-mind)) | inspected read-only; reuse map in `second-brain/notes/HIVE-MIND-REA-TEMPLATE.md`; COMPONENT_MAP/RESOURCES updated (CAP-KNW-0004) | ✅ |
 
 ## 0b. Scope decision (owner, 19 Dec 2026)
 **Android deferred** until the Pi-Agent build is complete. The Android/Termux node, Orbot/onion routing on Android, and Android device tests are parked in §Device-dependent (later date), not blockers. Everything on iPad Pro + GitHub Actions (remote) continues.
@@ -55,7 +55,7 @@ MVP is **reached at the foundation layer**: repo live with all specs/registries;
 - ✅ Approval inbox MVP: harness/approvals.py owner-only approvals, single-use consume, audit trail, 3 tests (CAP-GOV-0001)
 - ⬜ `harness` → Android/Termux port: install git+python, clone, run 30 tests
 - ⬜ GitHub Actions: run harness tests + registry validation on push (validate workflow extended)
-- ⬜ Port hive-mind-rea-template knowledge.db builder (`scripts/build_index.py`) to index second-brain + docs; don't build another search engine
+- ⬜ Port hive-mind knowledge.db builder (`scripts/build_index.py`) to index second-brain + docs; don't build another search engine
 - ⬜ Skills/plugin minimal manifest loader (Agent Skills-compatible import → UCE spec) + tests
 - ⬜ Browser pagination contract module (cursor/checkpoint/dedupe) with tests
 
