@@ -1,0 +1,91 @@
+name: aone-verify-attestation
+
+on:
+  workflow_dispatch:
+    inputs:
+      attestation_request:
+        description: 'Trusted attestation request path under programme/verification/requests/'
+        required: true
+        default: 'programme/verification/requests/VR-INF-616-0001.attestation.json'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+  attestations: read
+
+jobs:
+  verify-attestation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Materialize trusted verifier source from workflow ref
+        run: |
+          set -eu
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o /tmp/repo.tar.gz
+          mkdir src && tar -xzf /tmp/repo.tar.gz --strip-components=1 -C src
+          rm -f /tmp/repo.tar.gz
+      - name: Resolve attestation request
+        id: request
+        env:
+          REQUEST_PATH: ${{ inputs.attestation_request }}
+        run: |
+          set -eu
+          case "$REQUEST_PATH" in
+            programme/verification/requests/VR-*.attestation.json) ;;
+            *) echo "invalid attestation request path"; exit 1 ;;
+          esac
+          test -f "src/$REQUEST_PATH"
+          python3 - "$REQUEST_PATH" <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sys
+          p = sys.argv[1]
+          d = json.load(open("src/"+p))
+          print("request_path="+p)
+          print("repository="+d["repository"])
+          print("run_id="+str(d["expected_run_id"]))
+          print("artifact_id="+str(d["attested_artifact_id"]))
+          PY
+      - name: Download attested verification artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.request.outputs.run_id }}
+          REPO: ${{ steps.request.outputs.repository }}
+        run: |
+          set -eu
+          mkdir -p artifact
+          gh run download "$RUN_ID" --repo "$REPO" --name aone-independent-verification-attested --dir artifact
+          test -f artifact/aone-independent-verification.json
+      - name: Cryptographically verify attestation with official GitHub CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ steps.request.outputs.repository }}
+        run: |
+          set -eu
+          gh attestation verify artifact/aone-independent-verification.json \
+            --repo "$REPO" \
+            --signer-workflow "$REPO/.github/workflows/aone-independent-verify.yml" \
+            --format json > gh-attestation-verify.json
+      - name: Validate trusted issuer, signer, revision, run, predicate and subject bindings
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          REQUEST_PATH: ${{ steps.request.outputs.request_path }}
+        run: |
+          set -eu
+          cd src
+          PYTHONPATH=. python3 tools/aone_verify_attestation.py \
+            --request "$REQUEST_PATH" \
+            --artifact-json ../artifact/aone-independent-verification.json \
+            --gh-verify ../gh-attestation-verify.json \
+            --out ../aone-attestation-verification.json
+      - name: Upload attestation verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aone-attestation-verification
+          path: |
+            aone-attestation-verification.json
+            gh-attestation-verify.json
+            artifact/aone-independent-verification.json
+          if-no-files-found: warn
