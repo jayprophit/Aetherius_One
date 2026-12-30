@@ -112,8 +112,13 @@ def _sha256(obj):
 
 
 def _load_json(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f, object_pairs_hook=PC.ProgrammeControlStore._state_pairs,
+                             parse_float=PC.ProgrammeControlStore._state_number,
+                             parse_constant=PC.ProgrammeControlStore._state_number)
+    except (PC.ProgrammeControlError, OSError, UnicodeError, ValueError, RecursionError) as exc:
+        raise SyncError("invalid programme registry JSON: " + str(exc)) from exc
 
 
 def analyse_tasks(tasks_doc):
@@ -384,6 +389,16 @@ def apply_sync(control_dir, tasks_path, blockers_path=None, receipt_path=None,
         "task_register_calls": 0,
         "error": None,
     }
+    health = store.journal_health()
+    receipt["before"]["journal_valid"] = health["ok"]
+    receipt["before"]["journal_health"] = health
+    if not health["ok"]:
+        receipt["error"] = "programme journal preflight failed: " + health["error"]
+        receipt["finished_at"] = time.time()
+        receipt["receipt_digest"] = _sha256(receipt)
+        if receipt_path:
+            _write_receipt(receipt_path, receipt)
+        return receipt
     if not plan["ok"]:
         receipt["error"] = "conflicts prevent synchronisation"
         if receipt_path:
@@ -433,14 +448,21 @@ def apply_sync(control_dir, tasks_path, blockers_path=None, receipt_path=None,
     status_counts = {}
     for t in after_list["tasks"]:
         status_counts[t["status"]] = status_counts.get(t["status"], 0) + 1
-    journal = store.journal()
+    health = store.journal_health()
+    if not health["ok"]:
+        # Earlier creates may already be durable. Preserve exact IDs in the
+        # receipt, but never report successful application on suspect history.
+        receipt["applied"] = False
+        error = "programme journal post-state check failed: " + health["error"]
+        receipt["error"] = (receipt["error"] + "; " + error) if receipt["error"] else error
     receipt["after"] = {
         "control_revision": after_list["revision"],
         "control_task_count": len(after_list["tasks"]),
         "status_counts": status_counts,
         "control_blocker_count": len(store.list_blockers()["blockers"]),
-        "journal_events": len(journal),
-        "journal_all_digests_valid": all(e.get("verified") for e in journal),
+        "journal_events": health["events"],
+        "journal_all_digests_valid": health["ok"],
+        "journal_health": health,
     }
     receipt["verified"] = {
         "registered_task_count": len(after_list["tasks"]),
@@ -451,7 +473,7 @@ def apply_sync(control_dir, tasks_path, blockers_path=None, receipt_path=None,
             (store.get_task(t["task_id"]).get("body", {}).get("completion", {}) or {}).get("evidence_digest")
             == (t.get("completion_evidence") or {}).get("evidence_digest")
             for t in tasks_doc["tasks"] if t.get("status") == "completed"),
-        "journal_valid": all(e.get("verified") for e in journal),
+        "journal_valid": health["ok"],
     }
     receipt["finished_at"] = time.time()
     receipt["receipt_digest"] = _sha256({k: v for k, v in receipt.items() if k != "receipt_digest"})

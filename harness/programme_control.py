@@ -54,6 +54,9 @@ STATUSES = ("queued", "leased", "in_progress", "blocked", "completed", "cancelle
 PRIORITIES = ("P0", "P1", "P2", "P3", "P4")
 EVIDENCE_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 MAX_CONTROL_STATE_BYTES = 64 * 1024 * 1024
+MAX_PROGRAMME_JOURNAL_BYTES = 128 * 1024 * 1024
+JOURNAL_EVENTS = {"task_registered", "lease_acquired", "heartbeat", "lease_released",
+                  "task_completed", "lease_expired_recovered", "blocker_registered", "blocker_updated"}
 
 
 class ProgrammeControlError(ValueError):
@@ -533,24 +536,101 @@ class ProgrammeControlStore:
                 candidate["updated_at"] = at
                 self._write(candidate)
                 for item in expired:
-                    self._append_journal("lease_expired_recovered", item["task_id"], session, at, item)
+                    self._append_journal("lease_expired_recovered", item["task_id"], session, at,
+                                         {**item, "revision": candidate["revision"]})
             return {"recovered": expired, "revision": candidate["revision"]}
 
-    def journal(self):
-        if not os.path.exists(self.journal_path):
+    def _read_journal(self):
+        if not os.path.lexists(self.journal_path):
             return []
-        events = []
-        with open(self.journal_path, encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                entry = json.loads(line)
-                claimed = entry.get("digest")
+        try:
+            info = os.lstat(self.journal_path)
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > MAX_PROGRAMME_JOURNAL_BYTES:
+                raise ProgrammeControlError("invalid programme journal file")
+            fd = os.open(self.journal_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) |
+                         getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
+            with os.fdopen(fd, "rb") as source:
+                opened = os.fstat(source.fileno())
+                if (not stat.S_ISREG(opened.st_mode) or opened.st_nlink != 1 or
+                        (opened.st_dev, opened.st_ino) != (info.st_dev, info.st_ino) or
+                        opened.st_size != info.st_size):
+                    raise ProgrammeControlError("programme journal changed during read")
+                raw = source.read(MAX_PROGRAMME_JOURNAL_BYTES + 1)
+                if len(raw) != info.st_size or len(raw) > MAX_PROGRAMME_JOURNAL_BYTES:
+                    raise ProgrammeControlError("invalid programme journal length")
+            if raw and not raw.endswith(b"\n"):
+                raise ProgrammeControlError("unterminated programme journal event")
+            events = []
+            for line in raw.splitlines():
+                entry = json.loads(line.decode("utf-8"), object_pairs_hook=self._state_pairs,
+                                   parse_float=self._state_number, parse_constant=self._state_number)
+                if (not isinstance(entry, dict) or set(entry) !=
+                        {"schema", "event", "task_id", "session", "at", "extra", "digest"} or
+                        entry["schema"] != JOURNAL_SCHEMA or entry["event"] not in JOURNAL_EVENTS or
+                        not isinstance(entry["task_id"], str) or not entry["task_id"] or
+                        not isinstance(entry["session"], str) or not entry["session"] or
+                        type(entry["at"]) not in (int, float) or not math.isfinite(entry["at"]) or
+                        not isinstance(entry["extra"], dict)):
+                    raise ProgrammeControlError("invalid programme journal event")
+                claimed = entry["digest"]
                 actual = _digest({k: v for k, v in entry.items() if k != "digest"})
-                entry["verified"] = claimed == actual
+                entry["verified"] = isinstance(claimed, str) and bool(EVIDENCE_DIGEST.fullmatch(claimed)) and claimed == actual
                 events.append(entry)
-        return events
+            return events
+        except ProgrammeControlError:
+            raise
+        except (OSError, UnicodeError, ValueError, RecursionError, OverflowError, TypeError) as exc:
+            raise ProgrammeControlError("unreadable programme journal; verified restore required") from exc
+
+    def journal(self):
+        """Read one coherent, unambiguous local event snapshot for diagnostics."""
+        with self._lock, _FileLock(self.state_path):
+            return self._read_journal()
+
+    def journal_health(self):
+        """Local structural/digest/revision check, not authenticated provenance.
+
+        A recovery call can emit several events for a single revision.
+        Legacy recovery rows lacked explicit revision; infer only contiguous
+        same-session/time distinct-task recovery groups. New rows carry it.
+        Journal and state are read under the same cooperating native lock.
+        """
+        with self._lock, _FileLock(self.state_path):
+            revision = self._read()["revision"]
+            events = None
+            try:
+                events = self._read_journal()
+                current = 0
+                recovery_group = None
+                recovered_ids = set()
+                for entry in events:
+                    if not entry["verified"]:
+                        raise ProgrammeControlError("programme journal digest mismatch")
+                    extra = entry["extra"]
+                    claimed = extra.get("revision")
+                    recovery = entry["event"] == "lease_expired_recovered"
+                    group = (entry["session"], entry["at"]) if recovery else None
+                    same_group = recovery and recovery_group == group
+                    if same_group:
+                        if entry["task_id"] in recovered_ids:
+                            raise ProgrammeControlError("duplicate programme recovery journal event")
+                        expected = current
+                    else:
+                        current += 1
+                        expected = current
+                        recovered_ids = set()
+                    if not (recovery and "revision" not in extra):
+                        if type(claimed) is not int or claimed != expected:
+                            raise ProgrammeControlError("programme journal revision discontinuity")
+                    recovery_group = group
+                    if recovery:
+                        recovered_ids.add(entry["task_id"])
+                if current != revision:
+                    raise ProgrammeControlError("programme journal/state revision mismatch; verified restore required")
+                return {"ok": True, "revision": revision, "events": len(events), "error": None}
+            except ProgrammeControlError as exc:
+                return {"ok": False, "revision": revision, "events": len(events) if events is not None else None,
+                        "error": str(exc)}
 
     def eligible_tasks(self, *, session=None, now=None, environment=None):
         """Dependency-aware ready queue: queued tasks whose dependencies are all completed."""
