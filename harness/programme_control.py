@@ -424,7 +424,11 @@ class ProgrammeControlStore:
             # must enforce dependencies before a caller can perform effects.
             self._require_dependencies(state, rec["body"])
             existing = state["leases"].get(task_id)
-            if existing is not None and existing["expires_at"] > at and existing["session"] != session:
+            # The session is a label, not a unique caller or proof of
+            # ownership. Re-acquiring any active lease (even under the
+            # same label) would replace the existing fence and authorize
+            # a second effect-capable caller.
+            if existing is not None and existing["expires_at"] > at:
                 raise LeaseConflict("task %s is leased by %s until %s" % (task_id, existing["session"], existing["expires_at"]))
             lease_id = "lease-" + hashlib.sha256(_canonical({"task": task_id, "session": session,
                                                               "at": at, "rev": state["revision"] + 1})).hexdigest()[:24]

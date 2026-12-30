@@ -612,7 +612,7 @@ class FederationOrchestrator:
                 held = current.get("lease") or {}
                 if (not expected_lease_id or held.get("lease_id") != expected_lease_id
                         or held.get("session") != self.session or held.get("expires_at", 0) <= at):
-                    return self._store_failure(request, "lease_conflict",
+                    return self._unleased_failure(request, "lease_conflict",
                                                "caller does not hold the expected active lease")
                 lease = {"lease": {"lease_id": expected_lease_id, "expires_at": held["expires_at"]}}
             elif expected_revision is not None:
@@ -623,7 +623,7 @@ class FederationOrchestrator:
                 lease = self.store.acquire_lease(task_id, session=self.session,
                                                  lease_seconds=lease_seconds, now=at)
         except RevisionConflict as exc:
-            return self._store_failure(request, "conflict", str(exc))
+            return self._unleased_failure(request, "conflict", str(exc))
         except ProgrammeControlError as exc:
             message = str(exc)
             if "unknown task" in message:
@@ -634,7 +634,7 @@ class FederationOrchestrator:
                 code = "lease_conflict"
             else:
                 code = "store_error"
-            return self._store_failure(request, code, message)
+            return self._unleased_failure(request, code, message)
         request["lease_id"] = lease["lease"]["lease_id"]
         request["lease_expires_at"] = lease["lease"]["expires_at"]
 
@@ -797,15 +797,12 @@ class FederationOrchestrator:
                 "programme_revision": completed["revision"],
                 "duplicate_suppressed": bool(response.get("duplicate_suppressed"))}
 
-    def _store_failure(self, request, code, detail):
-        request["state"] = "failed"
-        request["error"] = {"code": code, "detail": str(detail)[:500]}
-        request["updated_at"] = _now(self._clock())
-        requests = self._load_requests()
-        requests["requests"][request["idempotency_key"]] = request
-        self._save_requests(requests)
+    def _unleased_failure(self, request, code, detail):
+        # No acquired lease means no request mutation authority. A losing
+        # caller may share the session/idempotency key of a live dispatch;
+        # never overwrite its durable request or completed evidence.
         return {"ok": False, "task_id": request["task_id"], "status": "failed",
-                "classification": code, "error": copy.deepcopy(request["error"]),
+                "classification": code, "error": {"code": code, "detail": str(detail)[:500]},
                 "federation_task_id": request.get("federation_task_id")}
 
     def _fail_with_release(self, requests, request, code, detail, release=True):
