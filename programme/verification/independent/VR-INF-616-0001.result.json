@@ -1,0 +1,63 @@
+{
+ "base_commit": "ee603224f2d7affa6e83fe0c7f743930c88f58bdd4b4e4e109ca4d7c5e40b8a3",
+ "branch": "main",
+ "candidate_commit": "bb8b1a4e7507a9ac9bb98537fc8b16389cd8597db4beade12b354c8bbc758b1b",
+ "changed_files": [
+  ".github/workflows/ide-dependency-qualification.yml",
+  "harness/tests/test_ide_migration_verification.py",
+  "ide/workspace/app/package-lock.json",
+  "ide/workspace/app/package.json",
+  "migrations/consolidated/ide-workspace/DESTINATION_EVOLUTION.json",
+  "migrations/consolidated/ide-workspace/verify_migration.py",
+  "migrations/consolidated/pi-agent/DESTINATION_EVOLUTION.json",
+  "registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json",
+  "registry/REQUIREMENT_CROSSWALK.json",
+  "registry/REQUIREMENT_EVIDENCE_OVERLAY.v1.json"
+ ],
+ "checks": {
+  "all_ci_jobs_success": true,
+  "base_is_parent": true,
+  "branch_head_equals_commit": true,
+  "ci_run_success_for_commit": true,
+  "commit_tree_equals_expected": true,
+  "docker_tests_passed": true,
+  "main_relation_valid": true,
+  "only_allowed_files_changed": true,
+  "request_authorized": true,
+  "security_scan_clean": true
+ },
+ "ci_run_id": 52760775149,
+ "criteria_digest": "sha256:bba166dcca44f52c47ac50874d5c4be45005901e69f36a3a1ac8c7955460dc21",
+ "docker_tests": {
+  "exit_code": 0,
+  "log_excerpt": "ts.test_authorized_dependency_modifications_verify) ... ok\ntest_chained_modification_requires_parent_and_previous_digest (harness.tests.test_migration_evolution.PositiveEvolutionTests.test_chained_modification_requires_parent_and_previous_digest) ... ok\ntest_reproducible_reload_and_repeated_verification (harness.tests.test_migration_evolution.PositiveEvolutionTests.test_reproducible_reload_and_repeated_verification) ... ok\ntest_unmodified_baseline_verifies (harness.tests.test_migration_evolution.PositiveEvolutionTests.test_unmodified_baseline_verifies) ... ok\ntest_exact_archive_inventory_and_extra_duplicate_link_or_missing_refused (harness.tests.test_migration_verification.ArchiveInventoryTests.test_exact_archive_inventory_and_extra_duplicate_link_or_missing_refused) ... ok\ntest_coherently_substituted_manifest_archive_cannot_reanchor_cli (harness.tests.test_migration_verification.MigrationVerificationTests.test_coherently_substituted_manifest_archive_cannot_reanchor_cli) ... ok\ntest_duplicate_evolution_json_key_rejected (harness.tests.test_migration_verification.MigrationVerificationTests.test_duplicate_evolution_json_key_rejected) ... ok\ntest_malformed_snapshot_and_nested_history_refused (harness.tests.test_migration_verification.MigrationVerificationTests.test_malformed_snapshot_and_nested_history_refused) ... ok\ntest_real_pinned_source_and_destination_exact_parity (harness.tests.test_migration_verification.MigrationVerificationTests.test_real_pinned_source_and_destination_exact_parity) ... ok\ntest_symlinked_integrated_file_refused_even_if_exact_hash (harness.tests.test_migration_verification.MigrationVerificationTests.test_symlinked_integrated_file_refused_even_if_exact_hash) ... ok\ntest_untouched_manifest_with_modified_archive_refused (harness.tests.test_migration_verification.MigrationVerificationTests.test_untouched_manifest_with_modified_archive_refused) ... ok\n\n----------------------------------------------------------------------\nRan 31 tests in 3.839s\n\nOK\n",
+  "passed": true
+ },
+ "evidence_digest": "sha256:fb8dcfda85934a5dbfdf9384a42db6faef20b981e4fb078444588993af17400c",
+ "generated_at": "2026-12-30T18:10:36Z",
+ "outcome": "verified",
+ "repository": "jayprophit/Aetherius_One",
+ "request_id": "VR-INF-616-0001",
+ "schema": "aetherius.independent-verification-result/v1",
+ "security_scan": {
+  "hits": [],
+  "patterns": 7,
+  "scanned_bytes": {
+   ".github/workflows/ide-dependency-qualification.yml": 1970,
+   "harness/tests/test_ide_migration_verification.py": 9057,
+   "ide/workspace/app/package-lock.json": 110796,
+   "ide/workspace/app/package.json": 993,
+   "migrations/consolidated/ide-workspace/DESTINATION_EVOLUTION.json": 3259,
+   "migrations/consolidated/ide-workspace/verify_migration.py": 7308,
+   "migrations/consolidated/pi-agent/DESTINATION_EVOLUTION.json": 43555,
+   "registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json": 7151,
+   "registry/REQUIREMENT_CROSSWALK.json": 395775,
+   "registry/REQUIREMENT_EVIDENCE_OVERLAY.v1.json": 139409
+  }
+ },
+ "tree_sha": "2340e325c159991cbe61a13d7f06e5e6d12e0146295af12f3ab231b590cbbcce",
+ "verification_mode": "merged_baseline",
+ "verified": true,
+ "verifier_id": "github-actions:aone-independent-verify",
+ "verifier_workflow": "jayprophit/Aetherius_One/.github/workflows/aone-independent-verify.yml"
+}

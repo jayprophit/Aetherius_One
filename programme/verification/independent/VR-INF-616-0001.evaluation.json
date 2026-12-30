@@ -1,0 +1,89 @@
+{
+  "acceptance_status": "pending_separate_authorised_acceptance_decision",
+  "attestation_binding": {
+    "builder_id": "https://github.com/jayprophit/Aetherius_One/.github/workflows/aone-independent-verify.yml@refs/heads/main",
+    "cryptographic_signature_verification": "not performed locally on iPad with stdlib-only environment; GitHub attestation API record and Sigstore bundle retrieved; trusted issuer/signature verification remains AONE-F017",
+    "event_name": "workflow_dispatch",
+    "invocation_uri": "https://github.com/jayprophit/Aetherius_One/actions/runs/52794201906/attempts/1",
+    "predicate_type": "https://slsa.dev/provenance/v1",
+    "provider": "GitHub OIDC / Sigstore keyless",
+    "resolved_commit": "74b5cd4e93c0547882f83426b020ac6cb23507964a3be66e8184e113d470adb1",
+    "runner_environment": "github-hosted",
+    "subject_and_predicate_binding_checked": true,
+    "subject_name": "aone-independent-verification.json",
+    "subject_sha256": "sha256:0d4e962f0e3c837ae78d52d36afa8e15ad6fc4b5f2ccd41cb819155eaeae96f6",
+    "workflow_path": ".github/workflows/aone-independent-verify.yml",
+    "workflow_ref": "refs/heads/main",
+    "workflow_repository": "https://github.com/jayprophit/Aetherius_One"
+  },
+  "evaluation": {
+    "acceptance_granted": false,
+    "controller_acceptance_required": true,
+    "controller_identity": "aetherius-one-controller:WP-AONE-VERIFY-001",
+    "eligible_for_independent_acceptance": true,
+    "independent_reviewer_identity": "github-actions:aone-independent-verify",
+    "reasons": []
+  },
+  "note": "INF-616 is a verified candidate awaiting formal independent acceptance. The independently accepted count remains 0/620 until the separate acceptance authority records a decision. Ordinary CI success is not used as independent acceptance.",
+  "recorded_at": "2026-12-30T18:40:00Z",
+  "request_id": "VR-INF-616-0001",
+  "requirement_ids": [
+    "INF-616"
+  ],
+  "result_evidence": {
+    "attestation_job_id": 163469182501,
+    "attested_artifact_id": 18267056165,
+    "attested_artifact_zip_sha256": "sha256:2351fc8678b0eb81f4b63c1421d63c2d68d3034b6e5a741b78972bbffa4cd78c",
+    "evidence_digest": "sha256:fb8dcfda85934a5dbfdf9384a42db6faef20b981e4fb078444588993af17400c",
+    "github_attestation_id": 89047040,
+    "original_artifact_id": 18265651397,
+    "original_artifact_zip_sha256": "sha256:84d9dcd112487dc86e689436ef4d8b311717797f08f9c97b2ceca869cfc0a124",
+    "path": "programme/verification/independent/VR-INF-616-0001.result.json",
+    "rekor_log_index": "4654686300",
+    "subject_sha256": "sha256:0d4e962f0e3c837ae78d52d36afa8e15ad6fc4b5f2ccd41cb819155eaeae96f6",
+    "verification_job_id": 163414986991,
+    "workflow_run_id": 52794201906
+  },
+  "schema": "aetherius.independent-verification-evaluation/v1",
+  "verifier_result": {
+    "candidate_commit": "bb8b1a4e7507a9ac9bb98537fc8b16389cd8597db4beade12b354c8bbc758b1b",
+    "changed_files": [
+      ".github/workflows/ide-dependency-qualification.yml",
+      "harness/tests/test_ide_migration_verification.py",
+      "ide/workspace/app/package-lock.json",
+      "ide/workspace/app/package.json",
+      "migrations/consolidated/ide-workspace/DESTINATION_EVOLUTION.json",
+      "migrations/consolidated/ide-workspace/verify_migration.py",
+      "migrations/consolidated/pi-agent/DESTINATION_EVOLUTION.json",
+      "registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json",
+      "registry/REQUIREMENT_CROSSWALK.json",
+      "registry/REQUIREMENT_EVIDENCE_OVERLAY.v1.json"
+    ],
+    "checks": {
+      "all_ci_jobs_success": true,
+      "base_is_parent": true,
+      "branch_head_equals_commit": true,
+      "ci_run_success_for_commit": true,
+      "commit_tree_equals_expected": true,
+      "docker_tests_passed": true,
+      "main_relation_valid": true,
+      "only_allowed_files_changed": true,
+      "request_authorized": true,
+      "security_scan_clean": true
+    },
+    "docker_tests": {
+      "exit_code": 0,
+      "passed": true
+    },
+    "outcome": "verified",
+    "security_scan": {
+      "hits": 0,
+      "patterns": 7,
+      "scanned_files": 10
+    },
+    "tree_sha": "2340e325c159991cbe61a13d7f06e5e6d12e0146295af12f3ab231b590cbbcce",
+    "verified": true,
+    "verifier_id": "github-actions:aone-independent-verify",
+    "verifier_workflow": "jayprophit/Aetherius_One/.github/workflows/aone-independent-verify.yml"
+  }
+}
