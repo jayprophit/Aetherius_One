@@ -1,0 +1,21 @@
+{
+  "attested_artifact_id": 18267056165,
+  "attested_artifact_zip_sha256": "sha256:2351fc8678b0eb81f4b63c1421d63c2d68d3034b6e5a741b78972bbffa4cd78c",
+  "authorization": "standing-owner-authority:WP-AONE-TRUST-001",
+  "created_at": "2026-12-30T19:00:00Z",
+  "expected_commit": "74b5cd4e93c0547882f83426b020ac6cb23507964a3be66e8184e113d470adb1",
+  "expected_predicate_type": "https://slsa.dev/provenance/v1",
+  "expected_ref": "refs/heads/main",
+  "expected_run_id": 52794201906,
+  "expected_runner_environment": "github-hosted",
+  "expected_workflow": ".github/workflows/aone-independent-verify.yml",
+  "repository": "jayprophit/Aetherius_One",
+  "request_id": "VR-INF-616-0001",
+  "requirement_ids": [
+    "INF-616"
+  ],
+  "schema": "aetherius.attestation-verification-request/v1",
+  "subject_name": "aone-independent-verification.json",
+  "subject_sha256": "sha256:0d4e962f0e3c837ae78d52d36afa8e15ad6fc4b5f2ccd41cb819155eaeae96f6",
+  "trusted_issuer": "https://token.actions.githubusercontent.com"
+}
