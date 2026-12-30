@@ -2491,6 +2491,262 @@
           "test": "ProgrammeAuthorityBoundaryTests.test_completion_rechecks_dependency_receipt_after_lease"
         }
       ]
+    },
+    {
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "baseline_row_sha256": "e0218ab9635be2b52275b7abab3612b300f9a926ad8433b428dfe9d4075166b1",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/identity.py:verify_signature",
+        "harness/identity.py:IdentityStore",
+        "harness/acceptance_authority.py:AcceptanceAuthority"
+      ],
+      "known_limitations": [
+        "Local P-256 challenge-response agent identity verification and acceptance binding are tested; production reviewer enrolment, organisational independence and shared ecosystem identity federation remain outstanding."
+      ],
+      "next_action": "Enrol genuinely independent reviewer identity, qualify operational key lifecycle/rotation/revocation and coordinate with shared ecosystem identity authorities.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
+      "requirement_id": "INF-354",
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "source_files_sha256": {
+        "harness/acceptance_authority.py": "1e932fcb030ec5b321b7df4ee55b27e842877fbc998d8d600fe68c71927221dc",
+        "harness/identity.py": "21c3ecaf5cc1748b52802f7c89e00e22bf4454998e9fbf346d6ef838cc82b703",
+        "harness/tests/test_acceptance_authority.py": "ae4bd500b5e05b5933bbae84aabc80fc41fbfb7d0a9bd852047ffb16a6b54d14",
+        "harness/tests/test_round14.py": "2cf03bec3778875b7d0dd3259a9d66766c513f06fbb1bf129257d49c71fc73ac"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_real_secure_enclave_receipt_vector_verifies_and_tamper_fails"
+        },
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_enrollment_requires_owner_key_and_challenge_is_one_use_bound"
+        },
+        {
+          "path": "harness/tests/test_acceptance_authority.py",
+          "test": "AcceptanceAuthorityTests.test_unsigned_text_and_wrong_signer_rejected"
+        }
+      ]
+    },
+    {
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "baseline_row_sha256": "dc06445c060095191c1fef326849aa29a6da58108bf59f02017e1fecbc7850fc",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/identity.py:IdentityStore",
+        "harness/identity.py:verify_signature",
+        "harness/identity.py:action_digest"
+      ],
+      "known_limitations": [
+        "Cryptographic owner/reviewer identity, one-use action-bound challenges and recovery paths are local stdlib-qualified; external identity federation, operational key management and post-quantum migration are not implemented."
+      ],
+      "next_action": "Qualify production identity lifecycle, revocation/key rotation and post-quantum compatibility.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
+      "requirement_id": "INF-385",
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "source_files_sha256": {
+        "harness/identity.py": "21c3ecaf5cc1748b52802f7c89e00e22bf4454998e9fbf346d6ef838cc82b703",
+        "harness/tests/test_round14.py": "2cf03bec3778875b7d0dd3259a9d66766c513f06fbb1bf129257d49c71fc73ac"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_enrollment_requires_owner_key_and_challenge_is_one_use_bound"
+        },
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_iface_secure_enclave_receipt_authorises_budget_recovery"
+        }
+      ]
+    },
+    {
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "baseline_row_sha256": "0da418e1c85047efe19ca2065a350165ea67e1bd6f935e0e08b4977728392ec6",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/attestation_policy.py:verify_attestation_policy",
+        "harness/attestation_policy.py:validate_result",
+        "tools/aone_verify_attestation.py:main"
+      ],
+      "known_limitations": [
+        "Hosted official GitHub/Sigstore attestation verification and policy bindings are qualified for the INF-616 bounded case and synthetic negative controls; broader verifier/issuer policies and revocation remain outstanding."
+      ],
+      "next_action": "Extend hosted attestation policy to additional candidates and qualify issuer/revocation policy operationally.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
+      "requirement_id": "INF-257",
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "source_files_sha256": {
+        "harness/attestation_policy.py": "7c0448388453c179c47e822e5effa00a2882e1a5699209a1b0f3a827c6195880",
+        "harness/tests/test_attestation_policy.py": "db787b3d79f0d8710e20d3ff98e19d2b84701da6c157f90d2b26a966fd318b1f",
+        "tools/aone_verify_attestation.py": "fe21a19485f76a2dfd127ebcab3d3655bba69df20b8357ff806b061043c1d725"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_attestation_policy.py",
+          "test": "AttestationPolicyTests.test_positive_verified_policy"
+        },
+        {
+          "path": "harness/tests/test_attestation_policy.py",
+          "test": "AttestationPolicyTests.test_negative_binding_controls"
+        },
+        {
+          "path": "harness/tests/test_attestation_policy.py",
+          "test": "AttestationPolicyTests.test_tampered_predicate_subject_commit_or_workflow_rejected"
+        }
+      ]
+    },
+    {
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "baseline_row_sha256": "7faafde42a80ce23b4f8d6891ce8b384622a8fcf6da7cd91378167751d477bdb",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/publication_policy.py:validate_publication",
+        "harness/publication_policy.py:PublicationAuthority",
+        "harness/publication_integrity.py:verify_local_manifest",
+        "harness/publication_integrity.py:verify_git_commit"
+      ],
+      "known_limitations": [
+        "Local publication authority and manifest/git integrity verification are tested; external publisher identity attestation and cross-ecosystem registry verification remain outstanding."
+      ],
+      "next_action": "Bind publisher verification to hosted identity/attestation and shared ecosystem publication receipts.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
+      "requirement_id": "INF-094",
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "source_files_sha256": {
+        "harness/publication_integrity.py": "31022d1325a172c8d0568e5e3dac0e9e3ea0912d56e11f8df47ec2ff9d3db148",
+        "harness/publication_policy.py": "afa6929c8d2260bab31be4cf68b291bc0ff72459cbdc5c987194365c79b157ec",
+        "harness/tests/test_platform_and_publication_integrity.py": "09a2ebbc0760334e182c96665be5045bd1767017b715bbff59e135c09ed6a678",
+        "harness/tests/test_publication_authority.py": "d3b8058be03d83cec6dc95be1086d132bdab6cfe1c37996375089fa11b7ba57f"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_publication_authority.py",
+          "test": "TestPublicationAuthority.test_clean_package_authorised_only_with_authentic_head_and_evidence"
+        },
+        {
+          "path": "harness/tests/test_publication_authority.py",
+          "test": "TestPublicationAuthority.test_stale_head_changed_manifest_changed_content_rejected"
+        },
+        {
+          "path": "harness/tests/test_platform_and_publication_integrity.py",
+          "test": "TestPublicationIntegrity.test_complete_manifest_passes_and_empty_manifest_rejected"
+        }
+      ]
+    },
+    {
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "baseline_row_sha256": "984cbd4386f2170d7b1f08c91b7dc6aeb2c4907ff78cb92fdf3c2c3ba0631cf2",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "tools/secret_scan.py:scan_text",
+        "tools/secret_scan.py:scan_root"
+      ],
+      "known_limitations": [
+        "Pattern-based local secret/credential exposure scanning is tested; entropy detection, broad credential classes, history scanning and external secret-scanning services remain unqualified."
+      ],
+      "next_action": "Extend credential exposure detection coverage and integrate with CI/pre-commit and security operations.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
+      "requirement_id": "INF-389",
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "source_files_sha256": {
+        "harness/tests/test_secret_scan.py": "e9eb1a851827ecbde1c3c4cdfc41ac6972ccc936349b6d72ccabd9be395a14ac",
+        "tools/secret_scan.py": "10dba006bbfff20f35b632cd5febfa1e40fc62a15508f651be7ec7ffe57d12d6"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_secret_scan.py",
+          "test": "TestSecretScannerBoundaries.test_ordinary_identifier_with_sk_substring_is_not_flagged"
+        },
+        {
+          "path": "harness/tests/test_secret_scan.py",
+          "test": "TestSecretScannerBoundaries.test_token_shaped_value_is_flagged"
+        },
+        {
+          "path": "harness/tests/test_secret_scan.py",
+          "test": "TestSecretScannerBoundaries.test_private_key_marker_is_flagged"
+        }
+      ]
+    },
+    {
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "baseline_row_sha256": "9170a7bc7088a8b170775acebf7527b9701ad6189505675fa9474ec766035136",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/mcp_client.py:MCPHttpClient",
+        "harness/mcp_client.py:MCPClientError"
+      ],
+      "known_limitations": [
+        "MCP HTTP endpoint policy, redaction and mock transport boundaries are tested; live external MCP servers, A2A security and broader supply-chain assessment remain outstanding."
+      ],
+      "next_action": "Qualify live MCP/A2A security policy and tool permission boundaries against real external servers.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
+      "requirement_id": "INF-358",
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "source_files_sha256": {
+        "harness/mcp_client.py": "b82ed852f65e6b22cbbb14802b7dbcb4aa95e80ec7605b0f52986ae80f484c47",
+        "harness/tests/test_mcp_client_web.py": "98b8700e29e1c6d27d7984402331062ecf35ac90a98d1bc2127635ebefebabb9"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_mcp_client_web.py",
+          "test": "TestMCPClient.test_endpoint_policy_and_mock_transport"
+        }
+      ]
+    },
+    {
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "baseline_row_sha256": "212bfdb4b70bfeb45c3486889edd3aa26081b854868284f4399e1a7ef608e4db",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "harness/app_security.py:authorize",
+        "harness/app_security.py:SessionStore",
+        "harness/app_security.py:LoginRateLimiter",
+        "harness/app_security.py:redact"
+      ],
+      "known_limitations": [
+        "Local app security controls (password hashing, session expiry/revocation, RBAC/ownership, rate limiting, redaction) are tested; production identity provider, MFA and independent security assessment remain outstanding."
+      ],
+      "next_action": "Qualify security controls with external identity provider/MFA and independent security review.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
+      "requirement_id": "INF-395",
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "source_files_sha256": {
+        "harness/app_security.py": "2f31da43782c1cbc4fbfe76e078e5fbe5846878e317feb361199ac63922f993f",
+        "harness/tests/test_app_security.py": "a86ad849f8e71038ba56312a03039938b2f8730d341a5f79b6e18bf1ec4c701a"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_app_security.py",
+          "test": "AppSecurityTests.test_password_hash_and_verify"
+        },
+        {
+          "path": "harness/tests/test_app_security.py",
+          "test": "AppSecurityTests.test_session_expiry_revocation_and_logout"
+        },
+        {
+          "path": "harness/tests/test_app_security.py",
+          "test": "AppSecurityTests.test_deny_by_default_rbac_and_ownership"
+        },
+        {
+          "path": "harness/tests/test_app_security.py",
+          "test": "AppSecurityTests.test_rate_limit_and_redaction"
+        }
+      ]
     }
   ],
   "schema": "aetherius.requirement-evidence-overlay/v1"

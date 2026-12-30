@@ -1,10 +1,10 @@
 {
   "counts": {
     "capability_records": 64,
-    "evidence_mapped": 91,
+    "evidence_mapped": 98,
     "patent_research_candidates": 90,
     "requirements": 620,
-    "unmapped_or_unverified": 529
+    "unmapped_or_unverified": 522
   },
   "evidence_note": "Partial evidence mapping only. Original recovered snapshot preserved; overlay does not confer independent acceptance or operational status.",
   "mapping_round": "Recovered baseline plus explicit evidence overlay (partial; unmapped preserved)",
@@ -2054,15 +2054,43 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/publication_policy.py:validate_publication",
+        "harness/publication_policy.py:PublicationAuthority",
+        "harness/publication_integrity.py:verify_local_manifest",
+        "harness/publication_integrity.py:verify_git_commit"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local publication authority and manifest/git integrity verification are tested; external publisher identity attestation and cross-ecosystem registry verification remain outstanding."
+      ],
       "name": "Publisher verification",
+      "next_action": "Bind publisher verification to hosted identity/attestation and shared ecosystem publication receipts.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-094",
-      "test_evidence": []
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_publication_authority.py",
+          "test": "TestPublicationAuthority.test_clean_package_authorised_only_with_authentic_head_and_evidence"
+        },
+        {
+          "path": "harness/tests/test_publication_authority.py",
+          "test": "TestPublicationAuthority.test_stale_head_changed_manifest_changed_content_rejected"
+        },
+        {
+          "path": "harness/tests/test_platform_and_publication_integrity.py",
+          "test": "TestPublicationIntegrity.test_complete_manifest_passes_and_empty_manifest_rejected"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -5613,15 +5641,42 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/attestation_policy.py:verify_attestation_policy",
+        "harness/attestation_policy.py:validate_result",
+        "tools/aone_verify_attestation.py:main"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Hosted official GitHub/Sigstore attestation verification and policy bindings are qualified for the INF-616 bounded case and synthetic negative controls; broader verifier/issuer policies and revocation remain outstanding."
+      ],
       "name": "Remote attestation",
+      "next_action": "Extend hosted attestation policy to additional candidates and qualify issuer/revocation policy operationally.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-257",
-      "test_evidence": []
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_attestation_policy.py",
+          "test": "AttestationPolicyTests.test_positive_verified_policy"
+        },
+        {
+          "path": "harness/tests/test_attestation_policy.py",
+          "test": "AttestationPolicyTests.test_negative_binding_controls"
+        },
+        {
+          "path": "harness/tests/test_attestation_policy.py",
+          "test": "AttestationPolicyTests.test_tampered_predicate_subject_commit_or_workflow_rejected"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -6791,15 +6846,42 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/identity.py:verify_signature",
+        "harness/identity.py:IdentityStore",
+        "harness/acceptance_authority.py:AcceptanceAuthority"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local P-256 challenge-response agent identity verification and acceptance binding are tested; production reviewer enrolment, organisational independence and shared ecosystem identity federation remain outstanding."
+      ],
       "name": "Agent identity verification",
+      "next_action": "Enrol genuinely independent reviewer identity, qualify operational key lifecycle/rotation/revocation and coordinate with shared ecosystem identity authorities.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-354",
-      "test_evidence": []
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_real_secure_enclave_receipt_vector_verifies_and_tamper_fails"
+        },
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_enrollment_requires_owner_key_and_challenge_is_one_use_bound"
+        },
+        {
+          "path": "harness/tests/test_acceptance_authority.py",
+          "test": "AcceptanceAuthorityTests.test_unsigned_text_and_wrong_signer_rejected"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -6880,15 +6962,33 @@
       ]
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/mcp_client.py:MCPHttpClient",
+        "harness/mcp_client.py:MCPClientError"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "MCP HTTP endpoint policy, redaction and mock transport boundaries are tested; live external MCP servers, A2A security and broader supply-chain assessment remain outstanding."
+      ],
       "name": "MCP security assessment",
+      "next_action": "Qualify live MCP/A2A security policy and tool permission boundaries against real external servers.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-358",
-      "test_evidence": []
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_mcp_client_web.py",
+          "test": "TestMCPClient.test_endpoint_policy_and_mock_transport"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -7237,15 +7337,38 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/identity.py:IdentityStore",
+        "harness/identity.py:verify_signature",
+        "harness/identity.py:action_digest"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Cryptographic owner/reviewer identity, one-use action-bound challenges and recovery paths are local stdlib-qualified; external identity federation, operational key management and post-quantum migration are not implemented."
+      ],
       "name": "Cryptographic identity management",
+      "next_action": "Qualify production identity lifecycle, revocation/key rotation and post-quantum compatibility.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-385",
-      "test_evidence": []
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_enrollment_requires_owner_key_and_challenge_is_one_use_bound"
+        },
+        {
+          "path": "harness/tests/test_round14.py",
+          "test": "TestRound14.test_iface_secure_enclave_receipt_authorises_budget_recovery"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -7281,15 +7404,41 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "tools/secret_scan.py:scan_text",
+        "tools/secret_scan.py:scan_root"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Pattern-based local secret/credential exposure scanning is tested; entropy detection, broad credential classes, history scanning and external secret-scanning services remain unqualified."
+      ],
       "name": "Credential exposure detection",
+      "next_action": "Extend credential exposure detection coverage and integrate with CI/pre-commit and security operations.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-389",
-      "test_evidence": []
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_secret_scan.py",
+          "test": "TestSecretScannerBoundaries.test_ordinary_identifier_with_sk_substring_is_not_flagged"
+        },
+        {
+          "path": "harness/tests/test_secret_scan.py",
+          "test": "TestSecretScannerBoundaries.test_token_shaped_value_is_flagged"
+        },
+        {
+          "path": "harness/tests/test_secret_scan.py",
+          "test": "TestSecretScannerBoundaries.test_private_key_marker_is_flagged"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",
@@ -7364,15 +7513,47 @@
       "test_evidence": []
     },
     {
-      "blocker": "No evidence-bound mapping recorded",
+      "attribution": "Pi-assisted bounded mapping batch WP-AONE-REQ-001; existing local implementation and cited tests; not independent acceptance.",
+      "blocker": "Independent verification and owner-delegated full acceptance criteria/acceptance pending.",
       "capability_refs": [],
-      "implementation_evidence": [],
+      "evidence_status": "partial",
+      "implementation_evidence": [
+        "harness/app_security.py:authorize",
+        "harness/app_security.py:SessionStore",
+        "harness/app_security.py:LoginRateLimiter",
+        "harness/app_security.py:redact"
+      ],
       "independent_verification": false,
-      "integration_status": "unmapped",
+      "integration_status": "self-tested",
+      "known_limitations": [
+        "Local app security controls (password hashing, session expiry/revocation, RBAC/ownership, rate limiting, redaction) are tested; production identity provider, MFA and independent security assessment remain outstanding."
+      ],
       "name": "Security control verification",
+      "next_action": "Qualify security controls with external identity provider/MFA and independent security review.",
+      "outstanding_blockers": [
+        "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
+      ],
       "registry_status": "proposed",
       "requirement_id": "INF-395",
-      "test_evidence": []
+      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_app_security.py",
+          "test": "AppSecurityTests.test_password_hash_and_verify"
+        },
+        {
+          "path": "harness/tests/test_app_security.py",
+          "test": "AppSecurityTests.test_session_expiry_revocation_and_logout"
+        },
+        {
+          "path": "harness/tests/test_app_security.py",
+          "test": "AppSecurityTests.test_deny_by_default_rbac_and_ownership"
+        },
+        {
+          "path": "harness/tests/test_app_security.py",
+          "test": "AppSecurityTests.test_rate_limit_and_redaction"
+        }
+      ]
     },
     {
       "blocker": "No evidence-bound mapping recorded",

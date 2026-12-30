@@ -1,0 +1,103 @@
+{
+  "after": {
+    "acceptance_criteria_packets": 48,
+    "evidence_mapped": 98,
+    "independently_accepted": 0,
+    "unmapped": 522
+  },
+  "batch_id": "WP-AONE-REQ-001-BATCH-01",
+  "before": {
+    "acceptance_criteria_packets": 48,
+    "evidence_mapped": 91,
+    "independently_accepted": 0,
+    "unmapped": 529
+  },
+  "note": "Evidence-mapped partial only; no acceptance criteria packets added for these IDs and no independent acceptance claimed. Crosswalk rebuilt deterministically from immutable recovered baseline plus overlay.",
+  "recorded_at": "2026-12-30T20:40:00Z",
+  "requirements": [
+    {
+      "evidence": [
+        "harness/identity.py",
+        "harness/acceptance_authority.py"
+      ],
+      "id": "INF-354",
+      "name": "Agent identity verification",
+      "state": "evidence_mapped_partial",
+      "tests": [
+        "harness/tests/test_round14.py",
+        "harness/tests/test_acceptance_authority.py"
+      ]
+    },
+    {
+      "evidence": [
+        "harness/identity.py"
+      ],
+      "id": "INF-385",
+      "name": "Cryptographic identity management",
+      "state": "evidence_mapped_partial",
+      "tests": [
+        "harness/tests/test_round14.py"
+      ]
+    },
+    {
+      "evidence": [
+        "harness/attestation_policy.py",
+        "tools/aone_verify_attestation.py"
+      ],
+      "id": "INF-257",
+      "name": "Remote attestation",
+      "state": "evidence_mapped_partial",
+      "tests": [
+        "harness/tests/test_attestation_policy.py"
+      ]
+    },
+    {
+      "evidence": [
+        "harness/publication_policy.py",
+        "harness/publication_integrity.py"
+      ],
+      "id": "INF-094",
+      "name": "Publisher verification",
+      "state": "evidence_mapped_partial",
+      "tests": [
+        "harness/tests/test_publication_authority.py",
+        "harness/tests/test_platform_and_publication_integrity.py"
+      ]
+    },
+    {
+      "evidence": [
+        "tools/secret_scan.py"
+      ],
+      "id": "INF-389",
+      "name": "Credential exposure detection",
+      "state": "evidence_mapped_partial",
+      "tests": [
+        "harness/tests/test_secret_scan.py"
+      ]
+    },
+    {
+      "evidence": [
+        "harness/mcp_client.py"
+      ],
+      "id": "INF-358",
+      "name": "MCP security assessment",
+      "state": "evidence_mapped_partial",
+      "tests": [
+        "harness/tests/test_mcp_client_web.py"
+      ]
+    },
+    {
+      "evidence": [
+        "harness/app_security.py"
+      ],
+      "id": "INF-395",
+      "name": "Security control verification",
+      "state": "evidence_mapped_partial",
+      "tests": [
+        "harness/tests/test_app_security.py"
+      ]
+    }
+  ],
+  "schema": "aetherius.requirement-mapping-batch/v1",
+  "source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717"
+}
