@@ -1,0 +1,75 @@
+name: aone-independent-verify
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: 'Authorized verification request ID (programme/verification/requests/<id>.json)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+  attestations: write
+
+jobs:
+  independent-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Materialize trusted verifier source from workflow ref
+        run: |
+          set -eu
+          curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" -o /tmp/repo.tar.gz
+          mkdir src && tar -xzf /tmp/repo.tar.gz --strip-components=1 -C src
+          rm -f /tmp/repo.tar.gz
+      - name: Validate authorized request exists in trusted source
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: |
+          set -eu
+          case "$REQUEST_ID" in
+            VR-*) ;;
+            *) echo "invalid request id"; exit 1 ;;
+          esac
+          test -f "src/programme/verification/requests/$REQUEST_ID.json"
+          cat "src/programme/verification/requests/$REQUEST_ID.json"
+      - name: Independently verify exact commit, tree, files, CI, isolated tests and security
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: |
+          set -eu
+          cd src
+          PYTHONPATH=. python3 tools/aone_independent_verify.py \
+            --request "programme/verification/requests/$REQUEST_ID.json" \
+            --out ../aone-independent-verification.json
+      - name: Upload independent verification result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aone-independent-verification-result
+          path: aone-independent-verification.json
+          if-no-files-found: error
+
+  keyless-attestation:
+    needs: independent-verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download independent verification result
+        uses: actions/download-artifact@v4
+        with:
+          name: aone-independent-verification-result
+      - name: Issue GitHub OIDC Sigstore attestation for verification result
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: aone-independent-verification.json
+      - name: Upload attested verification result
+        uses: actions/upload-artifact@v4
+        with:
+          name: aone-independent-verification-attested
+          path: aone-independent-verification.json
