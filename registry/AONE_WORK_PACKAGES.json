@@ -1,6 +1,6 @@
 {
   "schema": "aetherius.aone-work-packages/v1",
-  "updated_at": "2026-12-30T14:20:00Z",
+  "updated_at": "2026-12-30T18:40:00Z",
   "reconciliation": "Proposed IDs checked against registry/WORK_PACKAGES.json (WPK-A..I), registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json (WP-AONE-MIG-001..005, WP-AONE-DEP-001, WP-AONE-IDE-001, WP-AONE-FED-001, WP-AONE-FULLSTACK-001, WP-AONE-UI-001, WP-AONE-REQ-001) and programme/TASKS.json; no collisions found. Newly introduced identifiers are provisional pending owner permanent confirmation.",
   "proposed_findings": [
     {
@@ -24,9 +24,9 @@
     {
       "id": "AONE-F004",
       "concern": "Independent acceptance remains 0/620",
-      "status": "in_progress",
+      "status": "verified_candidate_pending_formal_acceptance",
       "work_package": "WP-AONE-VERIFY-001",
-      "remediation": "Ergynth Stage161/162 verification and keyless attestation pattern inspected; request-driven independent verifier workflow and request VR-INF-616-0001 created."
+      "remediation": "Independent verification workflow run 52794201906 succeeded with 10/10 checks, 31/31 Docker tests, zero scan hits and keyless attestation; result evaluated eligible=true acceptance_granted=false; formal acceptance authority has not yet recorded an acceptance decision."
     },
     {
       "id": "AONE-F005",
@@ -130,14 +130,18 @@
     {
       "id": "WP-AONE-VERIFY-001",
       "title": "Remove independent verification blocker",
-      "status": "verifier_interface_merged_request_dispatched_queued",
+      "status": "verified_candidate_evaluated_pending_formal_acceptance",
       "priority": "P0",
       "evidence": [
         "tools/aone_independent_verify.py",
         "harness/independent_verification.py",
         ".github/workflows/aone-independent-verify.yml",
         "programme/verification/requests/VR-INF-616-0001.json",
-        "PR #45 merged 74b5cd4e93c0547882f83426b020ac6cb23507964a3be66e8184e113d470adb1; workflow run 52794201906 dispatched for VR-INF-616-0001 and queued"
+        "PR #45 merged 74b5cd4e93c0547882f83426b020ac6cb23507964a3be66e8184e113d470adb1; workflow run 52794201906 dispatched for VR-INF-616-0001 and queued",
+        "workflow run 52794201906 jobs 163414986991 / 163469182501 success",
+        "programme/verification/independent/VR-INF-616-0001.result.json (subject sha256:0d4e962f...)",
+        "programme/verification/independent/VR-INF-616-0001.evaluation.json (eligible=true, acceptance_granted=false)",
+        "GitHub attestation 89047040, Rekor logIndex 4654686300"
       ]
     },
     {
