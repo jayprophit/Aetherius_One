@@ -13,8 +13,9 @@
       "parent_evolution": null,
       "previous_sha256": "a2e5994c554982a28f85cc9daa030f9405badf6fe562eb704b9b4ce128bee92b",
       "qualification_evidence": [
-        ".github/workflows/ide-dependency-qualification.yml (npm ci, npm audit --audit-level=high, npm run build, npm test)",
-        "commit 1a90095e2bba2d84738bb38e2eec48ade923de5b3cc18cf2e95b8951f2d2921f"
+        "workflow ide-dependency-qualification on commit 4ff7a93b4d514e6b6b6334c2a6a0310704fabbd1e06aad443401436d98f5506b: npm ci, npm audit --audit-level=high (clean), npm run build, npm test all passed",
+        "commit c35f9c4ce004bd0013a8917e317ae8aaed40dda62395c6b52dd34f6823b8e82b (lockfile refreshed by compatible audit fixes)",
+        "harness/tests/test_ide_migration_verification.py:IDEMigrationVerificationTests.test_authorized_destination_evolution_accepts_modified_file"
       ],
       "requirement_ids": [
         "INF-616"
@@ -28,7 +29,7 @@
     },
     {
       "authorization": "standing-owner-authority:WP-AONE-DEP-001",
-      "candidate_commit": "1a90095e2bba2d84738bb38e2eec48ade923de5b3cc18cf2e95b8951f2d2921f",
+      "candidate_commit": "c35f9c4ce004bd0013a8917e317ae8aaed40dda62395c6b52dd34f6823b8e82b",
       "category": "dependency_update",
       "destination_path": "workspace/app/package-lock.json",
       "evolution_id": "EVO-IDE-000002",
@@ -37,13 +38,14 @@
       "parent_evolution": null,
       "previous_sha256": "e0a50d6df1f7c2ed4ee68475b218cbc33ada98730b8e4c070beaccf57a666ad4",
       "qualification_evidence": [
-        ".github/workflows/ide-dependency-qualification.yml (npm ci, npm audit --audit-level=high, npm run build, npm test)",
-        "commit 1a90095e2bba2d84738bb38e2eec48ade923de5b3cc18cf2e95b8951f2d2921f"
+        "workflow ide-dependency-qualification on commit 4ff7a93b4d514e6b6b6334c2a6a0310704fabbd1e06aad443401436d98f5506b: npm ci, npm audit fix --package-lock-only, npm audit --audit-level=high (clean), npm run build, npm test all passed",
+        "refreshed lockfile committed to PR branch as c35f9c4ce004bd0013a8917e317ae8aaed40dda62395c6b52dd34f6823b8e82b",
+        "harness/tests/test_ide_migration_verification.py:IDEMigrationVerificationTests.test_authorized_destination_evolution_accepts_modified_file"
       ],
       "requirement_ids": [
         "INF-616"
       ],
-      "resulting_sha256": "8bb641d6c36625665ac3854f425a7dc6d21bb54abc3743b39e829b139419be4e",
+      "resulting_sha256": "89d5ba6ab982e90c8f349dafbeb6714c8762814c388dbc3642010e0074a55e60",
       "review_status": "pending_independent_review",
       "sequence": 2,
       "source_paths": [
