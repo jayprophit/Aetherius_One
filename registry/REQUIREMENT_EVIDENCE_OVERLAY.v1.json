@@ -2183,6 +2183,64 @@
           "test": "PortableExportTests.test_incomplete_archive_selection_never_publishes"
         }
       ]
+    },
+    {
+      "attribution": "Dot-assisted actual preserved-source migration verifier and operator CLI regressions; not autonomous or independent acceptance.",
+      "baseline_row_sha256": "f0d6112f9432859c5fe6ed39f99f40dcfb9803e7bbe2e66da9b2c31764f41bcf",
+      "capability_refs": [],
+      "implementation_evidence": [
+        "migrations/consolidated/pi-agent/verify_migration.py:main",
+        "migrations/consolidated/pi-agent/verify_migration.py:verify_snapshot",
+        "migrations/consolidated/pi-agent/verify_migration.py:_validated_manifest",
+        "migrations/consolidated/pi-agent/verify_migration.py:_verify_archive",
+        "migrations/consolidated/pi-agent/verify_migration.py:_validate_evolution",
+        "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json"
+      ],
+      "known_limitations": [
+        "Automatic verification of the preserved Pi-Agent source manifest pinned from the existing immutable baseline, exact archive member bytes/inventory and integrated destination byte parity or structurally valid declared evolution lineage. Local cooperating repository only; does not establish remote commit snapshot authenticity, historical ledger completeness against a compromised repository/verifier, semantic migration correctness, third-party licensing acceptance, source retirement or independent acceptance."
+      ],
+      "next_action": "Independently reproduce pinned migration verification and extend trusted source inventory and semantic qualification to additional consolidation sources.",
+      "outstanding_blockers": [
+        "Approved full acceptance criteria and independent verification pending.",
+        "Qualify remote provenance and independently reproduce migrations of other source repositories and runtime/semantic equivalence before any retirement."
+      ],
+      "requirement_id": "INF-616",
+      "reviewed_source_revision": "936c128c2165ba1a7a1578d5692e0e1e6810c8afa852780e75042c65486eb1ca",
+      "source_files_sha256": {
+        "harness/tests/test_migration_verification.py": "1333dc4162b02dcf3a5ca1491b727e45f4a6cc03be93c08333edace4ff60e1df",
+        "migrations/consolidated/pi-agent/SOURCE_MANIFEST.json": "0a6ab43d1d5b56a65cde402deda4e4072e7555407f5ec0b05eabb8929c5a7bb2",
+        "migrations/consolidated/pi-agent/verify_migration.py": "49e28523741e4d2d1377f4c641015a5321620b3404e1e2a53c844a91915bef81"
+      },
+      "test_evidence": [
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_real_pinned_source_and_destination_exact_parity"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_coherently_substituted_manifest_archive_cannot_reanchor_cli"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_untouched_manifest_with_modified_archive_refused"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_malformed_snapshot_and_nested_history_refused"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_duplicate_evolution_json_key_rejected"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "MigrationVerificationTests.test_symlinked_integrated_file_refused_even_if_exact_hash"
+        },
+        {
+          "path": "harness/tests/test_migration_verification.py",
+          "test": "ArchiveInventoryTests.test_exact_archive_inventory_and_extra_duplicate_link_or_missing_refused"
+        }
+      ]
     }
   ],
   "schema": "aetherius.requirement-evidence-overlay/v1"
