@@ -1,6 +1,6 @@
 {
   "schema": "aetherius.aone-work-packages/v1",
-  "updated_at": "2026-12-30T23:10:00Z",
+  "updated_at": "2026-12-31T05:20:00Z",
   "reconciliation": "Proposed IDs checked against registry/WORK_PACKAGES.json (WPK-A..I), registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json (WP-AONE-MIG-001..005, WP-AONE-DEP-001, WP-AONE-IDE-001, WP-AONE-FED-001, WP-AONE-FULLSTACK-001, WP-AONE-UI-001, WP-AONE-REQ-001) and programme/TASKS.json; no collisions found. Newly introduced identifiers are provisional pending owner permanent confirmation.",
   "proposed_findings": [
     {
@@ -172,13 +172,16 @@
     {
       "id": "WP-AONE-REQ-001",
       "title": "Accelerate requirements mapping and elaboration",
-      "status": "in_progress_batch_01_mapped_98_of_620",
+      "status": "in_progress_batch_01_mapped_98_of_620_discovery_engine_implemented",
       "priority": "P0",
       "evidence": [
         "INF-616 Batch 6 criteria added; 48/620 criteria packets; 91/620 mapped",
         "programme/verification/requirements_batches/BATCH-01.json",
         "7 requirements mapped: INF-354, INF-385, INF-257, INF-094, INF-389, INF-358, INF-395",
-        "evidence_mapped 91->98; overlay entries 44->51; independently accepted remains 0/620"
+        "evidence_mapped 91->98; overlay entries 44->51; independently accepted remains 0/620",
+        "Batch A discovery engine tools/requirements_discovery.py",
+        "programme/verification/requirements_discovery/DISCOVERY_REPORT.v1.json covers all 620 requirements: 98 existing mapped, 522 unmapped analysed, 354 with lexical candidates, 168 without candidates; 1887 source symbols, 1292 tests, 109 docs, 24 workflows indexed",
+        "Candidate mappings are unreviewed lexical candidates only; never auto-promoted"
       ]
     },
     {
