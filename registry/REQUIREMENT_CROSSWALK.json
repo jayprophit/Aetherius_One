@@ -6867,7 +6867,7 @@
       ],
       "registry_status": "proposed",
       "requirement_id": "INF-354",
-      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "reviewed_source_revision": "372cc6ea3ee97d80ef29686aff40ea2b943a3b0360f98012cb3042fcfb95cc7c",
       "test_evidence": [
         {
           "path": "harness/tests/test_round14.py",
