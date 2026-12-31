@@ -2509,11 +2509,11 @@
         "Independent verification and owner-delegated full acceptance criteria/acceptance pending."
       ],
       "requirement_id": "INF-354",
-      "reviewed_source_revision": "5434b82b70bd37d452c69b90a10c7fb42f32656f413e0eecadb17999b01ea717",
+      "reviewed_source_revision": "372cc6ea3ee97d80ef29686aff40ea2b943a3b0360f98012cb3042fcfb95cc7c",
       "source_files_sha256": {
-        "harness/acceptance_authority.py": "1e932fcb030ec5b321b7df4ee55b27e842877fbc998d8d600fe68c71927221dc",
+        "harness/acceptance_authority.py": "bd91944f4aa7664379226c37d2a59dc058d78c98688c7e532893d2aa4ad7e790",
         "harness/identity.py": "21c3ecaf5cc1748b52802f7c89e00e22bf4454998e9fbf346d6ef838cc82b703",
-        "harness/tests/test_acceptance_authority.py": "ae4bd500b5e05b5933bbae84aabc80fc41fbfb7d0a9bd852047ffb16a6b54d14",
+        "harness/tests/test_acceptance_authority.py": "21fda2bf1461249328ba341c495f489804b85797c79f7a62c7aa0b48c3a0c37f",
         "harness/tests/test_round14.py": "2cf03bec3778875b7d0dd3259a9d66766c513f06fbb1bf129257d49c71fc73ac"
       },
       "test_evidence": [
