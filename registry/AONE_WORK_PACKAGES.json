@@ -1,6 +1,6 @@
 {
   "schema": "aetherius.aone-work-packages/v1",
-  "updated_at": "2026-12-31T05:20:00Z",
+  "updated_at": "2026-12-31T07:05:00Z",
   "reconciliation": "Proposed IDs checked against registry/WORK_PACKAGES.json (WPK-A..I), registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json (WP-AONE-MIG-001..005, WP-AONE-DEP-001, WP-AONE-IDE-001, WP-AONE-FED-001, WP-AONE-FULLSTACK-001, WP-AONE-UI-001, WP-AONE-REQ-001) and programme/TASKS.json; no collisions found. Newly introduced identifiers are provisional pending owner permanent confirmation.",
   "proposed_findings": [
     {
@@ -129,6 +129,78 @@
       "concern": "Missing cross-repository verification contract",
       "status": "open_proposed",
       "work_package": "WP-AONE-UHEF-001"
+    },
+    {
+      "id": "AONE-DISC-F001",
+      "concern": "Source indexing restricted to harness and tools",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F002",
+      "concern": "Python-only source analysis",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F003",
+      "concern": "Test digest was file-level not node-level",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F004",
+      "concern": "Test indexing limited to top-level class methods",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F005",
+      "concern": "Documentation indexing non-recursive",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F006",
+      "concern": "No actual source-to-test relationships",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F007",
+      "concern": "Parsing failures silently skipped",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F008",
+      "concern": "Dependencies field empty",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F009",
+      "concern": "Repository identity hardcoded",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F010",
+      "concern": "No duplicate/invalid requirement-ID validation",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F011",
+      "concern": "No complete revision binding",
+      "status": "remediated_tested_pending_independent_review",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-DISC-F012",
+      "concern": "No semantic capability analysis",
+      "status": "in_progress_partial_synonyms",
+      "work_package": "WP-AONE-REQ-001"
     }
   ],
   "work_packages": [
@@ -181,7 +253,10 @@
         "evidence_mapped 91->98; overlay entries 44->51; independently accepted remains 0/620",
         "Batch A discovery engine tools/requirements_discovery.py",
         "programme/verification/requirements_discovery/DISCOVERY_REPORT.v1.json covers all 620 requirements: 98 existing mapped, 522 unmapped analysed, 354 with lexical candidates, 168 without candidates; 1887 source symbols, 1292 tests, 109 docs, 24 workflows indexed",
-        "Candidate mappings are unreviewed lexical candidates only; never auto-promoted"
+        "Candidate mappings are unreviewed lexical candidates only; never auto-promoted",
+        "tools/requirements_discovery.py v2 remediates AONE-DISC-F001..F011 and adds deterministic synonym semantic candidates (F012 partial)",
+        "harness/tests/test_requirements_discovery.py 5 tests pass including exact test-node digests, multi-language, recursive docs, errors/exclusions, revision binding, ID validation",
+        "DISCOVERY_REPORT.v2.json: 4380 source symbols, 1297 tests, 144 docs, 24 workflows; 358/522 unmapped with candidates, 164 without; 6 parse errors and 1 excluded path reported"
       ]
     },
     {

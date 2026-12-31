@@ -58,5 +58,62 @@ class RequirementsDiscoveryTests(unittest.TestCase):
         self.assertEqual(RD.tokens(""), set())
 
 
+    def test_exact_test_node_digests_and_nested_standalone_tests(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "harness" / "tests").mkdir(parents=True)
+            (root / "harness" / "tests" / "test_sample.py").write_text(
+                "def test_standalone():\n    assert True\n\n"
+                "class TestOuter:\n    class TestInner:\n        def test_nested(self):\n            assert True\n"
+                "    def test_class(self):\n        assert True\n", encoding="utf-8")
+            idx = RD.index_repository(root)
+            nodes = {t["test"]: t for t in idx["tests"]}
+            self.assertIn("test_standalone", nodes)
+            self.assertIn("TestOuter.TestInner.test_nested", nodes)
+            self.assertIn("TestOuter.test_class", nodes)
+            self.assertEqual(len({t["node_digest"] for t in nodes.values()}), 3)
+            self.assertEqual(len({t["file_digest"] for t in nodes.values()}), 1)
+            self.assertNotEqual(nodes["test_standalone"]["node_digest"], nodes["test_standalone"]["file_digest"])
+
+    def test_multilang_recursive_docs_errors_exclusions_and_revision_binding(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "registry").mkdir()
+            (root / "harness").mkdir()
+            (root / "web" / "node_modules").mkdir(parents=True)
+            (root / "docs" / "nested").mkdir(parents=True)
+            (root / "harness" / "bad.py").write_text("def broken(:\n", encoding="utf-8")
+            (root / "harness" / "good.py").write_text("class BackupManager:\n    pass\n", encoding="utf-8")
+            (root / "web" / "app.ts").write_text("export class DashboardPanel {}\n", encoding="utf-8")
+            (root / "web" / "node_modules" / "skip.js").write_text("class Skip {}", encoding="utf-8")
+            (root / "docs" / "nested" / "spec.md").write_text("# Nested spec\n", encoding="utf-8")
+            cross = {"requirements": [{"requirement_id": "INF-001", "name": "Backup manager",
+                                       "implementation_evidence": [], "test_evidence": [], "integration_status": "unmapped"}]}
+            (root / "registry" / "REQUIREMENT_CROSSWALK.json").write_text(json.dumps(cross), encoding="utf-8")
+            report = RD.discover(root, repository="org/example", commit="a" * 40, tree="b" * 40,
+                                 include_roots=["harness", "web", "docs"])
+            self.assertEqual(report["repository"], "org/example")
+            self.assertEqual(report["commit"], "a" * 40)
+            self.assertTrue(report["requirement_registry_digest"].startswith("sha256:"))
+            self.assertIn("heuristic_regex:typescript", report["parser_counts"])
+            self.assertTrue(any(d["path"] == "docs/nested/spec.md" for d in RD.index_repository(root)["docs"]))
+            self.assertTrue(any(e["path"] == "harness/bad.py" for e in report["completeness"]["errors"]))
+            self.assertTrue(any("node_modules" in e["path"] for e in report["completeness"]["excluded"]))
+            self.assertTrue(RD.is_stale_report(report, root, commit="c" * 40))
+
+    def test_invalid_or_duplicate_requirement_ids_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "registry").mkdir()
+            cross = {"requirements": [
+                {"requirement_id": "INF-001", "name": "A"}, {"requirement_id": "INF-001", "name": "B"}]}
+            (root / "registry" / "REQUIREMENT_CROSSWALK.json").write_text(json.dumps(cross), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                RD.discover(root)
+            cross = {"requirements": [{"requirement_id": "bad", "name": "A"}]}
+            (root / "registry" / "REQUIREMENT_CROSSWALK.json").write_text(json.dumps(cross), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                RD.discover(root)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
