@@ -226,6 +226,18 @@ def load_criteria():
                 "criteria_status": c.get("criteria_status", ""),
                 "criteria_document_status": "owner-directed specification revision 2026-12-30 (WP-AONE-MIG-005)",
             }
+    b7 = VER / "criteria" / "ACCEPTANCE_CRITERIA_BATCH_7.json"
+    if b7.is_file():
+        d = json.loads(b7.read_text())
+        for c in d["criteria"]:
+            out[c["requirement_id"]] = {
+                "document": "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_7.json",
+                "document_sha256": sha256_file(b7),
+                "criteria": [{"id": f"{c['requirement_id']}-batch7-AC{i+1}", "text": t}
+                             for i, t in enumerate(c["acceptance_criteria"])],
+                "criteria_status": c.get("criteria_status", ""),
+                "criteria_document_status": "Proposed acceptance-criteria elaboration under WP-AONE-REQ-002; approval pending",
+            }
     repo = ROOT / "registry" / "REQUIREMENT_CRITERIA.json"
     if repo.is_file():
         d = json.loads(repo.read_text())
