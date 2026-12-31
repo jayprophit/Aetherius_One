@@ -92,10 +92,27 @@ class AcceptanceAuthority:
             raise AcceptanceError("malformed acceptance registry")
         return d
 
-    def record_request(self, request, *, now=None):
+    def prepare_request_authorization(self, request, owner_id, *, ttl=300):
+        """Create a one-use owner challenge for authenticating an acceptance request."""
+        validate_request(request)
+        if not isinstance(owner_id, str) or not owner_id.strip():
+            raise AcceptanceError("owner_id required")
+        rd = _request_digest(request)
+        try:
+            ch = self.identity.request_challenge("owner", owner_id, "acceptance.request", rd, ttl=ttl)
+        except IdentityError as exc:
+            raise AcceptanceError("owner identity unavailable for request authorization: " + str(exc)) from exc
+        return {"request_digest": rd, "challenge": ch["payload"]}
+
+    def record_request(self, request, signed_payload, signature_b64, *, now=None):
+        """Record an acceptance request only with an authenticated owner signature bound to its digest."""
         now = int(time.time()) if now is None else int(now)
         validate_request(request, now=now)
         rd = _request_digest(request)
+        if not isinstance(signed_payload, dict) or signed_payload.get("role") != "owner" \
+                or signed_payload.get("action") != "acceptance.request" \
+                or signed_payload.get("binding_digest") != rd:
+            raise AcceptanceError("owner-signed acceptance request authorization required")
         lock = self.store.lock(DOC, timeout=10)
         try:
             d = self._read()
@@ -103,13 +120,23 @@ class AcceptanceAuthority:
                 raise AcceptanceError("duplicate acceptance id")
             if request["acceptance_id"] in d["decisions"]:
                 raise AcceptanceError("acceptance already decided")
+            try:
+                verified = self.identity.verify(signed_payload, signature_b64, action="acceptance.request",
+                                                binding_digest=rd)
+            except IdentityError as exc:
+                raise AcceptanceError("acceptance request authorization failed: " + str(exc)) from exc
+            if not verified.get("verified") or verified.get("role") != "owner":
+                raise AcceptanceError("owner signature not verified")
             rec = dict(request)
             rec["request_digest"] = rd
             rec["recorded_at"] = now
             rec["state"] = "pending"
+            rec["authorized_by"] = verified["actor"]
+            rec["authorization_challenge_id"] = signed_payload.get("challenge_id")
             d["requests"][request["acceptance_id"]] = rec
             d["audit"].append({"at": now, "event": "acceptance_requested", "acceptance_id": request["acceptance_id"],
-                               "request_digest": rd, "requirement_ids": request["requirement_ids"]})
+                               "request_digest": rd, "requirement_ids": request["requirement_ids"],
+                               "authorized_by": verified["actor"]})
             self.store.write(DOC, d)
             return rec
         finally:
@@ -135,7 +162,10 @@ class AcceptanceAuthority:
                    "decision": decision, "reason": reason, "policy_version": req["policy_version"],
                    "reviewer_id": reviewer_id}
         bd = digest(binding)
-        ch = self.identity.request_challenge("reviewer", reviewer_id, "acceptance.decide", bd, ttl=ttl)
+        try:
+            ch = self.identity.request_challenge("reviewer", reviewer_id, "acceptance.decide", bd, ttl=ttl)
+        except IdentityError as exc:
+            raise AcceptanceError("reviewer identity unavailable: " + str(exc)) from exc
         return {"binding": binding, "binding_digest": bd, "challenge": ch["payload"]}
 
     def record_decision(self, acceptance_id, signed_payload, signature_b64, *, decision, reason,
@@ -268,7 +298,10 @@ class AcceptanceAuthority:
             raise AcceptanceError("reviewer identity mismatch")
         binding = {"acceptance_id": acceptance_id, "action": "revoke", "reason": reason, "reviewer_id": reviewer_id}
         bd = digest(binding)
-        ch = self.identity.request_challenge("reviewer", reviewer_id, "acceptance.revoke", bd, ttl=ttl)
+        try:
+            ch = self.identity.request_challenge("reviewer", reviewer_id, "acceptance.revoke", bd, ttl=ttl)
+        except IdentityError as exc:
+            raise AcceptanceError("reviewer identity unavailable: " + str(exc)) from exc
         return {"binding": binding, "binding_digest": bd, "challenge": ch["payload"]}
 
     def summary(self):

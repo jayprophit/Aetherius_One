@@ -1,6 +1,6 @@
 {
   "schema": "aetherius.aone-work-packages/v1",
-  "updated_at": "2026-12-30T22:55:00Z",
+  "updated_at": "2026-12-30T23:10:00Z",
   "reconciliation": "Proposed IDs checked against registry/WORK_PACKAGES.json (WPK-A..I), registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json (WP-AONE-MIG-001..005, WP-AONE-DEP-001, WP-AONE-IDE-001, WP-AONE-FED-001, WP-AONE-FULLSTACK-001, WP-AONE-UI-001, WP-AONE-REQ-001) and programme/TASKS.json; no collisions found. Newly introduced identifiers are provisional pending owner permanent confirmation.",
   "proposed_findings": [
     {
@@ -68,14 +68,14 @@
     {
       "id": "AONE-F011",
       "concern": "Recorded authorisation text is not authenticated owner authorisation",
-      "status": "in_progress_implemented_pending_enrolled_reviewer_decision",
+      "status": "in_progress_owner_signed_request_and_reviewer_lifecycle_tested",
       "work_package": "WP-AONE-TRUST-001",
       "remediation": "AcceptanceAuthority uses enrolled P-256 reviewer challenge signatures, distinct controller/verifier/reviewer identities, one-use challenge replay refusal, valid_until expiry, current-candidate stale rejection, duplicate requirement-acceptance refusal and revocation audit."
     },
     {
       "id": "AONE-F012",
       "concern": "Different claimed identity strings do not establish independent identities",
-      "status": "in_progress_implemented_pending_enrolled_reviewer_decision",
+      "status": "in_progress_owner_signed_request_and_reviewer_lifecycle_tested",
       "work_package": "WP-AONE-TRUST-001",
       "remediation": "AcceptanceAuthority uses enrolled P-256 reviewer challenge signatures, distinct controller/verifier/reviewer identities, one-use challenge replay refusal, valid_until expiry, current-candidate stale rejection, duplicate requirement-acceptance refusal and revocation audit."
     },
@@ -152,7 +152,7 @@
     {
       "id": "WP-AONE-TRUST-001",
       "title": "Strengthen migration authorisation and provenance",
-      "status": "hosted_attestation_verified_acceptance_authority_implemented_pending_reviewer_enrollment_and_decision",
+      "status": "hosted_attestation_verified_acceptance_authority_owner_authenticated_request_implemented_pending_independent_reviewer",
       "priority": "P0",
       "evidence": [
         "harness/attestation_policy.py",
@@ -165,7 +165,8 @@
         "official gh attestation verify --format json passed; all 13 policy checks true",
         "harness/acceptance_authority.py (P-256 signed one-use reviewer challenge, atomic decisions, replay/expiry/stale/duplicate controls, revocation/audit)",
         "harness/tests/test_acceptance_authority.py (6 local tests pass)",
-        "programme/verification/acceptance/ACC-INF-616-0001.request.json (pending; acceptance_granted remains false)"
+        "programme/verification/acceptance/ACC-INF-616-0001.request.json (pending; acceptance_granted remains false)",
+        "owner-signed acceptance request authorization + reviewer revocation/rotation tests (9 local tests pass)"
       ]
     },
     {
@@ -293,7 +294,7 @@
     {
       "id": "AONE-B002",
       "issue": "Owner/controller authorisation binding",
-      "status": "open_partial_acceptance_authority_exists",
+      "status": "implemented_owner_signed_request_authorization_pending_operational_keys",
       "work_package": "WP-AONE-TRUST-001"
     },
     {
@@ -311,7 +312,7 @@
     {
       "id": "AONE-B005",
       "issue": "Key lifecycle rotation/expiry/revocation/recovery",
-      "status": "open_partial_identity_recovery_exists",
+      "status": "partial_reviewer_revocation_and_rotation_tested_pending_operational_lifecycle",
       "work_package": "WP-AONE-TRUST-001"
     },
     {

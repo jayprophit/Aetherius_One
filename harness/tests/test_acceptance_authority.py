@@ -65,10 +65,15 @@ class AcceptanceAuthorityTests(unittest.TestCase):
         self.a.identity.enroll("reviewer", "kai", pub_for(2), owner_key="owner-key")
 
     def _sign_decision(self, aid, decision="accept", reason="Evidence qualified", d=2, now=1000, **req_kw):
-        self.a.record_request(make_request(aid, **req_kw), now=now - 100)
+        self._record_request(make_request(aid, **req_kw), now=now - 100)
         prep = self.a.prepare_decision(aid, decision, reason, "kai", ttl=300, now=now)
         sig = sign(d, identity.canonical(prep["challenge"]))
         return prep, sig, reason
+
+    def _record_request(self, request, *, now=1000):
+        prep = self.a.prepare_request_authorization(request, "jonathan", ttl=300)
+        sig = sign(1, identity.canonical(prep["challenge"]))
+        return self.a.record_request(request, prep["challenge"], sig, now=now)
 
     def test_positive_atomic_acceptance_persists_and_audits(self):
         prep, sig, reason = self._sign_decision("ACC-INF-616-0001")
@@ -122,9 +127,9 @@ class AcceptanceAuthorityTests(unittest.TestCase):
                         ("ACC-INF-616-0002", {"attestation_verified": False}),
                         ("ACC-INF-616-0003", {"eligible_for_independent_acceptance": False})):
             with self.assertRaises(AA.AcceptanceError):
-                self.a.record_request(make_request(aid, **kw), now=900)
+                self._record_request(make_request(aid, **kw), now=900)
         with self.assertRaises(AA.AcceptanceError):
-            self.a.record_request(make_request("ACC-INF-616-0004", valid_until=500), now=900)
+            self._record_request(make_request("ACC-INF-616-0004", valid_until=500), now=900)
         prep, sig, reason = self._sign_decision("ACC-INF-616-0005")
         with self.assertRaises(AA.AcceptanceError):
             self.a.record_decision("ACC-INF-616-0005", prep["challenge"], sig, decision="accept",
@@ -170,12 +175,49 @@ class AcceptanceAuthorityTests(unittest.TestCase):
         with self.assertRaises(AA.AcceptanceError):
             AA.validate_request(make_request(reviewer_id="aetherius-one-controller"), now=900)
         with self.assertRaises(AA.AcceptanceError):
-            self.a.record_request(make_request(controller_id="same", verifier_id="same"), now=900)
+            self._record_request(make_request(controller_id="same", verifier_id="same"), now=900)
         prep, sig, reason = self._sign_decision("ACC-INF-616-0007")
         with self.assertRaises(AA.AcceptanceError):
             self.a.record_decision("ACC-INF-616-0007", prep["challenge"], sig, decision="accept",
                                    reason=reason, policy_version="other-policy", now=1100)
 
+
+    def test_acceptance_request_requires_authenticated_owner_signature(self):
+        req = make_request("ACC-INF-616-0008")
+        prep = self.a.prepare_request_authorization(req, "jonathan", ttl=300)
+        # Unsigned/text-only request refused
+        with self.assertRaises(AA.AcceptanceError):
+            self.a.record_request(req, {"authorization": "standing-owner-authority"}, "not-a-signature", now=1000)
+        # Wrong signer (reviewer key instead of owner key) refused
+        bad = sign(2, identity.canonical(prep["challenge"]))
+        with self.assertRaises(AA.AcceptanceError):
+            self.a.record_request(req, prep["challenge"], bad, now=1000)
+        # Tampered request digest refused
+        good = sign(1, identity.canonical(prep["challenge"]))
+        tampered = make_request("ACC-INF-616-0008", candidate_commit="c" * 64)
+        with self.assertRaises(AA.AcceptanceError):
+            self.a.record_request(tampered, prep["challenge"], good, now=1000)
+        # Valid signed request accepted once, replay of same owner challenge refused
+        self._record_request(req, now=1000)
+        with self.assertRaises(AA.AcceptanceError):
+            self.a.record_request(req, prep["challenge"], good, now=1001)
+
+    def test_revoked_reviewer_cannot_prepare_decision_and_rotation_requires_new_key(self):
+        prep_req = self.a.prepare_request_authorization(make_request("ACC-INF-616-0009"), "jonathan", ttl=300)
+        self.a.record_request(make_request("ACC-INF-616-0009"), prep_req["challenge"],
+                               sign(1, identity.canonical(prep_req["challenge"])), now=900)
+        self.a.identity.revoke("reviewer", "kai", owner_key="owner-key")
+        with self.assertRaises(AA.AcceptanceError):
+            self.a.prepare_decision("ACC-INF-616-0009", "accept", "ok", "kai", now=1000)
+        self.a.identity.enroll("reviewer", "kai", pub_for(3), owner_key="owner-key")
+        req10 = make_request("ACC-INF-616-0010")
+        rp = self.a.prepare_request_authorization(req10, "jonathan", ttl=300)
+        self.a.record_request(req10, rp["challenge"], sign(1, identity.canonical(rp["challenge"])), now=1100)
+        prep = self.a.prepare_decision("ACC-INF-616-0010", "accept", "rotated reviewer ok", "kai", ttl=300, now=1200)
+        sig = sign(3, identity.canonical(prep["challenge"]))
+        rec = self.a.record_decision("ACC-INF-616-0010", prep["challenge"], sig, decision="accept",
+                                     reason="rotated reviewer ok", policy_version="acceptance-policy-v1", now=1300)
+        self.assertTrue(rec["accepted"])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
