@@ -1,0 +1,85 @@
+{
+  "schema": "aetherius.acceptance-criteria/v1",
+  "date": "2026-12-30",
+  "approval_basis": "Proposed technical elaboration under WP-AONE-REQ-002; owner-delegated approval pending, not counted as approved.",
+  "scope": "Batch 7: measurable acceptance criteria proposals for the seven requirements mapped in WP-AONE-REQ-001 Batch 01.",
+  "criteria": [
+    {
+      "requirement_id": "INF-354",
+      "name": "Agent identity verification",
+      "criteria_status": "PROPOSED — owner-delegated approval pending (WP-AONE-REQ-002)",
+      "acceptance_criteria": [
+        "AC-1: Enrolled owner and reviewer P-256 identities verify action-bound one-use challenges; distinct keys for owner/reviewer are enforced; tampered, wrong-role, replayed and expired challenges are refused.",
+        "AC-2: Acceptance decisions require an enrolled reviewer signature bound to acceptance request digest, decision, reason, policy version and reviewer identity; unsigned/text-only/wrong-signer/replayed decisions are refused.",
+        "AC-3: Positive and negative cited tests pass in the authoritative clean-runner report at the bound commit.",
+        "AC-4: Scope exclusion accepted: local P-256 identity/challenge verification only; external identity federation, production HSM/key custody and organisational independence remain outside this packet."
+      ]
+    },
+    {
+      "requirement_id": "INF-385",
+      "name": "Cryptographic identity management",
+      "criteria_status": "PROPOSED — owner-delegated approval pending (WP-AONE-REQ-002)",
+      "acceptance_criteria": [
+        "AC-1: Identity storage enrols owner/reviewer public keys only with owner authorisation, rejects duplicate role keys and supports revocation/re-enrolment and one-use challenge rotation.",
+        "AC-2: Signature verification rejects tampered payloads/signatures and invalid public keys; owner key recovery consumes one-time hashed recovery codes.",
+        "AC-3: Positive and negative cited tests pass in the authoritative clean-runner report at the bound commit.",
+        "AC-4: Scope exclusion accepted: local cryptographic identity lifecycle only; external federation, operational key rotation service and post-quantum migration are excluded."
+      ]
+    },
+    {
+      "requirement_id": "INF-257",
+      "name": "Remote attestation",
+      "criteria_status": "PROPOSED — owner-delegated approval pending (WP-AONE-REQ-002)",
+      "acceptance_criteria": [
+        "AC-1: Hosted official GitHub/Sigstore attestation verification validates signer workflow, trusted issuer, workflow revision, run invocation, runner environment, predicate type, subject digest, resolved commit, workflow path/ref and artifact digests.",
+        "AC-2: Wrong issuer, signer, revision, run, subject, artifact digest, workflow or predicate fails closed with a rejected outcome.",
+        "AC-3: Positive and negative cited tests pass in the authoritative clean-runner report at the bound commit.",
+        "AC-4: Scope exclusion accepted: GitHub OIDC/Sigstore attestation policy for bounded candidates only; other verifiers, revocation and organisation-specific trust policies remain outside this packet."
+      ]
+    },
+    {
+      "requirement_id": "INF-094",
+      "name": "Publisher verification",
+      "criteria_status": "PROPOSED — owner-delegated approval pending (WP-AONE-REQ-002)",
+      "acceptance_criteria": [
+        "AC-1: Publication is authorised only with authentic publication authority policy, current head/evidence and validated manifest/git integrity.",
+        "AC-2: Stale head, changed manifest/content, forged gate claims, tampered evidence, revoked/expired policy and unauthorised repository/branch/private-state writes are refused.",
+        "AC-3: Positive and negative cited tests pass in the authoritative clean-runner report at the bound commit.",
+        "AC-4: Scope exclusion accepted: local publication authority/manifest integrity only; external publisher identity attestation and cross-ecosystem registry verification remain outside this packet."
+      ]
+    },
+    {
+      "requirement_id": "INF-389",
+      "name": "Credential exposure detection",
+      "criteria_status": "PROPOSED — owner-delegated approval pending (WP-AONE-REQ-002)",
+      "acceptance_criteria": [
+        "AC-1: Secret scanner flags token-shaped values, prefixed provider tokens and private-key markers in bounded text/root scans.",
+        "AC-2: Ordinary identifiers containing token-like substrings are not falsely flagged; scans respect root boundaries.",
+        "AC-3: Positive and negative cited tests pass in the authoritative clean-runner report at the bound commit.",
+        "AC-4: Scope exclusion accepted: deterministic pattern scanning only; entropy detection, git-history scanning and external secret-scanning services are excluded."
+      ]
+    },
+    {
+      "requirement_id": "INF-358",
+      "name": "MCP security assessment",
+      "criteria_status": "PROPOSED — owner-delegated approval pending (WP-AONE-REQ-002)",
+      "acceptance_criteria": [
+        "AC-1: MCP HTTP client enforces endpoint policy and redacts sensitive transport details.",
+        "AC-2: Mock transport exercises policy boundaries without claiming live remote execution; malformed/unauthorised MCP interactions fail closed.",
+        "AC-3: Positive and negative cited tests pass in the authoritative clean-runner report at the bound commit.",
+        "AC-4: Scope exclusion accepted: MCP client endpoint/redaction boundary only; live third-party MCP servers, A2A security and full supply-chain assessment remain outside this packet."
+      ]
+    },
+    {
+      "requirement_id": "INF-395",
+      "name": "Security control verification",
+      "criteria_status": "PROPOSED — owner-delegated approval pending (WP-AONE-REQ-002)",
+      "acceptance_criteria": [
+        "AC-1: Password hashing/verification, session expiry/revocation/logout, deny-by-default RBAC/ownership, login rate limiting and redaction behave as tested.",
+        "AC-2: Unauthorised access, expired/revoked sessions and rate-limited/redacted inputs are refused or sanitised as specified.",
+        "AC-3: Positive and negative cited tests pass in the authoritative clean-runner report at the bound commit.",
+        "AC-4: Scope exclusion accepted: local application security controls only; external identity provider, MFA and independent security certification remain outside this packet."
+      ]
+    }
+  ]
+}

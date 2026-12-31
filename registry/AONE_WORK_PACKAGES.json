@@ -1,6 +1,6 @@
 {
   "schema": "aetherius.aone-work-packages/v1",
-  "updated_at": "2026-12-30T20:40:00Z",
+  "updated_at": "2026-12-30T22:55:00Z",
   "reconciliation": "Proposed IDs checked against registry/WORK_PACKAGES.json (WPK-A..I), registry/MIGRATION_EVOLUTION_WORK_PACKAGES.json (WP-AONE-MIG-001..005, WP-AONE-DEP-001, WP-AONE-IDE-001, WP-AONE-FED-001, WP-AONE-FULLSTACK-001, WP-AONE-UI-001, WP-AONE-REQ-001) and programme/TASKS.json; no collisions found. Newly introduced identifiers are provisional pending owner permanent confirmation.",
   "proposed_findings": [
     {
@@ -271,6 +271,78 @@
       "status": "proposed",
       "priority": "P1",
       "evidence": []
+    },
+    {
+      "id": "WP-AONE-REQ-002",
+      "title": "Elaborate measurable acceptance criteria packets",
+      "status": "batch_7_criteria_proposed_pending_approval",
+      "priority": "P0",
+      "evidence": [
+        "programme/verification/criteria/ACCEPTANCE_CRITERIA_BATCH_7.json (7 requirements: INF-354, INF-385, INF-257, INF-094, INF-389, INF-358, INF-395)",
+        "tools/acceptance_review.py loads Batch 7; acceptance_review --check packets 48->55 decisions valid"
+      ]
+    }
+  ],
+  "proposed_blockers": [
+    {
+      "id": "AONE-B001",
+      "issue": "Independent reviewer enrolment",
+      "status": "open_partial_enrollment_store_exists",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-B002",
+      "issue": "Owner/controller authorisation binding",
+      "status": "open_partial_acceptance_authority_exists",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-B003",
+      "issue": "Mandatory CI completeness against exact candidate",
+      "status": "open",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-B004",
+      "issue": "Independent test authority",
+      "status": "open",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-B005",
+      "issue": "Key lifecycle rotation/expiry/revocation/recovery",
+      "status": "open_partial_identity_recovery_exists",
+      "work_package": "WP-AONE-TRUST-001"
+    },
+    {
+      "id": "AONE-B006",
+      "issue": "Missing acceptance criteria packets",
+      "status": "in_progress_batch7_proposed_55_of_620",
+      "work_package": "WP-AONE-REQ-002"
+    },
+    {
+      "id": "AONE-B007",
+      "issue": "Unmapped requirements",
+      "status": "in_progress_batch1_98_of_620_mapped",
+      "work_package": "WP-AONE-REQ-001"
+    },
+    {
+      "id": "AONE-B008",
+      "issue": "IDE convergence",
+      "status": "open_inventory_recorded",
+      "work_package": "WP-AONE-IDE-001"
+    },
+    {
+      "id": "AONE-B009",
+      "issue": "UHEF integration",
+      "status": "open",
+      "work_package": "WP-AONE-UHEF-001"
+    },
+    {
+      "id": "AONE-B010",
+      "issue": "Ecosystem integration",
+      "status": "open",
+      "work_package": "WP-AONE-FED-001"
     }
   ]
 }
