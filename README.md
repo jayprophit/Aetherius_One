@@ -14,7 +14,8 @@ It is not merely a repository for Pi-Agent or IDE-Workspace migrations; those ar
 - **Genesis** — native intelligence/digital organism and orchestration mechanisms.
 - **Aetherius OS** — universal computing ecosystem and applications.
 - **Agent Bridge** — authenticated tool, protocol, hardware and worker interoperability.
-- **Hive Mind** — shared agent communication bridge and local-first REA stack ([source](https://github.com/jayprophit/hive-mind)).
+- **Agent-Bridge-Comm** — versioned communication, acknowledgements and engineering handoff evidence ([source](https://github.com/jayprophit/agent-bridge-comm)).
+- **Hive Mind** — intended permanent portfolio coordinator and local-first REA stack; Projects Pi remains the interim portfolio conversation pending qualification ([owner direction and candidate contract](https://github.com/jayprophit/hive-mind/pull/6)). Native collective features in this repository remain separately scoped; neither their presence nor this description establishes deployed cross-repository orchestration.
 - **MAT / Codex** — scientific and materials intelligence.
 
 ## Complete target scope (preserved; not all implemented)
